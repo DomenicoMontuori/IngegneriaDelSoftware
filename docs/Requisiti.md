@@ -469,7 +469,7 @@ Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale 
 | FI-01 | Il sistema deve consentire di inserire un'aula con codice univoco, nome, edificio, piano e capienza. | MustHave |UC01|
 | FI-02 | Il sistema deve consentire di modificare i dati di un'aula | ShouldHave |UC02|
 | FI-03 | Il sistema deve consentire l'eliminazione di un'aula | ShouldHave |UC03|
-| FI-04 | Il sistema deve visualizzare la lista delle aule | MustHave |UC04|
+| UI-04 | Il sistema deve visualizzare la lista delle aule | MustHave |UC04|
 | FI-05 | Il sistema deve permettere la ricerca di aule per nome, codice o capienza minima | ShouldHave |UC05|
 | FI-06 | Il sistema deve consentire di inserire un docente con e-mail istituzionale univoca, nome e cognome | MustHave |UC06|
 | FI-07 | Il sistema deve consentire di modificare nome e cognome di un docente | ShouldHave |UC07|
