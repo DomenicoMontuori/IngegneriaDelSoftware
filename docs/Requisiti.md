@@ -453,8 +453,8 @@ Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale 
 
 
 # Business Flow
-| ID | Requisito | Priorità | Casi d'uso coinvolti |
-|----|-----------|----------|----------------------|
+| ID | Business Flow | Casi d'uso coinvolti | Priorità |
+|----|---------------|----------------------|----------|
 | BF-01 | Gestione delle aule: L'operatore consulta o cerca un'aula e può inserirla, modificarla o cancellarla. |UC01, UC02, UC03, UC04, UC05| MustHave |
 | BF-02 | Gestione dei docenti: L'operatore consulta o cerca un docente e può inserirlo, modificarlo o cancellarlo |UC06, UC07, UC08, UC09, UC10| MustHave |
 | BF-03 | Creazione di una prenotazione: l'operatore può cercare le aule disponibili e inserisce una prenotazione singola o ricorrente; il sistema verifica le sovrapposizioni. |UC11, UC12, UC13| MustHave |
@@ -497,36 +497,36 @@ Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale 
 # Requisiti non funzionali
 | ID | Requisito | Categoria | Priorità | Verifica |
 |----|-----------|-----------|----------|----------|
-| NF-01 | L'applicazione deve avere un'interfaccia grafica per tutte le funzionalità | MustHave | Test manuale |
-| NF-02 | L'archivio (aule, docenti e prenotazioni) deve essere salvato su file | MustHave |  |
-| NF-03 | Il sistema non deve sovrascrivere il file esistente se il caricamento fallisce | MustHave | Test |
-| NF-04 | Non è necessaria alcuna preparazione tecnica per usare il programma, i messaggi di errore devono essere chiari affinché sia possibile correggere le operazioni facilmente | ShouldHave |  |
-| NF-05 | L'applicazione deve funzionare su differenti piattaforme desktop | NiceToHave |  |
-| NF-06 | L'applicazione deve funzionare senza connessione di rete o server esterni | NiceToHave |  |
-| NF-07 | Il codice deve essere strutturato in moduli con alta coesione e basso accoppiamento. In particolare si mira a separare interfaccia utente e logica applicativa. | ShouldHave |  |
-| NF-08 | Le interfacce dei componenti devono essere documentate con commenti di documentazioni | NiceToHave |  |
-| NF-09 | La logica applicativa deve essere coperta da test automatici | MustHave |  |
+| NF-01 | L'applicazione deve avere un'interfaccia grafica per tutte le funzionalità | Interfaccia grafica | MustHave | Test manuale |
+| NF-02 | L'archivio (aule, docenti e prenotazioni) deve essere salvato su file | Persistenza dei dati | MustHave | - |
+| NF-03 | Il sistema non deve sovrascrivere il file esistente se il caricamento fallisce | Affidabilità | MustHave | Test |
+| NF-04 | Non è necessaria alcuna preparazione tecnica per usare il programma, i messaggi di errore devono essere chiari affinché sia possibile correggere le operazioni facilmente | Usabilità | ShouldHave | - |
+| NF-05 | L'applicazione deve funzionare su differenti piattaforme desktop | Portabilità | NiceToHave | - |
+| NF-06 | L'applicazione deve funzionare senza connessione di rete o server esterni | - | NiceToHave | - |
+| NF-07 | Il codice deve essere strutturato in moduli con alta coesione e basso accoppiamento. In particolare si mira a separare interfaccia utente e logica applicativa. | Manutenibilità | ShouldHave | - |
+| NF-08 | Le interfacce dei componenti devono essere documentate con commenti di documentazioni | Manutenibilità | NiceToHave | - |
+| NF-09 | La logica applicativa deve essere coperta da test automatici | Testabilità | MustHave | - |
 
 # Matrice di tracciabilità
 |Caso d'uso| Requisiti funzionali | Requisiti non funzionali | Design | Codice | Test |
 |----------|----------------------|--------------------------|--------|--------|------|
-| UC01| FI-01, UI-23, ED-21, ED-20| NF-04, NF-01||||
-| UC02| UI-23, FI-02, ED-21| NF-04, NF-01||||
-| UC03| FI-03, UI-22| NF-01||||
-| UC04| UI-23, FI-04| NF-04, NF-01||||
-| UC05| UI-23, FI-05| NF-04, NF-01||||
-| UC06| FI-06, UI-23, ED-21, ED-20| NF-04, NF-01||||
-| UC07| UI-23, FI-07, ED-21| NF-04, NF-01||||
-| UC08| FI-08, UI-22| NF-01||||
-| UC09| UI-23, FI-09| NF-04, NF-01||||
-| UC10| UI-23, FI-10| NF-04, NF-01||||
+| UC01| ED-20, FI-01, ED-21, UI-23| NF-04, NF-01||||
+| UC02| FI-02, ED-21, UI-23| NF-04, NF-01||||
+| UC03| UI-22, FI-03| NF-01||||
+| UC04| FI-04, UI-23| NF-04, NF-01||||
+| UC05| FI-05, UI-23| NF-04, NF-01||||
+| UC06| ED-20, FI-06, ED-21, UI-23| NF-04, NF-01||||
+| UC07| FI-07, ED-21, UI-23| NF-04, NF-01||||
+| UC08| UI-22, FI-08| NF-01||||
+| UC09| FI-09, UI-23| NF-04, NF-01||||
+| UC10| FI-10, UI-23| NF-04, NF-01||||
 | UC11| FI-11, UI-23| NF-04, NF-01||||
-| UC12| UI-23, FI-12, ED-18, ED-21, ED-19| NF-04, NF-01||||
-| UC13| FI-13, UI-23, ED-18, ED-21, ED-19| NF-04, NF-01||||
-| UC14| UI-23, FI-14, FI-15| NF-04, NF-01||||
-| UC15| FI-16, UI-23, UI-22| NF-01||||
+| UC12| ED-18, ED-19, FI-12, ED-21, UI-23| NF-04, NF-01||||
+| UC13| ED-18, ED-19, FI-13, ED-21, UI-23| NF-04, NF-01||||
+| UC14| FI-14, FI-15, UI-23| NF-04, NF-01||||
+| UC15| UI-22, FI-16, UI-23| NF-01||||
 | UC16| FI-25| NF-04, NF-01||||
-| UC17| FI-26, ED-18, ED-19, FI-25| NF-04, NF-01||||
+| UC17| ED-18, ED-19, FI-26, FI-25| NF-04, NF-01||||
 | UC18| UI-22, FI-25| NF-04, NF-01||||
-| UC19| UI-22, FI-25, FI-27| NF-04, NF-01||||
-| UC20| UI-23, UI-22, FI-17| NF-04, NF-01||||
+| UC19| UI-22, FI-27, FI-25| NF-04, NF-01||||
+| UC20| UI-22, FI-17, UI-23| NF-04, NF-01||||
