@@ -4,25 +4,28 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 | Termine                  | Definizione                                                                                           |
 | ------------------------ | ----------------------------------------------------------------------------------------------------- |
 | Archivio | Insieme persistente di aule, docenti e prenotazioni. |
-| Aula | Luogo fisico soggetto alla prenotazione. |
+| Aula | Luogo fisico soggetto alla prenotazione identificato da un codice univoco. |
 | Aula Libera | Aula non soggetta a prenotazione |
 | Campo o Criterio non valido | Il dato inserito non è logicamente sensato |
 | Conflitto | Sovrapposizione temporale con un'altra prenotazione della stessa aula o dello stesso docente. |
-| Docente | Colui che richiede la prenotazione. Identificato dall'insieme di dati: email univoca, nome e cognome. |
+| Docente | Colui che richiede la prenotazione. Identificato da un'email univoca |
 | Fascia oraria | Intervallo di tempo compreso tra una data e ora di inizio e una data e ora di fine. |
 | Operatore | Utente che gestisce aule, docenti e prenotazioni attraverso l'interfaccia. |
 | Prenotazione | Occupazione di un aula per un tempo definito. |
 | Prenotazione ricorrente | Prenotazione che si ripete ad intervalli settimanali fino a una data di termine. |
 
 
+
+
+
 # Business Flow
 | ID | Business Flow | Descrizione | Priorità | Casi d'uso coinvolti |
 |----|---------------|-------------|----------|----------------------|
-| BF-01 | Gestione delle aule | L'Operatore consulta o cerca un'aula e può inserirla, modificarla o cancellarla. | MustHave |UC01, UC02, UC03, UC04, UC05|
-| BF-02 | Gestione dei docenti | L'Operatore consulta o cerca un docente e può inserirlo, modificarlo o cancellarlo | MustHave |UC06, UC07, UC08, UC09, UC10|
-| BF-03 | Creazione di una prenotazione | L'Operatore può cercare le aule disponibili e inserisce una prenotazione singola o ricorrente; il sistema verifica le sovrapposizioni. | MustHave |UC11, UC12, UC13|
+| BF-01 | Gestione anagrafica delle aule | L'Operatore consulta o cerca un'aula. Se mancante può inserirla altrimenti può modificarla o cancellarla. | MustHave |UC01, UC02, UC03, UC04, UC05|
+| BF-02 | Gestione anagrafica dei docenti | L'Operatore consulta o cerca un docente. Se mancante può inserirlo altrimenti può modificarlo o cancellarlo. | MustHave |UC06, UC07, UC08, UC09, UC10|
+| BF-03 | Prenotazione | L'Operatore può inserire una prenotazione singola o ricorrente per un'aula e per un docente presenti nel sistema; non sono ammesse sovrapposizioni dal sistema pertanto la prenotazione sarà valida soltanto qualora non se ne verifichino. | MustHave |UC11, UC12, UC13|
 | BF-04 | Consultazione e cancellazione delle prenotazioni | L'Operatore visualizza e filtra le prenotazioni, poi può cancellare una singola occorrenza o le prenotazioni future di una serie. | MustHave |UC14, UC15, UC20|
-| BF-05 | Modifica di una prenotazione | L'Operatore seleziona una prenotazione singola o ricorrente e ne modifica le informazioni. | ShouldHave |UC14, UC16, UC18|
+| BF-05 | Modifica di una prenotazione | L'Operatore seleziona una prenotazione singola o ricorrente e può modificarne le informazioni o riprogrammarla. | ShouldHave |UC14, UC16, UC18|
 | BF-06 | Conversione della ricorrenza | L'Operatore modifica una prenotazione singola rendendola ricorrente oppure converte una prenotazione ricorrente in singola. | NiceToHave |UC14, UC17, UC19|
 
 
@@ -467,18 +470,18 @@ Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale 
 # Requisiti funzionali
 | ID | Requisito | Priorità | Caso d'uso |
 |----|-----------|----------|------------|
-| FI-01 | Il sistema deve consentire di inserire un'aula con codice univoco, nome, edificio, piano e capienza. | MustHave |UC01|
+| FI-01 | Il sistema deve consentire di inserire un'aula | MustHave |UC01|
 | FI-02 | Il sistema deve consentire di modificare i dati di un'aula | ShouldHave |UC02|
 | FI-03 | Il sistema deve consentire l'eliminazione di un'aula | MustHave |UC03|
 | FI-04 | Il sistema deve visualizzare la lista delle aule | MustHave |UC04, UC05|
 | FI-05 | Il sistema deve permettere la ricerca di aule per nome, codice o capienza minima | ShouldHave |UC05, UC11|
-| FI-06 | Il sistema deve consentire di inserire un docente con e-mail istituzionale univoca, nome e cognome | MustHave |UC06|
-| FI-07 | Il sistema deve consentire di modificare nome e cognome di un docente | ShouldHave |UC07|
+| FI-06 | Il sistema deve consentire di inserire un docente | MustHave |UC06|
+| FI-07 | Il sistema deve consentire di modificare i dati di un docente | ShouldHave |UC07|
 | FI-08 | Il sistema deve consentire di cancellare un docente | MustHave |UC08|
 | FI-09 | Il sistema deve visualizzare la lista dei docenti ordinata per cognome e nome | MustHave |UC09, UC10|
 | FI-10 | Il sistema deve permettere la ricerca di docenti per cognome, nome o per email | ShouldHave |UC10|
 | FI-11 | Il sistema deve permettere di cercare le aule disponibili in una data e fascia oraria | ShouldHave |UC11|
-| FI-12 | Il sistema deve consentire di inserire una prenotazione singola con aula, docente, tipo e denominazione attività, data e ora di inizio e fine | MustHave |UC12|
+| FI-12 | Il sistema deve consentire di inserire una prenotazione singola | MustHave |UC12|
 | FI-13 | Il sistema deve consentire di inserire una prenotazione con ricorrenza settimanale e data di termine inclusa | MustHave |UC13|
 | FI-14 | Il sistema deve visualizzare le prenotazioni ordinate per data e ora | MustHave |UC14|
 | FI-15 | Il sistema deve permettere di filtrare le prenotazioni per aula o per docente | NiceToHave |UC14|

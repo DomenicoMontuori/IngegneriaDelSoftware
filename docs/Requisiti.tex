@@ -64,17 +64,20 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \endlastfoot
 
 \rowcolor{gray!10}Archivio & Insieme persistente di aule, docenti e prenotazioni. \\
-\rowcolor{white}Aula & Luogo fisico soggetto alla prenotazione. \\
+\rowcolor{white}Aula & Luogo fisico soggetto alla prenotazione identificato da un codice univoco. \\
 \rowcolor{gray!10}Aula Libera & Aula non soggetta a prenotazione \\
 \rowcolor{white}Campo o Criterio non valido & Il dato inserito non è logicamente sensato \\
 \rowcolor{gray!10}Conflitto & Sovrapposizione temporale con un'altra prenotazione della stessa aula o dello stesso docente. \\
-\rowcolor{white}Docente & Colui che richiede la prenotazione. Identificato dall'insieme di dati: email univoca, nome e cognome. \\
+\rowcolor{white}Docente & Colui che richiede la prenotazione. Identificato da un'email univoca \\
 \rowcolor{gray!10}Fascia oraria & Intervallo di tempo compreso tra una data e ora di inizio e una data e ora di fine. \\
 \rowcolor{white}Operatore & Utente che gestisce aule, docenti e prenotazioni attraverso l'interfaccia. \\
 \rowcolor{gray!10}Prenotazione & Occupazione di un aula per un tempo definito. \\
 \rowcolor{white}Prenotazione ricorrente & Prenotazione che si ripete ad intervalli settimanali fino a una data di termine. \\
 \end{longtable}
 }
+
+
+
 
 \newpage
 \section*{Business Flow}
@@ -84,7 +87,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \newlength{\tw}
 \setlength{\tw}{\dimexpr\linewidth-8\tabcolsep\relax}
 
-\begin{longtable}{@{}H{0.09\tw} P{0.17\tw} P{0.36\tw} P{0.23\tw} P{0.15\tw}@{}}
+\begin{longtable}{@{}H{0.09\tw} P{0.17\tw} P{0.34\tw} P{0.14\tw} P{0.24\tw}@{}}
 \toprule
 \textbf{ID} & \textbf{Business Flow} & \textbf{Descrizione} & \textbf{Priorità} & \textbf{Casi d'uso coinvolti} \\
 \midrule
@@ -102,11 +105,11 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \bottomrule
 \endlastfoot
 
-\rowcolor{gray!10}BF-01 & Gestione delle aule & L'Operatore consulta o cerca un'aula e può inserirla, modificarla o cancellarla. & MustHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC03}, \mbox{UC04}, \mbox{UC05} \\
-\rowcolor{white}BF-02 & Gestione dei docenti & L'Operatore consulta o cerca un docente e può inserirlo, modificarlo o cancellarlo & MustHave &\mbox{UC06}, \mbox{UC07}, \mbox{UC08}, \mbox{UC09}, \mbox{UC10} \\
-\rowcolor{gray!10}BF-03 & Creazione di una prenotazione & L'Operatore può cercare le aule disponibili e inserisce una prenotazione singola o ricorrente; il sistema verifica le sovrapposizioni. & MustHave &\mbox{UC11}, \mbox{UC12}, \mbox{UC13} \\
+\rowcolor{gray!10}BF-01 & Gestione anagrafica delle aule & L'Operatore consulta o cerca un'aula. Se mancante può inserirla altrimenti può modificarla o cancellarla. & MustHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC03}, \mbox{UC04}, \mbox{UC05} \\
+\rowcolor{white}BF-02 & Gestione anagrafica dei docenti & L'Operatore consulta o cerca un docente. Se mancante può inserirlo altrimenti può modificarlo o cancellarlo. & MustHave &\mbox{UC06}, \mbox{UC07}, \mbox{UC08}, \mbox{UC09}, \mbox{UC10} \\
+\rowcolor{gray!10}BF-03 & Prenotazione & L'Operatore può inserire una prenotazione singola o ricorrente per un'aula e per un docente presenti nel sistema; non sono ammesse sovrapposizioni dal sistema pertanto la prenotazione sarà valida soltanto qualora non se ne verifichino. & MustHave &\mbox{UC11}, \mbox{UC12}, \mbox{UC13} \\
 \rowcolor{white}BF-04 & Consultazione e cancellazione delle prenotazioni & L'Operatore visualizza e filtra le prenotazioni, poi può cancellare una singola occorrenza o le prenotazioni future di una serie. & MustHave &\mbox{UC14}, \mbox{UC15}, \mbox{UC20} \\
-\rowcolor{gray!10}BF-05 & Modifica di una prenotazione & L'Operatore seleziona una prenotazione singola o ricorrente e ne modifica le informazioni. & ShouldHave &\mbox{UC14}, \mbox{UC16}, \mbox{UC18} \\
+\rowcolor{gray!10}BF-05 & Modifica di una prenotazione & L'Operatore seleziona una prenotazione singola o ricorrente e può modificarne le informazioni o riprogrammarla. & ShouldHave &\mbox{UC14}, \mbox{UC16}, \mbox{UC18} \\
 \rowcolor{white}BF-06 & Conversione della ricorrenza & L'Operatore modifica una prenotazione singola rendendola ricorrente oppure converte una prenotazione ricorrente in singola. & NiceToHave &\mbox{UC14}, \mbox{UC17}, \mbox{UC19} \\
 \end{longtable}
 }
@@ -724,18 +727,18 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \bottomrule
 \endlastfoot
 
-\rowcolor{gray!10}FI-01 & Il sistema deve consentire di inserire un'aula con codice univoco, nome, edificio, piano e capienza. & MustHave &\mbox{UC01} \\
+\rowcolor{gray!10}FI-01 & Il sistema deve consentire di inserire un'aula & MustHave &\mbox{UC01} \\
 \rowcolor{white}FI-02 & Il sistema deve consentire di modificare i dati di un'aula & ShouldHave &\mbox{UC02} \\
 \rowcolor{gray!10}FI-03 & Il sistema deve consentire l'eliminazione di un'aula & MustHave &\mbox{UC03} \\
 \rowcolor{white}FI-04 & Il sistema deve visualizzare la lista delle aule & MustHave &\mbox{UC04}, \mbox{UC05} \\
 \rowcolor{gray!10}FI-05 & Il sistema deve permettere la ricerca di aule per nome, codice o capienza minima & ShouldHave &\mbox{UC05}, \mbox{UC11} \\
-\rowcolor{white}FI-06 & Il sistema deve consentire di inserire un docente con e-mail istituzionale univoca, nome e cognome & MustHave &\mbox{UC06} \\
-\rowcolor{gray!10}FI-07 & Il sistema deve consentire di modificare nome e cognome di un docente & ShouldHave &\mbox{UC07} \\
+\rowcolor{white}FI-06 & Il sistema deve consentire di inserire un docente & MustHave &\mbox{UC06} \\
+\rowcolor{gray!10}FI-07 & Il sistema deve consentire di modificare i dati di un docente & ShouldHave &\mbox{UC07} \\
 \rowcolor{white}FI-08 & Il sistema deve consentire di cancellare un docente & MustHave &\mbox{UC08} \\
 \rowcolor{gray!10}FI-09 & Il sistema deve visualizzare la lista dei docenti ordinata per cognome e nome & MustHave &\mbox{UC09}, \mbox{UC10} \\
 \rowcolor{white}FI-10 & Il sistema deve permettere la ricerca di docenti per cognome, nome o per email & ShouldHave &\mbox{UC10} \\
 \rowcolor{gray!10}FI-11 & Il sistema deve permettere di cercare le aule disponibili in una data e fascia oraria & ShouldHave &\mbox{UC11} \\
-\rowcolor{white}FI-12 & Il sistema deve consentire di inserire una prenotazione singola con aula, docente, tipo e denominazione attività, data e ora di inizio e fine & MustHave &\mbox{UC12} \\
+\rowcolor{white}FI-12 & Il sistema deve consentire di inserire una prenotazione singola & MustHave &\mbox{UC12} \\
 \rowcolor{gray!10}FI-13 & Il sistema deve consentire di inserire una prenotazione con ricorrenza settimanale e data di termine inclusa & MustHave &\mbox{UC13} \\
 \rowcolor{white}FI-14 & Il sistema deve visualizzare le prenotazioni ordinate per data e ora & MustHave &\mbox{UC14} \\
 \rowcolor{gray!10}FI-15 & Il sistema deve permettere di filtrare le prenotazioni per aula o per docente & NiceToHave &\mbox{UC14} \\
