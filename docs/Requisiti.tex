@@ -86,12 +86,12 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 
 \begin{longtable}{@{}H{0.09\tw} P{0.17\tw} P{0.36\tw} P{0.23\tw} P{0.15\tw}@{}}
 \toprule
-\textbf{ID} & \textbf{Business Flow} & \textbf{Descrizione} & \textbf{Casi d'uso coinvolti} & \textbf{Priorità} \\
+\textbf{ID} & \textbf{Business Flow} & \textbf{Descrizione} & \textbf{Priorità} & \textbf{Casi d'uso coinvolti} \\
 \midrule
 \endfirsthead
 
 \toprule
-\textbf{ID} & \textbf{Business Flow} & \textbf{Descrizione} & \textbf{Casi d'uso coinvolti} & \textbf{Priorità} \\
+\textbf{ID} & \textbf{Business Flow} & \textbf{Descrizione} & \textbf{Priorità} & \textbf{Casi d'uso coinvolti} \\
 \midrule
 \endhead
 
@@ -102,12 +102,12 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \bottomrule
 \endlastfoot
 
-\rowcolor{gray!10}BF-01 & Gestione delle aule & L'Operatore consulta o cerca un'aula e può inserirla, modificarla o cancellarla. &\mbox{UC01}, \mbox{UC02}, \mbox{UC03}, \mbox{UC04}, \mbox{UC05} & MustHave \\
-\rowcolor{white}BF-02 & Gestione dei docenti & L'Operatore consulta o cerca un docente e può inserirlo, modificarlo o cancellarlo &\mbox{UC06}, \mbox{UC07}, \mbox{UC08}, \mbox{UC09}, \mbox{UC10} & MustHave \\
-\rowcolor{gray!10}BF-03 & Creazione di una prenotazione & L'Operatore può cercare le aule disponibili e inserisce una prenotazione singola o ricorrente; il sistema verifica le sovrapposizioni. &\mbox{UC11}, \mbox{UC12}, \mbox{UC13} & MustHave \\
-\rowcolor{white}BF-04 & Consultazione e cancellazione delle prenotazioni & L'Operatore visualizza e filtra le prenotazioni, poi può cancellare una singola occorrenza o le prenotazioni future di una serie. &\mbox{UC14}, \mbox{UC15}, \mbox{UC20} & MustHave \\
-\rowcolor{gray!10}BF-05 & Modifica di una prenotazione & L'Operatore seleziona una prenotazione singola o ricorrente e ne modifica le informazioni. &\mbox{UC14}, \mbox{UC16}, \mbox{UC18} & ShouldHave \\
-\rowcolor{white}BF-06 & Conversione della ricorrenza & L'Operatore modifica una prenotazione singola rendendola ricorrente oppure converte una prenotazione ricorrente in singola. &\mbox{UC14}, \mbox{UC17}, \mbox{UC19} & NiceToHave \\
+\rowcolor{gray!10}BF-01 & Gestione delle aule & L'Operatore consulta o cerca un'aula e può inserirla, modificarla o cancellarla. & MustHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC03}, \mbox{UC04}, \mbox{UC05} \\
+\rowcolor{white}BF-02 & Gestione dei docenti & L'Operatore consulta o cerca un docente e può inserirlo, modificarlo o cancellarlo & MustHave &\mbox{UC06}, \mbox{UC07}, \mbox{UC08}, \mbox{UC09}, \mbox{UC10} \\
+\rowcolor{gray!10}BF-03 & Creazione di una prenotazione & L'Operatore può cercare le aule disponibili e inserisce una prenotazione singola o ricorrente; il sistema verifica le sovrapposizioni. & MustHave &\mbox{UC11}, \mbox{UC12}, \mbox{UC13} \\
+\rowcolor{white}BF-04 & Consultazione e cancellazione delle prenotazioni & L'Operatore visualizza e filtra le prenotazioni, poi può cancellare una singola occorrenza o le prenotazioni future di una serie. & MustHave &\mbox{UC14}, \mbox{UC15}, \mbox{UC20} \\
+\rowcolor{gray!10}BF-05 & Modifica di una prenotazione & L'Operatore seleziona una prenotazione singola o ricorrente e ne modifica le informazioni. & ShouldHave &\mbox{UC14}, \mbox{UC16}, \mbox{UC18} \\
+\rowcolor{white}BF-06 & Conversione della ricorrenza & L'Operatore modifica una prenotazione singola rendendola ricorrente oppure converte una prenotazione ricorrente in singola. & NiceToHave &\mbox{UC14}, \mbox{UC17}, \mbox{UC19} \\
 \end{longtable}
 }
 
@@ -229,7 +229,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \item Il sistema mostra un messaggio di notifica.
 \end{itemize}
 \end{itemize}
-\noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sitema mostra la lista delle aule.\par
+\noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sistema mostra la lista delle aule.\par
 \end{ucbox}
 \end{samepage}
 \begin{samepage}
@@ -254,7 +254,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \end{itemize}
 \item[2a.] Nessun risultato
 \begin{itemize}
-\item Messaggio di errore 'nessuna aula trovata'
+\item Messaggio di notifica 'nessuna aula trovata'
 \end{itemize}
 \end{itemize}
 \noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco delle aule filtrato secondo i criteri di ricerca.\par
@@ -376,7 +376,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \item Il sistema mostra un messaggio di notifica.
 \end{itemize}
 \end{itemize}
-\noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sitema mostra la lista dei docenti.\par
+\noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sistema mostra la lista dei docenti.\par
 \end{ucbox}
 \end{samepage}
 \begin{samepage}
@@ -384,7 +384,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \begin{ucbox}
 
 \noindent\textbf{Attore:} Operatore\par
-\noindent\textbf{Precondizioni:} L'archivio è stato caricato. L'archivio è caricato.\par
+\noindent\textbf{Precondizioni:} L'archivio è stato caricato.\par
 
 \noindent\textbf{Flusso di eventi:}
 \begin{enumerate}
@@ -402,7 +402,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \end{itemize}
 \item[2a.] Nessun risultato
 \begin{itemize}
-\item Messaggio di errore 'nessun docente trovato'
+\item Messaggio di notifica 'nessun docente trovato'
 \end{itemize}
 \end{itemize}
 \noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco dei docenti filtrato secondo i criteri di ricerca.\par
@@ -428,7 +428,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \end{itemize}
 \item[3a.] Nessuna aula libera
 \begin{itemize}
-\item Visualizza un messaggio di errore
+\item Visualizza un messaggio di notifica
 \end{itemize}
 \end{itemize}
 \noindent\textbf{Postcondizioni:} Il sistema mostra l'elenco delle aule libere\par
@@ -485,7 +485,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \end{itemize}
 \item[3a.] Il sistema rileva delle sovrapposizioni
 \begin{itemize}
-\item Visualizza un messaggio di errore elencando le date in conflitto
+\item Visualizza un messaggio di notifica elencando le date in conflitto
 \item Non effettua la creazione della serie di eventi
 \item L'esecuzione riprende dal passo UC12.2
 \end{itemize}
@@ -507,10 +507,10 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \begin{itemize}
 \item[3a.] La visualizzazione filtrata non trova alcuna corrispondenza
 \begin{itemize}
-\item Visualizza un messaggio di errore
+\item Visualizza un messaggio di notifica
 \end{itemize}
 \end{itemize}
-\noindent\textbf{Postcondizioni:} l sitema mostra la lista delle prenotazioni.\par
+\noindent\textbf{Postcondizioni:} Il sistema mostra la lista delle prenotazioni.\par
 \end{ucbox}
 \end{samepage}
 \begin{samepage}
@@ -687,7 +687,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \begin{itemize}
 \item[4a.] Non ci sono occorrenze future
 \begin{itemize}
-\item Visualizza un messaggio
+\item Visualizza un messaggio di motifica
 \item L'esecuzione riprende dal passo 5
 \end{itemize}
 \item[6a.] L'Operatore annulla
@@ -726,39 +726,44 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 
 \rowcolor{gray!10}FI-01 & Il sistema deve consentire di inserire un'aula con codice univoco, nome, edificio, piano e capienza. & MustHave &\mbox{UC01} \\
 \rowcolor{white}FI-02 & Il sistema deve consentire di modificare i dati di un'aula & ShouldHave &\mbox{UC02} \\
-\rowcolor{gray!10}FI-03 & Il sistema deve consentire l'eliminazione di un'aula & ShouldHave &\mbox{UC03} \\
-\rowcolor{white}FI-04 & Il sistema deve visualizzare la lista delle aule & MustHave &\mbox{UC04} \\
-\rowcolor{gray!10}FI-05 & Il sistema deve permettere la ricerca di aule per nome, codice o capienza minima & ShouldHave &\mbox{UC05} \\
+\rowcolor{gray!10}FI-03 & Il sistema deve consentire l'eliminazione di un'aula & MustHave &\mbox{UC03} \\
+\rowcolor{white}FI-04 & Il sistema deve visualizzare la lista delle aule & MustHave &\mbox{UC04}, \mbox{UC05} \\
+\rowcolor{gray!10}FI-05 & Il sistema deve permettere la ricerca di aule per nome, codice o capienza minima & ShouldHave &\mbox{UC05}, \mbox{UC11} \\
 \rowcolor{white}FI-06 & Il sistema deve consentire di inserire un docente con e-mail istituzionale univoca, nome e cognome & MustHave &\mbox{UC06} \\
 \rowcolor{gray!10}FI-07 & Il sistema deve consentire di modificare nome e cognome di un docente & ShouldHave &\mbox{UC07} \\
-\rowcolor{white}FI-08 & Il sistema deve consentire di cancellare un docente & NiceToHave &\mbox{UC08} \\
-\rowcolor{gray!10}FI-09 & Il sistema deve visualizzare la lista dei docenti ordinata per cognome e nome & NiceToHave &\mbox{UC09} \\
-\rowcolor{white}FI-10 & Il sistema deve permettere la ricerca di docenti per cognome, nome o per email & NiceToHave &\mbox{UC10} \\
-\rowcolor{gray!10}FI-11 & Il sistema deve permettere di cercare le aule disponibili in una data e fascia oraria & NiceToHave &\mbox{UC11} \\
+\rowcolor{white}FI-08 & Il sistema deve consentire di cancellare un docente & MustHave &\mbox{UC08} \\
+\rowcolor{gray!10}FI-09 & Il sistema deve visualizzare la lista dei docenti ordinata per cognome e nome & MustHave &\mbox{UC09}, \mbox{UC10} \\
+\rowcolor{white}FI-10 & Il sistema deve permettere la ricerca di docenti per cognome, nome o per email & ShouldHave &\mbox{UC10} \\
+\rowcolor{gray!10}FI-11 & Il sistema deve permettere di cercare le aule disponibili in una data e fascia oraria & ShouldHave &\mbox{UC11} \\
 \rowcolor{white}FI-12 & Il sistema deve consentire di inserire una prenotazione singola con aula, docente, tipo e denominazione attività, data e ora di inizio e fine & MustHave &\mbox{UC12} \\
-\rowcolor{gray!10}FI-13 & Il sistema deve consentire di inserire una prenotazione con ricorrenza settimanale e data di termine & MustHave &\mbox{UC13} \\
-\rowcolor{white}FI-14 & Il sistema deve visualizzare le prenotazioni ordinate per data e ora & ShouldHave &\mbox{UC14} \\
+\rowcolor{gray!10}FI-13 & Il sistema deve consentire di inserire una prenotazione con ricorrenza settimanale e data di termine inclusa & MustHave &\mbox{UC13} \\
+\rowcolor{white}FI-14 & Il sistema deve visualizzare le prenotazioni ordinate per data e ora & MustHave &\mbox{UC14} \\
 \rowcolor{gray!10}FI-15 & Il sistema deve permettere di filtrare le prenotazioni per aula o per docente & NiceToHave &\mbox{UC14} \\
-\rowcolor{white}FI-16 & Il sistema deve consentire di cancellare una singola prenotazione & ShouldHave &\mbox{UC15} \\
+\rowcolor{white}FI-16 & Il sistema deve consentire di cancellare una singola prenotazione & MustHave &\mbox{UC15} \\
 \rowcolor{gray!10}FI-17 & Il sistema deve consentire di cancellare tutte le prenotazioni future di una serie ricorrente & ShouldHave &\mbox{UC20} \\
 \rowcolor{white}ED-18 & Il sistema non deve ammettere due prenotazioni sovrapposte per la stessa aula & MustHave &\mbox{UC12}, \mbox{UC13}, \mbox{UC17} \\
 \rowcolor{gray!10}ED-19 & Il sistema non deve ammettere due prenotazioni sovrapposte per lo stesso docente & MustHave &\mbox{UC12}, \mbox{UC13}, \mbox{UC17} \\
 \rowcolor{white}ED-20 & Il sistema deve garantire l'unicità del codice aula e dell'e-mail docente & MustHave &\mbox{UC01}, \mbox{UC06} \\
-\rowcolor{gray!10}ED-21 & Il sistema deve validare la correttezza dei dati in ingresso & MustHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC06}, \mbox{UC07}, \mbox{UC12}, \mbox{UC13} \\
+\rowcolor{gray!10}ED-21 & Il sistema deve validare i dati in ingresso & MustHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC06}, \mbox{UC07}, \mbox{UC12}, \mbox{UC13}, \mbox{UC19}, \mbox{UC17}, \mbox{UC18}, \mbox{UC16} \\
 \rowcolor{white}UI-22 & Il sistema deve chiedere conferma prima di ogni cancellazione & NiceToHave &\mbox{UC03}, \mbox{UC08}, \mbox{UC15}, \mbox{UC18}, \mbox{UC19}, \mbox{UC20} \\
-\rowcolor{gray!10}UI-23 & Il sistema deve mostrare messaggi di errore comprensibili qualora il sistema necessiti di segnalare un errore & NiceToHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC04}, \mbox{UC05}, \mbox{UC06}, \mbox{UC07}, \mbox{UC09}, \mbox{UC10}, \mbox{UC11}, \mbox{UC12}, \mbox{UC13}, \mbox{UC14}, \mbox{UC15}, \mbox{UC20} \\
-\rowcolor{white}ED-24 & Il sistema deve caricare l'archivio da file all'avvio e salvarlo dopo ogni modifica & MustHave & \\
+\rowcolor{gray!10}UI-23 & Il sistema deve mostrare messaggi di notifica o errore comprensibili qualora il sistema necessiti di segnalare un errore & NiceToHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC03}, \mbox{UC04}, \mbox{UC05}, \mbox{UC06}, \mbox{UC07}, \mbox{UC08}, \mbox{UC09}, \mbox{UC10}, \mbox{UC11}, \mbox{UC12}, \mbox{UC13}, \mbox{UC14}, \mbox{UC15}, \mbox{UC16}, \mbox{UC17}, \mbox{UC18}, \mbox{UC19}, \mbox{UC20} \\
+\rowcolor{white}ED-24 & Il sistema deve caricare l'archivio da file all'avvio e salvarlo dopo ogni modifica & MustHave &\mbox{UC01}, \mbox{UC02}, \mbox{UC03}, \mbox{UC04}, \mbox{UC05}, \mbox{UC06}, \mbox{UC07}, \mbox{UC08}, \mbox{UC09}, \mbox{UC10}, \mbox{UC11}, \mbox{UC12}, \mbox{UC13}, \mbox{UC14}, \mbox{UC15}, \mbox{UC16}, \mbox{UC17}, \mbox{UC18}, \mbox{UC19}, \mbox{UC20} \\
 \rowcolor{gray!10}FI-25 & Il sistema deve consentire la modifica delle informazioni di una prenotazione & ShouldHave &\mbox{UC16}, \mbox{UC17}, \mbox{UC18}, \mbox{UC19} \\
 \rowcolor{white}FI-26 & Il sistema deve gestire la conversione di una prenotazione singola in una prenotazione ricorrente & NiceToHave &\mbox{UC17} \\
 \rowcolor{gray!10}FI-27 & Il sistema deve gestire la conversione di una prenotazione ricorrente in una prenotazione singola & NiceToHave &\mbox{UC19} \\
-\rowcolor{white}ED-28 & Il sistema deve memorizza i dati dell'aula quali Codice identificativo, nome, edificio, piano e capienza & MustHave & \\
-\rowcolor{gray!10}ED-29 & Il sistema deve memorizza i dati del docente quali Email istituzionale, nome e cognome & MustHave & \\
-\rowcolor{white}ED-30 & Il sistema deve memorizza i dati delle prenotazioni quali l'aula prenotata, il docente responsabile, il tipo dell'attività, la denominazione dell'attività, la data e l'ora di inizio, la data e l'ora di fine & MustHave & \\
+\rowcolor{white}ED-28 & Il sistema deve memorizzare i dati dell'aula quali Codice identificativo, nome, edificio, piano e capienza & MustHave & \\
+\rowcolor{gray!10}ED-29 & Il sistema deve memorizzare i dati del docente quali Email istituzionale, nome e cognome & MustHave & \\
+\rowcolor{white}ED-30 & Il sistema deve memorizzare i dati delle prenotazioni quali l'aula prenotata, il docente responsabile, il tipo dell'attività, la denominazione dell'attività, la data e l'ora di inizio, la data e l'ora di fine & MustHave & \\
 \rowcolor{gray!10}UI-31 & Il sistema deve essere accessibile e funzionante su dispositivi desktop & MustHave & \\
 \rowcolor{white}UI-32 & L'applicazione possiede una sezione 'Home' che visualizza per il giorno e l'ora corrente il numero di aule libere e prenotate, il numero di docenti liberi e prenotati e una visualizzazione breve delle prenotazioni in corso & NiceToHave & \\
-\rowcolor{gray!10}UI-33 & L'applicazione possiede una sezione 'Aule' nella quale visualizza la lista delle aule, permette l'inserimento di una nuova aula, permette di effetuare la ricerca di un'aula, e permette la modifica e la cancellazione di un'aula selezionata & MustHave & \\
-\rowcolor{white}UI-34 & L'applicazione possiede una sezione 'Docenti' nella quale visualizza la lista dei docenti, permette l'inserimento di una nuovo docente, permette di effetuare la ricerca di un docente, e permette la modifica e la cancellazione di un docente selezionata & MustHave & \\
-\rowcolor{gray!10}UI-35 & L'applicazione possiede una sezione 'Prenotazioni' nella quale visualizza la lista delle prenotazioni, permette l'inserimento di una nuova prenotazione, permette di effetuare la ricerca di una prenotazione, e permette la modifica, rimodulazione e la cancellazione di una prenotazione selezionata & MustHave & \\
+\rowcolor{gray!10}UI-33 & L'applicazione possiede una sezione 'Aule' nella quale visualizza la lista delle aule e permette di effettuare le funzioni, qualora implementate, di inserimento, ricerca, modifica e cancellazione & MustHave & \\
+\rowcolor{white}UI-34 & L'applicazione possiede una sezione 'Docenti' nella quale visualizza la lista dei docenti, e permette di effettuare le funzioni, qualora implementate, di inserimento, ricerca, modifica e cancellazione & MustHave & \\
+\rowcolor{gray!10}UI-35 & L'applicazione possiede una sezione 'Prenotazioni' nella quale visualizza la lista delle prenotazioni, e permette di effettuare le funzioni, qualora implementate, di inserimento, modifica, rimodulazione e cancellazione di una prenotazione. & MustHave & \\
+\rowcolor{white}IS-36 & L'applicazione deve funzionare senza connessione di rete e senza interfacciarsi con alcun server esterno. & MustHave & \\
+\rowcolor{gray!10}ED-37 & Il sistema deve garantire un'integrità referenziale permettendo la prenotazione solo per un'aula precedentemente inserita nel sistema & MustHave & \\
+\rowcolor{white}ED-38 & Il sistema deve garantire un'integrità referenziale permettendo la prenotazione solo per un docente precedentemente inserito nel sistema & MustHave & \\
+\rowcolor{gray!10}ED-39 & Il sistema deve garantire un'integrità referenziale eliminando a cascata le prenotazioni associate a un'aula eliminata & MustHave & \\
+\rowcolor{white}ED-40 & Il sistema deve garantire un'integrità referenziale eliminando a cascata le prenotazioni associate a un docente eliminato & MustHave & \\
 \end{longtable}
 }
 \newpage
@@ -784,15 +789,15 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \bottomrule
 \endlastfoot
 
-\rowcolor{gray!10}NF-01 & L'applicazione deve avere un'interfaccia grafica per tutte le funzionalità & Interfaccia grafica & MustHave & Test manuale \\
-\rowcolor{white}NF-02 & L'archivio (aule, docenti e prenotazioni) deve essere salvato su file & Persistenza dei dati & MustHave & - \\
+\rowcolor{gray!10}NF-01 & L'applicazione deve avere un'interfaccia grafica per tutte le funzionalità & Usabilità & MustHave & Test manuale \\
+\rowcolor{white}NF-02 & L'archivio (aule, docenti e prenotazioni) deve essere salvato su file & Affidabilità & MustHave & - \\
 \rowcolor{gray!10}NF-03 & Il sistema non deve sovrascrivere il file esistente se il caricamento fallisce & Affidabilità & MustHave & Test \\
-\rowcolor{white}NF-04 & Non è necessaria alcuna preparazione tecnica per usare il programma, i messaggi di errore devono essere chiari affinché sia possibile correggere le operazioni facilmente & Usabilità & ShouldHave & - \\
-\rowcolor{gray!10}NF-05 & L'applicazione deve funzionare su differenti piattaforme desktop & Portabilità & NiceToHave & - \\
-\rowcolor{white}NF-06 & L'applicazione deve funzionare senza connessione di rete o server esterni & - & MustHave & - \\
-\rowcolor{gray!10}NF-07 & Il codice deve essere strutturato in moduli con alta coesione e basso accoppiamento. In particolare si mira a separare interfaccia utente e logica applicativa. & Manutenibilità & ShouldHave & - \\
-\rowcolor{white}NF-08 & Le interfacce dei componenti devono essere documentate con commenti di documentazioni & Manutenibilità & NiceToHave & - \\
-\rowcolor{gray!10}NF-09 & La logica applicativa deve essere coperta da test automatici & Testabilità & MustHave & - \\
+\rowcolor{white}NF-04 & Non è necessaria alcuna preparazione tecnica per usare il programma, i messaggi di notifica o errore devono essere chiari affinché sia possibile correggere le operazioni facilmente & Usabilità & ShouldHave & - \\
+\rowcolor{gray!10}NF-05 & L'applicazione deve funzionare sui sistemi operativi desktop quali Windows, Linux e MacOs. & Portabilità & NiceToHave & - \\
+\rowcolor{white}NF-06 & Il codice deve essere strutturato in moduli con alta coesione e basso accoppiamento. In particolare si mira a separare interfaccia utente e logica applicativa. & Manutenibilità & ShouldHave & - \\
+\rowcolor{gray!10}NF-07 & Le interfacce dei componenti devono essere documentate con commenti di documentazioni & Manutenibilità & NiceToHave & - \\
+\rowcolor{white}NF-08 & La logica applicativa deve essere coperta da test automatici & Testabilità & MustHave & - \\
+\rowcolor{gray!10}NF-09 & L'applicazione deve essere implementata in Java e deve compilare ed eseguire su un JDK 8 che includa JavaFX & Vincolo di progettazione & MustHave & Compilazione in maven del progetto usando JDK 8 \\
 \end{longtable}
 }
 \newpage
@@ -818,26 +823,26 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \bottomrule
 \endlastfoot
 
-\rowcolor{gray!10}\mbox{UC01} & \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-20}, \mbox{FI-01} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC02} & \mbox{ED-21}, \mbox{FI-02}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC03} & \mbox{UI-22}, \mbox{FI-03} & \mbox{NF-01} & & & \\
-\rowcolor{white}\mbox{UC04} & \mbox{FI-04}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC05} & \mbox{FI-05}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC06} & \mbox{FI-06}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-20} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC07} & \mbox{FI-07}, \mbox{ED-21}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC08} & \mbox{UI-22}, \mbox{FI-08} & \mbox{NF-01} & & & \\
-\rowcolor{gray!10}\mbox{UC09} & \mbox{FI-09}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC10} & \mbox{FI-10}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC11} & \mbox{UI-23}, \mbox{FI-11} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC12} & \mbox{FI-12}, \mbox{ED-18}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-19} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC13} & \mbox{FI-13}, \mbox{ED-18}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-19} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC14} & \mbox{FI-15}, \mbox{UI-23}, \mbox{FI-14} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC15} & \mbox{UI-22}, \mbox{FI-16}, \mbox{UI-23} & \mbox{NF-01} & & & \\
-\rowcolor{white}\mbox{UC16} & \mbox{FI-25} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC17} & \mbox{ED-18}, \mbox{FI-25}, \mbox{ED-19}, \mbox{FI-26} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC18} & \mbox{UI-22}, \mbox{FI-25} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{gray!10}\mbox{UC19} & \mbox{UI-22}, \mbox{FI-25}, \mbox{FI-27} & \mbox{NF-01}, \mbox{NF-04} & & & \\
-\rowcolor{white}\mbox{UC20} & \mbox{UI-22}, \mbox{FI-17}, \mbox{UI-23} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC01} & \mbox{FI-01}, \mbox{ED-20}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC02} & \mbox{FI-02}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC03} & \mbox{FI-03}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01} & & & \\
+\rowcolor{white}\mbox{UC04} & \mbox{FI-04}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC05} & \mbox{FI-04}, \mbox{FI-05}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC06} & \mbox{FI-06}, \mbox{ED-20}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC07} & \mbox{FI-07}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC08} & \mbox{FI-08}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01} & & & \\
+\rowcolor{gray!10}\mbox{UC09} & \mbox{FI-09}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC10} & \mbox{FI-09}, \mbox{FI-10}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC11} & \mbox{FI-05}, \mbox{FI-11}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC12} & \mbox{FI-12}, \mbox{ED-18}, \mbox{ED-19}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC13} & \mbox{FI-13}, \mbox{ED-18}, \mbox{ED-19}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC14} & \mbox{FI-14}, \mbox{FI-15}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC15} & \mbox{FI-16}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01} & & & \\
+\rowcolor{white}\mbox{UC16} & \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24}, \mbox{FI-25} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC17} & \mbox{ED-18}, \mbox{ED-19}, \mbox{ED-21}, \mbox{UI-23}, \mbox{ED-24}, \mbox{FI-25}, \mbox{FI-26} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC18} & \mbox{ED-21}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24}, \mbox{FI-25} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC19} & \mbox{ED-21}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24}, \mbox{FI-25}, \mbox{FI-27} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{white}\mbox{UC20} & \mbox{FI-17}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
 \end{longtable}
 }
 
