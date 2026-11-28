@@ -701,6 +701,34 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \noindent\textbf{Postcondizioni:} Sono state eliminate le occorrenze con data successiva o uguale alla data dell'occorrenza selezionata\par
 \end{ucbox}
 \end{samepage}
+\begin{samepage}
+\subsubsection*{UC21 -- Cercare una prenotazione}
+\begin{ucbox}
+
+\noindent\textbf{Attore:} Operatore\par
+\noindent\textbf{Precondizioni:} L'archivio è stato caricato.\par
+
+\noindent\textbf{Flusso di eventi:}
+\begin{enumerate}
+\item L'Operatore inserisce uno o più criteri di ricerca \item Il sistema mostra le prenotazioni che soddisfano tutti i criteri inseriti \end{enumerate}
+\noindent\textbf{Flussi alternativi:}
+\begin{itemize}
+\item[1a.] Nessun criterio
+\begin{itemize}
+\item L'esecuzione riprende da UC14
+\end{itemize}
+\item[1b.] Criteri non validi
+\begin{itemize}
+\item Messaggio di errore che segnala il criterio non valido
+\end{itemize}
+\item[2a.] Nessun risultato
+\begin{itemize}
+\item Messaggio di notifica 'nessuna prenotaione trovata'
+\end{itemize}
+\end{itemize}
+\noindent\textbf{Postcondizioni:} Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco delle prenotazioni filtrato secondo i criteri di ricerca.\par
+\end{ucbox}
+\end{samepage}
 
 
 
@@ -767,6 +795,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \rowcolor{white}ED-38 & Il sistema deve garantire un'integrità referenziale permettendo la prenotazione solo per un docente precedentemente inserito nel sistema & MustHave & \\
 \rowcolor{gray!10}ED-39 & Il sistema deve garantire un'integrità referenziale eliminando a cascata le prenotazioni associate a un'aula eliminata & MustHave & \\
 \rowcolor{white}ED-40 & Il sistema deve garantire un'integrità referenziale eliminando a cascata le prenotazioni associate a un docente eliminato & MustHave & \\
+\rowcolor{gray!10}FI-41 & Il sistema deve permettere la ricerca di una prenotazione & NiceToHave &\mbox{UC21} \\
 \end{longtable}
 }
 \newpage
@@ -846,6 +875,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \rowcolor{white}\mbox{UC18} & \mbox{ED-21}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24}, \mbox{FI-25} & \mbox{NF-01}, \mbox{NF-04} & & & \\
 \rowcolor{gray!10}\mbox{UC19} & \mbox{ED-21}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24}, \mbox{FI-25}, \mbox{FI-27} & \mbox{NF-01}, \mbox{NF-04} & & & \\
 \rowcolor{white}\mbox{UC20} & \mbox{FI-17}, \mbox{UI-22}, \mbox{UI-23}, \mbox{ED-24} & \mbox{NF-01}, \mbox{NF-04} & & & \\
+\rowcolor{gray!10}\mbox{UC21} & \mbox{FI-41} &  & & & \\
 \end{longtable}
 }
 

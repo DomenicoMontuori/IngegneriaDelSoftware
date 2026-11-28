@@ -464,6 +464,22 @@ Flussi alternativi:<br />
     - L'esecuzione riprende dal passo 1
 
 Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale alla data dell'occorrenza selezionata<br />
+### UC21 - Cercare una prenotazione
+Attore: Operatore<br />
+Precondizioni: L'archivio è stato caricato.<br />
+Flusso di eventi:<br />
+1. L'Operatore inserisce uno o più criteri di ricerca 
+2. Il sistema mostra le prenotazioni che soddisfano tutti i criteri inseriti 
+
+Flussi alternativi:<br />
+- 1a. Nessun criterio
+    - L'esecuzione riprende da UC14
+- 1b. Criteri non validi
+    - Messaggio di errore che segnala il criterio non valido
+- 2a. Nessun risultato
+    - Messaggio di notifica 'nessuna prenotaione trovata'
+
+Postcondizioni: Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco delle prenotazioni filtrato secondo i criteri di ricerca.<br />
 
 
 
@@ -510,6 +526,7 @@ Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale 
 | ED-38 | Il sistema deve garantire un'integrità referenziale permettendo la prenotazione solo per un docente precedentemente inserito nel sistema | MustHave ||
 | ED-39 | Il sistema deve garantire un'integrità referenziale eliminando a cascata le prenotazioni associate a un'aula eliminata | MustHave ||
 | ED-40 | Il sistema deve garantire un'integrità referenziale eliminando a cascata le prenotazioni associate a un docente eliminato | MustHave ||
+| FI-41 | Il sistema deve permettere la ricerca di una prenotazione | NiceToHave |UC21|
 
 # Requisiti non funzionali
 | ID | Requisito | Categoria | Priorità | Verifica |
@@ -547,3 +564,4 @@ Postcondizioni: Sono state eliminate le occorrenze con data successiva o uguale 
 | UC18| ED-21, UI-22, UI-23, ED-24, FI-25| NF-01, NF-04||||
 | UC19| ED-21, UI-22, UI-23, ED-24, FI-25, FI-27| NF-01, NF-04||||
 | UC20| FI-17, UI-22, UI-23, ED-24| NF-01, NF-04||||
+| UC21| FI-41| ||||
