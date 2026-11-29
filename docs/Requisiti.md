@@ -571,16 +571,16 @@ Postcondizioni: Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco 
 
 ## Gestione Aule
 
-[Diagramma dei casi d'uso: Gestione Aule](./casidusoUML/diagramAule.drawio.png)
+![Diagramma dei casi d'uso: Gestione Aule](./casidusoUML/diagramAule.drawio.png)
 
 ## Gestione Docenti
 
-[Diagramma dei casi d'uso: Gestione Docenti](./casidusoUML/diagramDocenti.drawio.png)
+![Diagramma dei casi d'uso: Gestione Docenti](./casidusoUML/diagramDocenti.drawio.png)
 
 ## Gestione Prenotazioni
 
-[Diagramma dei casi d'uso: Gestione Prenotazioni](./casidusoUML/diagrammPrenotazioni.drawio.png)
+![Diagramma dei casi d'uso: Gestione Prenotazioni](./casidusoUML/diagrammPrenotazioni.drawio.png)
 
 ## Intersecazioni tra i diagrammi
 
-[Diagramma dei casi d'uso: Intersecazioni tra i diagrammi](./casidusoUML/diagramCrossover.drawio.png)
+![Diagramma dei casi d'uso: Intersecazioni tra i diagrammi](./casidusoUML/diagramCrossover.drawio.png)
