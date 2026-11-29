@@ -565,3 +565,22 @@ Postcondizioni: Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco 
 | UC19| ED-21, UI-22, UI-23, ED-24, FI-25, FI-27| NF-01, NF-04||||
 | UC20| FI-17, UI-22, UI-23, ED-24| NF-01, NF-04||||
 | UC21| FI-41| ||||
+
+
+# Diagramma dei casi d'uso
+
+## Gestione Aule
+
+[Diagramma dei casi d'uso: Gestione Aule](./casidusoUML/diagramAule.drawio.png)
+
+## Gestione Docenti
+
+[Diagramma dei casi d'uso: Gestione Docenti](./casidusoUML/diagramDocenti.drawio.png)
+
+## Gestione Prenotazioni
+
+[Diagramma dei casi d'uso: Gestione Prenotazioni](./casidusoUML/diagrammPrenotazioni.drawio.png)
+
+## Intersecazioni tra i diagrammi
+
+[Diagramma dei casi d'uso: Intersecazioni tra i diagrammi](./casidusoUML/diagramCrossover.drawio.png)

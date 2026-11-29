@@ -3,6 +3,8 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[italian]{babel}
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage{lmodern} 
 \usepackage{geometry}
 \geometry{margin=2.5cm}
@@ -878,5 +880,43 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 \rowcolor{gray!10}\mbox{UC21} & \mbox{FI-41} &  & & & \\
 \end{longtable}
 }
+\newpage
 
+\section*{Diagramma dei casi d'uso}
+
+\subsection*{Gestione Aule}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{casidusoUML/diagramAule.drawio.png}
+    \caption{Diagramma dei casi d'uso: Gestione Aule}
+    \label{fig:uc-aule}
+\end{figure}
+
+\subsection*{Gestione Docenti}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{casidusoUML/diagramDocenti.drawio.png}
+    \caption{Diagramma dei casi d'uso: Gestione Docenti}
+    \label{fig:uc-docenti}
+\end{figure}
+
+\subsection*{Gestione Prenotazioni}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{casidusoUML/diagrammPrenotazioni.drawio.png}
+    \caption{Diagramma dei casi d'uso: Gestione Prenotazioni}
+    \label{fig:uc-prenotazioni}
+\end{figure}
+
+\subsection*{Intersecazioni tra i diagrammi}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{casidusoUML/diagramCrossover.drawio.png}
+    \caption{Diagramma dei casi d'uso: Intersecazioni tra i diagrammi}
+    \label{fig:uc-intersecazioni}
+\end{figure}
 \end{document}
