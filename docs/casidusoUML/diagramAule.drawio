@@ -1,6 +1,10 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="aepMw725v5fkvAn42Wcc">
+<<<<<<< HEAD
     <mxGraphModel dx="3179" dy="-351" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+=======
+    <mxGraphModel dx="2606" dy="-408" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+>>>>>>> refs/remotes/origin/main
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -15,7 +19,11 @@
         <mxCell id="wXhV5MHtJ1nzHLO8276h-51" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC11&lt;div&gt;&amp;nbsp;Cercare aule disponibili&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="22" y="600" as="geometry" />
         </mxCell>
+<<<<<<< HEAD
         <mxCell id="wXhV5MHtJ1nzHLO8276h-19" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC05&amp;nbsp;&lt;div&gt;Cercare un&#39;aula&lt;/div&gt;" vertex="1">
+=======
+        <mxCell id="wXhV5MHtJ1nzHLO8276h-19" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC5&amp;nbsp;&lt;div&gt;Cercare un&#39;aula&lt;/div&gt;" vertex="1">
+>>>>>>> refs/remotes/origin/main
           <mxGeometry height="80" width="200" x="22" y="502" as="geometry" />
         </mxCell>
         <mxCell id="wXhV5MHtJ1nzHLO8276h-9" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC02&amp;nbsp;&lt;div&gt;Modifica aula&lt;/div&gt;" vertex="1">
@@ -24,7 +32,11 @@
         <mxCell id="wXhV5MHtJ1nzHLO8276h-2" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontFamily=Times New Roman;" value="UC01&lt;div&gt;&amp;nbsp;Inserire aula&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="200" x="25" y="60" as="geometry" />
         </mxCell>
+<<<<<<< HEAD
         <mxCell id="wXhV5MHtJ1nzHLO8276h-16" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC04&lt;div&gt;&amp;nbsp;Visualizzare la lista delle aule&lt;/div&gt;" vertex="1">
+=======
+        <mxCell id="wXhV5MHtJ1nzHLO8276h-16" parent="wXhV5MHtJ1nzHLO8276h-56" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC4&lt;div&gt;&amp;nbsp;Visualizzare la lista delle aule&lt;/div&gt;" vertex="1">
+>>>>>>> refs/remotes/origin/main
           <mxGeometry height="80" width="200" x="22" y="400" as="geometry" />
         </mxCell>
         <mxCell id="P3l5096H57GaSpG-tr4S-2" edge="1" parent="wXhV5MHtJ1nzHLO8276h-56" source="wXhV5MHtJ1nzHLO8276h-19" style="endArrow=block;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;endFill=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="wXhV5MHtJ1nzHLO8276h-16" value="">

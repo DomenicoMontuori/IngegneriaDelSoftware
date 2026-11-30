@@ -11,7 +11,7 @@ Il sistema è un'applicazione desktop dotata di un'interfaccia grafica che non p
 | Docente | Colui che richiede la prenotazione. Identificato da un'email univoca |
 | Fascia oraria | Intervallo di tempo compreso tra una data e ora di inizio e una data e ora di fine. |
 | Operatore | Utente che gestisce aule, docenti e prenotazioni attraverso l'interfaccia. |
-| Prenotazione | Occupazione di un aula per un tempo definito. |
+| Prenotazione | Occupazione di un'aula per un tempo definito. |
 | Prenotazione ricorrente | Prenotazione che si ripete ad intervalli settimanali fino a una data di termine. |
 
 
@@ -458,7 +458,7 @@ Flusso di eventi:<br />
 
 Flussi alternativi:<br />
 - 4a. Non ci sono occorrenze future
-    - Visualizza un messaggio di motifica
+    - Visualizza un messaggio di notifica
     - L'esecuzione riprende dal passo 5
 - 6a. L'Operatore annulla
     - L'esecuzione riprende dal passo 1
@@ -477,7 +477,7 @@ Flussi alternativi:<br />
 - 1b. Criteri non validi
     - Messaggio di errore che segnala il criterio non valido
 - 2a. Nessun risultato
-    - Messaggio di notifica 'nessuna prenotaione trovata'
+    - Messaggio di notifica 'nessuna prenotazione trovata'
 
 Postcondizioni: Nessuna modifica ai dati effettuata. Il sistema mostra l'elenco delle prenotazioni filtrato secondo i criteri di ricerca.<br />
 
