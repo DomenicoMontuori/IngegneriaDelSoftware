@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="aepMw725v5fkvAn42Wcc">
-    <mxGraphModel dx="2878" dy="-1300" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="3188" dy="-1518" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -72,9 +72,6 @@
             <mxPoint x="10" y="-9" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="RJcNueXjQKxH2aeT2eBt-20" parent="wXhV5MHtJ1nzHLO8276h-50" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="UC21&lt;div&gt;Cercare una prenotazione&lt;/div&gt;" vertex="1">
-          <mxGeometry height="80" width="200" x="22.5" y="390" as="geometry" />
-        </mxCell>
         <mxCell id="RJcNueXjQKxH2aeT2eBt-25" edge="1" parent="wXhV5MHtJ1nzHLO8276h-50" source="RJcNueXjQKxH2aeT2eBt-3" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="RJcNueXjQKxH2aeT2eBt-5" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
             <mxPoint x="220" y="715" as="sourcePoint" />
@@ -84,12 +81,6 @@
         <mxCell id="RJcNueXjQKxH2aeT2eBt-26" connectable="0" parent="RJcNueXjQKxH2aeT2eBt-25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="&amp;lt;&amp;lt;extends&amp;gt;&amp;gt;" vertex="1">
           <mxGeometry relative="1" x="-0.0905" y="1" as="geometry">
             <mxPoint x="10" y="-9" as="offset" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="RJcNueXjQKxH2aeT2eBt-31" edge="1" parent="wXhV5MHtJ1nzHLO8276h-50" source="wXhV5MHtJ1nzHLO8276h-34" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=block;startFill=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="RJcNueXjQKxH2aeT2eBt-20" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="308" y="620" as="sourcePoint" />
-            <mxPoint x="358" y="570" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="zEBm7ccSc8xiNbdKdmWf-8" edge="1" parent="1" source="wXhV5MHtJ1nzHLO8276h-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="wXhV5MHtJ1nzHLO8276h-31" value="">
@@ -144,13 +135,6 @@
             </Array>
             <mxPoint x="-1240" y="2900" as="sourcePoint" />
             <mxPoint x="-1190" y="2850" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="RJcNueXjQKxH2aeT2eBt-24" edge="1" parent="1" source="wXhV5MHtJ1nzHLO8276h-1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.3333333333333333;exitDx=0;exitDy=0;exitPerimeter=0;" target="RJcNueXjQKxH2aeT2eBt-20" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <Array as="points" />
-            <mxPoint x="-1370" y="3000" as="sourcePoint" />
-            <mxPoint x="-1320" y="2950" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
