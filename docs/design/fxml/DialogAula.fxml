@@ -22,10 +22,10 @@
 
     <Separator />
 
-    <HBox spacing="14.0">
-        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+    <HBox maxWidth="360.0" spacing="14.0">
+        <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Codice *" />
-            <TextField fx:id="campoCodice" maxWidth="Infinity" promptText="Es. AUL-01" />
+            <TextField fx:id="campoCodice" maxWidth="Infinity" promptText="AUL-01" />
         </VBox>
         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Nome *" />
@@ -33,19 +33,19 @@
         </VBox>
     </HBox>
 
-    <VBox spacing="6.0">
-        <Label styleClass="field-label" text="Edificio *" />
-        <TextField fx:id="campoEdificio" promptText="Nome o codice dell’edificio" />
-    </VBox>
-
     <HBox spacing="14.0">
-        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+   
+       <VBox spacing="6.0">
+           <Label styleClass="field-label" text="Edificio *" />
+           <TextField fx:id="campoEdificio" promptText="Edificio E1" />
+       </VBox>
+        <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Piano *" />
-            <TextField fx:id="campoPiano" maxWidth="Infinity" promptText="Es. 1" />
+            <TextField fx:id="campoPiano" maxWidth="Infinity" promptText="Terra" />
         </VBox>
-        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+        <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Capienza *" />
-            <TextField fx:id="campoCapienza" maxWidth="Infinity" promptText="Numero di posti" />
+            <TextField fx:id="campoCapienza" maxWidth="Infinity" promptText="00" />
         </VBox>
     </HBox>
 

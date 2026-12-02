@@ -97,7 +97,7 @@
 .eyebrow,
 .stat-label {
     -fx-text-fill: -accent-text;
-    -fx-font-size: 11px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
@@ -176,7 +176,7 @@
 
 .stat-value {
     -fx-text-fill: -app-text;
-    -fx-font-size: 29px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
@@ -262,16 +262,13 @@
     -fx-text-fill: -app-text;
     -fx-prompt-text-fill: -muted-text;
     -fx-border-radius: 7;
+    -fx-border-color: -control-border;
     -fx-background-radius: 7;
     -fx-min-height: 38;
 }
 
-.text-field,
-.combo-box-base {
-    -fx-border-color: -control-border;
-}
-
-.date-picker {
+#dataInizio .text-field,
+#dataFine .text-field {
     -fx-border-color: none;
 }
 
@@ -280,13 +277,10 @@
 }
 
 .text-field:focused,
-.combo-box-base:focused {
+.combo-box-base:focused,
+.date-picker:focused {
     -fx-border-color: -accent;
     -fx-border-width: 2;
-}
-
-.date-picker:focused {
-    -fx-border-color: none;
 }
 
 .combo-box .list-cell {

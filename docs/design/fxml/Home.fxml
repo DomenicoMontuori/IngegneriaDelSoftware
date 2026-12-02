@@ -32,12 +32,12 @@
                 <VBox maxWidth="Infinity" spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
                     <Label styleClass="stat-label" text="AULE" />
                     <HBox spacing="32.0">
-                        <VBox spacing="4.0">
-                            <Label fx:id="lblAuleLibere" styleClass="stat-value" text="—" />
+                        <VBox alignment="CENTER" spacing="4.0">
+                            <Label fx:id="lblAuleLibere" styleClass="stat-value" text="10" />
                             <Label styleClass="muted" text="libere" />
                         </VBox>
-                        <VBox spacing="4.0">
-                            <Label fx:id="lblAuleOccupate" styleClass="stat-value" text="—" />
+                        <VBox alignment="CENTER" spacing="4.0">
+                            <Label fx:id="lblAuleOccupate" styleClass="stat-value" text="10" />
                             <Label styleClass="muted" text="prenotate" />
                         </VBox>
                     </HBox>
@@ -46,11 +46,11 @@
                 <VBox maxWidth="Infinity" spacing="12.0" styleClass="stat-card" HBox.hgrow="ALWAYS">
                     <Label styleClass="stat-label" text="DOCENTI" />
                     <HBox spacing="32.0">
-                        <VBox spacing="4.0">
+                        <VBox alignment="CENTER" spacing="4.0">
                             <Label fx:id="lblDocentiLiberi" styleClass="stat-value" text="—" />
                             <Label styleClass="muted" text="liberi" />
                         </VBox>
-                        <VBox spacing="4.0">
+                        <VBox alignment="CENTER" spacing="4.0">
                             <Label fx:id="lblDocentiOccupati" styleClass="stat-value" text="—" />
                             <Label styleClass="muted" text="impegnati" />
                         </VBox>

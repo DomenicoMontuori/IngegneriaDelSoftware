@@ -68,8 +68,4 @@
     </TableView>
 
     <Label fx:id="messaggioDisponibilita" managed="false" styleClass="error-message" text="" visible="false" wrapText="true" />
-
-    <HBox alignment="CENTER_RIGHT">
-        <Button fx:id="btnChiudi" styleClass="secondary" text="Chiudi" />
-    </HBox>
 </VBox>

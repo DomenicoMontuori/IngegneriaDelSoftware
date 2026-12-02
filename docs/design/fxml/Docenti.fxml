@@ -39,7 +39,7 @@
                 <Label styleClass="field-label" text="Email" />
                 <TextField fx:id="txtEmailDocente" maxWidth="Infinity" promptText="Email istituzionale" />
             </VBox>
-            <Button fx:id="btnCercaDocenti" styleClass="secondary" text="Cerca" />
+            <Button fx:id="btnCercaDocenti" styleClass="primary" text="Cerca" />
             <Button fx:id="btnTuttiDocenti" styleClass="quiet" text="Azzera" />
         </HBox>
     </VBox>
@@ -64,7 +64,7 @@
             </placeholder>
         </TableView>
         <HBox alignment="CENTER_RIGHT" spacing="10.0">
-            <Button fx:id="btnModificaDocente" styleClass="secondary" text="Modifica" />
+            <Button fx:id="btnModificaDocente" styleClass="primary" text="Modifica" />
             <Button fx:id="btnEliminaDocente" styleClass="danger" text="Elimina" />
         </HBox>
     </VBox>

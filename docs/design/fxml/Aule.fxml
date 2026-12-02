@@ -27,19 +27,31 @@
     <VBox spacing="14.0" styleClass="surface-card">
         <Label styleClass="section-title" text="Cerca un’aula" />
         <HBox alignment="BOTTOM_LEFT" spacing="12.0">
+            <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
+                <Label styleClass="field-label" text="Codice" />
+                <TextField fx:id="txtCodiceAula" maxWidth="Infinity" promptText="AUL-01" />
+            </VBox>
             <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Nome" />
                 <TextField fx:id="txtNomeAula" maxWidth="Infinity" promptText="Nome dell’aula" />
             </VBox>
-            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                <Label styleClass="field-label" text="Codice" />
-                <TextField fx:id="txtCodiceAula" maxWidth="Infinity" promptText="Es. AUL-01" />
-            </VBox>
-            <VBox spacing="6.0">
-                <Label styleClass="field-label" text="Capienza minima" />
+            <VBox maxWidth="80.0" spacing="6.0">
+                <Label styleClass="field-label" text="Capienza" />
                 <TextField fx:id="txtCapienzaMinima" prefWidth="150.0" promptText="Posti" />
             </VBox>
-            <Button fx:id="btnCercaAule" styleClass="secondary" text="Cerca" />
+         <VBox spacing="6.0">
+            <children>
+               <Label styleClass="field-label" text="Edificio" />
+               <TextField fx:id="txtEdificio" maxWidth="80.0" prefWidth="150.0" promptText="Edificio E1" />
+            </children>
+         </VBox>
+         <VBox spacing="6.0">
+            <children>
+               <Label styleClass="field-label" text="Piano" />
+               <TextField fx:id="txtPiano" maxWidth="80.0" prefWidth="150.0" promptText="Terra" />
+            </children>
+         </VBox>
+            <Button fx:id="btnCercaAule" styleClass="primary" text="Cerca" />
             <Button fx:id="btnTutteAule" styleClass="quiet" text="Azzera" />
         </HBox>
     </VBox>
@@ -66,7 +78,7 @@
             </placeholder>
         </TableView>
         <HBox alignment="CENTER_RIGHT" spacing="10.0">
-            <Button fx:id="btnModificaAula" styleClass="secondary" text="Modifica" />
+            <Button fx:id="btnModificaAula" styleClass="primary" text="Modifica" />
             <Button fx:id="btnEliminaAula" styleClass="danger" text="Elimina" />
         </HBox>
     </VBox>

@@ -1,22 +1,27 @@
 /* Tema chiaro */
 .root {
-    -app-bg: #f4f6fa;
+    -app-bg: #f1f5f9;
     -surface-bg: #ffffff;
     -sidebar-bg: #ffffff;
-    -input-bg: #ffffff;
+    -input-bg: #f8fafc;
     -table-header: #f7f8fb;
-    -row-alt: #fafbfd;
+    -row-bg: #ecedf0;
+    -row-alt: #ffffff;
     -hover-bg: #eef1f7;
 
-    -app-text: #202d40;
-    -muted-text: #58687a;
+    -app-text: #0f172a;
+    -alt-text: #334155;
+    -prompt-text: #94a3b8;
+    -muted-text: -muted-text;
+    -table-muted-text: #64748b;
 
-    -app-border: #dce3eb;
+    -app-border: #e2e8f0;
+    -alt-border: #cbd5e1;
     -control-border: #becbd8;
 
-    -accent: #2458a6;
-    -accent-hover: #194887;
-    -accent-text: #2458a6;
+    -accent: #2563eb;
+    -accent-hover: #1d4ed8;
+    -accent-text: #2563eb;
     -accent-soft: #e6eefb;
 
     -danger-bg: #fff2f0;
@@ -90,14 +95,14 @@
 }
 
 .field-label {
-    -fx-text-fill: -app-text;
+    -fx-text-fill: -alt-text;
     -fx-font-weight: bold;
 }
 
 .eyebrow,
 .stat-label {
     -fx-text-fill: -accent-text;
-    -fx-font-size: 11px;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
 }
 
@@ -165,8 +170,8 @@
 .stat-card {
     -fx-background-color: -surface-bg;
     -fx-border-color: -app-border;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
     -fx-padding: 18;
 }
 
@@ -176,7 +181,7 @@
 
 .stat-value {
     -fx-text-fill: -app-text;
-    -fx-font-size: 29px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
@@ -225,15 +230,18 @@
 }
 
 .secondary {
-    -fx-background-color: -surface-bg;
+    -fx-background-color: -accent;
     -fx-border-color: -control-border;
     -fx-border-radius: 7;
     -fx-text-fill: -app-text;
 }
 
 .quiet {
-    -fx-background-color: transparent;
-    -fx-text-fill: -muted-text;
+    -fx-background-color: -input-bg;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: -alt-border;
+    -fx-text-fill: -alt-text;
 }
 
 .secondary:hover,
@@ -258,35 +266,39 @@
 .text-field,
 .combo-box-base,
 .date-picker {
-    -fx-background-color: -input-bg;
     -fx-text-fill: -app-text;
-    -fx-prompt-text-fill: -muted-text;
+    -fx-prompt-text-fill: -prompt-text;
     -fx-border-radius: 7;
     -fx-background-radius: 7;
     -fx-min-height: 38;
 }
 
-.text-field,
-.combo-box-base {
+.combo-box-base,
+.date-picker {
+    -fx-background-color: -input-bg;
     -fx-border-color: -control-border;
 }
 
-.date-picker {
+#dataInizio .text-field,
+#dataFine .text-field {
     -fx-border-color: none;
 }
 
 .text-field {
     -fx-padding: 8 10 8 10;
+    -fx-background-color: -input-bg;
+    -fx-border-color: -alt-border;
 }
 
-.text-field:focused,
-.combo-box-base:focused {
+.combo-box-base:focused,
+.date-picker:focused {
     -fx-border-color: -accent;
     -fx-border-width: 2;
 }
 
-.date-picker:focused {
-    -fx-border-color: none;
+.text-field:focused {
+    -fx-border-color: -accent-text;
+    -fx-border-width: 2;
 }
 
 .combo-box .list-cell {
@@ -314,8 +326,8 @@
    7. TABELLE E LISTE
    ========================================================================== */
 .table-view {
-    -fx-background-color: -surface-bg;
-    -fx-border-color: -app-border;
+    -fx-background-color: -input-bg;
+    -fx-border-color: -alt-border;
     -fx-border-radius: 7;
     -fx-background-radius: 7;
     -fx-table-cell-border-color: transparent;
@@ -330,6 +342,9 @@
 .table-view .column-header {
     -fx-padding: 8 4 8 4;
     -fx-border-color: transparent transparent -app-border transparent;
+    -fx-font-weight: bold;
+    -fx-background-color: -input-bg;
+    -fx-text-fill: -muted-text;
 }
 
 .table-view .column-header .label {
@@ -344,8 +359,12 @@
     -fx-padding: 9 5 9 7;
 }
 
+.table-view .muted {
+    -fx-text-fill: -table-muted-text;
+}
+
 .table-row-cell {
-    -fx-background-color: -surface-bg;
+    -fx-background-color: -row-bg;
     -fx-border-color: transparent transparent -app-border transparent;
 }
 

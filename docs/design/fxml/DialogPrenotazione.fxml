@@ -62,7 +62,7 @@
                             <Label styleClass="field-label" text="Aula *" />
                             <ComboBox fx:id="sceltaAula" maxWidth="Infinity" promptText="Seleziona un’aula" />
                         </VBox>
-                        <Button fx:id="btnCercaDisponibili" styleClass="secondary" text="Cerca aule disponibili" />
+                        <Button fx:id="btnCercaDisponibili" styleClass="primary" text="Cerca aule disponibili" />
                     </HBox>
 
                     <VBox spacing="6.0">
