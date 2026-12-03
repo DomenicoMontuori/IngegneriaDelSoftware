@@ -7,7 +7,7 @@ import java.util.ArrayList;
 /**
  * Rappresentazione di una tabella in un database
  * Fornisce le più generiche funzioni per interagire con essa
- * gestendola sulla base della classe passata come {@code <T>} 
+ * gestendola sulla base della classe passata  
  * @param <T> Classe descrittiva del tipo della tabella a cui la classe si lega
  */
 public class ArchivioSingolo<T> {
