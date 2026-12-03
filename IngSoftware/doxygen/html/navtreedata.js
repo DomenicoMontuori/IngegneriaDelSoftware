@@ -50,7 +50,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ArchivioSingolo_8java.html",
-"classit_1_1unisa_1_1ui_1_1HomeSezione.html#a2aaf74f94339a1529d627331f40738d6"
+"classit_1_1unisa_1_1ui_1_1HomeSezione.html#a43edbc175249deed47614520bcbf63e6"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

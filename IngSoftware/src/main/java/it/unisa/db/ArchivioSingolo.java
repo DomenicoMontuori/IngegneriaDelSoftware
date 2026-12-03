@@ -31,7 +31,7 @@ public class ArchivioSingolo<T> {
      * @param obj Ciò che va inserito in tabella
      * @return {@code true} se il parametro è stato inserito, {@code false} se l'inserimento fallisce
      */
-    public boolean insert(T obj) {
+    protected boolean insert(T obj) {
         return false;
     }
     /**
@@ -42,7 +42,7 @@ public class ArchivioSingolo<T> {
      * @param obj Ciò che va modificato in tabella
      * @return {@code true} se il parametro è stato modificato, {@code false} se la modifica fallisce
      */
-    public boolean edit(T obj) {
+    protected boolean edit(T obj) {
         return false;
     }
     /**
@@ -51,7 +51,7 @@ public class ArchivioSingolo<T> {
      * @param obj Ciò che si vuole rimuovere
      * @return {@code true} se il parametro è stato rimosso o era già non presente, {@code false} se la rimozione fallisce
      */
-    public boolean remove(T obj) {
+    protected boolean remove(T obj) {
         return false;
     }
     /**
@@ -59,7 +59,7 @@ public class ArchivioSingolo<T> {
      * @param <T> La collezione ritornata è associata al tipo associato all'archivio
      * @return la collezione degli elementi salvata nella tabella
      */
-    public static <T> Iterable<T> getAll() {
+    protected static <T> Iterable<T> getAll() {
         return new ArrayList<T>();
     }
 
@@ -70,7 +70,7 @@ public class ArchivioSingolo<T> {
      * @param valore
      * @return
      */
-    public boolean removeByCustomFilter(String parametro, String valore) {
+    protected boolean removeByCustomFilter(String parametro, String valore) {
         // Implementa un remove aggiungendo "WHERE $1 = $2", [parametro,valore]
         throw new UnsupportedOperationException("Unimplemented method 'removeByCustomFilter'");
     }
