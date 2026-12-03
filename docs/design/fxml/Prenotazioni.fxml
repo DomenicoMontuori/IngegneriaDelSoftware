@@ -65,14 +65,11 @@
                 <TableColumn fx:id="colTipoAttivita" text="Tipo" />
                 <TableColumn fx:id="colDenominazione" text="Attività" />
                 <TableColumn fx:id="colRicorrenza" text="Serie" />
+                <TableColumn fx:id="colAzioniPrenotazione" text="Azioni" />
             </columns>
             <placeholder>
                 <Label styleClass="muted" text="Nessuna prenotazione da mostrare." />
             </placeholder>
         </TableView>
-        <HBox alignment="CENTER_RIGHT" spacing="10.0">
-            <Button fx:id="btnModificaPrenotazione" styleClass="primary" text="Modifica" />
-            <Button fx:id="btnEliminaPrenotazione" styleClass="danger" text="Elimina" />
-        </HBox>
     </VBox>
 </VBox>
