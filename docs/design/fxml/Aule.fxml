@@ -25,7 +25,7 @@
     </HBox>
 
     <VBox spacing="14.0" styleClass="surface-card">
-        <Label styleClass="section-title" text="Cerca un’aula" />
+        <Label styleClass="section-title" text="Cerca un'aula" />
         <HBox alignment="BOTTOM_LEFT" spacing="12.0">
             <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Codice" />

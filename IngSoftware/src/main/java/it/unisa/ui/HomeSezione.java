@@ -1,12 +1,16 @@
 package it.unisa.ui;
 
-import javafx.scene.control.TableView;
 import it.unisa.models.Prenotazione;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.Pane;
 
 public class HomeSezione extends Pane {
+	/**
+	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra la data e l'ora attuale
+	 */
+	@FXML private Label DataOra;
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di aule libere per l'attuale data e ora
 	 */

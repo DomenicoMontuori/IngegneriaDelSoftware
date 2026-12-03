@@ -1,0 +1,5 @@
+<map id="it.unisa.ui.components.TimePicker" name="it.unisa.ui.components.TimePicker">
+<area shape="rect" id="Node000001" title="Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati." alt="" coords="5,81,212,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="80,5,137,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,47,111,81,106,79,107,51"/>
+</map>
