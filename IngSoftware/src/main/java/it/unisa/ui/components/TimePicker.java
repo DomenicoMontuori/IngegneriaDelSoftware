@@ -1,48 +1,31 @@
 package it.unisa.ui.components;
 
+import java.time.LocalTime;
+
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.fxml.FXML;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
+
 /**
  * Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati
  */
-public class TimePicker {
+public class TimePicker extends HBox {
     /**
-     * Il valore delle ore
+     * Valore del picker
      */
-    private int ore;
+    private final ObjectProperty<LocalTime> ora = new SimpleObjectProperty<LocalTime>();
     /**
-     * Il valore dei minuti
-     */
-    private int minuti;
-    
-
+	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del campo di testo dell'ora; 
+	 */
+	@FXML private TextField ore;
     /**
-     * Restituisce il valore delle ore 
-     * @return il valore delle ore
-     */
-    public int getOre() {
-        return ore;
+	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del campo di testo dei minuti;
+	 */
+	@FXML private TextField minuti;
+    public ObjectProperty<LocalTime> getOra() {
+        return ora;
     }
 
-    /**
-     * Imposta un nuovo valore per le ore
-     * @param ore il nuovo valore per le ore
-     */
-    public void setOre(int ore) {
-        this.ore = ore;
-    }
-
-    /**
-     * Restituisce il valore dei minuti 
-     * @return il valore dei minuti
-     */
-    public int getMinuti() {
-        return minuti;
-    }
-
-    /**
-     * Imposta un nuovo valore per i minuti
-     * @param ore il nuovo valore per i minuti
-     */
-    public void setMinuti(int minuti) {
-        this.minuti = minuti;
-    }
 }
