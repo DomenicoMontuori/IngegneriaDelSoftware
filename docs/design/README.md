@@ -43,7 +43,7 @@ I file **FXML** definiscono la gerarchia dei nodi (*Scene Graph*) e i controlli 
 
 ### Main - Shell di navigazione
 
-**File:** [`fxml/Main.fxml`](https://www.google.com/search?q=fxml/Main.fxml) · **Root Node:** `BorderPane`
+**File:** [`fxml/Main.fxml`](fxml/Main.fxml) · **Root Node:** `BorderPane`
 
 Contiene i controlli di navigazione `btnHome`, `btnAule`, `btnDocenti` e `btnPrenotazioni`, il selettore del tema `comboTema` (`ComboBox`) e il contenitore dinamico `areaContenuto` (`StackPane`).
 
@@ -51,7 +51,7 @@ Il caricamento delle sotto-viste tramite `FXMLLoader`, l'aggiornamento dello sta
 
 ### Home - Dashboard e panoramica
 
-**File:** [`fxml/Home.fxml`](https://www.google.com/search?q=fxml/Home.fxml) · **Root Node:** `ScrollPane`
+**File:** [`fxml/Home.fxml`](fxml/Home.fxml) · **Root Node:** `ScrollPane`
 
 | Componente / Funzione | `fx:id` | Tipo controllo |
 | --- | --- | --- |
@@ -65,7 +65,7 @@ Il caricamento delle sotto-viste tramite `FXMLLoader`, l'aggiornamento dello sta
 
 ### Aule - Anagrafica e ricerca
 
-**File:** [`fxml/Aule.fxml`](https://www.google.com/search?q=fxml/Aule.fxml) · **Root Node:** `VBox`
+**File:** [`fxml/Aule.fxml`](fxml/Aule.fxml) · **Root Node:** `VBox`
 
 Supporta il filtraggio per codice, nome, capienza minima, edificio e piano, oltre alla visualizzazione tabellare delle aule registrate.
 
@@ -79,7 +79,7 @@ Supporta il filtraggio per codice, nome, capienza minima, edificio e piano, oltr
 
 ### Docenti - Anagrafica e ricerca
 
-**File:** [`fxml/Docenti.fxml`](https://www.google.com/search?q=fxml/Docenti.fxml) · **Root Node:** `VBox`
+**File:** [`fxml/Docenti.fxml`](fxml/Docenti.fxml) · **Root Node:** `VBox`
 
 Supporta il filtraggio per cognome, nome ed email e la visualizzazione dell'anagrafica docenti.
 
@@ -95,7 +95,7 @@ Supporta il filtraggio per cognome, nome ed email e la visualizzazione dell'anag
 
 ### Prenotazioni - Pianificazione
 
-**File:** [`fxml/Prenotazioni.fxml`](https://www.google.com/search?q=fxml/Prenotazioni.fxml) · **Root Node:** `VBox`
+**File:** [`fxml/Prenotazioni.fxml`](fxml/Prenotazioni.fxml) · **Root Node:** `VBox`
 
 | Componente / Funzione | `fx:id` | Tipo controllo |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ Supporta il filtraggio per cognome, nome ed email e la visualizzazione dell'anag
 
 ### Disponibilità - Ricerca aule libere
 
-**File:** [`fxml/Disponibilita.fxml`](https://www.google.com/search?q=fxml/Disponibilita.fxml) · **Root Node:** `VBox`
+**File:** [`fxml/Disponibilita.fxml`](fxml/Disponibilita.fxml) · **Root Node:** `VBox`
 
 Permette di interrogare la disponibilità delle aule in un intervallo temporale specificato, con filtro opzionale sulla capienza minima.
 
@@ -131,7 +131,7 @@ I campi contrassegnati con `*` indicano i vincoli di obbligatorietà a livello d
 
 ### Dialog Aula
 
-**File:** [`fxml/DialogAula.fxml`](https://www.google.com/search?q=fxml/DialogAula.fxml)
+**File:** [`fxml/DialogAula.fxml`](fxml/DialogAula.fxml)
 
 * **Intestazione:** `titoloDialogAula`
 * **Campi input:** `campoCodice`, `campoNome`, `campoEdificio`, `campoPiano`, `campoCapienza`
@@ -140,7 +140,7 @@ I campi contrassegnati con `*` indicano i vincoli di obbligatorietà a livello d
 
 ### Dialog Docente
 
-**File:** [`fxml/DialogDocente.fxml`](https://www.google.com/search?q=fxml/DialogDocente.fxml)
+**File:** [`fxml/DialogDocente.fxml`](fxml/DialogDocente.fxml)
 
 * **Intestazione:** `titoloDialogDocente`
 * **Campi input:** `campoNome`, `campoCognome`, `campoEmail`
@@ -149,7 +149,7 @@ I campi contrassegnati con `*` indicano i vincoli di obbligatorietà a livello d
 
 ### Dialog Prenotazione
 
-**File:** [`fxml/DialogPrenotazione.fxml`](https://www.google.com/search?q=fxml/DialogPrenotazione.fxml)
+**File:** [`fxml/DialogPrenotazione.fxml`](fxml/DialogPrenotazione.fxml)
 
 | Sezione | `fx:id` |
 | --- | --- |
@@ -164,13 +164,13 @@ L'interfaccia prevede la ricorrenza settimanale fino alla data `termineRicorrenz
 
 ### Dialog Conferma
 
-**File:** [`fxml/DialogConferma.fxml`](https://www.google.com/search?q=fxml/DialogConferma.fxml)
+**File:** [`fxml/DialogConferma.fxml`](fxml/DialogConferma.fxml)
 
 Dialogo riutilizzabile composto da intestazione e messaggio (`titoloConferma`, `testoConferma`), riepilogo degli elementi impattati (`titoloElementi`, `listaElementi` di tipo `ListView`), etichetta di avviso (`avvisoConferma`) e pulsanti `btnAnnulla` e `btnConferma`.
 
 ### Dialog Eliminazione Prenotazione
 
-**File:** [`fxml/DialogEliminaPrenotazione.fxml`](https://www.google.com/search?q=fxml/DialogEliminaPrenotazione.fxml)
+**File:** [`fxml/DialogEliminaPrenotazione.fxml`](fxml/DialogEliminaPrenotazione.fxml)
 
 Include i `RadioButton` `radioSingola` (selezionato di default) e `radioSerie` associati al `ToggleGroup` `gruppoEliminazione`, la `ListView` `listaOccorrenze` e i pulsanti `btnAnnulla` e `btnConferma`. Il popolamento della lista e l'esecuzione dell'eliminazione singola o a cascata sulla serie sono demandati al codice Java.
 
@@ -188,9 +188,9 @@ Presenta un pulsante contestuale (`MenuButton` / `Button`) con `ContextMenu` per
 
 | File | Responsabilità |
 | --- | --- |
-| [`css/base.css`](https://www.google.com/search?q=css/base.css) | Regole strutturali di layout, tipografia, spaziature e stili base dei controlli JavaFX. |
-| [`css/chiaro.css`](https://www.google.com/search?q=css/chiaro.css) | Definizione dei *looked-up colors* per il tema chiaro (*Light Mode*). |
-| [`css/scuro.css`](https://www.google.com/search?q=css/scuro.css) | Definizione dei *looked-up colors* per il tema scuro (*Dark Mode*). |
+| [`css/base.css`](css/base.css) | Regole strutturali di layout, tipografia, spaziature e stili base dei controlli JavaFX. |
+| [`css/chiaro.css`](css/chiaro.css) | Definizione dei *looked-up colors* per il tema chiaro (*Light Mode*). |
+| [`css/scuro.css`](css/scuro.css) | Definizione dei *looked-up colors* per il tema scuro (*Dark Mode*). |
 
 Caricare sempre **`base.css` seguito da un solo foglio tema** nella lista `scene.getStylesheets()` (ordine obbligatorio: `base.css` → tema). I fogli tema valorizzano variabili CSS JavaFX (*looked-up colors*) come `-app-bg`, `-surface-bg`, `-accent` e `-danger-bg`.
 
