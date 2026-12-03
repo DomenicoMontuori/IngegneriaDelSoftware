@@ -12,7 +12,7 @@
     -app-text: #0f172a;
     -alt-text: #334155;
     -prompt-text: #94a3b8;
-    -muted-text: -muted-text;
+    -muted-text: #58687a;
     -table-muted-text: #64748b;
 
     -app-border: #e2e8f0;
@@ -335,8 +335,7 @@
 }
 
 .table-view .column-header-background,
-.table-view .filler,
-.table-view .column-header {
+.table-view .filler {
     -fx-background-color: -table-header;
 }
 
