@@ -42,7 +42,13 @@
                         </VBox>
                         <VBox spacing="6.0">
                             <Label styleClass="field-label" text="Ora inizio *" />
-                            <TextField fx:id="oraInizio" prefWidth="120.0" promptText="hh:mm" />
+                     <HBox alignment="CENTER" spacing="4.0">
+                        <children>
+                                  <TextField fx:id="oreInizio" prefWidth="50.0" promptText="hh" />
+                           <Label alignment="CENTER" contentDisplay="CENTER" styleClass="field-label" text=":" />
+                           <TextField fx:id="minutiInizio" prefWidth="50.0" promptText="mm" />
+                        </children>
+                     </HBox>
                         </VBox>
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                             <Label styleClass="field-label" text="Data fine *" />
@@ -50,7 +56,13 @@
                         </VBox>
                         <VBox spacing="6.0">
                             <Label styleClass="field-label" text="Ora fine *" />
-                            <TextField fx:id="oraFine" prefWidth="120.0" promptText="hh:mm" />
+                     <HBox alignment="CENTER" spacing="4.0">
+                        <children>
+                           <TextField fx:id="oreFine" prefWidth="50.0" promptText="hh" />
+                           <Label alignment="CENTER" contentDisplay="CENTER" styleClass="field-label" text=":" />
+                           <TextField fx:id="minutiFine" prefWidth="50.0" promptText="mm" />
+                        </children>
+                     </HBox>
                         </VBox>
                     </HBox>
 

@@ -309,6 +309,7 @@
 .combo-box-popup .list-view,
 .date-picker-popup {
     -fx-background-color: -surface-bg;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.35), 20, 0, 0, 0);
 }
 
 .combo-box-popup .list-cell {
