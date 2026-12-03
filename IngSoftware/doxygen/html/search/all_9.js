@@ -2,7 +2,7 @@ var searchData=
 [
   ['navbar_0',['NavBar',['../classit_1_1unisa_1_1ui_1_1NavBar.html',1,'it.unisa.ui.NavBar'],['../classit_1_1unisa_1_1ui_1_1NavBar.html#a9c6bd479e206428141feee91fcc6ef68',1,'it.unisa.ui.NavBar.NavBar()']]],
   ['navbar_2ejava_1',['NavBar.java',['../NavBar_8java.html',1,'']]],
-  ['nome_2',['nome',['../classit_1_1unisa_1_1models_1_1Aula.html#a912256520ef9c16fbb822e8a51b74479',1,'it.unisa.models.Aula.nome'],['../classit_1_1unisa_1_1models_1_1Docente.html#a919ecdc4526393e9c2faf5897a7b5e06',1,'it.unisa.models.Docente.nome'],['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#ac3b9b55ce16d71f5568847acb1ead45e',1,'it.unisa.ui.AulaSezione.nome']]],
+  ['nome_2',['nome',['../classit_1_1unisa_1_1models_1_1Aula.html#a912256520ef9c16fbb822e8a51b74479',1,'it.unisa.models.Aula.nome'],['../classit_1_1unisa_1_1models_1_1Docente.html#a919ecdc4526393e9c2faf5897a7b5e06',1,'it.unisa.models.Docente.nome'],['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#ac3b9b55ce16d71f5568847acb1ead45e',1,'it.unisa.ui.AulaSezione.nome'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a9ec1f61cd5dc643dd121a04e55478ba0',1,'it.unisa.ui.DocenteSezione.nome']]],
   ['nometabella_3',['nomeTabella',['../classit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a07484808a1728c2ce2bfcb37be1dbe9d',1,'it::unisa::db::ArchivioSingolo']]],
   ['notificaeccezione_4',['NotificaEccezione',['../classit_1_1unisa_1_1exception_1_1NotificaEccezione.html',1,'it::unisa::exception']]],
   ['notificaeccezione_2ejava_5',['NotificaEccezione.java',['../NotificaEccezione_8java.html',1,'']]],

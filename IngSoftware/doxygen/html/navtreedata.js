@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "Gestore prenotazioni aule", "index.html", [
+    [ "Sovrapposizione di aule", "sovrapposizioneaula.html", null ],
     [ "Sovrapposizione di docenti", "sovrapposizionedocente.html", null ],
     [ "Sovrapposizione di prenotazioni", "sovrapposizioneprenotazione.html", null ],
     [ "Package", "namespaces.html", [

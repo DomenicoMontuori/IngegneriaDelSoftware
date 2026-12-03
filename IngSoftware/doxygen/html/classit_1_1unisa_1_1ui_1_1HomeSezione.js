@@ -6,5 +6,5 @@ var classit_1_1unisa_1_1ui_1_1HomeSezione =
     [ "auleprenotate", "classit_1_1unisa_1_1ui_1_1HomeSezione.html#a43edbc175249deed47614520bcbf63e6", null ],
     [ "docentiliberi", "classit_1_1unisa_1_1ui_1_1HomeSezione.html#a4ff3e3b070cf7c2f2f7f88fd55f69b97", null ],
     [ "docentiprenotati", "classit_1_1unisa_1_1ui_1_1HomeSezione.html#a2aaf74f94339a1529d627331f40738d6", null ],
-    [ "table", "classit_1_1unisa_1_1ui_1_1HomeSezione.html#af3859ace85484e3e51e2eb543bd51d1c", null ]
+    [ "table", "classit_1_1unisa_1_1ui_1_1HomeSezione.html#aecb88a85c4ae5e162b4579f8fd9dffa1", null ]
 ];

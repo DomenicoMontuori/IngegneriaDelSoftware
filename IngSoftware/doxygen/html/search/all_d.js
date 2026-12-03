@@ -14,7 +14,8 @@ var searchData=
   ['setnome_11',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
   ['setpiano_12',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
   ['settipo_13',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
-  ['sovrapposizione_20di_20docenti_14',['Sovrapposizione di docenti',['../sovrapposizionedocente.html',1,'']]],
-  ['sovrapposizione_20di_20prenotazioni_15',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
-  ['start_16',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
+  ['sovrapposizione_20di_20aule_14',['Sovrapposizione di aule',['../sovrapposizioneaula.html',1,'']]],
+  ['sovrapposizione_20di_20docenti_15',['Sovrapposizione di docenti',['../sovrapposizionedocente.html',1,'']]],
+  ['sovrapposizione_20di_20prenotazioni_16',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
+  ['start_17',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
 ];
