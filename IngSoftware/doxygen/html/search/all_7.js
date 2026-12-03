@@ -8,11 +8,12 @@ var searchData=
   ['insertaula_5',['insertAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a8e408375f81c46526b72cc3bcafc2335',1,'it::unisa::db::Archivio']]],
   ['insertdocente_6',['insertDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a53001510fba662ea09ff92f8faa028bc',1,'it::unisa::db::Archivio']]],
   ['insertprenotazione_7',['insertPrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#ad2d14baae4cdb9e120aa39bb196fc590',1,'it::unisa::db::Archivio']]],
-  ['it_3a_3aunisa_8',['unisa',['../namespaceit_1_1unisa.html',1,'it']]],
-  ['it_3a_3aunisa_3a_3adb_9',['db',['../namespaceit_1_1unisa_1_1db.html',1,'it::unisa']]],
-  ['it_3a_3aunisa_3a_3aexception_10',['exception',['../namespaceit_1_1unisa_1_1exception.html',1,'it::unisa']]],
-  ['it_3a_3aunisa_3a_3amodels_11',['models',['../namespaceit_1_1unisa_1_1models.html',1,'it::unisa']]],
-  ['it_3a_3aunisa_3a_3aui_12',['ui',['../namespaceit_1_1unisa_1_1ui.html',1,'it::unisa']]],
-  ['it_3a_3aunisa_3a_3aui_3a_3acomponents_13',['components',['../namespaceit_1_1unisa_1_1ui_1_1components.html',1,'it::unisa::ui']]],
-  ['it_3a_3aunisa_3a_3aui_3a_3adialogs_14',['dialogs',['../namespaceit_1_1unisa_1_1ui_1_1dialogs.html',1,'it::unisa::ui']]]
+  ['isricorrente_8',['isRicorrente',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#ad753f5654fa668cca29e39bafed492cc',1,'it::unisa::ui::dialogs::dialogPrenotazione']]],
+  ['it_3a_3aunisa_9',['unisa',['../namespaceit_1_1unisa.html',1,'it']]],
+  ['it_3a_3aunisa_3a_3adb_10',['db',['../namespaceit_1_1unisa_1_1db.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3aexception_11',['exception',['../namespaceit_1_1unisa_1_1exception.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3amodels_12',['models',['../namespaceit_1_1unisa_1_1models.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3aui_13',['ui',['../namespaceit_1_1unisa_1_1ui.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3aui_3a_3acomponents_14',['components',['../namespaceit_1_1unisa_1_1ui_1_1components.html',1,'it::unisa::ui']]],
+  ['it_3a_3aunisa_3a_3aui_3a_3adialogs_15',['dialogs',['../namespaceit_1_1unisa_1_1ui_1_1dialogs.html',1,'it::unisa::ui']]]
 ];

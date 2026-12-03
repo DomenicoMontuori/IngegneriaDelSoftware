@@ -4,5 +4,5 @@ var searchData=
   ['theme_1',['theme',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a462932dee75fc2002933511135f1689b',1,'it::unisa::ui::NavBar']]],
   ['timepicker_2',['TimePicker',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html',1,'it::unisa::ui::components']]],
   ['timepicker_2ejava_3',['TimePicker.java',['../TimePicker_8java.html',1,'']]],
-  ['tipo_4',['tipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a6972436593554fc25cce2608994992e5',1,'it::unisa::models::Prenotazione']]]
+  ['tipo_4',['tipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a6972436593554fc25cce2608994992e5',1,'it.unisa.models.Prenotazione.tipo'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#a2d87b5f0f4941a06daa362bcc365137e',1,'it.unisa.ui.dialogs.dialogPrenotazione.tipo']]]
 ];

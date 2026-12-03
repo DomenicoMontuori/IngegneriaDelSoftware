@@ -1,7 +1,9 @@
 <map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,36,69,64"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,65,69,93"/>
 <area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html" title="Dialog di inserimento di una nuova Aula" alt="" coords="117,5,326,33"/>
-<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="83,40,136,32,132,35,85,45"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="80,56,116,42,156,32,152,35,118,47,83,61"/>
 <area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html" title="Dialog di inserimento di una nuova Aula" alt="" coords="131,57,312,102"/>
-<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="84,55,133,64,128,66,84,60"/>
+<area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="84,77,133,78,128,81,85,82"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html" title="Dialog di inserimento di una nuova Aula" alt="" coords="131,126,312,171"/>
+<area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="83,97,118,111,152,125,146,126,116,116,83,102"/>
 </map>
