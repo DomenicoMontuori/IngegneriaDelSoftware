@@ -62,4 +62,16 @@ public class ArchivioSingolo<T> {
     public static <T> Iterable<T> getAll() {
         return new ArrayList<T>();
     }
+
+    /**
+     * Rimuove tutti gli elementi il cui valore nella colonna parametro combacia con valore
+     * 
+     * @param parametro
+     * @param valore
+     * @return
+     */
+    public boolean removeByCustomFilter(String parametro, String valore) {
+        // Implementa un remove aggiungendo "WHERE $1 = $2", [parametro,valore]
+        throw new UnsupportedOperationException("Unimplemented method 'removeByCustomFilter'");
+    }
 }

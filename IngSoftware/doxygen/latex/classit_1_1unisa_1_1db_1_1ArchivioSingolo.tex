@@ -13,7 +13,9 @@ boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a34647664
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a0c9a49192808cdb30a8d5b211d24e86a}{edit}} (T obj)
 \begin{DoxyCompactList}\small\item\em Modifica il parametro cercandolo nella tabella associata. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a9365a78b5f9b273d7f5b412bf04bd210}{remove}} (T obj)
-\begin{DoxyCompactList}\small\item\em Elimina il parametro dalla tabella associata. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Elimina il parametro dalla tabella associata. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4d8862f4af7932e8b0875f245dcb8a20}{remove\+By\+Custom\+Filter}} (String parametro, String valore)
+\begin{DoxyCompactList}\small\item\em Rimuove tutti gli elementi il cui valore nella colonna parametro combacia con valore. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Membri pubblici statici}
 \begin{DoxyCompactItemize}
 \item 
@@ -116,6 +118,26 @@ Elimina il parametro dalla tabella associata.
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
 {\ttfamily true} se il parametro è stato rimosso o era già non presente, {\ttfamily false} se la rimozione fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4d8862f4af7932e8b0875f245dcb8a20}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!removeByCustomFilter@{removeByCustomFilter}}
+\index{removeByCustomFilter@{removeByCustomFilter}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeByCustomFilter()}{removeByCustomFilter()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4d8862f4af7932e8b0875f245dcb8a20} 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.remove\+By\+Custom\+Filter (\begin{DoxyParamCaption}\item[{String}]{parametro}{, }\item[{String}]{valore}{}\end{DoxyParamCaption})}
+
+
+
+Rimuove tutti gli elementi il cui valore nella colonna parametro combacia con valore. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em parametro} & \\
+\hline
+{\em valore} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+
 \end{DoxyReturn}
 
 

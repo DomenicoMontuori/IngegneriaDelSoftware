@@ -162,12 +162,16 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:ac3fb75dffcddd8d5cb13a84188300088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:a7db938323472e6ad67569f9ce70a5060" id="r_a7db938323472e6ad67569f9ce70a5060"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7db938323472e6ad67569f9ce70a5060">removePrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> penotazione_da_rimuovere)</td></tr>
 <tr class="memdesc:a7db938323472e6ad67569f9ce70a5060"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
+<tr class="memitem:afce858b1fb290eeed93a21ca259d9314" id="r_afce858b1fb290eeed93a21ca259d9314"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#afce858b1fb290eeed93a21ca259d9314">removeSerie</a> (int idSerie)</td></tr>
+<tr class="memdesc:afce858b1fb290eeed93a21ca259d9314"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato.  <br /></td></tr>
 <tr class="memitem:a58708faefea5791b3a94741d0bb9b906" id="r_a58708faefea5791b3a94741d0bb9b906"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a58708faefea5791b3a94741d0bb9b906">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_da_rimuovere)</td></tr>
 <tr class="memdesc:a58708faefea5791b3a94741d0bb9b906"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Sovraccarico) Rimuove un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro  <br /></td></tr>
 <tr class="memitem:a38fc9fb4ddb523170d55cc05aea1601f" id="r_a38fc9fb4ddb523170d55cc05aea1601f"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a38fc9fb4ddb523170d55cc05aea1601f">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_da_rimuovere)</td></tr>
 <tr class="memdesc:a38fc9fb4ddb523170d55cc05aea1601f"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Sovraccarico) Rimuove un docente presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro  <br /></td></tr>
 <tr class="memitem:a7eb9a970a7855624bd369454cbc3bc36" id="r_a7eb9a970a7855624bd369454cbc3bc36"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a7eb9a970a7855624bd369454cbc3bc36">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> penotazione_da_rimuovere)</td></tr>
 <tr class="memdesc:a7eb9a970a7855624bd369454cbc3bc36"><td class="mdescLeft">&#160;</td><td class="mdescRight">(Sovraccarico) Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro  <br /></td></tr>
+<tr class="memitem:a6b11a74a8824096ba72623e000fae1ea" id="r_a6b11a74a8824096ba72623e000fae1ea"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6b11a74a8824096ba72623e000fae1ea">getAuleLibere</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)</td></tr>
+<tr class="memdesc:a6b11a74a8824096ba72623e000fae1ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca aule disponibili in un dato intervallo di tempo.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -351,6 +355,37 @@ Attributi privati statici</h2></td></tr>
 
 </div>
 </div>
+<a id="a6b11a74a8824096ba72623e000fae1ea" name="a6b11a74a8824096ba72623e000fae1ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b11a74a8824096ba72623e000fae1ea">&#9670;&#160;</a></span>getAuleLibere()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt; it.unisa.db.Archivio.getAuleLibere </td>
+          <td>(</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraInizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca aule disponibili in un dato intervallo di tempo. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dataEOraInizio</td><td>Data e ora di inizio </td></tr>
+    <tr><td class="paramname">dataEOraFine</td><td>Data e ora di fine </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>lista delle aule disponibili per quell'intervallo </dd></dl>
+
+</div>
+</div>
 <a id="a519b61bb5c9c22f518aae08369f053b6" name="a519b61bb5c9c22f518aae08369f053b6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a519b61bb5c9c22f518aae08369f053b6">&#9670;&#160;</a></span>insert() <span class="overload">[1/3]</span></h2>
 
@@ -424,7 +459,7 @@ Attributi privati statici</h2></td></tr>
 <p>È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">prenotazione</td><td></td></tr>
+    <tr><td class="paramname">prenotazione</td><td>La prenotazione da inserire </td></tr>
   </table>
   </dd>
 </dl>
@@ -506,7 +541,7 @@ Attributi privati statici</h2></td></tr>
 <p>È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">prenotazione</td><td></td></tr>
+    <tr><td class="paramname">prenotazione</td><td>La prenotazione da inserire </td></tr>
   </table>
   </dd>
 </dl>
@@ -668,6 +703,32 @@ Attributi privati statici</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata rimossa, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
+
+</div>
+</div>
+<a id="afce858b1fb290eeed93a21ca259d9314" name="afce858b1fb290eeed93a21ca259d9314"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afce858b1fb290eeed93a21ca259d9314">&#9670;&#160;</a></span>removeSerie()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean it.unisa.db.Archivio.removeSerie </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>idSerie</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idSerie</td><td>id della serie da rimuovere </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se le prenotazioni sono state rimosse, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
 
 </div>
 </div>

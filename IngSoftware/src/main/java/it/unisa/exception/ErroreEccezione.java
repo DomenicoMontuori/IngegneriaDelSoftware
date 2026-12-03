@@ -4,6 +4,9 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Label;
 
+/**
+ * Rappresenta un errore che può essere lanciato verso l'applicazione di JavaFX
+ */
 public class ErroreEccezione extends NotificaEccezione {
     private String message;
 	ErroreEccezione(String message) {super(message);}

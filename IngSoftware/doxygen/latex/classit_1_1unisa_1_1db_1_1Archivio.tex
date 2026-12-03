@@ -47,12 +47,16 @@ boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac3fb75dffcddd8d
 \begin{DoxyCompactList}\small\item\em Rimuove un docente presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a7db938323472e6ad67569f9ce70a5060}{remove\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} penotazione\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_afce858b1fb290eeed93a21ca259d9314}{remove\+Serie}} (int id\+Serie)
+\begin{DoxyCompactList}\small\item\em Rimuove tutte le prenotazioni il cui id della serie combacia con l\textquotesingle{}argomento passato. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a58708faefea5791b3a94741d0bb9b906}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em (Sovraccarico) Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a38fc9fb4ddb523170d55cc05aea1601f}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em (Sovraccarico) Rimuove un docente presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a7eb9a970a7855624bd369454cbc3bc36}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} penotazione\+\_\+da\+\_\+rimuovere)
-\begin{DoxyCompactList}\small\item\em (Sovraccarico) Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em (Sovraccarico) Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro \end{DoxyCompactList}\item 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea}{get\+Aule\+Libere}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)
+\begin{DoxyCompactList}\small\item\em Cerca aule disponibili in un dato intervallo di tempo. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
@@ -199,6 +203,26 @@ Modifica una prenotazione presente nell\textquotesingle{}archivio identificandol
 \begin{DoxyReturn}{Restituisce}
 {\ttfamily true} se il docente è stata modificata, {\ttfamily false} se la modifa fallisce 
 \end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getAuleLibere@{getAuleLibere}}
+\index{getAuleLibere@{getAuleLibere}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getAuleLibere()}{getAuleLibere()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Aule\+Libere (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption})}
+
+
+
+Cerca aule disponibili in un dato intervallo di tempo. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em data\+EOra\+Inizio} & Data e ora di inizio \\
+\hline
+{\em data\+EOra\+Fine} & Data e ora di fine \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+lista delle aule disponibili per quell\textquotesingle{}intervallo 
+\end{DoxyReturn}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a519b61bb5c9c22f518aae08369f053b6}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insert@{insert}}
 \index{insert@{insert}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
@@ -253,7 +277,7 @@ boolean it.\+unisa.\+db.\+Archivio.\+insert (\begin{DoxyParamCaption}\item[{\dox
 
 
 \begin{DoxyParams}{Parametri}
-{\em prenotazione} & \\
+{\em prenotazione} & La prenotazione da inserire \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
@@ -316,7 +340,7 @@ Inserisce nel database una nuova prenotazione passata come parametro.
 
 
 \begin{DoxyParams}{Parametri}
-{\em prenotazione} & \\
+{\em prenotazione} & La prenotazione da inserire \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
@@ -432,6 +456,24 @@ Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
 {\ttfamily true} se la prenotazione è stata rimossa, {\ttfamily false} se la rimozione fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_afce858b1fb290eeed93a21ca259d9314}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeSerie@{removeSerie}}
+\index{removeSerie@{removeSerie}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{removeSerie()}{removeSerie()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_afce858b1fb290eeed93a21ca259d9314} 
+boolean it.\+unisa.\+db.\+Archivio.\+remove\+Serie (\begin{DoxyParamCaption}\item[{int}]{id\+Serie}{}\end{DoxyParamCaption})}
+
+
+
+Rimuove tutte le prenotazioni il cui id della serie combacia con l\textquotesingle{}argomento passato. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em id\+Serie} & id della serie da rimuovere \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+{\ttfamily true} se le prenotazioni sono state rimosse, {\ttfamily false} se la rimozione fallisce 
 \end{DoxyReturn}
 
 

@@ -4,6 +4,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
@@ -130,7 +132,7 @@ public class Archivio {
      * 
      * È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.
      * 
-     * @param prenotazione
+     * @param prenotazione La prenotazione da inserire
      * @return {@code true} se la prenotazione è stata inserita, {@code false} se l'inserimento fallisce
      * @see @ref sovrapposizioneprenotazione
      */
@@ -160,7 +162,7 @@ public class Archivio {
      * 
      * È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.
      * 
-     * @param prenotazione
+     * @param prenotazione La prenotazione da inserire
      * @return {@code true} se la prenotazione è stata inserita, {@code false} se l'inserimento fallisce
      * @see @ref sovrapposizioneprenotazione
      */
@@ -259,7 +261,12 @@ public class Archivio {
      */
     public boolean removePrenotazione(Prenotazione penotazione_da_rimuovere) {return this.prenotazione.remove(penotazione_da_rimuovere);} 
 
-    
+    /**
+     * Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato
+     * @param idSerie id della serie da rimuovere
+     * @return {@code true} se le prenotazioni sono state rimosse, {@code false} se la rimozione fallisce
+     */
+    public boolean removeSerie(int idSerie) {return this.prenotazione.removeByCustomFilter("idPrimaPrenotazioneRicorrente",String.valueOf(idSerie));}
 
     /**
      * (Sovraccarico) Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
@@ -283,5 +290,19 @@ public class Archivio {
      */
     public boolean remove(Prenotazione penotazione_da_rimuovere) {return this.prenotazione.remove(penotazione_da_rimuovere);} 
 
+    /********************************************************************************************************************
+     * Rimuovere
+     ********************************************************************************************************************/
+    /**
+     * Cerca aule disponibili in un dato intervallo di tempo
+     * @param dataEOraInizio Data e ora di inizio 
+     * @param dataEOraFine Data e ora di fine
+     * @return lista delle aule disponibili per quell'intervallo
+     */
+    public Iterable<Aula> getAuleLibere(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
+        return new ArrayList<Aula>();
+    }
+
+    
 }
 

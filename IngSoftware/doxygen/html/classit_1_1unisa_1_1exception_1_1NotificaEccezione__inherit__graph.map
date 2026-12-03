@@ -1,6 +1,6 @@
 <map id="it.unisa.exception.NotificaEccezione" name="it.unisa.exception.NotificaEccezione">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,81,197,126"/>
-<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title=" " alt="" coords="11,174,191,218"/>
+<area shape="rect" id="Node000001" title="Rappresenta la più generica eccezione che può essere lanciata verso l&#39;applicazione di JavaFX." alt="" coords="5,81,197,126"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX." alt="" coords="11,174,191,218"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,139,103,174,99,173,99,143"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="58,5,144,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,46,104,81,98,80,100,51"/>
