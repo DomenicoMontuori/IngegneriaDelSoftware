@@ -165,8 +165,8 @@
 .stat-card {
     -fx-background-color: -surface-bg;
     -fx-border-color: -app-border;
-    -fx-border-radius: 10;
-    -fx-background-radius: 10;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
     -fx-padding: 18;
 }
 
@@ -232,7 +232,10 @@
 }
 
 .quiet {
-    -fx-background-color: transparent;
+    -fx-background-color: -input-bg;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: -control-border;
     -fx-text-fill: -muted-text;
 }
 
@@ -324,6 +327,7 @@
 .table-view .column-header {
     -fx-padding: 8 4 8 4;
     -fx-border-color: transparent transparent -app-border transparent;
+    -fx-font-weight: bold;
 }
 
 .table-view .column-header .label {
