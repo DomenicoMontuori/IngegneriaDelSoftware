@@ -1,0 +1,19 @@
+var searchData=
+[
+  ['getall_0',['getAll',['../classit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a50f99299f66fc7657c807c2d6bcb220a',1,'it::unisa::db::ArchivioSingolo']]],
+  ['getaulacodice_1',['getAulaCodice',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#adefc72f15c0ab67e0e0c0fb1e892ae8a',1,'it::unisa::models::Prenotazione']]],
+  ['getcapienza_2',['getCapienza',['../classit_1_1unisa_1_1models_1_1Aula.html#a7aebe4ea544386605787124f4c342e1c',1,'it::unisa::models::Aula']]],
+  ['getcodice_3',['getCodice',['../classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e',1,'it::unisa::models::Aula']]],
+  ['getcognome_4',['getCognome',['../classit_1_1unisa_1_1models_1_1Docente.html#a0bf44e96d329e3f418e65e0cadc1598e',1,'it::unisa::models::Docente']]],
+  ['getdenominazione_5',['getDenominazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a3cc3fdd6b84d23a432f42018d8808739',1,'it::unisa::models::Prenotazione']]],
+  ['getdocenteemail_6',['getDocenteEmail',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a2fb5e17028d06c9b6333aaa5983cdb69',1,'it::unisa::models::Prenotazione']]],
+  ['getedificio_7',['getEdificio',['../classit_1_1unisa_1_1models_1_1Aula.html#a6ae6d6b31edc4b1dfe4e67c65e437a60',1,'it::unisa::models::Aula']]],
+  ['getemail_8',['getEmail',['../classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc',1,'it::unisa::models::Docente']]],
+  ['getfine_9',['getFine',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ad90b5bf3a4b8986589cb2d6f73fa53eb',1,'it::unisa::models::Prenotazione']]],
+  ['getfinericorrenza_10',['getFineRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a8b607037185df669c422e664df94a219',1,'it::unisa::models::Prenotazione']]],
+  ['getidricorrenza_11',['getIdRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac108ff701ee8aea2286359e53e5ef4a3',1,'it::unisa::models::Prenotazione']]],
+  ['getinizio_12',['getInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ae8c0e8a04af09a38fe8d10355fbd1474',1,'it::unisa::models::Prenotazione']]],
+  ['getnome_13',['getNome',['../classit_1_1unisa_1_1models_1_1Aula.html#afe410325e506840df2be76460d7a33d8',1,'it.unisa.models.Aula.getNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#adf06b9f677871d44bd5bff2caa5622f2',1,'it.unisa.models.Docente.getNome()']]],
+  ['getpiano_14',['getPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab9ead82f10512040e0e07c599371fcfe',1,'it::unisa::models::Aula']]],
+  ['gettipo_15',['getTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a027ee7c10c271d186a4899191d62b496',1,'it::unisa::models::Prenotazione']]]
+];

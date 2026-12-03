@@ -1,0 +1,78 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+db.\+Archivio}
+\hypertarget{classit_1_1unisa_1_1db_1_1Archivio}{}\label{classit_1_1unisa_1_1db_1_1Archivio}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+
+
+Diagramma di collaborazione per it.\+unisa.\+db.\+Archivio:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classit_1_1unisa_1_1db_1_1Archivio__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Attributi privati}
+\begin{DoxyCompactItemize}
+\item 
+final Connection \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a5880550f9e342f04d9c4bcc484d2598d}{conn}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi privati statici}
+\begin{DoxyCompactItemize}
+\item 
+static final String \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ae22025e347a9e9952f38993066dd6875}{SCHEMA}}
+\end{DoxyCompactItemize}
+
+
+\label{classit_1_1unisa_1_1db_1_1Archivio_doc-variable-members}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a5880550f9e342f04d9c4bcc484d2598d}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!conn@{conn}}
+\index{conn@{conn}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{conn}{conn}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a5880550f9e342f04d9c4bcc484d2598d} 
+final Connection it.\+unisa.\+db.\+Archivio.\+conn\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ae22025e347a9e9952f38993066dd6875}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!SCHEMA@{SCHEMA}}
+\index{SCHEMA@{SCHEMA}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{SCHEMA}{SCHEMA}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ae22025e347a9e9952f38993066dd6875} 
+final String it.\+unisa.\+db.\+Archivio.\+SCHEMA\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{stringliteral}{"{}"{}}}
+\DoxyCodeLine{+\textcolor{stringliteral}{"{}CREATE\ TABLE\ IF\ NOT\ EXISTS\ Aula\ ("{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}codiceAula\ varchar(100)\ NOT\ NULL\ UNIQUE\ PRIMARY\ KEY,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}nome\ VARCHAR(100),"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}edificio\ VARCHAR(100),"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}piano\ INT,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}capienza\ INT\ NOT\ NULL\ CHECK\ DEFAULT\ 1\ (capienza\ >\ 0)"{}}}
+\DoxyCodeLine{+\textcolor{stringliteral}{"{});"{}}}
+\DoxyCodeLine{+\textcolor{stringliteral}{"{}CREATE\ TABLE\ IF\ NOT\ EXISTS\ Docente\ ("{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}email\ VARCHAR(150)\ NOT\ NULL\ UNIQUE\ PRIMARY\ KEY,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}nome\ VARCHAR(30),"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}cognome\ VARCHAR(30)"{}}}
+\DoxyCodeLine{+\textcolor{stringliteral}{"{});"{}}}
+\DoxyCodeLine{+\textcolor{stringliteral}{"{}CREATE\ TABLE\ IF\ NOT\ EXISTS\ Prenotazione\ ("{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}idPrenotazione\ INT\ AUTO\_INCREMENT\ PRIMARY\ KEY,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}codiceAulaPrenotata\ INT\ NOT\ NULL,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}emailDocenteResponsabile\ INT\ NOT\ NULL,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}idPrimaPrenotazioneRicorrente\ INT,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}tipoAttivita\ VARCHAR(100)\ NOT\ NULL,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}denominazioneAttivita\ VARCHAR(100)\ NOT\ NULL,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}dataEOraInizio\ DATETIME\ NOT\ NULL,"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}dataEOraFine\ DATETIME\ NOT\ NULL\ CHECK\ (dataEOraFine\ >\ dataEOraInizio),"{}}}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}dataFineserie\ DATE,"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}CONSTRAINT\ fk\_prenotazione\_aula"{}}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +\textcolor{stringliteral}{"{}FOREIGN\ KEY\ (codiceAulaPrenotata)\ REFERENCES\ Aula(codiceAula),"{}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ +\textcolor{stringliteral}{"{}CONSTRAINT\ fk\_prenotazione\_docente"{}}}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ +\textcolor{stringliteral}{"{}FOREIGN\ KEY\ (emailDocenteResponsabile)\ REFERENCES\ Docente(email)"{}}}
+\DoxyCodeLine{+\textcolor{stringliteral}{"{});"{}}}
+
+\end{DoxyCode}
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+db/\doxymbox{\hyperlink{Archivio_8java}{Archivio.\+java}}\end{DoxyCompactItemize}

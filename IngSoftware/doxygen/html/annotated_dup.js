@@ -1,0 +1,32 @@
+var annotated_dup =
+[
+    [ "it", null, [
+      [ "unisa", "namespaceit_1_1unisa.html", [
+        [ "db", "namespaceit_1_1unisa_1_1db.html", [
+          [ "Archivio", "classit_1_1unisa_1_1db_1_1Archivio.html", "classit_1_1unisa_1_1db_1_1Archivio" ],
+          [ "ArchivioSingolo", "classit_1_1unisa_1_1db_1_1ArchivioSingolo.html", "classit_1_1unisa_1_1db_1_1ArchivioSingolo" ]
+        ] ],
+        [ "exception", "namespaceit_1_1unisa_1_1exception.html", [
+          [ "ErroreEccezione", "classit_1_1unisa_1_1exception_1_1ErroreEccezione.html", "classit_1_1unisa_1_1exception_1_1ErroreEccezione" ],
+          [ "NotificaEccezione", "classit_1_1unisa_1_1exception_1_1NotificaEccezione.html", "classit_1_1unisa_1_1exception_1_1NotificaEccezione" ]
+        ] ],
+        [ "models", "namespaceit_1_1unisa_1_1models.html", [
+          [ "Aula", "classit_1_1unisa_1_1models_1_1Aula.html", "classit_1_1unisa_1_1models_1_1Aula" ],
+          [ "Docente", "classit_1_1unisa_1_1models_1_1Docente.html", "classit_1_1unisa_1_1models_1_1Docente" ],
+          [ "Prenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html", "classit_1_1unisa_1_1models_1_1Prenotazione" ]
+        ] ],
+        [ "ui", "namespaceit_1_1unisa_1_1ui.html", [
+          [ "components", "namespaceit_1_1unisa_1_1ui_1_1components.html", [
+            [ "TimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html", null ]
+          ] ],
+          [ "AulaSezione", "classit_1_1unisa_1_1ui_1_1AulaSezione.html", "classit_1_1unisa_1_1ui_1_1AulaSezione" ],
+          [ "DocenteSezione", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html", "classit_1_1unisa_1_1ui_1_1DocenteSezione" ],
+          [ "HomeSezione", "classit_1_1unisa_1_1ui_1_1HomeSezione.html", "classit_1_1unisa_1_1ui_1_1HomeSezione" ],
+          [ "NavBar", "classit_1_1unisa_1_1ui_1_1NavBar.html", "classit_1_1unisa_1_1ui_1_1NavBar" ],
+          [ "NuovaPrenotazione", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione.html", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione" ],
+          [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione" ]
+        ] ],
+        [ "Main", "classit_1_1unisa_1_1Main.html", null ]
+      ] ]
+    ] ]
+];
