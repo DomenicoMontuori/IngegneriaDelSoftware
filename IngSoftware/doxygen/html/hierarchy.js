@@ -6,6 +6,10 @@ var hierarchy =
     [ "it.unisa.db.Archivio", "classit_1_1unisa_1_1db_1_1Archivio.html", null ],
     [ "it.unisa.db.ArchivioSingolo&lt; T &gt;", "classit_1_1unisa_1_1db_1_1ArchivioSingolo.html", null ],
     [ "it.unisa.models.Aula", "classit_1_1unisa_1_1models_1_1Aula.html", null ],
+    [ "Dialog", null, [
+      [ "it.unisa.ui.dialogs.dialogAula", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html", null ],
+      [ "it.unisa.ui.dialogs.dialogDocente", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html", null ]
+    ] ],
     [ "it.unisa.models.Docente", "classit_1_1unisa_1_1models_1_1Docente.html", null ],
     [ "Exception", null, [
       [ "it.unisa.exception.NotificaEccezione", "classit_1_1unisa_1_1exception_1_1NotificaEccezione.html", [

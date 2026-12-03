@@ -13,5 +13,6 @@ var searchData=
   ['it_3a_3aunisa_3a_3aexception_10',['exception',['../namespaceit_1_1unisa_1_1exception.html',1,'it::unisa']]],
   ['it_3a_3aunisa_3a_3amodels_11',['models',['../namespaceit_1_1unisa_1_1models.html',1,'it::unisa']]],
   ['it_3a_3aunisa_3a_3aui_12',['ui',['../namespaceit_1_1unisa_1_1ui.html',1,'it::unisa']]],
-  ['it_3a_3aunisa_3a_3aui_3a_3acomponents_13',['components',['../namespaceit_1_1unisa_1_1ui_1_1components.html',1,'it::unisa::ui']]]
+  ['it_3a_3aunisa_3a_3aui_3a_3acomponents_13',['components',['../namespaceit_1_1unisa_1_1ui_1_1components.html',1,'it::unisa::ui']]],
+  ['it_3a_3aunisa_3a_3aui_3a_3adialogs_14',['dialogs',['../namespaceit_1_1unisa_1_1ui_1_1dialogs.html',1,'it::unisa::ui']]]
 ];

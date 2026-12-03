@@ -19,6 +19,10 @@ var annotated_dup =
           [ "components", "namespaceit_1_1unisa_1_1ui_1_1components.html", [
             [ "TimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html", null ]
           ] ],
+          [ "dialogs", "namespaceit_1_1unisa_1_1ui_1_1dialogs.html", [
+            [ "dialogAula", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula" ],
+            [ "dialogDocente", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente" ]
+          ] ],
           [ "AulaSezione", "classit_1_1unisa_1_1ui_1_1AulaSezione.html", "classit_1_1unisa_1_1ui_1_1AulaSezione" ],
           [ "DocenteSezione", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html", "classit_1_1unisa_1_1ui_1_1DocenteSezione" ],
           [ "HomeSezione", "classit_1_1unisa_1_1ui_1_1HomeSezione.html", "classit_1_1unisa_1_1ui_1_1HomeSezione" ],
