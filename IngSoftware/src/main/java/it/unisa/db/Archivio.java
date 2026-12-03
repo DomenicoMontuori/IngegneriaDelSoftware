@@ -240,47 +240,48 @@ public class Archivio {
     /**
      * Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
      * 
-     * @param aula_modificata Aula da rimuovere
+     * @param aula_da_rimuovere Aula da rimuovere
      * @return {@code true} se l'aula è stata rimossa, {@code false} se la rimozione fallisce
      */
-    public boolean removeAula(Aula aula_modificata) {return this.aula.remove(aula_modificata);} 
+    public boolean removeAula(Aula aula_da_rimuovere) {return this.aula.remove(aula_da_rimuovere);} 
     /**
      * Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
      * 
-     * @param docente_modificata Docente da rimuovere
+     * @param docente_da_rimuovere Docente da rimuovere
      * @return {@code true} se il docente è stata rimossa, {@code false} se la rimozione fallisce
      */
-    public boolean removeDocente(Docente docente_modificata) {return this.docente.remove(docente_modificata);} 
+    public boolean removeDocente(Docente docente_da_rimuovere) {return this.docente.remove(docente_da_rimuovere);} 
     /**
      * Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * 
-     * @param penotazione_modificata Preotazione da rimuovere
+     * @param penotazione_da_rimuovere Preotazione da rimuovere
      * @return {@code true} se la prenotazione è stata rimossa, {@code false} se la rimozione fallisce
      */
-    public boolean removePrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.remove(prenotazione_modificata);} 
+    public boolean removePrenotazione(Prenotazione penotazione_da_rimuovere) {return this.prenotazione.remove(penotazione_da_rimuovere);} 
 
+    
 
     /**
      * (Sovraccarico) Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
      * 
-     * @param aula_modificata Aula da rimuovere
+     * @param aula_da_rimuovere Aula da rimuovere
      * @return {@code true} se l'aula è stata rimossa, {@code false} se la rimozione fallisce
      */
-    public boolean remove(Aula aula_modificata) {return this.aula.remove(aula_modificata);} 
+    public boolean remove(Aula aula_da_rimuovere) {return this.aula.remove(aula_da_rimuovere);} 
    /**
      * (Sovraccarico) Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
      * 
-     * @param docente_modificata Docente con i valori da modificare
+     * @param docente_da_rimuovere Docente con i valori da modificare
      * @return {@code true} se il docente è stata rimossa, {@code false} se la rimozione fallisce
      */
-    public boolean remove(Docente docente_modificata) {return this.docente.remove(docente_modificata);} 
+    public boolean remove(Docente docente_da_rimuovere) {return this.docente.remove(docente_da_rimuovere);} 
     /**
      * (Sovraccarico) Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * 
-     * @param penotazione_modificata Preotazione da rimuovere
+     * @param penotazione_da_rimuovere Preotazione da rimuovere
      * @return {@code true} se la prenotazione è stata rimossa, {@code false} se la rimozione fallisce
      */
-    public boolean remove(Prenotazione prenotazione_modificata) {return this.prenotazione.remove(prenotazione_modificata);} 
+    public boolean remove(Prenotazione penotazione_da_rimuovere) {return this.prenotazione.remove(penotazione_da_rimuovere);} 
 
 }
 
