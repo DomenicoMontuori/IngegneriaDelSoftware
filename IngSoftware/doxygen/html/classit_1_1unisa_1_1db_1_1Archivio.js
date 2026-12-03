@@ -1,0 +1,27 @@
+var classit_1_1unisa_1_1db_1_1Archivio =
+[
+    [ "edit", "classit_1_1unisa_1_1db_1_1Archivio.html#a2cae5fc83358d45ef93a03b9f3031041", null ],
+    [ "edit", "classit_1_1unisa_1_1db_1_1Archivio.html#a44f3109348039db46b8f768cb539bd1d", null ],
+    [ "edit", "classit_1_1unisa_1_1db_1_1Archivio.html#aa196d55ed0000a8838550d5421e6f835", null ],
+    [ "editAula", "classit_1_1unisa_1_1db_1_1Archivio.html#a0e12e916c6e6ab21f49df7f7edc5cc3a", null ],
+    [ "editDocente", "classit_1_1unisa_1_1db_1_1Archivio.html#a440824df2cbb53c76f499ada00e668fa", null ],
+    [ "editPrenotazione", "classit_1_1unisa_1_1db_1_1Archivio.html#aceacff6ab53da224d0031d5151670089", null ],
+    [ "getAuleLibere", "classit_1_1unisa_1_1db_1_1Archivio.html#a6b11a74a8824096ba72623e000fae1ea", null ],
+    [ "insert", "classit_1_1unisa_1_1db_1_1Archivio.html#a519b61bb5c9c22f518aae08369f053b6", null ],
+    [ "insert", "classit_1_1unisa_1_1db_1_1Archivio.html#af02af257c0290801458c6cc3a42179fe", null ],
+    [ "insert", "classit_1_1unisa_1_1db_1_1Archivio.html#ae4e51aa6000c9cc4d66207b745b68cd4", null ],
+    [ "insertAula", "classit_1_1unisa_1_1db_1_1Archivio.html#a8e408375f81c46526b72cc3bcafc2335", null ],
+    [ "insertDocente", "classit_1_1unisa_1_1db_1_1Archivio.html#a53001510fba662ea09ff92f8faa028bc", null ],
+    [ "insertPrenotazione", "classit_1_1unisa_1_1db_1_1Archivio.html#ad2d14baae4cdb9e120aa39bb196fc590", null ],
+    [ "remove", "classit_1_1unisa_1_1db_1_1Archivio.html#a58708faefea5791b3a94741d0bb9b906", null ],
+    [ "remove", "classit_1_1unisa_1_1db_1_1Archivio.html#a38fc9fb4ddb523170d55cc05aea1601f", null ],
+    [ "remove", "classit_1_1unisa_1_1db_1_1Archivio.html#a7eb9a970a7855624bd369454cbc3bc36", null ],
+    [ "removeAula", "classit_1_1unisa_1_1db_1_1Archivio.html#a23fd00120833575ad4bfed5ce65296f4", null ],
+    [ "removeDocente", "classit_1_1unisa_1_1db_1_1Archivio.html#ac3fb75dffcddd8d5cb13a84188300088", null ],
+    [ "removePrenotazione", "classit_1_1unisa_1_1db_1_1Archivio.html#a7db938323472e6ad67569f9ce70a5060", null ],
+    [ "removeSerie", "classit_1_1unisa_1_1db_1_1Archivio.html#afce858b1fb290eeed93a21ca259d9314", null ],
+    [ "aula", "classit_1_1unisa_1_1db_1_1Archivio.html#ac71c141738727f692bfc54302b41b1c2", null ],
+    [ "conn", "classit_1_1unisa_1_1db_1_1Archivio.html#a5880550f9e342f04d9c4bcc484d2598d", null ],
+    [ "docente", "classit_1_1unisa_1_1db_1_1Archivio.html#a86e875a79a9291312f95a7a7136b08fc", null ],
+    [ "prenotazione", "classit_1_1unisa_1_1db_1_1Archivio.html#a8e1044abfe14a01739048f9f6300a61a", null ]
+];

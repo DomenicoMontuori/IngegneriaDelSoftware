@@ -1,0 +1,5 @@
+<map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,62,42"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html" title="Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati." alt="" coords="110,5,316,50"/>
+<area shape="poly" id="edge10_Node000000_Node000001" title=" " alt="" coords="77,25,112,27,107,28,77,30"/>
+</map>

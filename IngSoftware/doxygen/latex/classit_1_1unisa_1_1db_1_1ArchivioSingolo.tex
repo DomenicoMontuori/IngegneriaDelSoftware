@@ -1,0 +1,163 @@
+\doxysection{Template per la classe it.\+unisa.\+db.\+Archivio\+Singolo\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>}}
+\hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{}\label{classit_1_1unisa_1_1db_1_1ArchivioSingolo}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+
+
+Rappresentazione di una tabella in un database Fornisce le più generiche funzioni per interagire con essa gestendola sulla base della classe passata come {\ttfamily  $<$\+T$>$ @endiliteral.\newline} 
+
+
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a34647664cd31ed4b9f8dee45b0e5bb37}{insert}} (T obj)
+\begin{DoxyCompactList}\small\item\em Inserisce il parametro preso nella tabella associata. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a0c9a49192808cdb30a8d5b211d24e86a}{edit}} (T obj)
+\begin{DoxyCompactList}\small\item\em Modifica il parametro cercandolo nella tabella associata. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a9365a78b5f9b273d7f5b412bf04bd210}{remove}} (T obj)
+\begin{DoxyCompactList}\small\item\em Elimina il parametro dalla tabella associata. \end{DoxyCompactList}\item 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4d8862f4af7932e8b0875f245dcb8a20}{remove\+By\+Custom\+Filter}} (String parametro, String valore)
+\begin{DoxyCompactList}\small\item\em Rimuove tutti gli elementi il cui valore nella colonna parametro combacia con valore. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static$<$ T $>$ Iterable$<$ T $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a50f99299f66fc7657c807c2d6bcb220a}{get\+All}} ()
+\begin{DoxyCompactList}\small\item\em Ritorna la collezione degli elementi salvata nella tabella. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi privati}
+\begin{DoxyCompactItemize}
+\item 
+final Connection \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4a0355e19e749c3893ec55b2c08f2097}{conn}}
+\item 
+final String \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a07484808a1728c2ce2bfcb37be1dbe9d}{nome\+Tabella}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+Rappresentazione di una tabella in un database Fornisce le più generiche funzioni per interagire con essa gestendola sulla base della classe passata come {\ttfamily  $<$\+T$>$ @endiliteral.\newline}
+
+
+\begin{DoxyParams}{Parametri}
+{\em $<$\+T$>$} & Classe descrittiva del tipo della tabella a cui la classe si lega \\
+\hline
+\end{DoxyParams}
+
+
+\label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_doc-func-members}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a0c9a49192808cdb30a8d5b211d24e86a}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!edit@{edit}}
+\index{edit@{edit}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{edit()}{edit()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a0c9a49192808cdb30a8d5b211d24e86a} 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.edit (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})}
+
+
+
+Modifica il parametro cercandolo nella tabella associata. 
+
+È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella
+
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Ciò che va modificato in tabella \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+{\ttfamily true} se il parametro è stato modificato, {\ttfamily false} se la modifica fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a50f99299f66fc7657c807c2d6bcb220a}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!getAll@{getAll}}
+\index{getAll@{getAll}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getAll()}{getAll()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a50f99299f66fc7657c807c2d6bcb220a} 
+static$<$ T $>$ Iterable$<$ T $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.get\+All (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Ritorna la collezione degli elementi salvata nella tabella. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em $<$\+T$>$} & La collezione ritornata è associata al tipo associato all\textquotesingle{}archivio \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+la collezione degli elementi salvata nella tabella 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a34647664cd31ed4b9f8dee45b0e5bb37}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!insert@{insert}}
+\index{insert@{insert}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a34647664cd31ed4b9f8dee45b0e5bb37} 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.insert (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})}
+
+
+
+Inserisce il parametro preso nella tabella associata. 
+
+È possibile inserire solo un oggetto il cui identificativo non sia presente in tabella
+
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Ciò che va inserito in tabella \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+{\ttfamily true} se il parametro è stato inserito, {\ttfamily false} se l\textquotesingle{}inserimento fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a9365a78b5f9b273d7f5b412bf04bd210}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!remove@{remove}}
+\index{remove@{remove}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a9365a78b5f9b273d7f5b412bf04bd210} 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.remove (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})}
+
+
+
+Elimina il parametro dalla tabella associata. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Ciò che si vuole rimuovere \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+{\ttfamily true} se il parametro è stato rimosso o era già non presente, {\ttfamily false} se la rimozione fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4d8862f4af7932e8b0875f245dcb8a20}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!removeByCustomFilter@{removeByCustomFilter}}
+\index{removeByCustomFilter@{removeByCustomFilter}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeByCustomFilter()}{removeByCustomFilter()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4d8862f4af7932e8b0875f245dcb8a20} 
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.remove\+By\+Custom\+Filter (\begin{DoxyParamCaption}\item[{String}]{parametro}{, }\item[{String}]{valore}{}\end{DoxyParamCaption})}
+
+
+
+Rimuove tutti gli elementi il cui valore nella colonna parametro combacia con valore. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em parametro} & \\
+\hline
+{\em valore} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+
+\end{DoxyReturn}
+
+
+\label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_doc-variable-members}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4a0355e19e749c3893ec55b2c08f2097}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!conn@{conn}}
+\index{conn@{conn}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{conn}{conn}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a4a0355e19e749c3893ec55b2c08f2097} 
+final Connection \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.conn\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a07484808a1728c2ce2bfcb37be1dbe9d}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!nomeTabella@{nomeTabella}}
+\index{nomeTabella@{nomeTabella}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{nomeTabella}{nomeTabella}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1ArchivioSingolo_a07484808a1728c2ce2bfcb37be1dbe9d} 
+final String \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.nome\+Tabella\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+db/\doxymbox{\hyperlink{ArchivioSingolo_8java}{Archivio\+Singolo.\+java}}\end{DoxyCompactItemize}
