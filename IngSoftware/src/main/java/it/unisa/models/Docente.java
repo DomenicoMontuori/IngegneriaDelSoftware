@@ -98,6 +98,6 @@ public class Docente {
 }
 /**
  * @page sovrapposizionedocente Sovrapposizione di docenti
- * 
+ * Due docenti sono sovrapposti quando la loro email istituzionale è uguale 
  * 
  */

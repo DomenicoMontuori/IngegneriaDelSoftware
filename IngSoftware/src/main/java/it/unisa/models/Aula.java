@@ -135,3 +135,9 @@ public class Aula {
 
     
 }
+
+/**
+ * @page sovrapposizioneaula Sovrapposizione di aule
+ * Due aule sono sovrapposte quando il loro codice è uguale 
+ * 
+ */

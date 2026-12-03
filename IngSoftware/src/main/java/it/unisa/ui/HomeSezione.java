@@ -1,19 +1,32 @@
 package it.unisa.ui;
 
-import javax.swing.text.TableView;
-
+import javafx.scene.control.TableView;
+import it.unisa.models.Prenotazione;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 
 public class HomeSezione extends Pane {
-	//Ricerca
+	/**
+	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di aule libere per l'attuale data e ora
+	 */
 	@FXML private Label aulelibere;
+	/**
+	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di aule prenotate per l'attuale data e ora
+	 */
 	@FXML private Label auleprenotate;
+	/**
+	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di docenti libero per l'attuale data e ora
+	 */
 	@FXML private Label docentiliberi;
+	/**
+	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di docenti prenotati per l'attuale data e ora
+	 */
 	@FXML private Label docentiprenotati;
-	// visualizzazione
-	@FXML private TableView table; 
+	/**
+	 * [Tabella] Bind {@link FXML} al {@link TableView} dove sono listate le prenotazioni in corso
+	 */
+	@FXML private TableView<Prenotazione> table; 
 
 	public HomeSezione() {
 		// import fxml and css
