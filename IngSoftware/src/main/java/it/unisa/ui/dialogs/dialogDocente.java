@@ -23,11 +23,11 @@ public class dialogDocente extends Dialog<Boolean> {
 	 */
 	@FXML private TextField cognome;
 	/**
-	 * [Nuova Aula] Bind {@link FXML} al {@link Button} per confermare la creazione dell'{@link Aula}
+	 * [Nuova Docente] Bind {@link FXML} al {@link Button} per confermare la creazione del {@link Docente}
 	 */
 	@FXML private Button salva;
     /**
-     * [Nuova Aula] Bind {@link FXML} al {@link Button} per annullare la creazione dell'{@link Aula}
+     * [Nuova Docente] Bind {@link FXML} al {@link Button} per annullare la creazione del {@link Docente}
      */
-	@FXML private Button anulla;
+	@FXML private Button annulla;
 }

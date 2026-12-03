@@ -1,6 +1,6 @@
 var classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula =
 [
-    [ "anulla", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#a1c925592d71b5099fdc4f11b79f9f9af", null ],
+    [ "annulla", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#a85894be5680cef0c9f8934e05f70497f", null ],
     [ "capienza", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#a601d0924133ba6ba05fdcf9cad6979a2", null ],
     [ "codice", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#a6bc0faa8ee14df193d97eedbe501f091", null ],
     [ "edificio", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#ac8453e63c496d01a9903978fdff3a132", null ],

@@ -2,6 +2,7 @@ package it.unisa.ui.dialogs;
 
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
+import it.unisa.models.Prenotazione;
 import it.unisa.ui.components.TimePicker;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -24,19 +25,19 @@ public class dialogPrenotazione extends Dialog<Boolean> {
 	 */
 	@FXML private TextField denominazione;
 	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} della data di inizio della prenotazione
+	 * [Form di Inserimento] Bind {@link FXML} al {@link DatePicker} della data di inizio della prenotazione
 	 */
 	@FXML private DatePicker dataInizio;
 	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} dell'ora di inizio della prenotazione
+	 * [Form di Inserimento] Bind {@link FXML} al {@link TimePicker} dell'ora di inizio della prenotazione
 	 */
 	@FXML private TimePicker oraInizio;
 	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} della data di fine della prenotazione
+	 * [Form di Inserimento] Bind {@link FXML} al {@link DatePicker} della data di fine della prenotazione
 	 */
 	@FXML private DatePicker dataFine;
 	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} dell'ora di fine della prenotazione
+	 * [Form di Inserimento] Bind {@link FXML} al {@link TimePicker} dell'ora di fine della prenotazione
 	 */
 	@FXML private TimePicker oraFine;
 	/**
@@ -56,13 +57,13 @@ public class dialogPrenotazione extends Dialog<Boolean> {
 	 */
 	@FXML private DatePicker dataFineRicorrenza;
 	/**
-	 * [Nuova Aula] Bind {@link FXML} al {@link Button} per confermare la creazione dell'{@link Aula}
+	 * [Nuova Prenotazione] Bind {@link FXML} al {@link Button} per confermare la creazione della {@link Prenotazione}
 	 */
 	@FXML private Button salva;
     /**
-     * [Nuova Aula] Bind {@link FXML} al {@link Button} per annullare la creazione dell'{@link Aula}
+     * [Nuova Prenotazione] Bind {@link FXML} al {@link Button} per annullare la creazione della {@link Prenotazione}
      */
-	@FXML private Button anulla;
+	@FXML private Button annulla;
 	/**
 	 * [Utilità] Bind {@link FXML} al {@link Button} per la ricerca di aule disponibili
      */

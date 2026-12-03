@@ -15,7 +15,10 @@ var searchData=
   ['getidprenotazione_12',['getIdPrenotazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f',1,'it::unisa::models::Prenotazione']]],
   ['getidricorrenza_13',['getIdRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac108ff701ee8aea2286359e53e5ef4a3',1,'it::unisa::models::Prenotazione']]],
   ['getinizio_14',['getInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ae8c0e8a04af09a38fe8d10355fbd1474',1,'it::unisa::models::Prenotazione']]],
-  ['getnome_15',['getNome',['../classit_1_1unisa_1_1models_1_1Aula.html#afe410325e506840df2be76460d7a33d8',1,'it.unisa.models.Aula.getNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#adf06b9f677871d44bd5bff2caa5622f2',1,'it.unisa.models.Docente.getNome()']]],
-  ['getpiano_16',['getPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab9ead82f10512040e0e07c599371fcfe',1,'it::unisa::models::Aula']]],
-  ['gettipo_17',['getTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a027ee7c10c271d186a4899191d62b496',1,'it::unisa::models::Prenotazione']]]
+  ['getminuti_15',['getMinuti',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#a19ff76f962e52ea51e0cf43a698d9335',1,'it::unisa::ui::components::TimePicker']]],
+  ['getnome_16',['getNome',['../classit_1_1unisa_1_1models_1_1Aula.html#afe410325e506840df2be76460d7a33d8',1,'it.unisa.models.Aula.getNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#adf06b9f677871d44bd5bff2caa5622f2',1,'it.unisa.models.Docente.getNome()']]],
+  ['getore_17',['getOre',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#a62ad8a6b8e3268134b8ab434aa960c91',1,'it::unisa::ui::components::TimePicker']]],
+  ['getpiano_18',['getPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab9ead82f10512040e0e07c599371fcfe',1,'it::unisa::models::Aula']]],
+  ['gettipo_19',['getTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a027ee7c10c271d186a4899191d62b496',1,'it::unisa::models::Prenotazione']]],
+  ['getvalore_20',['getValore',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#ab96fac98c414dc3ca6e6a1e0ae23dff7',1,'it::unisa::ui::components::DateTimePicker']]]
 ];

@@ -17,10 +17,14 @@ var annotated_dup =
         ] ],
         [ "ui", "namespaceit_1_1unisa_1_1ui.html", [
           [ "components", "namespaceit_1_1unisa_1_1ui_1_1components.html", [
-            [ "TimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html", null ]
+            [ "DateTimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker" ],
+            [ "TimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker" ]
           ] ],
           [ "dialogs", "namespaceit_1_1unisa_1_1ui_1_1dialogs.html", [
             [ "dialogAula", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula" ],
+            [ "dialogAuleDisponibili", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAuleDisponibili.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAuleDisponibili" ],
+            [ "dialogConfermaEliminazione", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaEliminazione.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaEliminazione" ],
+            [ "dialogConfermaElPrenotazioni", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni" ],
             [ "dialogDocente", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente" ],
             [ "dialogPrenotazione", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione" ]
           ] ],

@@ -37,5 +37,5 @@ public class dialogAula extends Dialog<Boolean> {
     /**
      * [Nuova Aula] Bind {@link FXML} al {@link Button} per annullare la creazione dell'{@link Aula}
      */
-	@FXML private Button anulla;
+	@FXML private Button annulla;
 }

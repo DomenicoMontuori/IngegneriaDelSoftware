@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['anulla_0',['anulla',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#a1c925592d71b5099fdc4f11b79f9f9af',1,'it.unisa.ui.dialogs.dialogAula.anulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#ac68b395bb9cd1e6e337986ed0543a802',1,'it.unisa.ui.dialogs.dialogDocente.anulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#acec7fe36249bf36cbd2473a62124f480',1,'it.unisa.ui.dialogs.dialogPrenotazione.anulla']]],
+  ['annulla_0',['annulla',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#a85894be5680cef0c9f8934e05f70497f',1,'it.unisa.ui.dialogs.dialogAula.annulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaEliminazione.html#a62e5e9ae3209e03f8945cfd0faafcfed',1,'it.unisa.ui.dialogs.dialogConfermaEliminazione.annulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni.html#a18f36e69dc49f5a5d47a2357d4fb65cb',1,'it.unisa.ui.dialogs.dialogConfermaElPrenotazioni.annulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#a0f0e65345ac15bdd0c8b03fd5704b1da',1,'it.unisa.ui.dialogs.dialogDocente.annulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#acc92be1767d7f7da7da4b7cd7142e3be',1,'it.unisa.ui.dialogs.dialogPrenotazione.annulla']]],
   ['archivio_1',['Archivio',['../classit_1_1unisa_1_1db_1_1Archivio.html',1,'it::unisa::db']]],
   ['archivio_2ejava_2',['Archivio.java',['../Archivio_8java.html',1,'']]],
   ['archiviosingolo_3',['ArchivioSingolo',['../classit_1_1unisa_1_1db_1_1ArchivioSingolo.html',1,'it::unisa::db']]],
@@ -16,7 +16,8 @@ var searchData=
   ['aulasezione_13',['AulaSezione',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html',1,'it.unisa.ui.AulaSezione'],['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a922002f4a2b38d20b23ad184fb2fa994',1,'it.unisa.ui.AulaSezione.AulaSezione()']]],
   ['aulasezione_2ejava_14',['AulaSezione.java',['../AulaSezione_8java.html',1,'']]],
   ['aule_15',['aule',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a9a4a046bae27db443bf894ff78115264',1,'it.unisa.ui.NavBar.aule'],['../sovrapposizioneaula.html',1,'Sovrapposizione di aule']]],
-  ['aulelibere_16',['aulelibere',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a128567764a39586512c223ff45579fbc',1,'it::unisa::ui::HomeSezione']]],
-  ['auleprenotate_17',['auleprenotate',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a43edbc175249deed47614520bcbf63e6',1,'it::unisa::ui::HomeSezione']]],
-  ['azzera_18',['azzera',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a4b5c8c374ba7a9b6daa0fbc733cb9fc0',1,'it.unisa.ui.AulaSezione.azzera'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a65d911665a12c523192c9db17794a86d',1,'it.unisa.ui.DocenteSezione.azzera'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a3802cf4938061cfeadda62c1385f3e2b',1,'it.unisa.ui.PrenotazioneSezione.azzera']]]
+  ['aulelibere_16',['auleLibere',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAuleDisponibili.html#a0831f3d1f9a4f56b01e779e66d9d2d91',1,'it::unisa::ui::dialogs::dialogAuleDisponibili']]],
+  ['aulelibere_17',['aulelibere',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a128567764a39586512c223ff45579fbc',1,'it::unisa::ui::HomeSezione']]],
+  ['auleprenotate_18',['auleprenotate',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a43edbc175249deed47614520bcbf63e6',1,'it::unisa::ui::HomeSezione']]],
+  ['azzera_19',['azzera',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a4b5c8c374ba7a9b6daa0fbc733cb9fc0',1,'it.unisa.ui.AulaSezione.azzera'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a65d911665a12c523192c9db17794a86d',1,'it.unisa.ui.DocenteSezione.azzera'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a3802cf4938061cfeadda62c1385f3e2b',1,'it.unisa.ui.PrenotazioneSezione.azzera']]]
 ];

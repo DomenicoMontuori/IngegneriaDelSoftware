@@ -1,6 +1,6 @@
 var classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione =
 [
-    [ "anulla", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#acec7fe36249bf36cbd2473a62124f480", null ],
+    [ "annulla", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#acc92be1767d7f7da7da4b7cd7142e3be", null ],
     [ "aula", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#ab003f42390c7792baf95821f68d23262", null ],
     [ "cercaAuleDisponibili", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#a64f30746190b4cf2b82e2fdb2aec9dd1", null ],
     [ "dataFine", "classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#adc0152242356637ef367f9344dcb9633", null ],
