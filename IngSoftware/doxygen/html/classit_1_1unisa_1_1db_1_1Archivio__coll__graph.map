@@ -1,5 +1,5 @@
 <map id="it.unisa.db.Archivio" name="it.unisa.db.Archivio">
-<area shape="rect" id="Node000001" title=" " alt="" coords="387,83,533,111"/>
+<area shape="rect" id="Node000001" title="Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni." alt="" coords="387,83,533,111"/>
 <area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="28,5,223,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="238,40,363,64,420,82,415,83,362,69,238,45"/>
 <area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="21,75,230,119"/>

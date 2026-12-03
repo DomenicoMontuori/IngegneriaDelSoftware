@@ -1,5 +1,9 @@
 package it.unisa.models;
-
+/**
+* Rappresenta l'aula del dipartimento.
+* <p>
+* L'aula è identificato in modo univoco dal suo codice univoco.
+*/
 public class Aula {
     /**
      * Codice univoco identificativo dell'aula.

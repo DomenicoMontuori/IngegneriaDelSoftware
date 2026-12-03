@@ -1,5 +1,6 @@
 var searchData=
 [
   ['piano_0',['piano',['../classit_1_1unisa_1_1models_1_1Aula.html#a0dbdea8f82165e96fd10d20696cf6222',1,'it.unisa.models.Aula.piano'],['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a93d0d1613a489ea1c3f4f198e634bab2',1,'it.unisa.ui.AulaSezione.piano']]],
-  ['prenotazioni_1',['prenotazioni',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a99c25ac1224e68a1dfbce85fd8584d61',1,'it::unisa::ui::NavBar']]]
+  ['prenotazione_1',['prenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#a8e1044abfe14a01739048f9f6300a61a',1,'it::unisa::db::Archivio']]],
+  ['prenotazioni_2',['prenotazioni',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a99c25ac1224e68a1dfbce85fd8584d61',1,'it::unisa::ui::NavBar']]]
 ];

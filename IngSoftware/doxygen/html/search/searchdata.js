@@ -5,7 +5,8 @@ var indexSectionsWithContent =
   2: "i",
   3: "adehmnpt",
   4: "adeghimnprs",
-  5: "acdefhimnopst"
+  5: "acdefhimnopst",
+  6: "dps"
 };
 
 var indexSectionNames =
@@ -15,7 +16,8 @@ var indexSectionNames =
   2: "namespaces",
   3: "files",
   4: "functions",
-  5: "variables"
+  5: "variables",
+  6: "pages"
 };
 
 var indexSectionLabels =
@@ -25,6 +27,7 @@ var indexSectionLabels =
   2: "Namespace",
   3: "File",
   4: "Funzioni",
-  5: "Variabili"
+  5: "Variabili",
+  6: "Pagine"
 };
 

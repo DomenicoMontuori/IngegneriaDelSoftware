@@ -1,7 +1,5 @@
 <map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,91,42"/>
-<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1exception_1_1NotificaEccezione.html" title=" " alt="" coords="139,5,330,50"/>
-<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="106,25,141,27,136,28,106,30"/>
-<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title=" " alt="" coords="378,5,558,50"/>
-<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="345,25,380,28,375,28,346,30"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,5,100,33"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1Main.html" title="Classe main dell&#39;aplicazione." alt="" coords="148,5,253,33"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="115,17,150,19,144,19,115,22"/>
 </map>

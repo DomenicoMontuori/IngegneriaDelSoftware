@@ -1,0 +1,11 @@
+\chapter{Sovrapposizione di prenotazioni }
+\hypertarget{sovrapposizioneprenotazione}{}\label{sovrapposizioneprenotazione}\index{Sovrapposizione di prenotazioni@{Sovrapposizione di prenotazioni}}
+Due prenotazioni (A e B) si sovrappongono quando l\textquotesingle{}aula o il docente coincidono e quando si verifica una di queste opzioni:
+
+
+\begin{DoxyItemize}
+\item la data e ora di inizio di A è {\ttfamily data\+EOra\+Inizio\+B $<$= data\+EOra\+Inizio\+A $<$ data\+EOra\+FineB} 
+\item la data e ora di inizio di B è {\ttfamily data\+EOra\+Inizio\+A $<$= data\+EOra\+Inizio\+B $<$ data\+EOra\+FineA} 
+\item la data e ora di fine di A è {\ttfamily data\+EOra\+Inizio\+B $<$ data\+EOra\+Fine\+A $<$= data\+EOra\+FineB} 
+\item la data e ora di fine di B è {\ttfamily data\+EOra\+Inizio\+A $<$ data\+EOra\+Fine\+B $<$= data\+EOra\+FineA} 
+\end{DoxyItemize}

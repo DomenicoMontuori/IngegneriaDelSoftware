@@ -4,5 +4,5 @@ var namespaceit_1_1unisa =
     [ "exception", "namespaceit_1_1unisa_1_1exception.html", "namespaceit_1_1unisa_1_1exception" ],
     [ "models", "namespaceit_1_1unisa_1_1models.html", "namespaceit_1_1unisa_1_1models" ],
     [ "ui", "namespaceit_1_1unisa_1_1ui.html", "namespaceit_1_1unisa_1_1ui" ],
-    [ "Main", "classit_1_1unisa_1_1Main.html", null ]
+    [ "Main", "classit_1_1unisa_1_1Main.html", "classit_1_1unisa_1_1Main" ]
 ];

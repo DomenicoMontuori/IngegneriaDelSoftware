@@ -26,7 +26,7 @@ var annotated_dup =
           [ "NuovaPrenotazione", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione.html", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione" ],
           [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione" ]
         ] ],
-        [ "Main", "classit_1_1unisa_1_1Main.html", null ]
+        [ "Main", "classit_1_1unisa_1_1Main.html", "classit_1_1unisa_1_1Main" ]
       ] ]
     ] ]
 ];

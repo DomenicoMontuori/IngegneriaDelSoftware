@@ -24,6 +24,7 @@
 */
 var menudata={children:[
 {text:"Pagina Principale",url:"index.html"},
+{text:"Pagine collegate",url:"pages.html"},
 {text:"Package",url:"namespaces.html",children:[
 {text:"Package List",url:"namespaces.html"}]},
 {text:"Classi",url:"annotated.html",children:[

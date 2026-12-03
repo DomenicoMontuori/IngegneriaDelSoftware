@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['schema_0',['SCHEMA',['../classit_1_1unisa_1_1db_1_1Archivio.html#ae22025e347a9e9952f38993066dd6875',1,'it::unisa::db::Archivio']]],
+  ['schema_0',['SCHEMA',['../classit_1_1unisa_1_1db_1_1Archivio.html#a73a40de872d346d5be9781172e61b3bf',1,'it::unisa::db::Archivio']]],
   ['setaulacodice_1',['setAulaCodice',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a92721206ed6d368bb5382481c0769b2c',1,'it::unisa::models::Prenotazione']]],
   ['setcapienza_2',['setCapienza',['../classit_1_1unisa_1_1models_1_1Aula.html#a5a16bb0586ddd82c3d62fc545bedd861',1,'it::unisa::models::Aula']]],
   ['setcognome_3',['setCognome',['../classit_1_1unisa_1_1models_1_1Docente.html#acabdb434ce0a614c7ef72f6b7bfe76fe',1,'it::unisa::models::Docente']]],
@@ -13,5 +13,7 @@ var searchData=
   ['setinizio_10',['setInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aaf0517ab23648d287b5deb1dec41a5ba',1,'it::unisa::models::Prenotazione']]],
   ['setnome_11',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
   ['setpiano_12',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
-  ['settipo_13',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]]
+  ['settipo_13',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
+  ['sovrapposizione_20di_20prenotazioni_14',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
+  ['start_15',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
 ];

@@ -25,6 +25,7 @@
 var NAVTREE =
 [
   [ "Gestore prenotazioni aule", "index.html", [
+    [ "Sovrapposizione di prenotazioni", "sovrapposizioneprenotazione.html", null ],
     [ "Package", "namespaces.html", [
       [ "Package List", "namespaces.html", "namespaces_dup" ]
     ] ],
@@ -47,7 +48,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ArchivioSingolo_8java.html",
-"dir_49197cb9473d2c549811944c53acc265.html"
+"classit_1_1unisa_1_1ui_1_1NuovaPrenotazione.html"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

@@ -1,5 +1,8 @@
 var hierarchy =
 [
+    [ "Application", null, [
+      [ "it.unisa.Main", "classit_1_1unisa_1_1Main.html", null ]
+    ] ],
     [ "it.unisa.db.Archivio", "classit_1_1unisa_1_1db_1_1Archivio.html", null ],
     [ "it.unisa.db.ArchivioSingolo&lt; T &gt;", "classit_1_1unisa_1_1db_1_1ArchivioSingolo.html", null ],
     [ "it.unisa.models.Aula", "classit_1_1unisa_1_1models_1_1Aula.html", null ],
@@ -9,7 +12,6 @@ var hierarchy =
         [ "it.unisa.exception.ErroreEccezione", "classit_1_1unisa_1_1exception_1_1ErroreEccezione.html", null ]
       ] ]
     ] ],
-    [ "it.unisa.Main", "classit_1_1unisa_1_1Main.html", null ],
     [ "Pane", null, [
       [ "it.unisa.ui.AulaSezione", "classit_1_1unisa_1_1ui_1_1AulaSezione.html", null ],
       [ "it.unisa.ui.DocenteSezione", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html", null ],
