@@ -139,7 +139,7 @@ public class Archivio {
     /**
      * (Sovraccarico) Inserisce nel database una nuova aula passata come parametro.
      * 
-     * È possibile inserire un'aula se e solo se non esiste in memoria un'altra aula con lo stesso codice identificativo
+     * È possibile inserire un'aula se e solo se non esiste in memoria un'altra aula con lo stesso codice identificativo {@link Aula#getCodice()}
      * 
      * 
      * @param aula L'aula da inserire
@@ -149,7 +149,7 @@ public class Archivio {
     /**
      * (Sovraccarico) Inserisce nel database un nuovo docente passato come parametro
      * 
-     * È possibile inserire un docente se e solo se non esiste in memoria un altro docente con la stessa email istituzionale.
+     * È possibile inserire un docente se e solo se non esiste in memoria un altro docente con la stessa email istituzionale. {@link Docente#getEmail()}
      * 
      * @param docente Il docente da inserire
      * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
@@ -172,13 +172,65 @@ public class Archivio {
      ********************************************************************************************************************/
 
     /**
-     * Modifica un'aula presetne nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
+     * Modifica un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
      * e modificando i campi che differiscono.
-     * @param aula_modificata 
-     * @return
+     * 
+     * È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso {@link Aula#getCodice()}
+     * 
+     * @param aula_modificata Aula con i valori da modificare
+     * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
      */
     public boolean modificaAula(Aula aula_modificata) {return this.aula.edit(aula_modificata);} 
+    /**
+     * Modifica un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * e modificando i campi che differiscono.
+     * 
+     * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
+     * 
+     * @param docente_modificata Docente con i valori da modificare
+     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     */
     public boolean modificaDocente(Docente docente_modificata) {return this.docente.edit(docente_modificata);} 
+    /**
+     * Modifica una prenotazione presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * e modificando i campi che differiscono.
+     * 
+     * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
+     * 
+     * @param penotazione_modificata Docente con i valori da modificare
+     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     */
     public boolean modificaPrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata);} 
+
+    /**
+     * (Sovraccarico) Modifica un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
+     * e modificando i campi che differiscono.
+     * 
+     * È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso {@link Aula#getCodice()}
+     * 
+     * @param aula_modificata Aula con i valori da modificare
+     * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
+     */
+    public boolean modifica(Aula aula_modificata) {return this.aula.edit(aula_modificata);} 
+    /**
+     * (Sovraccarico) Modifica un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * e modificando i campi che differiscono.
+     * 
+     * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
+     * 
+     * @param docente_modificata Docente con i valori da modificare
+     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     */
+    public boolean modifica(Docente docente_modificata) {return this.docente.edit(docente_modificata);} 
+    /**
+     * (Sovraccarico) Modifica una prenotazione presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * e modificando i campi che differiscono.
+     * 
+     * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
+     * 
+     * @param penotazione_modificata Docente con i valori da modificare
+     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     */
+    public boolean modifica(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata);} 
 }
 

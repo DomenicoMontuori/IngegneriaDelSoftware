@@ -13,6 +13,12 @@ import java.time.LocalDateTime;
  * e tutte le occorrenze condividono lo stesso identificativo di ricorrenza.
  */
 public class Prenotazione {
+    /**
+     * Id della prenotazione, chiave univoca assegnata nell'assegnazione nel database
+     * {@code -1} o {@code null} se non ancora definito
+     * {@code >=0} id assegnato
+     */
+    private int idPrenotazione;
 
     /**
      * Codice dell'aula prenotata 
@@ -55,6 +61,14 @@ public class Prenotazione {
      * Identificativo della ricorrenza a cui appartiene la prenotazione
      */
     private int idRicorrenza;
+
+    /**
+     * Restituisce l'identificativo della prenotazione
+     * @return l'identificativo della prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
+     */
+    public int getIdPrenotazione() {
+        return idPrenotazione;
+    }
 
     /**
      * Restituisce il codice dell'aula prenotata.
@@ -192,6 +206,8 @@ public class Prenotazione {
     public int getIdRicorrenza() {
         return idRicorrenza;
     }
+    
+    
 }
 
 /**
