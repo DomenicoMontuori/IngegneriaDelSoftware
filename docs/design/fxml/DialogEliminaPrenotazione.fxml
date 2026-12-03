@@ -27,10 +27,7 @@
 
     <Separator />
 
-    <RadioButton fx:id="radioSingola" selected="true" text="Solo l’occorrenza selezionata">
-      <toggleGroup>
-         <ToggleGroup fx:id="gruppoEliminazione" />
-      </toggleGroup></RadioButton>
+    <RadioButton fx:id="radioSingola" selected="true" text="Solo l’occorrenza selezionata" toggleGroup="$gruppoEliminazione" />
     <RadioButton fx:id="radioSerie" text="Dalla data selezionata in poi (stessa serie)" toggleGroup="$gruppoEliminazione" />
 
     <Label styleClass="section-title" text="Occorrenze interessate" />
