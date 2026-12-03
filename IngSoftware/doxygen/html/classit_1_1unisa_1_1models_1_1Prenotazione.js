@@ -5,6 +5,7 @@ var classit_1_1unisa_1_1models_1_1Prenotazione =
     [ "getDocenteEmail", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a2fb5e17028d06c9b6333aaa5983cdb69", null ],
     [ "getFine", "classit_1_1unisa_1_1models_1_1Prenotazione.html#ad90b5bf3a4b8986589cb2d6f73fa53eb", null ],
     [ "getFineRicorrenza", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a8b607037185df669c422e664df94a219", null ],
+    [ "getIdPrenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f", null ],
     [ "getIdRicorrenza", "classit_1_1unisa_1_1models_1_1Prenotazione.html#ac108ff701ee8aea2286359e53e5ef4a3", null ],
     [ "getInizio", "classit_1_1unisa_1_1models_1_1Prenotazione.html#ae8c0e8a04af09a38fe8d10355fbd1474", null ],
     [ "getTipo", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a027ee7c10c271d186a4899191d62b496", null ],
@@ -20,6 +21,7 @@ var classit_1_1unisa_1_1models_1_1Prenotazione =
     [ "docenteEmail", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a5d202f2ebac10a3a8617c52fbc347c3a", null ],
     [ "fine", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a24bf52a5652810a144e85f6072842e29", null ],
     [ "fineRicorrenza", "classit_1_1unisa_1_1models_1_1Prenotazione.html#ae28ea5e3c391d9a0614db98f22a464c4", null ],
+    [ "idPrenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a8311ae02569d5c55ae6cfda3ed6c2b36", null ],
     [ "idRicorrenza", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a0ce8e54a53aa5f039b6905d5ee80ffa2", null ],
     [ "inizio", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a77cea607dae263d05d0e3fe5ca27bbde", null ],
     [ "tipo", "classit_1_1unisa_1_1models_1_1Prenotazione.html#a6972436593554fc25cce2608994992e5", null ]

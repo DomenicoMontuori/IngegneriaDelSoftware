@@ -17,6 +17,7 @@
 <script type="text/javascript" src="search/searchdata.js"></script>
 <script type="text/javascript" src="search/search.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 </head>
 <body>
 <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
@@ -117,6 +118,8 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
+<tr class="memitem:ae2681914ea765d631c2de9c20d963b6f" id="r_ae2681914ea765d631c2de9c20d963b6f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae2681914ea765d631c2de9c20d963b6f">getIdPrenotazione</a> ()</td></tr>
+<tr class="memdesc:ae2681914ea765d631c2de9c20d963b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della prenotazione.  <br /></td></tr>
 <tr class="memitem:adefc72f15c0ab67e0e0c0fb1e892ae8a" id="r_adefc72f15c0ab67e0e0c0fb1e892ae8a"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#adefc72f15c0ab67e0e0c0fb1e892ae8a">getAulaCodice</a> ()</td></tr>
 <tr class="memdesc:adefc72f15c0ab67e0e0c0fb1e892ae8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice dell'aula prenotata.  <br /></td></tr>
 <tr class="memitem:a92721206ed6d368bb5382481c0769b2c" id="r_a92721206ed6d368bb5382481c0769b2c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92721206ed6d368bb5382481c0769b2c">setAulaCodice</a> (String aulaCodice)</td></tr>
@@ -150,6 +153,8 @@ Membri pubblici</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
+<tr class="memitem:a8311ae02569d5c55ae6cfda3ed6c2b36" id="r_a8311ae02569d5c55ae6cfda3ed6c2b36"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8311ae02569d5c55ae6cfda3ed6c2b36">idPrenotazione</a></td></tr>
+<tr class="memdesc:a8311ae02569d5c55ae6cfda3ed6c2b36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Id della prenotazione, chiave univoca assegnata nell'assegnazione nel database <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito <code class="JavaDocCode">&gt;=0</code> id assegnato.  <br /></td></tr>
 <tr class="memitem:a28e98ce29dcb13f496f3f9073aa2d4e6" id="r_a28e98ce29dcb13f496f3f9073aa2d4e6"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a28e98ce29dcb13f496f3f9073aa2d4e6">aulaCodice</a></td></tr>
 <tr class="memdesc:a28e98ce29dcb13f496f3f9073aa2d4e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Codice dell'aula prenotata (riferimento all'aula tramite il suo codice univoco).  <br /></td></tr>
 <tr class="memitem:a5d202f2ebac10a3a8617c52fbc347c3a" id="r_a5d202f2ebac10a3a8617c52fbc347c3a"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a5d202f2ebac10a3a8617c52fbc347c3a">docenteEmail</a></td></tr>
@@ -268,6 +273,26 @@ Attributi privati</h2></td></tr>
 
 <p>Restituisce la data di fine della ricorrenza. </p>
 <dl class="section return"><dt>Restituisce</dt><dd>la data (inclusa) fino alla quale la prenotazione si ripete, oppure <code class="JavaDocCode">null</code> se la prenotazione non è ricorrente </dd></dl>
+
+</div>
+</div>
+<a id="ae2681914ea765d631c2de9c20d963b6f" name="ae2681914ea765d631c2de9c20d963b6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2681914ea765d631c2de9c20d963b6f">&#9670;&#160;</a></span>getIdPrenotazione()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.models.Prenotazione.getIdPrenotazione </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce l'identificativo della prenotazione. </p>
+<dl class="section return"><dt>Restituisce</dt><dd>l'identificativo della prenotazione. <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito. <code class="JavaDocCode">&gt;=0</code> id assegnato </dd></dl>
 
 </div>
 </div>
@@ -624,6 +649,30 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Data di fine della ricorrenza (inclusa), per le prenotazioni ricorrenti. </p>
+
+</div>
+</div>
+<a id="a8311ae02569d5c55ae6cfda3ed6c2b36" name="a8311ae02569d5c55ae6cfda3ed6c2b36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8311ae02569d5c55ae6cfda3ed6c2b36">&#9670;&#160;</a></span>idPrenotazione</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int it.unisa.models.Prenotazione.idPrenotazione</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Id della prenotazione, chiave univoca assegnata nell'assegnazione nel database <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito <code class="JavaDocCode">&gt;=0</code> id assegnato. </p>
 
 </div>
 </div>

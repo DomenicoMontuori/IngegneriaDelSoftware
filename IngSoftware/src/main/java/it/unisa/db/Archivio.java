@@ -115,7 +115,7 @@ public class Archivio {
      * @param aula L'aula da inserire
      * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
      */
-    public boolean inserisciAula(Aula aula) {return this.aula.insert(aula);}
+    public boolean insertAula(Aula aula) {return this.aula.insert(aula);}
     /**
      * Inserisce nel database un nuovo docente passato come parametro
      * 
@@ -124,7 +124,7 @@ public class Archivio {
      * @param docente Il docente da inserire
      * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
      */
-    public boolean inserisciDocente(Docente docente) {return this.docente.insert(docente);}
+    public boolean insertDocente(Docente docente) {return this.docente.insert(docente);}
     /**
      * Inserisce nel database una nuova prenotazione passata come parametro
      * 
@@ -134,7 +134,7 @@ public class Archivio {
      * @return {@code true} se la prenotazione è stata inserita, {@code false} se l'inserimento fallisce
      * @see @ref sovrapposizioneprenotazione
      */
-    public boolean inserisciPrenotazione(Prenotazione prenotazione) {return this.prenotazione.insert(prenotazione);}
+    public boolean insertPrenotazione(Prenotazione prenotazione) {return this.prenotazione.insert(prenotazione);}
 
     /**
      * (Sovraccarico) Inserisce nel database una nuova aula passata come parametro.
@@ -145,7 +145,7 @@ public class Archivio {
      * @param aula L'aula da inserire
      * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
      */
-    public boolean inserisci(Aula aula) {return this.aula.insert(aula);}
+    public boolean insert(Aula aula) {return this.aula.insert(aula);}
     /**
      * (Sovraccarico) Inserisce nel database un nuovo docente passato come parametro
      * 
@@ -154,7 +154,7 @@ public class Archivio {
      * @param docente Il docente da inserire
      * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
      */
-    public boolean inserisci(Docente docente) {return this.docente.insert(docente);}
+    public boolean insert(Docente docente) {return this.docente.insert(docente);}
     /**
      * (Sovraccarico) Inserisce nel database una nuova prenotazione passata come parametro
      * 
@@ -164,7 +164,7 @@ public class Archivio {
      * @return {@code true} se la prenotazione è stata inserita, {@code false} se l'inserimento fallisce
      * @see @ref sovrapposizioneprenotazione
      */
-    public boolean inserisci(Prenotazione prenotazione) {return this.prenotazione.insert(prenotazione);}
+    public boolean insert(Prenotazione prenotazione) {return this.prenotazione.insert(prenotazione);}
 
 
     /********************************************************************************************************************
@@ -178,9 +178,9 @@ public class Archivio {
      * È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso {@link Aula#getCodice()}
      * 
      * @param aula_modificata Aula con i valori da modificare
-     * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
+     * @return {@code true} se l'aula è stata modificata, {@code false} se la modifica fallisce
      */
-    public boolean modificaAula(Aula aula_modificata) {return this.aula.edit(aula_modificata);} 
+    public boolean editAula(Aula aula_modificata) {return this.aula.edit(aula_modificata);} 
     /**
      * Modifica un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
@@ -188,9 +188,9 @@ public class Archivio {
      * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
      * 
      * @param docente_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     * @return {@code true} se il docente è stata modificata, {@code false} se la modifica fallisce
      */
-    public boolean modificaDocente(Docente docente_modificata) {return this.docente.edit(docente_modificata);} 
+    public boolean editDocente(Docente docente_modificata) {return this.docente.edit(docente_modificata);} 
     /**
      * Modifica una prenotazione presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
@@ -198,9 +198,9 @@ public class Archivio {
      * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
      * 
      * @param penotazione_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     * @return {@code true} se il docente è stata modificata, {@code false} se la modifa fallisce
      */
-    public boolean modificaPrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata);} 
+    public boolean editPrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata);} 
 
     /**
      * (Sovraccarico) Modifica un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
@@ -209,9 +209,9 @@ public class Archivio {
      * È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso {@link Aula#getCodice()}
      * 
      * @param aula_modificata Aula con i valori da modificare
-     * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
+     * @return {@code true} se l'aula è stata modificata, {@code false} se la modifica fallisce
      */
-    public boolean modifica(Aula aula_modificata) {return this.aula.edit(aula_modificata);} 
+    public boolean edit(Aula aula_modificata) {return this.aula.edit(aula_modificata);} 
     /**
      * (Sovraccarico) Modifica un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
@@ -219,9 +219,9 @@ public class Archivio {
      * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
      * 
      * @param docente_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     * @return {@code true} se il docente è stata modificata, {@code false} se la modifica fallisce
      */
-    public boolean modifica(Docente docente_modificata) {return this.docente.edit(docente_modificata);} 
+    public boolean edit(Docente docente_modificata) {return this.docente.edit(docente_modificata);} 
     /**
      * (Sovraccarico) Modifica una prenotazione presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
@@ -229,8 +229,58 @@ public class Archivio {
      * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
      * 
      * @param penotazione_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     * @return {@code true} se il docente è stata modifica, {@code false} se la modifica fallisce
      */
-    public boolean modifica(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata);} 
+    public boolean edit(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata);} 
+
+    /********************************************************************************************************************
+     * Rimuovere
+     ********************************************************************************************************************/
+
+    /**
+     * Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
+     * 
+     * @param aula_modificata Aula da rimuovere
+     * @return {@code true} se l'aula è stata rimossa, {@code false} se la rimozione fallisce
+     */
+    public boolean removeAula(Aula aula_modificata) {return this.aula.remove(aula_modificata);} 
+    /**
+     * Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * 
+     * @param docente_modificata Docente da rimuovere
+     * @return {@code true} se il docente è stata rimossa, {@code false} se la rimozione fallisce
+     */
+    public boolean removeDocente(Docente docente_modificata) {return this.docente.remove(docente_modificata);} 
+    /**
+     * Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
+     * 
+     * @param penotazione_modificata Preotazione da rimuovere
+     * @return {@code true} se la prenotazione è stata rimossa, {@code false} se la rimozione fallisce
+     */
+    public boolean removePrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.remove(prenotazione_modificata);} 
+
+
+    /**
+     * (Sovraccarico) Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
+     * 
+     * @param aula_modificata Aula da rimuovere
+     * @return {@code true} se l'aula è stata rimossa, {@code false} se la rimozione fallisce
+     */
+    public boolean remove(Aula aula_modificata) {return this.aula.remove(aula_modificata);} 
+   /**
+     * (Sovraccarico) Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * 
+     * @param docente_modificata Docente con i valori da modificare
+     * @return {@code true} se il docente è stata rimossa, {@code false} se la rimozione fallisce
+     */
+    public boolean remove(Docente docente_modificata) {return this.docente.remove(docente_modificata);} 
+    /**
+     * (Sovraccarico) Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
+     * 
+     * @param penotazione_modificata Preotazione da rimuovere
+     * @return {@code true} se la prenotazione è stata rimossa, {@code false} se la rimozione fallisce
+     */
+    public boolean remove(Prenotazione prenotazione_modificata) {return this.prenotazione.remove(prenotazione_modificata);} 
+
 }
 
