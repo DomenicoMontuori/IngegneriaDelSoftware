@@ -37,7 +37,7 @@ public class Archivio {
         + ")",
 
         "CREATE TABLE IF NOT EXISTS Docente ("
-        + " email   VARCHAR(150) NOT NULL PRIMARY KEY,"
+        + " email  git submodule status VARCHAR(150) NOT NULL PRIMARY KEY,"
         + " nome    VARCHAR(30),"
         + " cognome VARCHAR(30)"
         + ")",
@@ -88,7 +88,7 @@ public class Archivio {
      * @param url utilizzato per aprire una connessione. {@code "jdbc:sqlite:archivio.db"}
      * @throws SQLException
     */
-   Archivio(String url) throws SQLException {
+    Archivio(String url) throws SQLException {
         // var url = "jdbc:sqlite:my.db"; new Archivio(url);
         this.conn = DriverManager.getConnection(url);
         try {

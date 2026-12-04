@@ -5,7 +5,7 @@ var searchData=
   ['editaula_2',['editAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a0e12e916c6e6ab21f49df7f7edc5cc3a',1,'it::unisa::db::Archivio']]],
   ['editdocente_3',['editDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a440824df2cbb53c76f499ada00e668fa',1,'it::unisa::db::Archivio']]],
   ['editprenotazione_4',['editPrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#aceacff6ab53da224d0031d5151670089',1,'it::unisa::db::Archivio']]],
-  ['email_5',['email',['../classit_1_1unisa_1_1models_1_1Docente.html#aafeea8ece8f5dd75351bf7757c6981e5',1,'it.unisa.models.Docente.email'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#a0a8285ea755e0f21e35d5982751e8c58',1,'it.unisa.ui.dialogs.dialogDocente.email'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a49bc3e48155f77080549d56f637380d3',1,'it.unisa.ui.DocenteSezione.email']]],
+  ['email_5',['email',['../classit_1_1unisa_1_1models_1_1Docente.html#a0016200dfeaa2e7b713a2d6afe2e6c04',1,'it.unisa.models.Docente.email'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#a0a8285ea755e0f21e35d5982751e8c58',1,'it.unisa.ui.dialogs.dialogDocente.email'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a49bc3e48155f77080549d56f637380d3',1,'it.unisa.ui.DocenteSezione.email']]],
   ['erroreeccezione_6',['ErroreEccezione',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html',1,'it::unisa::exception']]],
   ['erroreeccezione_2ejava_7',['ErroreEccezione.java',['../ErroreEccezione_8java.html',1,'']]]
 ];

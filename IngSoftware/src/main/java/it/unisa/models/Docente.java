@@ -10,7 +10,7 @@ public class Docente {
     /**
      * L'email istituzionale univoca identificativa del docente
      */
-    private String email;
+    private final String email;
 
     /**
      * Il nome del docente
@@ -21,13 +21,6 @@ public class Docente {
      * Il cognome del docente
      */
     private String cognome;
-
-    /**
-     * Costruisce un docente vuoto, con i campi non inizializzati.
-     * I valori vanno impostati tramite i metodi setter.
-     */
-    public Docente() {
-    }
 
     /**
      * Costruisce un nuovo docente.
@@ -49,15 +42,6 @@ public class Docente {
      */
     public String getEmail() {
         return email;
-    }
-
-    /**
-     * Imposta l'email istituzionale del docente.
-     *
-     * @param email la nuova email istituzionale, univoca per ogni docente
-     */
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     /**

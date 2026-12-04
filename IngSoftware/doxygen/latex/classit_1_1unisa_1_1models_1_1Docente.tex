@@ -8,14 +8,10 @@ Rappresenta un docente del dipartimento.
 \doxysubsubsection*{Membri pubblici}
 \begin{DoxyCompactItemize}
 \item 
-\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_a5dc685aaf87d3fe25fae88a86ae87da4}{Docente}} ()
-\begin{DoxyCompactList}\small\item\em Costruisce un docente vuoto, con i campi non inizializzati. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_ac8ef1bcd0dbe6b388d995ee42205e97b}{Docente}} (String email, String nome, String cognome)
 \begin{DoxyCompactList}\small\item\em Costruisce un nuovo docente. \end{DoxyCompactList}\item 
 String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{get\+Email}} ()
 \begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}email istituzionale del docente. \end{DoxyCompactList}\item 
-void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_a9a4505c3010410e501b9ca57d879abec}{set\+Email}} (String email)
-\begin{DoxyCompactList}\small\item\em Imposta l\textquotesingle{}email istituzionale del docente. \end{DoxyCompactList}\item 
 String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_adf06b9f677871d44bd5bff2caa5622f2}{get\+Nome}} ()
 \begin{DoxyCompactList}\small\item\em Restituisce il nome del docente. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_a3ced352429a2730313fc26eed12194a3}{set\+Nome}} (String nome)
@@ -27,7 +23,7 @@ void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_acabdb434ce0a614
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
-String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_aafeea8ece8f5dd75351bf7757c6981e5}{email}}
+final String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_a0016200dfeaa2e7b713a2d6afe2e6c04}{email}}
 \begin{DoxyCompactList}\small\item\em L\textquotesingle{}email istituzionale univoca identificativa del docente. \end{DoxyCompactList}\item 
 String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente_a919ecdc4526393e9c2faf5897a7b5e06}{nome}}
 \begin{DoxyCompactList}\small\item\em Il nome del docente. \end{DoxyCompactList}\item 
@@ -43,19 +39,9 @@ Il docente è identificato in modo univoco dalla sua email istituzionale.
 \label{classit_1_1unisa_1_1models_1_1Docente_doc-constructors}
 \Hypertarget{classit_1_1unisa_1_1models_1_1Docente_doc-constructors}
 \doxysubsection{Documentazione dei costruttori e dei distruttori}
-\Hypertarget{classit_1_1unisa_1_1models_1_1Docente_a5dc685aaf87d3fe25fae88a86ae87da4}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!Docente@{Docente}}
+\Hypertarget{classit_1_1unisa_1_1models_1_1Docente_ac8ef1bcd0dbe6b388d995ee42205e97b}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!Docente@{Docente}}
 \index{Docente@{Docente}!it.unisa.models.Docente@{it.unisa.models.Docente}}
-\doxysubsubsection{\texorpdfstring{Docente()}{Docente()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Docente_a5dc685aaf87d3fe25fae88a86ae87da4} 
-it.\+unisa.\+models.\+Docente.\+Docente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
-
-
-
-Costruisce un docente vuoto, con i campi non inizializzati. 
-
-I valori vanno impostati tramite i metodi setter. \Hypertarget{classit_1_1unisa_1_1models_1_1Docente_ac8ef1bcd0dbe6b388d995ee42205e97b}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!Docente@{Docente}}
-\index{Docente@{Docente}!it.unisa.models.Docente@{it.unisa.models.Docente}}
-\doxysubsubsection{\texorpdfstring{Docente()}{Docente()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+\doxysubsubsection{\texorpdfstring{Docente()}{Docente()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Docente_ac8ef1bcd0dbe6b388d995ee42205e97b} 
 it.\+unisa.\+models.\+Docente.\+Docente (\begin{DoxyParamCaption}\item[{String}]{email}{, }\item[{String}]{nome}{, }\item[{String}]{cognome}{}\end{DoxyParamCaption})}
 
@@ -131,21 +117,6 @@ Imposta il cognome del docente.
 {\em cognome} & il nuovo cognome del docente \\
 \hline
 \end{DoxyParams}
-\Hypertarget{classit_1_1unisa_1_1models_1_1Docente_a9a4505c3010410e501b9ca57d879abec}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!setEmail@{setEmail}}
-\index{setEmail@{setEmail}!it.unisa.models.Docente@{it.unisa.models.Docente}}
-\doxysubsubsection{\texorpdfstring{setEmail()}{setEmail()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Docente_a9a4505c3010410e501b9ca57d879abec} 
-void it.\+unisa.\+models.\+Docente.\+set\+Email (\begin{DoxyParamCaption}\item[{String}]{email}{}\end{DoxyParamCaption})}
-
-
-
-Imposta l\textquotesingle{}email istituzionale del docente. 
-
-
-\begin{DoxyParams}{Parametri}
-{\em email} & la nuova email istituzionale, univoca per ogni docente \\
-\hline
-\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1models_1_1Docente_a3ced352429a2730313fc26eed12194a3}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!setNome@{setNome}}
 \index{setNome@{setNome}!it.unisa.models.Docente@{it.unisa.models.Docente}}
 \doxysubsubsection{\texorpdfstring{setNome()}{setNome()}}
@@ -176,11 +147,11 @@ String it.\+unisa.\+models.\+Docente.\+cognome\hspace{0.3cm}{\ttfamily [private]
 
 Il cognome del docente. 
 
-\Hypertarget{classit_1_1unisa_1_1models_1_1Docente_aafeea8ece8f5dd75351bf7757c6981e5}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!email@{email}}
+\Hypertarget{classit_1_1unisa_1_1models_1_1Docente_a0016200dfeaa2e7b713a2d6afe2e6c04}\index{it.unisa.models.Docente@{it.unisa.models.Docente}!email@{email}}
 \index{email@{email}!it.unisa.models.Docente@{it.unisa.models.Docente}}
 \doxysubsubsection{\texorpdfstring{email}{email}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Docente_aafeea8ece8f5dd75351bf7757c6981e5} 
-String it.\+unisa.\+models.\+Docente.\+email\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Docente_a0016200dfeaa2e7b713a2d6afe2e6c04} 
+final String it.\+unisa.\+models.\+Docente.\+email\hspace{0.3cm}{\ttfamily [private]}}
 
 
 

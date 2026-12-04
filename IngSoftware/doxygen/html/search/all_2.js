@@ -22,7 +22,7 @@ var searchData=
   ['dialogdocente_2ejava_19',['dialogDocente.java',['../dialogDocente_8java.html',1,'']]],
   ['dialogprenotazione_20',['dialogPrenotazione',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html',1,'it::unisa::ui::dialogs']]],
   ['dialogprenotazione_2ejava_21',['dialogPrenotazione.java',['../dialogPrenotazione_8java.html',1,'']]],
-  ['docente_22',['Docente',['../classit_1_1unisa_1_1models_1_1Docente.html',1,'it.unisa.models.Docente'],['../classit_1_1unisa_1_1models_1_1Docente.html#a5dc685aaf87d3fe25fae88a86ae87da4',1,'it.unisa.models.Docente.Docente()'],['../classit_1_1unisa_1_1models_1_1Docente.html#ac8ef1bcd0dbe6b388d995ee42205e97b',1,'it.unisa.models.Docente.Docente(String email, String nome, String cognome)']]],
+  ['docente_22',['Docente',['../classit_1_1unisa_1_1models_1_1Docente.html',1,'it.unisa.models.Docente'],['../classit_1_1unisa_1_1models_1_1Docente.html#ac8ef1bcd0dbe6b388d995ee42205e97b',1,'it.unisa.models.Docente.Docente()']]],
   ['docente_23',['docente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a86e875a79a9291312f95a7a7136b08fc',1,'it.unisa.db.Archivio.docente'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#ade18147c6b115c1f5e47f68cab0193a6',1,'it.unisa.ui.dialogs.dialogPrenotazione.docente']]],
   ['docente_2ejava_24',['Docente.java',['../Docente_8java.html',1,'']]],
   ['docenteemail_25',['docenteEmail',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a5d202f2ebac10a3a8617c52fbc347c3a',1,'it::unisa::models::Prenotazione']]],
