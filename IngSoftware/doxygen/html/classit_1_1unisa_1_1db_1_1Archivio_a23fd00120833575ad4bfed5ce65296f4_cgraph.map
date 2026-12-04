@@ -1,0 +1,5 @@
+<map id="it.unisa.db.Archivio.removeAula" name="it.unisa.db.Archivio.removeAula">
+<area shape="rect" id="Node000001" title="Rimuove un&#39;aula presente nell&#39;archivio identificandola con il Aula#getCodice() del parametro." alt="" coords="5,5,235,33"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a9365a78b5f9b273d7f5b412bf04bd210" title="Elimina il parametro dalla tabella associata." alt="" coords="283,5,531,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="235,17,270,19,264,19,235,22"/>
+</map>

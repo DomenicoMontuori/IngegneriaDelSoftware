@@ -1,0 +1,5 @@
+<map id="it.unisa.db.Archivio.removeSerie" name="it.unisa.db.Archivio.removeSerie">
+<area shape="rect" id="Node000001" title="Rimuove tutte le prenotazioni il cui id della serie combacia con l&#39;argomento passato." alt="" coords="5,5,206,50"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a4d8862f4af7932e8b0875f245dcb8a20" title="Rimuove tutti gli elementi il cui valore nella colonna parametro combacia con valore." alt="" coords="254,5,502,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,25,241,27,235,28,206,30"/>
+</map>

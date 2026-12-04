@@ -1,0 +1,3 @@
+<map id="it.unisa.ui.components.DateTimePicker" name="it.unisa.ui.components.DateTimePicker">
+<area shape="rect" id="Node000001" title="Raggruppa un DatePicker e un TimePicker, il suo valore è gestito tramite la classe LocalDateTime." alt="" coords="5,5,199,117"/>
+</map>
