@@ -14,10 +14,9 @@ var searchData=
   ['setnome_11',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
   ['setpiano_12',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
   ['settipo_13',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
-  ['setvalore_14',['setValore',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a9477c0f364e04a89fe4e3cd97d6a37ac',1,'it::unisa::ui::components::DateTimePicker']]],
-  ['singolaoricorrenza_15',['singolaORicorrenza',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni.html#a450968fff0a1e11fc0b94753757dbd22',1,'it::unisa::ui::dialogs::dialogConfermaElPrenotazioni']]],
-  ['sovrapposizione_20di_20aule_16',['Sovrapposizione di aule',['../sovrapposizioneaula.html',1,'']]],
-  ['sovrapposizione_20di_20docenti_17',['Sovrapposizione di docenti',['../sovrapposizionedocente.html',1,'']]],
-  ['sovrapposizione_20di_20prenotazioni_18',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
-  ['start_19',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
+  ['singolaoricorrenza_14',['singolaORicorrenza',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni.html#a450968fff0a1e11fc0b94753757dbd22',1,'it::unisa::ui::dialogs::dialogConfermaElPrenotazioni']]],
+  ['sovrapposizione_20di_20aule_15',['Sovrapposizione di aule',['../sovrapposizioneaula.html',1,'']]],
+  ['sovrapposizione_20di_20docenti_16',['Sovrapposizione di docenti',['../sovrapposizionedocente.html',1,'']]],
+  ['sovrapposizione_20di_20prenotazioni_17',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
+  ['start_18',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
 ];

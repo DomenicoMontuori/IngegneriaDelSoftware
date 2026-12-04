@@ -6,6 +6,5 @@ var dir_0ee195f07415033e4fb14f6e2f7fe00d =
     [ "DocenteSezione.java", "DocenteSezione_8java.html", "DocenteSezione_8java" ],
     [ "HomeSezione.java", "HomeSezione_8java.html", "HomeSezione_8java" ],
     [ "NavBar.java", "NavBar_8java.html", "NavBar_8java" ],
-    [ "NuovaPrenotazione.java", "NuovaPrenotazione_8java.html", "NuovaPrenotazione_8java" ],
     [ "PrenotazioneSezione.java", "PrenotazioneSezione_8java.html", "PrenotazioneSezione_8java" ]
 ];

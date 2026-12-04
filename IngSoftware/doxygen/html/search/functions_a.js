@@ -12,6 +12,5 @@ var searchData=
   ['setnome_9',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
   ['setpiano_10',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
   ['settipo_11',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
-  ['setvalore_12',['setValore',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a9477c0f364e04a89fe4e3cd97d6a37ac',1,'it::unisa::ui::components::DateTimePicker']]],
-  ['start_13',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
+  ['start_12',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
 ];

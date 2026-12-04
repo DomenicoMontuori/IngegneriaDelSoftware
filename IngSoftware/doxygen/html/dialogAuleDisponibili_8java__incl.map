@@ -1,19 +1,21 @@
 <map id="src/main/java/it/unisa/ui/dialogs/dialogAuleDisponibili.java" name="src/main/java/it/unisa/ui/dialogs/dialogAuleDisponibili.java">
-<area shape="rect" id="Node000001" title=" " alt="" coords="653,5,915,50"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="773,5,1035,50"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,106,160,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="650,40,428,65,172,101,149,105,148,100,171,95,427,59,655,39"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="183,98,390,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="667,50,405,100,404,95,662,51"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="414,106,551,134"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="714,50,542,104,540,99,709,51"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="574,106,775,134"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="760,49,703,99,701,94,755,51"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="799,98,987,143"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="811,48,858,89,853,87,809,53"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="1011,106,1210,134"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="862,48,1051,102,1045,102,862,53"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="1234,106,1446,134"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="916,46,1223,95,1256,103,1250,103,1222,101,915,52"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="1470,98,1655,143"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="916,36,1162,59,1458,98,1453,98,1162,64,915,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="770,36,495,60,333,78,172,101,148,105,147,100,171,95,333,73,495,55,775,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="184,98,389,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="775,46,404,100,404,95,770,45"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="413,98,619,143"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="814,50,624,97,623,91,808,51"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="644,106,780,134"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="860,50,754,102,753,97,855,51"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="804,106,1004,134"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="906,48,906,93,902,89,902,52"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="1028,98,1217,143"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="957,48,1059,92,1054,91,956,53"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="1240,106,1440,134"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="1009,48,1264,103,1258,103,1008,53"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="1463,106,1675,134"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1035,41,1232,65,1452,95,1487,103,1482,103,1451,101,1232,70,1035,46"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="1700,98,1884,143"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1035,33,1329,55,1505,73,1687,98,1682,98,1505,78,1329,60,1035,39"/>
 </map>

@@ -25,14 +25,11 @@ var hierarchy =
       [ "it.unisa.ui.components.TimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html", null ]
     ] ],
     [ "Pane", null, [
+      [ "it.unisa.ui.AulaSezione", "classit_1_1unisa_1_1ui_1_1AulaSezione.html", null ],
       [ "it.unisa.ui.DocenteSezione", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html", null ],
       [ "it.unisa.ui.HomeSezione", "classit_1_1unisa_1_1ui_1_1HomeSezione.html", null ],
       [ "it.unisa.ui.NavBar", "classit_1_1unisa_1_1ui_1_1NavBar.html", null ],
-      [ "it.unisa.ui.NuovaPrenotazione", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione.html", null ],
       [ "it.unisa.ui.PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", null ]
     ] ],
-    [ "it.unisa.models.Prenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html", null ],
-    [ "VBox", null, [
-      [ "it.unisa.ui.AulaSezione", "classit_1_1unisa_1_1ui_1_1AulaSezione.html", null ]
-    ] ]
+    [ "it.unisa.models.Prenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html", null ]
 ];

@@ -1,6 +1,6 @@
 package it.unisa.ui.dialogs;
 
-import it.unisa.models.Aula;
+import it.unisa.models.Docente;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Dialog;
@@ -30,4 +30,8 @@ public class dialogDocente extends Dialog<Boolean> {
      * [Nuova Docente] Bind {@link FXML} al {@link Button} per annullare la creazione del {@link Docente}
      */
 	@FXML private Button annulla;
+	@FXML
+	private void initialize() {
+
+    }
 }

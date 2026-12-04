@@ -8,5 +8,5 @@ var classit_1_1unisa_1_1ui_1_1DocenteSezione =
     [ "email", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a49bc3e48155f77080549d56f637380d3", null ],
     [ "nome", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a9ec1f61cd5dc643dd121a04e55478ba0", null ],
     [ "nuova", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html#aadf3f52f6cbcd7c4ec7fd7de0ec8963e", null ],
-    [ "table", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a9de415584dc72a6b3694189a35cfdc70", null ]
+    [ "tabella", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html#ab7cfab2e7155e3a5857568d026c25f30", null ]
 ];

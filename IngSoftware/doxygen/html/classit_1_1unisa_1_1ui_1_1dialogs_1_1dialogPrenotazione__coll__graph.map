@@ -1,9 +1,11 @@
 <map id="it.unisa.ui.dialogs.dialogPrenotazione" name="it.unisa.ui.dialogs.dialogPrenotazione">
-<area shape="rect" id="Node000001" title="Dialog di inserimento di una nuova Aula" alt="" coords="48,222,229,267"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,91,152,118"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,131,132,221,126,222,88,135"/>
-<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html" title="Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati." alt="" coords="175,82,382,127"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,138,162,224,159,220,243,138"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="250,5,307,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="280,46,281,83,276,81,277,51"/>
+<area shape="rect" id="Node000001" title="Dialog di inserimento di una nuova Aula" alt="" coords="10,340,190,385"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,208,152,236"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,250,99,340,94,339,81,253"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html" title="Raggruppa un DatePicker e un TimePicker, il suo valore è gestito tramite la classe LocalDateTime." alt="" coords="176,200,381,245"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="241,255,129,342,126,338,236,253"/>
+<area shape="rect" id="Node000004" href="$classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html" title="Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati." alt="" coords="175,82,382,127"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="280,141,281,200,276,199,277,145"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="250,5,307,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="280,46,281,83,276,81,277,51"/>
 </map>
