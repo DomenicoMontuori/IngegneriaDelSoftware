@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="470.0" prefWidth="610.0" spacing="16.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+    <padding>
+        <Insets bottom="26.0" left="30.0" right="30.0" top="28.0" />
+    </padding>
+
+    <VBox spacing="5.0">
+        <Label styleClass="eyebrow" text="CONFERMA" />
+        <Label fx:id="titoloConferma" styleClass="dialog-title" text="Conferma eliminazione" />
+        <Label fx:id="testoConferma" styleClass="muted" text="Verifica gli elementi coinvolti prima di continuare." wrapText="true" />
+    </VBox>
+
+    <Separator />
+
+    <Label fx:id="titoloElementi" styleClass="section-title" text="Prenotazioni associate" />
+    <ListView fx:id="listaElementi" prefHeight="180.0" VBox.vgrow="ALWAYS" />
+    <Label fx:id="avvisoConferma" styleClass="hint" text="L’eliminazione richiede conferma." wrapText="true" />
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button fx:id="btnAnnulla" styleClass="quiet" text="Annulla" />
+        <Button fx:id="btnConferma" styleClass="danger" text="Conferma eliminazione" />
+    </HBox>
+</VBox>

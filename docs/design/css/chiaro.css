@@ -1,0 +1,82 @@
+/* Tema chiaro - Variabili colore e override */
+.root {
+    -app-bg: #f1f5f9;
+    -surface-bg: #ffffff;
+    -sidebar-bg: #ffffff;
+    -input-bg: #f8fafc;
+    -table-header: #f7f8fb;
+    -row-bg: #ecedf0;
+    -row-alt: #ffffff;
+    -hover-bg: #eef1f7;
+
+    -app-text: #0f172a;
+    -alt-text: #334155;
+    -prompt-text: #94a3b8;
+    -muted-text: #58687a;
+    -table-muted-text: #64748b;
+
+    -app-border: #e2e8f0;
+    -alt-border: #cbd5e1;
+    -control-border: #becbd8;
+
+    -accent: #2563eb;
+    -accent-hover: #1d4ed8;
+    -accent-text: #2563eb;
+    -accent-soft: #e6eefb;
+
+    -danger-bg: #fff2f0;
+    -danger-text: #a52c29;
+    -danger-border: #e8c1bd;
+    -danger-hover: #ffe4df;
+}
+
+/* Override specifici del tema chiaro */
+.field-label {
+    -fx-text-fill: -alt-text;
+}
+
+.secondary {
+    -fx-background-color: -accent;
+}
+
+.quiet {
+    -fx-border-color: -alt-border;
+    -fx-text-fill: -alt-text;
+}
+
+.text-field,
+.combo-box-base,
+.date-picker {
+    -fx-prompt-text-fill: -prompt-text;
+}
+
+.text-field {
+    -fx-border-color: -alt-border;
+}
+
+.text-field:focused {
+    -fx-border-color: -accent-text;
+}
+
+.combo-box-popup .list-view,
+.date-picker-popup {
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.35), 20, 0, 0, 0);
+}
+
+.table-view {
+    -fx-background-color: -input-bg;
+    -fx-border-color: -alt-border;
+}
+
+.table-view .column-header {
+    -fx-background-color: -input-bg;
+    -fx-text-fill: -muted-text;
+}
+
+.table-view .muted {
+    -fx-text-fill: -table-muted-text;
+}
+
+.table-row-cell {
+    -fx-background-color: -row-bg;
+}

@@ -1,0 +1,349 @@
+/* ==========================================================================
+   1. IMPOSTAZIONI GLOBALI E CONTENITORI DI BASE
+   ========================================================================== */
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 13px;
+    -fx-background-color: -app-bg;
+    -fx-text-fill: -app-text;
+}
+
+.label,
+.check-box,
+.radio-button {
+    -fx-text-fill: -app-text;
+}
+
+.check-box {
+    -fx-font-weight: bold;
+}
+
+.app-shell,
+.content-area,
+.page,
+.page-scroll,
+.page-scroll > .viewport {
+    -fx-background-color: -app-bg;
+}
+
+/* ==========================================================================
+   2. TIPOGRAFIA E GERARCHIA TESTUALE
+   ========================================================================== */
+.page-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.dialog-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.section-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.page-subtitle,
+.muted,
+.hint {
+    -fx-text-fill: -muted-text;
+}
+
+.page-subtitle {
+    -fx-font-size: 14px;
+}
+
+.hint,
+.field-label {
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-text-fill: -app-text;
+    -fx-font-weight: bold;
+}
+
+.eyebrow,
+.stat-label {
+    -fx-text-fill: -accent-text;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ==========================================================================
+   3. SIDEBAR E NAVIGAZIONE
+   ========================================================================== */
+.sidebar {
+    -fx-background-color: -sidebar-bg;
+    -fx-border-color: transparent -app-border transparent transparent;
+    -fx-border-width: 1;
+}
+
+.brand-mark {
+    -fx-background-color: -accent;
+    -fx-background-radius: 9;
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 38;
+    -fx-min-height: 38;
+}
+
+.brand-title {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle,
+.sidebar-footer {
+    -fx-text-fill: -muted-text;
+    -fx-font-size: 11px;
+}
+
+.sidebar-caption {
+    -fx-text-fill: -muted-text;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -app-text;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 11 13 11 13;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: -hover-bg;
+}
+
+.nav-active {
+    -fx-background-color: -accent-soft;
+    -fx-text-fill: -accent-text;
+}
+
+/* ==========================================================================
+   4. CARD, DIALOG E SEPARATOR
+   ========================================================================== */
+.surface-card,
+.stat-card {
+    -fx-background-color: -surface-bg;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 18;
+}
+
+.stat-card {
+    -fx-min-height: 132;
+}
+
+.stat-value {
+    -fx-text-fill: -app-text;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.dialog-page,
+.dialog-footer {
+    -fx-background-color: -surface-bg;
+}
+
+.dialog-page .page-scroll,
+.dialog-page .page-scroll > .viewport {
+    -fx-background-color: -surface-bg;
+}
+
+.dialog-footer {
+    -fx-border-color: -app-border transparent transparent transparent;
+}
+
+.separator .line {
+    -fx-border-color: -app-border transparent transparent transparent;
+}
+
+.error-message {
+    -fx-background-color: -danger-bg;
+    -fx-text-fill: -danger-text;
+    -fx-background-radius: 7;
+    -fx-padding: 10;
+}
+
+/* ==========================================================================
+   5. PULSANTI
+   ========================================================================== */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 7;
+    -fx-padding: 9 15 9 15;
+    -fx-font-weight: bold;
+}
+
+.primary {
+    -fx-background-color: -accent;
+    -fx-text-fill: white;
+}
+
+.primary:hover {
+    -fx-background-color: -accent-hover;
+}
+
+.secondary {
+    -fx-background-color: -surface-bg;
+    -fx-border-color: -control-border;
+    -fx-border-radius: 7;
+    -fx-text-fill: -app-text;
+}
+
+.quiet {
+    -fx-background-color: -input-bg;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: -control-border;
+    -fx-text-fill: -muted-text;
+}
+
+.secondary:hover,
+.quiet:hover {
+    -fx-background-color: -hover-bg;
+}
+
+.danger {
+    -fx-background-color: -danger-bg;
+    -fx-text-fill: -danger-text;
+    -fx-border-color: -danger-border;
+    -fx-border-radius: 7;
+}
+
+.danger:hover {
+    -fx-background-color: -danger-hover;
+}
+
+/* ==========================================================================
+   6. CAMPI DI INPUT E POPUP
+   ========================================================================== */
+.text-field,
+.combo-box-base,
+.date-picker {
+    -fx-background-color: -input-bg;
+    -fx-text-fill: -app-text;
+    -fx-prompt-text-fill: -muted-text;
+    -fx-border-color: -control-border;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-min-height: 38;
+}
+
+.text-field {
+    -fx-padding: 8 10 8 10;
+}
+
+.text-field:focused,
+.combo-box-base:focused,
+.date-picker:focused {
+    -fx-border-color: -accent;
+    -fx-border-width: 2;
+}
+
+#dataInizio .text-field,
+#dataFine .text-field {
+    -fx-border-color: none;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -app-text;
+}
+
+.combo-box-popup .list-view,
+.date-picker-popup {
+    -fx-background-color: -surface-bg;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: -surface-bg;
+    -fx-text-fill: -app-text;
+}
+
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -accent-soft;
+    -fx-text-fill: -app-text;
+}
+
+/* ==========================================================================
+   7. TABELLE E LISTE
+   ========================================================================== */
+.table-view {
+    -fx-background-color: -surface-bg;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background,
+.table-view .filler,
+.table-view .column-header {
+    -fx-background-color: -table-header;
+}
+
+.table-view .column-header {
+    -fx-padding: 8 4 8 4;
+    -fx-border-color: transparent transparent -app-border transparent;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -muted-text;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: -app-text;
+    -fx-padding: 9 5 9 7;
+}
+
+.table-row-cell {
+    -fx-background-color: -surface-bg;
+    -fx-border-color: transparent transparent -app-border transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -row-alt;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -accent-soft;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: -app-text;
+}
+
+.list-view {
+    -fx-background-color: -surface-bg;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 7;
+}
+
+.list-cell {
+    -fx-background-color: -surface-bg;
+    -fx-text-fill: -app-text;
+}
+
+.list-cell:filled:selected {
+    -fx-background-color: -accent-soft;
+    -fx-text-fill: -app-text;
+}

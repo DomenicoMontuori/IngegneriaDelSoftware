@@ -1,0 +1,38 @@
+/* Tema scuro - Variabili colore e override */
+.root {
+    -app-bg: #141c29;
+    -surface-bg: #202b3b;
+    -sidebar-bg: #1a2432;
+    -input-bg: #283648;
+    -table-header: #273547;
+    -row-alt: #233042;
+    -hover-bg: #314255;
+
+    -app-text: #f2f5f9;
+    -muted-text: #bfcbda;
+
+    -app-border: #425365;
+    -control-border: #65788d;
+
+    -accent: #386ebc;
+    -accent-hover: #4a7fca;
+    -accent-text: #9cc6ff;
+    -accent-soft: #304d72;
+
+    -danger-bg: #4b2b32;
+    -danger-text: #ffc1bb;
+    -danger-border: #a25b5c;
+    -danger-hover: #62353d;
+}
+
+/* Override specifici del tema scuro */
+.combo-box-popup .list-view,
+.date-picker-popup {
+    -fx-text-fill: -app-text;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.6), 20, 0, 0, 0);
+}
+
+.date-picker-popup > .month-year-pane {
+    -fx-base: -surface-bg;
+    -fx-mark-highlight-color: -app-text;
+}

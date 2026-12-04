@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="800.0" prefWidth="1300.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+    <left>
+        <VBox minWidth="210.0" prefWidth="230.0" spacing="12.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="22.0" left="18.0" right="18.0" top="28.0" />
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label styleClass="brand-mark" text="A" />
+                <VBox spacing="2.0">
+                    <Label styleClass="brand-title" text="AULE" />
+                    <Label styleClass="brand-subtitle" text="Gestione dipartimento" />
+                </VBox>
+            </HBox>
+
+            <Label styleClass="sidebar-caption" text="NAVIGAZIONE">
+                <VBox.margin>
+                    <Insets bottom="4.0" top="32.0" />
+                </VBox.margin>
+            </Label>
+
+            <Button fx:id="btnHome" accessibleText="Vai alla home" maxWidth="Infinity" styleClass="nav-button" text="Home" />
+            <Button fx:id="btnAule" accessibleText="Vai alle aule" maxWidth="Infinity" styleClass="nav-button" text="Aule" />
+            <Button fx:id="btnDocenti" accessibleText="Vai ai docenti" maxWidth="Infinity" styleClass="nav-button" text="Docenti" />
+            <Button fx:id="btnPrenotazioni" accessibleText="Vai alle prenotazioni" maxWidth="Infinity" styleClass="nav-button" text="Prenotazioni" />
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Separator />
+
+            <Label styleClass="sidebar-caption" text="ASPETTO">
+                <VBox.margin>
+                    <Insets top="8.0" />
+                </VBox.margin>
+            </Label>
+
+            <ComboBox fx:id="comboTema" accessibleText="Seleziona il tema chiaro o scuro" maxWidth="Infinity" promptText="Seleziona tema" />
+            <Label styleClass="sidebar-footer" text="Archivio locale" />
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="areaContenuto" styleClass="content-area" />
+    </center>
+</BorderPane>
