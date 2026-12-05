@@ -85,11 +85,20 @@ public class Archivio {
     /**
      * Costruttore della classe Archivio, prende in ingresso un parametro {@code String}
      * che usa per aprire una connessione verso il database.
-     * @param url utilizzato per aprire una connessione. {@code "jdbc:sqlite:archivio.db"}
+     * @param db utilizzato per aprire una connessione. {@code "jdbc:sqlite:archivio.db"}
      * @throws SQLException
     */
-    Archivio(String url) throws SQLException {
+    Archivio(String db) throws SQLException {
         // var url = "jdbc:sqlite:my.db"; new Archivio(url);
+        StringBuilder url = new StringBuilder("jdbc:sqlite:");
+        try {
+            Path location = Path.of(
+                Db.class.getProtectionDomain().getCodeSource().getLocation().toURI()
+            );
+            url.append(Files.isRegularFile(location) ? location.getParent() : location).resolve(db));
+        } catch (URISyntaxException e) {
+            url.append(db);
+        }
         this.conn = DriverManager.getConnection(url);
         try {
             try (Statement st = conn.createStatement()) {
