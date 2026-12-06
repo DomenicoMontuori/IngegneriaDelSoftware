@@ -1,7 +1,8 @@
 package it.unisa.db;
 
 import java.sql.Connection;
-import java.time.LocalDateTime;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 import it.unisa.models.Docente;
@@ -14,13 +15,26 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * Connessione aperta verso il database, passata da {@link Archivio}
      */
     private final Connection conn;
+    private final String sql_init = "CREATE TABLE IF NOT EXISTS Docente ("
+        + " email   VARCHAR(150) NOT NULL PRIMARY KEY,"
+        + " nome    VARCHAR(30),"
+        + " cognome VARCHAR(30)"
+        + ")";
 
     /**
      * Inizializza con la connessione verso il database
      * @param conn Connessione sql verso il database
+     * @throws SQLException 
      */
-    DocenteArchivio(Connection conn) {
+    DocenteArchivio(Connection conn) throws SQLException {
         this.conn = conn;
+        try (Statement st = conn.createStatement()) {
+            st.execute("PRAGMA foreign_keys = ON"); // before any transaction
+            st.execute(this.sql_init);
+        } catch (SQLException | RuntimeException e) {
+            conn.close();
+            throw e;
+        }
     }
 
     /********************************************************************************************************************

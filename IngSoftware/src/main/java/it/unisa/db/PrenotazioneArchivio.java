@@ -1,6 +1,8 @@
 package it.unisa.db;
 
 import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 import it.unisa.models.Prenotazione;
@@ -13,13 +15,40 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * Connessione aperta verso il database, passata da {@link Archivio}
      */
     private final Connection conn;
+    private final String sql_init = "CREATE TABLE IF NOT EXISTS Prenotazione ("
+        + " idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,"
+        + " codiceAulaPrenotata           VARCHAR(100) NOT NULL,"
+        + " emailDocenteResponsabile      VARCHAR(150) NOT NULL,"
+        + " idPrimaPrenotazioneRicorrente INTEGER,"
+        + " tipoAttivita                  VARCHAR(100) NOT NULL,"
+        + " denominazioneAttivita         VARCHAR(100) NOT NULL,"
+        + " dataEOraInizio                DATETIME NOT NULL,"
+        + " dataEOraFine                  DATETIME NOT NULL,"
+        + " dataFineSerie                 DATE,"
+        + " CONSTRAINT ck_prenotazione_date"
+        + "   CHECK (dataEOraFine > dataEOraInizio),"
+        + " CONSTRAINT fk_prenotazione_aula"
+        + "   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula),"
+        + " CONSTRAINT fk_prenotazione_docente"
+        + "   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email),"
+        + " CONSTRAINT fk_prenotazione_prima_ricorrente"
+        + "   FOREIGN KEY (idPrimaPrenotazioneRicorrente) REFERENCES Prenotazione(idPrenotazione)"
+        + ")";
 
     /**
      * Inizializza con la connessione verso il database
      * @param conn Connessione sql verso il database
+     * @throws SQLException 
      */
-    PrenotazioneArchivio(Connection conn) {
+    PrenotazioneArchivio(Connection conn) throws SQLException {
         this.conn = conn;
+        try (Statement st = conn.createStatement()) {
+            st.execute("PRAGMA foreign_keys = ON"); // before any transaction
+            st.execute(this.sql_init);
+        } catch (SQLException | RuntimeException e) {
+            conn.close();
+            throw e;
+        }
     }
 
     /********************************************************************************************************************

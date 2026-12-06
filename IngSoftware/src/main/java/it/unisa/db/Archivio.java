@@ -32,51 +32,20 @@ public class Archivio {
             throw new ExceptionInInitializerError(e);
         }
     }
-    /**
-     * Schema di inizializzazione del database (SQLite).
-     *
-     * <p>Crea le seguenti tabelle:
-     * <ul>
-     *   <li>{@code Aula}: aule del dipartimento</li>
-     *   <li>{@code Docente}: docenti responsabili delle attività</li>
-     *   <li>{@code Prenotazione}: prenotazioni di un'aula, anche ricorrenti</li>
-     * </ul>
-     */
-    private static final String[] SCHEMA = {
-        "CREATE TABLE IF NOT EXISTS Aula ("
-        + " codiceAula VARCHAR(100) NOT NULL PRIMARY KEY,"
-        + " nome       VARCHAR(100),"
-        + " edificio   VARCHAR(100),"
-        + " piano      INT,"
-        + " capienza   INT NOT NULL DEFAULT 1 CHECK (capienza > 0)"
-        + ")",
+    // /**
+    //  * Schema di inizializzazione del database (SQLite).
+    //  *
+    //  * <p>Crea le seguenti tabelle:
+    //  * <ul>
+    //  *   <li>{@code Aula}: aule del dipartimento</li>
+    //  *   <li>{@code Docente}: docenti responsabili delle attività</li>
+    //  *   <li>{@code Prenotazione}: prenotazioni di un'aula, anche ricorrenti</li>
+    //  * </ul>
+    //  */
+    // private static final String[] SCHEMA = {
 
-        "CREATE TABLE IF NOT EXISTS Docente ("
-        + " email   VARCHAR(150) NOT NULL PRIMARY KEY,"
-        + " nome    VARCHAR(30),"
-        + " cognome VARCHAR(30)"
-        + ")",
-
-        "CREATE TABLE IF NOT EXISTS Prenotazione ("
-        + " idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,"
-        + " codiceAulaPrenotata           VARCHAR(100) NOT NULL,"
-        + " emailDocenteResponsabile      VARCHAR(150) NOT NULL,"
-        + " idPrimaPrenotazioneRicorrente INTEGER,"
-        + " tipoAttivita                  VARCHAR(100) NOT NULL,"
-        + " denominazioneAttivita         VARCHAR(100) NOT NULL,"
-        + " dataEOraInizio                DATETIME NOT NULL,"
-        + " dataEOraFine                  DATETIME NOT NULL,"
-        + " dataFineSerie                 DATE,"
-        + " CONSTRAINT ck_prenotazione_date"
-        + "   CHECK (dataEOraFine > dataEOraInizio),"
-        + " CONSTRAINT fk_prenotazione_aula"
-        + "   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula),"
-        + " CONSTRAINT fk_prenotazione_docente"
-        + "   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email),"
-        + " CONSTRAINT fk_prenotazione_prima_ricorrente"
-        + "   FOREIGN KEY (idPrimaPrenotazioneRicorrente) REFERENCES Prenotazione(idPrenotazione)"
-        + ")"
-    };
+       
+    // };
     /**
      * Connessione aperta verso il database
      * il cui riferimento viene passato agli {@link ArchivioSingolo} 
@@ -118,17 +87,14 @@ public class Archivio {
         try {
             try (Statement st = conn.createStatement()) {
                 st.execute("PRAGMA foreign_keys = ON"); // before any transaction
-                for (String sql : SCHEMA) {
-                    st.execute(sql);
-                }
             }
+            this.aula = new AulaArchivio(conn);
+            this.docente = new DocenteArchivio(conn);
+            this.prenotazione = new PrenotazioneArchivio(conn);
         } catch (SQLException | RuntimeException e) {
             conn.close();
             throw e;
         }
-        this.aula = new AulaArchivio(conn);
-        this.docente = new DocenteArchivio(conn);
-        this.prenotazione = new PrenotazioneArchivio(conn);
     }
     /********************************************************************************************************************
      * Inserimento

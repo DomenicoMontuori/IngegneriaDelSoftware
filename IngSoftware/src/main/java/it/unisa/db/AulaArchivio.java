@@ -1,6 +1,8 @@
 package it.unisa.db;
 
 import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 import it.unisa.models.Aula;
@@ -14,12 +16,27 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      */
     private final Connection conn;
 
+    private final String sql_init = "CREATE TABLE IF NOT EXISTS Aula ("
+        + " codiceAula VARCHAR(100) NOT NULL PRIMARY KEY,"
+        + " nome       VARCHAR(100),"
+        + " edificio   VARCHAR(100),"
+        + " piano      INT,"
+        + " capienza   INT NOT NULL DEFAULT 1 CHECK (capienza > 0)"
+        + ")"; 
     /**
      * Inizializza con la connessione verso il database
      * @param conn Connessione sql verso il database
+     * @throws SQLException 
      */
-    AulaArchivio(Connection conn) {
+    AulaArchivio(Connection conn) throws SQLException {
         this.conn = conn;
+        try (Statement st = conn.createStatement()) {
+            st.execute("PRAGMA foreign_keys = ON"); // before any transaction
+            st.execute(this.sql_init);
+        } catch (SQLException | RuntimeException e) {
+            conn.close();
+            throw e;
+        }
     }
 
     /********************************************************************************************************************
