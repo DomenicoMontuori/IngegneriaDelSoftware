@@ -1,5 +1,0 @@
-<map id="it.unisa.db.Archivio.editAula" name="it.unisa.db.Archivio.editAula">
-<area shape="rect" id="Node000001" title="Modifica un&#39;aula presente nell&#39;archivio identificandola con il Aula#getCodice() del parametro e modif..." alt="" coords="5,5,210,33"/>
-<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a0c9a49192808cdb30a8d5b211d24e86a" title="Modifica il parametro cercandolo nella tabella associata." alt="" coords="258,5,481,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,17,245,19,240,19,210,22"/>
-</map>
