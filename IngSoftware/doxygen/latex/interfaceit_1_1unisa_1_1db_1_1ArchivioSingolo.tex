@@ -21,7 +21,7 @@ Iterable$<$ T $>$ \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSin
 \doxysubsection{Descrizione dettagliata}
 Rappresentazione di una tabella in un database Fornisce le più generiche funzioni per interagire con essa. 
 
-
+È implementato da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1AulaArchivio}{Aula\+Archivio}}, {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1DocenteArchivio}{Docente\+Archivio}} e {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio}{Prenotazione\+Archivio}}. 
 \begin{DoxyParams}{Parametri}
 {\em $<$\+T$>$} & Classe descrittiva del tipo della tabella a cui la classe si lega \\
 \hline
@@ -43,6 +43,12 @@ Modifica il parametro cercandolo nella tabella associata.
 
 È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella
 
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente modificato nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em obj} & Ciò che va modificato in tabella \\
@@ -81,6 +87,12 @@ Inserisce il parametro preso nella tabella associata.
 {\em obj} & Ciò che va inserito in tabella \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente inserito nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallisce 
 \end{DoxyReturn}
@@ -94,6 +106,12 @@ T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa
 
 Elimina il parametro dalla tabella associata. 
 
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente rimosso nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em obj} & Ciò che si vuole rimuovere \\

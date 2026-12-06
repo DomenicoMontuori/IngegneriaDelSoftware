@@ -129,7 +129,7 @@ Membri pubblici</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Rappresentazione di una tabella in un database Fornisce le più generiche funzioni per interagire con essa. </p>
-<dl class="params"><dt>Parametri</dt><dd>
+<p>È implementato da <code><a class="el" href="classit_1_1unisa_1_1db_1_1AulaArchivio.html">AulaArchivio</a></code>, <code><a class="el" href="classit_1_1unisa_1_1db_1_1DocenteArchivio.html">DocenteArchivio</a></code> e <code><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html">PrenotazioneArchivio</a></code>. </p><dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">&lt;T&gt;</td><td>Classe descrittiva del tipo della tabella a cui la classe si lega </td></tr>
   </table>
@@ -153,6 +153,8 @@ Membri pubblici</h2></td></tr>
 
 <p>Modifica il parametro cercandolo nella tabella associata. </p>
 <p>È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella</p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">obj != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il valore è stato correttamente modificato nella tabella, altrimenti è invariata. </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">obj</td><td>Ciò che va modificato in tabella </td></tr>
@@ -206,6 +208,8 @@ Membri pubblici</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">obj != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il valore è stato correttamente inserito nella tabella, altrimenti è invariata. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro inserito, <code class="JavaDocCode">null</code> se l'inserimento fallisce </dd></dl>
 
 </div>
@@ -226,6 +230,8 @@ Membri pubblici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Elimina il parametro dalla tabella associata. </p>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">obj != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il valore è stato correttamente rimosso nella tabella, altrimenti è invariata. </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">obj</td><td>Ciò che si vuole rimuovere </td></tr>

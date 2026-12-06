@@ -19,15 +19,15 @@ import it.unisa.models.Prenotazione;
  * Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni.
  * Si occupa di inizializzarlo, gestirlo e di mettere a disposizione 
  * tutte le funzioni di cui l'applicazione può necessitare.
+ * <p>
+ * Le funzioni lasciano invariato l'archivio in caso di errore
  */
 public class Archivio {
     /**
-     * Inizializzazione dell'archivio che si occupa di gestire i dati salvati nel database sqlite e di rendere questi accessibili a tutta l'applicazione
+     * Instanza unica dell'archivio accessibile da tutta l'applicazione. 
+     * @throws ExceptionInInitializerError se la creazione fallisce
      */
     public static Archivio gestioneArchivio;   
-    /**
-     * @post Inizializza gestioneArchivio chiamando il costruttore Archivio
-     */
     static {
         try {
             gestioneArchivio = new Archivio("archivio.db");
@@ -60,9 +60,14 @@ public class Archivio {
     /**
      * Costruttore della classe Archivio, prende in ingresso un parametro {@code String}
      * che usa per aprire una connessione verso il database.
-     * @param db utilizzato per aprire una connessione. {@code "jdbc:sqlite:archivio.db"}
-     * @post Sono inizializzati le tabelle per aula, docente e prenotazione
-     * @throws SQLException La connessione termina e viene propagata l'eccezione
+     * Il file viene cercato nella cartella del jar
+     * oppure {@code target/classes} se l'applicazione parte da Maven o dall'IDE.
+     * Le tabelle delle aule e dei docenti sono create prima di quella delle prenotazioni.
+     * 
+     * @param db nome del file verso cui aprire una connessione. {@code "archivio.db"}
+     * @post Il file del database esiste e sono inizializzate le tabelle per aula, docente e prenotazione
+     * @invariant Dopo l'esecuzione del costruttora le tabella esistono e sono inizializzate. La connessione verso di loro è aperta. 
+     * @throws SQLException se la connessione o la creazione delle tabelle fallisce. la connessione termina e viene propagata l'eccezione
     */
     public Archivio(String db) throws SQLException {
         // var url = "jdbc:sqlite:my.db"; new Archivio(url);
@@ -78,7 +83,7 @@ public class Archivio {
         this.conn = DriverManager.getConnection(url.toString());
         try {
             try (Statement st = conn.createStatement()) {
-                st.execute("PRAGMA foreign_keys = ON"); // before any transaction
+                st.execute("PRAGMA foreign_keys = ON");
             }
             this.aula = new AulaArchivio(conn);
             this.docente = new DocenteArchivio(conn);
@@ -92,47 +97,42 @@ public class Archivio {
      * Inserimento
      ********************************************************************************************************************/
     /**
-     * Inserisce nel database una nuova aula passata come parametro.
-     * 
-     * È possibile inserire un'aula se e solo se non esiste in memoria un'altra aula con lo stesso codice identificativo
+     * Inserisce nell'archivio una nuova aula passata come parametro.
      * 
      * @param aula L'aula da inserire
-     * @pre La tabella delle aule deve essere inizializzata
-     * @post L'aula esiste nella tabella
-     * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
+     * @pre {@code aula != null}
+     * @post Se il risultato è {@code true} l'aula è presente nell'archivio, altrimenti l'archivio è invariato
+     * @return {@code true} se l'aula è stata inserita, {@code false} se esiste già un'aula con lo stesso codice identificativo o se l'inserimento fallisce
      */
     public boolean insertAula(Aula aula) {return this.aula.insert(aula)!=null;}
     /**
-     * Inserisce nel database un nuovo docente passato come parametro
+     * Inserisce nell'archivio un nuovo docente passato come parametro
      * 
-     * È possibile inserire un docente se e solo se non esiste in memoria un altro docente con la stessa email istituzionale.
-     * 
-     * @pre La tabella dei docenti deve essere inizializzata
-     * @post Il docente esiste nella tabella
      * @param docente Il docente da inserire
-     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
+     * @pre {@code docente != null}
+     * @post Se il risultato è {@code true} il docente è presente nell'archivio, altrimenti l'archivio è invariato
+     * @return {@code true} se il docente è stato inserito, {@code false} se esiste già un docente con la stessa email istituzionale o se l'inserimento fallisce
      */
     public boolean insertDocente(Docente docente) {return this.docente.insert(docente)!=null;}
     /**
-     * Inserisce nel database una nuova prenotazione passata come parametro
+     * Inserisce nell'archivio una nuova prenotazione passata come parametro
      * 
-     * È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporrebbe.
-     * 
-     * @pre La tabella delle prenotazioni deve essere inizializzata
-     * @post La prenotazione esiste nella tabella
      * @param prenotazione La prenotazione da inserire
-     * @return {@code true} se la prenotazione è stata inserita, {@code false} se l'inserimento fallisce
-     * @see @ref sovrapposizioneprenotazione
+     * @pre {@code prenotazione != null}. L'aula e il docente indicati nella prenotazione esistono nell'archivio
+     * @post Se il risultato è {@code true} la prenotazione è presente nell'archivio, altrimenti l'archivio è invariato
+     * @return {@code true} se la prenotazione è stata inserita, {@code false} se si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione) o se l'inserimento fallisce
+     * @see sovrapposizioneprenotazione
      */
     public boolean insertPrenotazione(Prenotazione prenotazione) {return this.prenotazione.insert(prenotazione)!=null;}
     
-    /**
+     /**
      * Inserisce tutte le prenotazioni di una serie
-     * @pre La tabella delle prenotazioni deve essere inizializzata
-     * @post Le prenotazioni sono state inserite nella tabella
-     * @param prenotazione La prenotazione da inserire
+     * 
      * @param prima_prenotazione La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l'id della serie
-     * @return {@code true} se le prenotazioni sono state inserite, {@code false} se l'inserimento fallisce
+     * @pre {@code prima_prenotazione != null} e ha una data di fine della ricorrenza, l'aula e il docente indicati esistono nell'archivio
+     * @post Se il risultato è {@code true} tutte le occorrenze della serie sono presenti nell'archivio, altrimenti l'archivio è invariato
+     * @return {@code true} se le prenotazioni sono state inserite, {@code false} se almeno un'occorrenza si sovrappone a un'altra prenotazione o se l'inserimento fallisce
+     * @see sovrapposizioneprenotazione
      */
     public boolean insertSerie(Prenotazione prima_prenotazione) {return this.prenotazione.insert(prima_prenotazione)!=null;}
 
@@ -145,35 +145,31 @@ public class Archivio {
      * Modifica un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
      * e modificando i campi che differiscono.
      * 
-     * È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso {@link Aula#getCodice()}
-     * 
-     * @pre La tabella delle aule deve essere inizializzata. L'aula esiste nella tabella.
-     * @post L'aula è stata modificata. 
      * @param aula_modificata Aula con i valori da modificare
-     * @return {@code true} se l'aula è stata modificata, {@code false} se la modifica fallisce
+     * @pre {@code aula_modificata != null}
+     * @post Se il risultato è {@code true} l'aula nell'archivio ha i valori di {@code aula_modificata}, altrimenti l'archivio è invariato
+     * @return {@code true} se l'aula è stata modificata, {@code false} se non esiste un'aula con lo stesso {@link Aula#getCodice()} o se la modifica fallisce
      */
     public boolean editAula(Aula aula_modificata) {return this.aula.edit(aula_modificata)!=null;} 
-    /**
+   /**
      * Modifica un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
      * 
-     * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
-     * @pre La tabella dei docenti deve essere inizializzata. Il docente esiste nella tabella.
-     * @post Il docente è stata modificato. 
      * @param docente_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stata modificata, {@code false} se la modifica fallisce
+     * @pre {@code docente_modificata != null}
+     * @post Se il risultato è {@code true} il docente nell'archivio ha i valori di {@code docente_modificata}, altrimenti l'archivio è invariato
+     * @return {@code true} se il docente è stato modificato, {@code false} se non esiste un docente con la stessa {@link Docente#getEmail()} o se la modifica fallisce
      */
     public boolean editDocente(Docente docente_modificata) {return this.docente.edit(docente_modificata)!=null;} 
     /**
-     * Modifica una prenotazione presente nell'archivio identificandolo con il {@link Prenotazione#getIdPrenotazione()} del parametro
+     * Modifica una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * e modificando i campi che differiscono.
      * 
-     * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
-     * 
-     * @pre La tabella delle prenotazioni deve essere inizializzata. La prenotazione deve esistere nella tabella.
-     * @post La prenotazione è stata modificata.
-     * @param penotazione_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stata modificata, {@code false} se la modifica fallisce
+     * @param prenotazione_modificata Prenotazione con i valori da modificare
+     * @pre {@code prenotazione_modificata != null}
+     * @post Se il risultato è {@code true} la prenotazione nell'archivio ha i valori di {@code prenotazione_modificata}, altrimenti l'archivio è invariato
+     * @return {@code true} se la prenotazione è stata modificata, {@code false} se non esiste una prenotazione con lo stesso {@link Prenotazione#getIdPrenotazione()}, se la modifica la farebbe sovrapporre a un'altra prenotazione o se la modifica fallisce
+     * @see sovrapposizioneprenotazione
      */
     public boolean editPrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata)!=null;} 
 
@@ -184,40 +180,42 @@ public class Archivio {
     /**
      * Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
      * 
-     * @pre La tabella delle aule deve essere inizializzata.
-     * @post L'aula è stata rimossa dalla tabella.
      * @param aula_da_rimuovere Aula da rimuovere
+     * @pre {@code aula_da_rimuovere != null}
+     * @post Se il risultato è {@code true} l'aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato
      * @return {@code true} se l'aula è stata rimossa, {@code false} se la rimozione fallisce
      */
     public boolean removeAula(Aula aula_da_rimuovere) {return this.aula.remove(aula_da_rimuovere)!=null;} 
     /**
-     * Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * Rimuove un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * 
-     * @pre La tabella dei docenti deve essere inizializzata.
-     * @post Il docente è stato rimosso dalla tabella.
      * @param docente_da_rimuovere Docente da rimuovere
-     * @return {@code true} se il docente è stata rimossa, {@code false} se la rimozione fallisce
+     * @pre {@code docente_da_rimuovere != null}
+     * @post Se il risultato è {@code true} il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato
+     * @return {@code true} se il docente è stato rimosso, {@code false} se la rimozione fallisce
      */
     public boolean removeDocente(Docente docente_da_rimuovere) {return this.docente.remove(docente_da_rimuovere)!=null;} 
-    /**
+   /**
      * Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * 
-     * @pre La tabella delle prentoazioni deve essere inizializzata.
-     * @post La prenotazione è stata rimossa dalla tabella.
      * @param prenotazione_da_rimuovere Prenotazione da rimuovere
+     * @pre {@code prenotazione_da_rimuovere != null}
+     * @post Se il risultato è {@code true} la prenotazione non è più presente nell'archivio e le altre occorrenze della sua serie restano, altrimenti l'archivio è invariato
      * @return {@code true} se la prenotazione è stata rimossa, {@code false} se la rimozione fallisce
      */
     public boolean removePrenotazione(Prenotazione prenotazione_da_rimuovere) {return this.prenotazione.remove(prenotazione_da_rimuovere)!=null;} 
 
-    /**
-     * Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato
-     * @pre La tabella delle prentoazioni deve essere inizializzata.
-     * @post Le prenotazioni sono state rimossa dalla tabella.
+   /**
+     * Rimuove le prenotazioni il cui id della serie combacia con l'argomento passato
+     * e la cui data di inizio è uguale o successiva a quella indicata
+     * 
      * @param idSerie id della serie da rimuovere
      * @param data_di_inizio data inclusa dalla quale iniziare a rimuovere le occorrenze della serie
+     * @pre {@code data_di_inizio != null}
+     * @post Se il risultato è {@code true} le occorrenze della serie con data uguale o successiva a {@code data_di_inizio} non sono più presenti nell'archivio, quelle precedenti restano, altrimenti l'archivio è invariato
      * @return {@code true} se le prenotazioni sono state rimosse, {@code false} se la rimozione fallisce
      */
-    public boolean removeSerie(int idSerie, LocalDateTime data_di_inizio) {return this.prenotazione.removeSerie(idSerie);}
+    public boolean removeSerie(int idSerie, LocalDateTime data_di_inizio) {return this.prenotazione.removeSerie(idSerie,data_di_inizio);}
 
 
 
@@ -226,14 +224,12 @@ public class Archivio {
      ********************************************************************************************************************/
     /**
      * Ottiene la lista di tutte le aule presenti in memoria
-     * @pre La tabella delle aule deve essere inizializzata.
      * @post Ottenuta la collezione di aule presenti nella tabella
      * @return La lista di tutte le aule presenti in memoria
      */
     public Iterable<Aula> getAule() {return new ArrayList<Aula>();}
     /**
      * Ottiene la lista di tutti i docenti presenti in memoria
-     * @pre La tabella dei docenti deve essere inizializzata.
      * @post Ottenuta la collezione di docenti presenti nella tabella
      * @return La lista di tutti i docenti presenti in memoria
      */
@@ -241,7 +237,6 @@ public class Archivio {
 
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria
-     * @pre La tabella delle prenotazioni deve essere inizializzata.
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella
      * @return la lista di tutte le prenotazioni presenti in memoria
      */
@@ -250,7 +245,7 @@ public class Archivio {
      * Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra l'istante di tempo {@code now()} e quello passato come parametro 
      * 
      * @param dataEOraFine Data di fine dell'intervallo di ricerca
-     * @pre La tabella delle prenotazioni deve essere inizializzata.
+     * @pre {@code dataEOraFine != null}
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato
      * @return la lista di tutte le prenotazioni presenti in memoria
      */
@@ -258,8 +253,8 @@ public class Archivio {
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra gli istanti di tempo passati come parametro
      * 
-     * @pre La tabella delle prenotazioni deve essere inizializzata.
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato
+     * @pre {@code dataEOraInizio!=null && dataEOraFine!=null}
      * @param dataEOraInizio Data di inizio dell'intervallo di ricerca
      * @param dataEOraFine Data di fine dell'intervallo di ricerca
      * 
@@ -272,7 +267,7 @@ public class Archivio {
      ********************************************************************************************************************/
     /**
      * Cerca aule disponibili in un dato intervallo di tempo
-     * @pre La tabella delle prenotazioni e delle aule deve essere inizializzata.
+     * @pre {@code dataEOraInizio!=null && dataEOraFine!=null} e {dataEOraInizio<dataEOraFine}
      * @post Ottenuta la collezione di aule presenti nella tabella che siano libere nell'intervallo dato
      * @param dataEOraInizio Data e ora di inizio 
      * @param dataEOraFine Data e ora di fine
@@ -283,7 +278,7 @@ public class Archivio {
     }
     /**
      * Cerca docenti disponibili in un dato intervallo di tempo
-     * @pre La tabella delle prenotazioni e dei docenti deve essere inizializzata.
+     * @pre {@code dataEOraInizio!=null && dataEOraFine!=null} e {dataEOraInizio<dataEOraFine}
      * @post Ottenuta la collezione di aule presenti nella tabella che siano libere nell'intervallo dato
      * @param dataEOraInizio Data e ora di inizio 
      * @param dataEOraFine Data e ora di fine

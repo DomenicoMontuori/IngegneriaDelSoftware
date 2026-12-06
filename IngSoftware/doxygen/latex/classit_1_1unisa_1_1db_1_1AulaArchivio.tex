@@ -27,13 +27,13 @@ Diagramma di collaborazione per it.\+unisa.\+db.\+Aula\+Archivio:\nopagebreak
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio_a6d4296de01481e2b6163299841cf2402}{insert}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula)
-\begin{DoxyCompactList}\small\item\em Inserisce nel database una nuova aula passata come parametro. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Inserisce nella tabella {\ttfamily Aula} una nuova aula passata come parametro. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio_ad4f9198436b7eb360aba4da9e68c9919}{edit}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+modificata)
-\begin{DoxyCompactList}\small\item\em Modifica un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Modifica un\textquotesingle{}aula presente nella tabella {\ttfamily Aula} identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio_af21b10616759713dc6b3af1a81385e62}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+da\+\_\+rimuovere)
-\begin{DoxyCompactList}\small\item\em Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Rimuove un\textquotesingle{}aula presente nella tabella {\ttfamily Aula} identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. \end{DoxyCompactList}\item 
 Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio_a537094e20db90ab94277b013d5f86987}{get\+All}} ()
-\begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le aule presenti in memoria. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le aule presenti nella tabella {\ttfamily Aula}. \end{DoxyCompactList}\item 
 T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}{insert}} (T obj)
 \begin{DoxyCompactList}\small\item\em Inserisce il parametro preso nella tabella associata. \end{DoxyCompactList}\item 
 T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229}{edit}} (T obj)
@@ -44,13 +44,36 @@ T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769d
 \begin{DoxyCompactItemize}
 \item 
 final Connection \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio_a1d0704cab515c70fcb3987d6c58d491e}{conn}}
-\begin{DoxyCompactList}\small\item\em Connessione aperta verso il database, passata da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Connessione aperta verso il database, passata da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}} che ne è il proprietario e la condivide con le altre tabelle. \end{DoxyCompactList}\item 
 final String \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio_aa0b96fef1c4bdb0aed1e833c61d6f0b0}{sql\+\_\+init}}
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Istruzione SQL che crea la tabella {\ttfamily Aula} se non esiste già. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrizione dettagliata}
 \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio} che si occupa di gestire le aule salvate nella tabella {\ttfamily Aula} del database. 
+
+Ogni aula è identificata dal proprio codice ({\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}}). La tabella ha le seguenti colonne:
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Colonna  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Tipo  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Vincoli  \\
+{\ttfamily codice\+Aula} &VARCHAR(100)  &chiave primaria univoca  \\
+{\ttfamily nome} &VARCHAR(100)  &non vuota spazi esclusi  \\
+{\ttfamily edificio} &VARCHAR(100)  &non vuoto spazi esclusi  \\
+{\ttfamily piano} &INT  &\\
+{\ttfamily capienza} &INT  &obbligatoria, strettamente maggiore di 0  \\
+\end{DoxyTable}
+
+
+Rimuovere un\textquotesingle{}aula elimina a cascata le prenotazioni associate (vedi {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio}{Prenotazione\+Archivio}}).
+
+\begin{DoxyInvariant}{Invariante}
+Dopo la costruzione la tabella {\ttfamily Aula} esiste nel database. 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+sovrapposizioneaula 
+\end{DoxySeeAlso}
+
 
 \label{classit_1_1unisa_1_1db_1_1AulaArchivio_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1db_1_1AulaArchivio_doc-func-members}
@@ -67,6 +90,12 @@ Modifica il parametro cercandolo nella tabella associata.
 
 È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella
 
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente modificato nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em obj} & Ciò che va modificato in tabella \\
@@ -83,17 +112,21 @@ Il parametro modificato, {\ttfamily null} se la modifica fallisce
 
 
 
-Modifica un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro e modificando i campi che differiscono. 
-
-È possibile modificare un\textquotesingle{}aula se e solo se esiste in memoria un\textquotesingle{}aula con uno stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}}
+Modifica un\textquotesingle{}aula presente nella tabella {\ttfamily Aula} identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro e modificando i campi che differiscono. 
 
 
 \begin{DoxyParams}{Parametri}
 {\em aula\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula} con i valori da modificare \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily aula\+\_\+modificata != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} la tabella contiene l\textquotesingle{}aula con i valori di {\ttfamily aula\+\_\+modificata}; altrimenti la tabella è invariata 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-Il parametro modificato, {\ttfamily null} se la modifica fallisce 
+L\textquotesingle{}aula modificata, {\ttfamily null} se non esiste un\textquotesingle{}aula con lo stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} o se la modifica fallisce 
 \end{DoxyReturn}
 \Hypertarget{classit_1_1unisa_1_1db_1_1AulaArchivio_a537094e20db90ab94277b013d5f86987}\index{it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}!getAll@{getAll}}
 \index{getAll@{getAll}!it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}}
@@ -103,10 +136,13 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ 
 
 
 
-Ottiene la lista di tutte le aule presenti in memoria. 
+Ottiene la lista di tutte le aule presenti nella tabella {\ttfamily Aula}. 
 
+\begin{DoxyPostcond}{Postcondizione}
+La tabella non è modificata 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-La lista di tutte le aule presenti in memoria 
+Una copia delle aule presenti nella tabella, vuota se non ce ne sono (mai {\ttfamily null}) 
 \end{DoxyReturn}
 \Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}\index{it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}!insert@{insert}}
 \index{insert@{insert}!it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}}
@@ -125,6 +161,12 @@ Inserisce il parametro preso nella tabella associata.
 {\em obj} & Ciò che va inserito in tabella \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente inserito nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallisce 
 \end{DoxyReturn}
@@ -136,18 +178,25 @@ Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallis
 
 
 
-Inserisce nel database una nuova aula passata come parametro. 
-
-È possibile inserire un\textquotesingle{}aula se e solo se non esiste in memoria un\textquotesingle{}altra aula con lo stesso codice identificativo
+Inserisce nella tabella {\ttfamily Aula} una nuova aula passata come parametro. 
 
 
 \begin{DoxyParams}{Parametri}
 {\em aula} & L\textquotesingle{}aula da inserire \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily aula != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} l\textquotesingle{}aula è presente nella tabella; altrimenti la tabella è invariata 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallisce 
+L\textquotesingle{}aula inserita, {\ttfamily null} se esiste già un\textquotesingle{}aula con lo stesso codice (vedi \doxysectlink{sovrapposizioneaula}{Sovrapposizione di aule}{0}) o se l\textquotesingle{}inserimento fallisce 
 \end{DoxyReturn}
+\begin{DoxySeeAlso}{Si veda anche}
+sovrapposizioneaula 
+\end{DoxySeeAlso}
 \Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d}\index{it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}!remove@{remove}}
 \index{remove@{remove}!it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}}
 \doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
@@ -158,6 +207,12 @@ T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa
 
 Elimina il parametro dalla tabella associata. 
 
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente rimosso nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em obj} & Ciò che si vuole rimuovere \\
@@ -174,15 +229,23 @@ Il parametro rimosso, {\ttfamily obj} se era stato già rimosso, {\ttfamily null
 
 
 
-Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. 
+Rimuove un\textquotesingle{}aula presente nella tabella {\ttfamily Aula} identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. 
+
+Le prenotazioni associate all\textquotesingle{}aula vengono eliminate a cascata.
 
 
 \begin{DoxyParams}{Parametri}
 {\em aula\+\_\+da\+\_\+rimuovere} & \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula} da rimuovere \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily aula\+\_\+da\+\_\+rimuovere != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} l\textquotesingle{}aula e le sue prenotazioni non sono più presenti nel database; altrimenti il database è invariato 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-Il parametro rimosso, {\ttfamily aula\+\_\+da\+\_\+rimuovere} se era stato già rimosso, {\ttfamily null} se la rimozione fallisce 
+L\textquotesingle{}aula rimossa, {\ttfamily aula\+\_\+da\+\_\+rimuovere} se era già stata rimossa, {\ttfamily null} se la rimozione fallisce 
 \end{DoxyReturn}
 
 
@@ -197,7 +260,7 @@ final Connection it.\+unisa.\+db.\+Aula\+Archivio.\+conn\hspace{0.3cm}{\ttfamily
 
 
 
-Connessione aperta verso il database, passata da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}}. 
+Connessione aperta verso il database, passata da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}} che ne è il proprietario e la condivide con le altre tabelle. 
 
 \Hypertarget{classit_1_1unisa_1_1db_1_1AulaArchivio_aa0b96fef1c4bdb0aed1e833c61d6f0b0}\index{it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}!sql\_init@{sql\_init}}
 \index{sql\_init@{sql\_init}!it.unisa.db.AulaArchivio@{it.unisa.db.AulaArchivio}}
@@ -217,6 +280,10 @@ final String it.\+unisa.\+db.\+Aula\+Archivio.\+sql\+\_\+init\hspace{0.3cm}{\ttf
 
 \end{DoxyCode}
 
+
+Istruzione SQL che crea la tabella {\ttfamily Aula} se non esiste già. 
+
+Il vincolo {\ttfamily CHECK (capienza $>$ 0)} replica a livello di database il controllo del costruttore di {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}. 
 
 La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
 \item 

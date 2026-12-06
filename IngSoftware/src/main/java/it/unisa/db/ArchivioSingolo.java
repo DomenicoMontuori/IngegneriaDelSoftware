@@ -2,7 +2,8 @@ package it.unisa.db;
 
 /**
  * Rappresentazione di una tabella in un database
- * Fornisce le più generiche funzioni per interagire con essa
+ * Fornisce le più generiche funzioni per interagire con essa.
+ * È implementato da {@link AulaArchivio}, {@link DocenteArchivio} e {@link PrenotazioneArchivio}.
  * @param <T> Classe descrittiva del tipo della tabella a cui la classe si lega
  */
 public interface ArchivioSingolo<T> {
@@ -12,6 +13,8 @@ public interface ArchivioSingolo<T> {
      * È possibile inserire solo un oggetto il cui identificativo non sia presente in tabella
      * 
      * @param obj Ciò che va inserito in tabella
+     * @pre {@code obj != null}
+     * @post Se il risultato non è {@code null} il valore è stato correttamente inserito nella tabella, altrimenti è invariata.
      * @return Il parametro inserito, {@code null} se l'inserimento fallisce
      */
     T insert(T obj);
@@ -20,6 +23,8 @@ public interface ArchivioSingolo<T> {
      * 
      * È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella
      * 
+     * @pre {@code obj != null}
+     * @post Se il risultato non è {@code null} il valore è stato correttamente modificato nella tabella, altrimenti è invariata.
      * @param obj Ciò che va modificato in tabella
      * @return Il parametro modificato, {@code null} se la modifica fallisce
      */
@@ -27,6 +32,8 @@ public interface ArchivioSingolo<T> {
     /**
      * Elimina il parametro dalla tabella associata
      * 
+     * @pre {@code obj != null}
+     * @post Se il risultato non è {@code null} il valore è stato correttamente rimosso nella tabella, altrimenti è invariata.
      * @param obj Ciò che si vuole rimuovere
      * @return Il parametro rimosso, {@code obj} se era stato già rimosso, {@code null} se la rimozione fallisce
      */

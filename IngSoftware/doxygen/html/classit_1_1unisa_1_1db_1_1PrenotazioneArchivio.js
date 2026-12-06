@@ -8,7 +8,7 @@ var classit_1_1unisa_1_1db_1_1PrenotazioneArchivio =
     [ "insertSerie", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a50932e783e626a27404fd087eddb395f", null ],
     [ "remove", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a02abbd769dee331c5af27792a872483d", null ],
     [ "remove", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a21e0006c68a7d8b809527fe180c186db", null ],
-    [ "removeSerie", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a6f2905fedfb83cb1f5bddf97c061dc0e", null ],
+    [ "removeSerie", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a3c6ec7dfa4fd2b985e8138fd7591b811", null ],
     [ "conn", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a129509d5d34d16f752093e82fbb526cf", null ],
     [ "sql_init", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#ac8b69462799d9a2706c9d20b4628cdd8", null ]
 ];

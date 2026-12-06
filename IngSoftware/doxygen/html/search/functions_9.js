@@ -4,5 +4,5 @@ var searchData=
   ['removeaula_1',['removeAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a23fd00120833575ad4bfed5ce65296f4',1,'it::unisa::db::Archivio']]],
   ['removedocente_2',['removeDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#ac3fb75dffcddd8d5cb13a84188300088',1,'it::unisa::db::Archivio']]],
   ['removeprenotazione_3',['removePrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#ae24cab42e0ae18d2a572eb8cafa1e0e2',1,'it::unisa::db::Archivio']]],
-  ['removeserie_4',['removeSerie',['../classit_1_1unisa_1_1db_1_1Archivio.html#aa2885976483bd6dd4813176eb2ba2b33',1,'it.unisa.db.Archivio.removeSerie()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a6f2905fedfb83cb1f5bddf97c061dc0e',1,'it.unisa.db.PrenotazioneArchivio.removeSerie()']]]
+  ['removeserie_4',['removeSerie',['../classit_1_1unisa_1_1db_1_1Archivio.html#aa2885976483bd6dd4813176eb2ba2b33',1,'it.unisa.db.Archivio.removeSerie()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a3c6ec7dfa4fd2b985e8138fd7591b811',1,'it.unisa.db.PrenotazioneArchivio.removeSerie()']]]
 ];

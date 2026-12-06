@@ -147,11 +147,11 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a0d00de8a38c2aec663cfb69477c157a4" id="r_a0d00de8a38c2aec663cfb69477c157a4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0d00de8a38c2aec663cfb69477c157a4">Archivio</a> (String db)  throws SQLException </td></tr>
 <tr class="memdesc:a0d00de8a38c2aec663cfb69477c157a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="classit_1_1unisa_1_1db_1_1Archivio.html" title="Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni.">Archivio</a>, prende in ingresso un parametro <code class="JavaDocCode">String</code> che usa per aprire una connessione verso il database.  <br /></td></tr>
 <tr class="memitem:a8e408375f81c46526b72cc3bcafc2335" id="r_a8e408375f81c46526b72cc3bcafc2335"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a8e408375f81c46526b72cc3bcafc2335">insertAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula)</td></tr>
-<tr class="memdesc:a8e408375f81c46526b72cc3bcafc2335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nel database una nuova aula passata come parametro.  <br /></td></tr>
+<tr class="memdesc:a8e408375f81c46526b72cc3bcafc2335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio una nuova aula passata come parametro.  <br /></td></tr>
 <tr class="memitem:a53001510fba662ea09ff92f8faa028bc" id="r_a53001510fba662ea09ff92f8faa028bc"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a53001510fba662ea09ff92f8faa028bc">insertDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:a53001510fba662ea09ff92f8faa028bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nel database un nuovo docente passato come parametro.  <br /></td></tr>
+<tr class="memdesc:a53001510fba662ea09ff92f8faa028bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio un nuovo docente passato come parametro.  <br /></td></tr>
 <tr class="memitem:ad2d14baae4cdb9e120aa39bb196fc590" id="r_ad2d14baae4cdb9e120aa39bb196fc590"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad2d14baae4cdb9e120aa39bb196fc590">insertPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
-<tr class="memdesc:ad2d14baae4cdb9e120aa39bb196fc590"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nel database una nuova prenotazione passata come parametro.  <br /></td></tr>
+<tr class="memdesc:ad2d14baae4cdb9e120aa39bb196fc590"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio una nuova prenotazione passata come parametro.  <br /></td></tr>
 <tr class="memitem:acf57a6f98df0c0f2e0b09f51ec1106ea" id="r_acf57a6f98df0c0f2e0b09f51ec1106ea"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#acf57a6f98df0c0f2e0b09f51ec1106ea">insertSerie</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prima_prenotazione)</td></tr>
 <tr class="memdesc:acf57a6f98df0c0f2e0b09f51ec1106ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce tutte le prenotazioni di una serie.  <br /></td></tr>
 <tr class="memitem:a0e12e916c6e6ab21f49df7f7edc5cc3a" id="r_a0e12e916c6e6ab21f49df7f7edc5cc3a"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a0e12e916c6e6ab21f49df7f7edc5cc3a">editAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_modificata)</td></tr>
@@ -159,15 +159,15 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:a440824df2cbb53c76f499ada00e668fa" id="r_a440824df2cbb53c76f499ada00e668fa"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a440824df2cbb53c76f499ada00e668fa">editDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_modificata)</td></tr>
 <tr class="memdesc:a440824df2cbb53c76f499ada00e668fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
 <tr class="memitem:aceacff6ab53da224d0031d5151670089" id="r_aceacff6ab53da224d0031d5151670089"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aceacff6ab53da224d0031d5151670089">editPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_modificata)</td></tr>
-<tr class="memdesc:aceacff6ab53da224d0031d5151670089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica una prenotazione presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
+<tr class="memdesc:aceacff6ab53da224d0031d5151670089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
 <tr class="memitem:a23fd00120833575ad4bfed5ce65296f4" id="r_a23fd00120833575ad4bfed5ce65296f4"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a23fd00120833575ad4bfed5ce65296f4">removeAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_da_rimuovere)</td></tr>
 <tr class="memdesc:a23fd00120833575ad4bfed5ce65296f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:ac3fb75dffcddd8d5cb13a84188300088" id="r_ac3fb75dffcddd8d5cb13a84188300088"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ac3fb75dffcddd8d5cb13a84188300088">removeDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_da_rimuovere)</td></tr>
-<tr class="memdesc:ac3fb75dffcddd8d5cb13a84188300088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro.  <br /></td></tr>
+<tr class="memdesc:ac3fb75dffcddd8d5cb13a84188300088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:ae24cab42e0ae18d2a572eb8cafa1e0e2" id="r_ae24cab42e0ae18d2a572eb8cafa1e0e2"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ae24cab42e0ae18d2a572eb8cafa1e0e2">removePrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_da_rimuovere)</td></tr>
 <tr class="memdesc:ae24cab42e0ae18d2a572eb8cafa1e0e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:aa2885976483bd6dd4813176eb2ba2b33" id="r_aa2885976483bd6dd4813176eb2ba2b33"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aa2885976483bd6dd4813176eb2ba2b33">removeSerie</a> (int idSerie, LocalDateTime data_di_inizio)</td></tr>
-<tr class="memdesc:aa2885976483bd6dd4813176eb2ba2b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato.  <br /></td></tr>
+<tr class="memdesc:aa2885976483bd6dd4813176eb2ba2b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove le prenotazioni il cui id della serie combacia con l'argomento passato e la cui data di inizio è uguale o successiva a quella indicata.  <br /></td></tr>
 <tr class="memitem:a283c5c0694a4ec35a8864d69d436d2f4" id="r_a283c5c0694a4ec35a8864d69d436d2f4"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a283c5c0694a4ec35a8864d69d436d2f4">getAule</a> ()</td></tr>
 <tr class="memdesc:a283c5c0694a4ec35a8864d69d436d2f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le aule presenti in memoria.  <br /></td></tr>
 <tr class="memitem:a16968353f48baf9689e56caa11f3dcaa" id="r_a16968353f48baf9689e56caa11f3dcaa"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a16968353f48baf9689e56caa11f3dcaa">getDocente</a> ()</td></tr>
@@ -186,7 +186,7 @@ Membri pubblici</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Attributi pubblici statici</h2></td></tr>
 <tr class="memitem:ab62a3c8acd80ab2b1383c3e3f1dcd157" id="r_ab62a3c8acd80ab2b1383c3e3f1dcd157"><td class="memItemLeft">static <a class="el" href="#a0d00de8a38c2aec663cfb69477c157a4">Archivio</a>&#160;</td><td class="memItemRight"><a class="el" href="#ab62a3c8acd80ab2b1383c3e3f1dcd157">gestioneArchivio</a></td></tr>
-<tr class="memdesc:ab62a3c8acd80ab2b1383c3e3f1dcd157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializzazione dell'archivio che si occupa di gestire i dati salvati nel database sqlite e di rendere questi accessibili a tutta l'applicazione.  <br /></td></tr>
+<tr class="memdesc:ab62a3c8acd80ab2b1383c3e3f1dcd157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Instanza unica dell'archivio accessibile da tutta l'applicazione.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -202,6 +202,7 @@ Attributi privati</h2></td></tr>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni. </p>
 <p>Si occupa di inizializzarlo, gestirlo e di mettere a disposizione tutte le funzioni di cui l'applicazione può necessitare. </p>
+<p>Le funzioni lasciano invariato l'archivio in caso di errore </p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
 <a id="a0d00de8a38c2aec663cfb69477c157a4" name="a0d00de8a38c2aec663cfb69477c157a4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d00de8a38c2aec663cfb69477c157a4">&#9670;&#160;</a></span>Archivio()</h2>
@@ -219,16 +220,18 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruttore della classe <a class="el" href="classit_1_1unisa_1_1db_1_1Archivio.html" title="Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni.">Archivio</a>, prende in ingresso un parametro <code class="JavaDocCode">String</code> che usa per aprire una connessione verso il database. </p>
+<p>Il file viene cercato nella cartella del jar oppure <code class="JavaDocCode">target/classes</code> se l'applicazione parte da Maven o dall'IDE. Le tabelle delle aule e dei docenti sono create prima di quella delle prenotazioni.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">db</td><td>utilizzato per aprire una connessione. <code class="JavaDocCode">"jdbc:sqlite:archivio.db"</code> </td></tr>
+    <tr><td class="paramname">db</td><td>nome del file verso cui aprire una connessione. <code class="JavaDocCode">"archivio.db"</code> </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Sono inizializzati le tabelle per aula, docente e prenotazione </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Il file del database esiste e sono inizializzate le tabelle per aula, docente e prenotazione </dd></dl>
+<dl class="section invariant"><dt>Invariante</dt><dd>Dopo l'esecuzione del costruttora le tabella esistono e sono inizializzate. La connessione verso di loro è aperta. </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">
-    <tr><td class="paramname">SQLException</td><td>La connessione termina e viene propagata l'eccezione </td></tr>
+    <tr><td class="paramname">SQLException</td><td>se la connessione o la creazione delle tabelle fallisce. la connessione termina e viene propagata l'eccezione </td></tr>
   </table>
   </dd>
 </dl>
@@ -252,16 +255,15 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Modifica un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro e modificando i campi che differiscono. </p>
-<p>È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code></p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle aule deve essere inizializzata. L'aula esiste nella tabella. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'aula è stata modificata. </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html" title="Rappresenta l&#39;aula del dipartimento.">Aula</a> con i valori da modificare </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata modificata, <code class="JavaDocCode">false</code> se la modifica fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">aula_modificata != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> l'aula nell'archivio ha i valori di <code class="JavaDocCode">aula_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata modificata, <code class="JavaDocCode">false</code> se non esiste un'aula con lo stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> o se la modifica fallisce </dd></dl>
 
 </div>
 </div>
@@ -281,15 +283,15 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Modifica un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro e modificando i campi che differiscono. </p>
-<p>È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> </p><dl class="section pre"><dt>Precondizione</dt><dd>La tabella dei docenti deve essere inizializzata. Il docente esiste nella tabella. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Il docente è stata modificato. </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html" title="Rappresenta un docente del dipartimento.">Docente</a> con i valori da modificare </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stata modificata, <code class="JavaDocCode">false</code> se la modifica fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">docente_modificata != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> il docente nell'archivio ha i valori di <code class="JavaDocCode">docente_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato modificato, <code class="JavaDocCode">false</code> se non esiste un docente con la stessa <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> o se la modifica fallisce </dd></dl>
 
 </div>
 </div>
@@ -308,17 +310,17 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Modifica una prenotazione presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono. </p>
-<p>È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code></p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni deve essere inizializzata. La prenotazione deve esistere nella tabella. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>La prenotazione è stata modificata. </dd></dl>
+<p>Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">penotazione_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html" title="Rappresenta un docente del dipartimento.">Docente</a> con i valori da modificare </td></tr>
+    <tr><td class="paramname">prenotazione_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> con i valori da modificare </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stata modificata, <code class="JavaDocCode">false</code> se la modifica fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione_modificata != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> la prenotazione nell'archivio ha i valori di <code class="JavaDocCode">prenotazione_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata modificata, <code class="JavaDocCode">false</code> se non esiste una prenotazione con lo stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code>, se la modifica la farebbe sovrapporre a un'altra prenotazione o se la modifica fallisce </dd></dl>
+<dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
 </div>
@@ -338,7 +340,6 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Ottiene la lista di tutte le aule presenti in memoria. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle aule deve essere inizializzata. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di aule presenti nella tabella </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista di tutte le aule presenti in memoria </dd></dl>
 
@@ -364,7 +365,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cerca aule disponibili in un dato intervallo di tempo. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni e delle aule deve essere inizializzata. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraInizio!=null &amp;&amp; dataEOraFine!=null</code> e {dataEOraInizio&lt;dataEOraFine} </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di aule presenti nella tabella che siano libere nell'intervallo dato </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
@@ -393,7 +394,6 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Ottiene la lista di tutti i docenti presenti in memoria. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella dei docenti deve essere inizializzata. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di docenti presenti nella tabella </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista di tutti i docenti presenti in memoria </dd></dl>
 
@@ -419,7 +419,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cerca docenti disponibili in un dato intervallo di tempo. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni e dei docenti deve essere inizializzata. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraInizio!=null &amp;&amp; dataEOraFine!=null</code> e {dataEOraInizio&lt;dataEOraFine} </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di aule presenti nella tabella che siano libere nell'intervallo dato </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
@@ -448,7 +448,6 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Ottiene la lista di tutte le prenotazioni presenti in memoria. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni deve essere inizializzata. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di prenotazioni presenti nella tabella </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>la lista di tutte le prenotazioni presenti in memoria </dd></dl>
 
@@ -476,7 +475,7 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni deve essere inizializzata. </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraFine != null</code> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>la lista di tutte le prenotazioni presenti in memoria </dd></dl>
 
@@ -502,8 +501,8 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra gli istanti di tempo passati come parametro. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni deve essere inizializzata. </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraInizio!=null &amp;&amp; dataEOraFine!=null</code> </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">dataEOraInizio</td><td>Data di inizio dell'intervallo di ricerca </td></tr>
@@ -530,17 +529,16 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserisce nel database una nuova aula passata come parametro. </p>
-<p>È possibile inserire un'aula se e solo se non esiste in memoria un'altra aula con lo stesso codice identificativo</p>
+<p>Inserisce nell'archivio una nuova aula passata come parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula</td><td>L'aula da inserire </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle aule deve essere inizializzata </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'aula esiste nella tabella </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata inserita, <code class="JavaDocCode">false</code> se l'inserimento fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">aula != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> l'aula è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata inserita, <code class="JavaDocCode">false</code> se esiste già un'aula con lo stesso codice identificativo o se l'inserimento fallisce </dd></dl>
 
 </div>
 </div>
@@ -559,17 +557,16 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserisce nel database un nuovo docente passato come parametro. </p>
-<p>È possibile inserire un docente se e solo se non esiste in memoria un altro docente con la stessa email istituzionale.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella dei docenti deve essere inizializzata </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Il docente esiste nella tabella </dd></dl>
+<p>Inserisce nell'archivio un nuovo docente passato come parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente</td><td>Il docente da inserire </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato inserito, <code class="JavaDocCode">false</code> se l'inserimento fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">docente != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> il docente è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato inserito, <code class="JavaDocCode">false</code> se esiste già un docente con la stessa email istituzionale o se l'inserimento fallisce </dd></dl>
 
 </div>
 </div>
@@ -588,18 +585,17 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Inserisce nel database una nuova prenotazione passata come parametro. </p>
-<p>È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporrebbe.</p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni deve essere inizializzata </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>La prenotazione esiste nella tabella </dd></dl>
+<p>Inserisce nell'archivio una nuova prenotazione passata come parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione</td><td>La prenotazione da inserire </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata inserita, <code class="JavaDocCode">false</code> se l'inserimento fallisce </dd></dl>
-<dl class="section see"><dt>Si veda anche</dt><dd><a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a> </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione != null</code>. L'aula e il docente indicati nella prenotazione esistono nell'archivio </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> la prenotazione è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata inserita, <code class="JavaDocCode">false</code> se si sovrappone a un'altra prenotazione (vedi <a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a>) o se l'inserimento fallisce </dd></dl>
+<dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
 </div>
@@ -619,16 +615,16 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inserisce tutte le prenotazioni di una serie. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prenotazioni deve essere inizializzata </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Le prenotazioni sono state inserite nella tabella </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">prenotazione</td><td>La prenotazione da inserire </td></tr>
     <tr><td class="paramname">prima_prenotazione</td><td>La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l'id della serie </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se le prenotazioni sono state inserite, <code class="JavaDocCode">false</code> se l'inserimento fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prima_prenotazione != null</code> e ha una data di fine della ricorrenza, l'aula e il docente indicati esistono nell'archivio </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> tutte le occorrenze della serie sono presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se le prenotazioni sono state inserite, <code class="JavaDocCode">false</code> se almeno un'occorrenza si sovrappone a un'altra prenotazione o se l'inserimento fallisce </dd></dl>
+<dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
 </div>
@@ -648,14 +644,14 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Rimuove un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle aule deve essere inizializzata. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>L'aula è stata rimossa dalla tabella. </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">aula_da_rimuovere</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html" title="Rappresenta l&#39;aula del dipartimento.">Aula</a> da rimuovere </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">aula_da_rimuovere != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> l'aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata rimossa, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
 
 </div>
@@ -675,16 +671,16 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove un docente presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella dei docenti deve essere inizializzata. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Il docente è stato rimosso dalla tabella. </dd></dl>
+<p>Rimuove un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">docente_da_rimuovere</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html" title="Rappresenta un docente del dipartimento.">Docente</a> da rimuovere </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stata rimossa, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">docente_da_rimuovere != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato rimosso, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
 
 </div>
 </div>
@@ -704,14 +700,14 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prentoazioni deve essere inizializzata. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>La prenotazione è stata rimossa dalla tabella. </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione_da_rimuovere</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> da rimuovere </td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione_da_rimuovere != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> la prenotazione non è più presente nell'archivio e le altre occorrenze della sua serie restano, altrimenti l'archivio è invariato </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata rimossa, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
 
 </div>
@@ -735,9 +731,7 @@ Attributi privati</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd>La tabella delle prentoazioni deve essere inizializzata. </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Le prenotazioni sono state rimossa dalla tabella. </dd></dl>
+<p>Rimuove le prenotazioni il cui id della serie combacia con l'argomento passato e la cui data di inizio è uguale o successiva a quella indicata. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">idSerie</td><td>id della serie da rimuovere </td></tr>
@@ -745,6 +739,8 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">data_di_inizio != null</code> </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> le occorrenze della serie con data uguale o successiva a <code class="JavaDocCode">data_di_inizio</code> non sono più presenti nell'archivio, quelle precedenti restano, altrimenti l'archivio è invariato </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se le prenotazioni sono state rimosse, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
 
 </div>
@@ -842,7 +838,13 @@ Attributi privati</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Inizializzazione dell'archivio che si occupa di gestire i dati salvati nel database sqlite e di rendere questi accessibili a tutta l'applicazione. </p>
+<p>Instanza unica dell'archivio accessibile da tutta l'applicazione. </p>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">ExceptionInInitializerError</td><td>se la creazione fallisce </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
