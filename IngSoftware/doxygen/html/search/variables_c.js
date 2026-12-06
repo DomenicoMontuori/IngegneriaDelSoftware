@@ -1,9 +1,6 @@
 var searchData=
 [
-  ['tabella_0',['tabella',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#af2ffe7327708ba60b2536a6073ee08ea',1,'it.unisa.ui.AulaSezione.tabella'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#ab7cfab2e7155e3a5857568d026c25f30',1,'it.unisa.ui.DocenteSezione.tabella'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a62ec633b0742a6d30a4305989b109714',1,'it.unisa.ui.PrenotazioneSezione.tabella']]],
-  ['table_1',['table',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#aecb88a85c4ae5e162b4579f8fd9dffa1',1,'it::unisa::ui::HomeSezione']]],
-  ['tfminuti_2',['tfMinuti',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#aacf0c3c45d6d05c0d1a7563c2421277f',1,'it::unisa::ui::components::TimePicker']]],
-  ['tfore_3',['tfOre',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#a0bb4e6a075fdbb8ff5d73412125c49c9',1,'it::unisa::ui::components::TimePicker']]],
-  ['timepicker_4',['timePicker',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a4139ce2661704e9d7e26e8528220293b',1,'it::unisa::ui::components::DateTimePicker']]],
-  ['tipo_5',['tipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a6972436593554fc25cce2608994992e5',1,'it.unisa.models.Prenotazione.tipo'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#a2d87b5f0f4941a06daa362bcc365137e',1,'it.unisa.ui.dialogs.dialogPrenotazione.tipo']]]
+  ['salva_0',['salva',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#afa84d5f1fce7a23329d4898c40fe63b6',1,'it.unisa.ui.dialogs.dialogAula.salva'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#ace23c3c98cd603edbb9674fc1e79cb10',1,'it.unisa.ui.dialogs.dialogDocente.salva'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#a1639baa3b324016491f9c7afacdda6fb',1,'it.unisa.ui.dialogs.dialogPrenotazione.salva']]],
+  ['singolaoricorrenza_1',['singolaORicorrenza',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni.html#a450968fff0a1e11fc0b94753757dbd22',1,'it::unisa::ui::dialogs::dialogConfermaElPrenotazioni']]],
+  ['sql_5finit_2',['sql_init',['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#aa0b96fef1c4bdb0aed1e833c61d6f0b0',1,'it.unisa.db.AulaArchivio.sql_init'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#ae326aae3e86f9b1ed38776fd14dec6c5',1,'it.unisa.db.DocenteArchivio.sql_init'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#ac8b69462799d9a2706c9d20b4628cdd8',1,'it.unisa.db.PrenotazioneArchivio.sql_init']]]
 ];

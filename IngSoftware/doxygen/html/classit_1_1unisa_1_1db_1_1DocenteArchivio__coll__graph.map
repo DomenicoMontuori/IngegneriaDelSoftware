@@ -1,0 +1,5 @@
+<map id="it.unisa.db.DocenteArchivio" name="it.unisa.db.DocenteArchivio">
+<area shape="rect" id="Node000001" title="L&#39;archivio che si occupa di gestire i docenti salvati nella tabella Docente del database." alt="" coords="5,98,206,126"/>
+<area shape="rect" id="Node000002" href="$interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="8,5,203,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,64,108,98,103,96,104,68"/>
+</map>

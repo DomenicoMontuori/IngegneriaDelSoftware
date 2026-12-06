@@ -4,7 +4,16 @@ var hierarchy =
       [ "it.unisa.Main", "classit_1_1unisa_1_1Main.html", null ]
     ] ],
     [ "it.unisa.db.Archivio", "classit_1_1unisa_1_1db_1_1Archivio.html", null ],
-    [ "it.unisa.db.ArchivioSingolo&lt; T &gt;", "classit_1_1unisa_1_1db_1_1ArchivioSingolo.html", null ],
+    [ "it.unisa.db.ArchivioSingolo&lt; T &gt;", "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html", null ],
+    [ "it.unisa.db.ArchivioSingolo&lt; Aula &gt;", "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html", [
+      [ "it.unisa.db.AulaArchivio", "classit_1_1unisa_1_1db_1_1AulaArchivio.html", null ]
+    ] ],
+    [ "it.unisa.db.ArchivioSingolo&lt; Docente &gt;", "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html", [
+      [ "it.unisa.db.DocenteArchivio", "classit_1_1unisa_1_1db_1_1DocenteArchivio.html", null ]
+    ] ],
+    [ "it.unisa.db.ArchivioSingolo&lt; Prenotazione &gt;", "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html", [
+      [ "it.unisa.db.PrenotazioneArchivio", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html", null ]
+    ] ],
     [ "it.unisa.models.Aula", "classit_1_1unisa_1_1models_1_1Aula.html", null ],
     [ "it.unisa.ui.components.DateTimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html", null ],
     [ "Dialog", null, [

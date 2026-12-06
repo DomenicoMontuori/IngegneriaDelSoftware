@@ -8,5 +8,6 @@ var searchData=
   ['dialogdocente_2ejava_5',['dialogDocente.java',['../dialogDocente_8java.html',1,'']]],
   ['dialogprenotazione_2ejava_6',['dialogPrenotazione.java',['../dialogPrenotazione_8java.html',1,'']]],
   ['docente_2ejava_7',['Docente.java',['../Docente_8java.html',1,'']]],
-  ['docentesezione_2ejava_8',['DocenteSezione.java',['../DocenteSezione_8java.html',1,'']]]
+  ['docentearchivio_2ejava_8',['DocenteArchivio.java',['../DocenteArchivio_8java.html',1,'']]],
+  ['docentesezione_2ejava_9',['DocenteSezione.java',['../DocenteSezione_8java.html',1,'']]]
 ];

@@ -5,7 +5,7 @@ var indexSectionsWithContent =
   2: "i",
   3: "adehmnpt",
   4: "adeghimnprs",
-  5: "acdefhimnopst",
+  5: "acdefghimnopst",
   6: "adps"
 };
 

@@ -8,9 +8,10 @@ var searchData=
   ['setedificio_5',['setEdificio',['../classit_1_1unisa_1_1models_1_1Aula.html#a9a39a785a553bfe217d0a375324ed38b',1,'it::unisa::models::Aula']]],
   ['setfine_6',['setFine',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aca9c7c579b71d733fff4243530a31c4a',1,'it::unisa::models::Prenotazione']]],
   ['setfinericorrenza_7',['setFineRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a0c2bb95fd6977cc5eaea6f8105ad06bd',1,'it::unisa::models::Prenotazione']]],
-  ['setinizio_8',['setInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aaf0517ab23648d287b5deb1dec41a5ba',1,'it::unisa::models::Prenotazione']]],
-  ['setnome_9',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
-  ['setpiano_10',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
-  ['settipo_11',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
-  ['start_12',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
+  ['setidricorrenza_8',['setIdRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a1104d94fbd5d547afc2497658be6afa6',1,'it::unisa::models::Prenotazione']]],
+  ['setinizio_9',['setInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aaf0517ab23648d287b5deb1dec41a5ba',1,'it::unisa::models::Prenotazione']]],
+  ['setnome_10',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
+  ['setpiano_11',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
+  ['settipo_12',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
+  ['start_13',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
 ];

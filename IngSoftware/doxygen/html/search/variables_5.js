@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['home_0',['home',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a43d17472876cbfd4bab8bbb7c6428b0d',1,'it::unisa::ui::NavBar']]]
+  ['gestionearchivio_0',['gestioneArchivio',['../classit_1_1unisa_1_1db_1_1Archivio.html#ab62a3c8acd80ab2b1383c3e3f1dcd157',1,'it::unisa::db::Archivio']]]
 ];

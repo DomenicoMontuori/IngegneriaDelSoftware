@@ -8,5 +8,6 @@ var searchData=
   ['dialogdocente_5',['dialogDocente',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html',1,'it::unisa::ui::dialogs']]],
   ['dialogprenotazione_6',['dialogPrenotazione',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html',1,'it::unisa::ui::dialogs']]],
   ['docente_7',['Docente',['../classit_1_1unisa_1_1models_1_1Docente.html',1,'it::unisa::models']]],
-  ['docentesezione_8',['DocenteSezione',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html',1,'it::unisa::ui']]]
+  ['docentearchivio_8',['DocenteArchivio',['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html',1,'it::unisa::db']]],
+  ['docentesezione_9',['DocenteSezione',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html',1,'it::unisa::ui']]]
 ];
