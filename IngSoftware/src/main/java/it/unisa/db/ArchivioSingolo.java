@@ -29,10 +29,10 @@ public class ArchivioSingolo<T> {
      * È possibile inserire solo un oggetto il cui identificativo non sia presente in tabella
      * 
      * @param obj Ciò che va inserito in tabella
-     * @return {@code true} se il parametro è stato inserito, {@code false} se l'inserimento fallisce
+     * @return Il parametro inserito, {@code null} se l'inserimento fallisce
      */
-    protected boolean insert(T obj) {
-        return false;
+    protected T insert(T obj) {
+        return null;
     }
     /**
      * Modifica il parametro cercandolo nella tabella associata
@@ -40,19 +40,19 @@ public class ArchivioSingolo<T> {
      * È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella
      * 
      * @param obj Ciò che va modificato in tabella
-     * @return {@code true} se il parametro è stato modificato, {@code false} se la modifica fallisce
+     * @return Il parametro modificato, {@code null} se la modifica fallisce
      */
-    protected boolean edit(T obj) {
-        return false;
+    protected T edit(T obj) {
+        return null;
     }
     /**
      * Elimina il parametro dalla tabella associata
      * 
      * @param obj Ciò che si vuole rimuovere
-     * @return {@code true} se il parametro è stato rimosso o era già non presente, {@code false} se la rimozione fallisce
+     * @return Il parametro rimosso, {@code obj} se era stato già rimosso, {@code null} se la rimozione fallisce
      */
-    protected boolean remove(T obj) {
-        return false;
+    protected T remove(T obj) {
+        return null;
     }
     /**
      * Ritorna la collezione degli elementi salvata nella tabella

@@ -1,5 +1,7 @@
 package it.unisa.models;
 
+import java.time.LocalDateTime;
+
 /**
 * Rappresenta un docente del dipartimento.
 * <p>
@@ -79,6 +81,11 @@ public class Docente {
     public void setCognome(String cognome) {
         this.cognome = cognome;
     }
+    /**
+     * Controlla se il docente è libero per una data e ora passati come parametro
+     * @param dataOra Data e ora per cui controllare
+     */
+    public boolean isLibero(LocalDateTime dataOra) {return false;}
 }
 /**
  * @page sovrapposizionedocente Sovrapposizione di docenti
