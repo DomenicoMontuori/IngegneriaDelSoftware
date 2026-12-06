@@ -144,8 +144,8 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a50932e783e626a27404fd087eddb395f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce tutte le prenotazioni di una serie.  <br /></td></tr>
 <tr class="memitem:a8d5390febbf04e358c48bc358bcedc13" id="r_a8d5390febbf04e358c48bc358bcedc13"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8d5390febbf04e358c48bc358bcedc13">edit</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_modificata)</td></tr>
 <tr class="memdesc:a8d5390febbf04e358c48bc358bcedc13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
-<tr class="memitem:a708d33c64264ffb3778db3b9ecb72f76" id="r_a708d33c64264ffb3778db3b9ecb72f76"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a708d33c64264ffb3778db3b9ecb72f76">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> penotazione_da_rimuovere)</td></tr>
-<tr class="memdesc:a708d33c64264ffb3778db3b9ecb72f76"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
+<tr class="memitem:a21e0006c68a7d8b809527fe180c186db" id="r_a21e0006c68a7d8b809527fe180c186db"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a21e0006c68a7d8b809527fe180c186db">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_da_rimuovere)</td></tr>
+<tr class="memdesc:a21e0006c68a7d8b809527fe180c186db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:a6f2905fedfb83cb1f5bddf97c061dc0e" id="r_a6f2905fedfb83cb1f5bddf97c061dc0e"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a6f2905fedfb83cb1f5bddf97c061dc0e">removeSerie</a> (int idSerie)</td></tr>
 <tr class="memdesc:a6f2905fedfb83cb1f5bddf97c061dc0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato.  <br /></td></tr>
 <tr class="memitem:ac181eb3905e59e4aabb0fefed5e124ce" id="r_ac181eb3905e59e4aabb0fefed5e124ce"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac181eb3905e59e4aabb0fefed5e124ce">getAll</a> ()</td></tr>
@@ -220,7 +220,7 @@ Attributi privati</h2></td></tr>
 <p>È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code></p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">penotazione_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html" title="Rappresenta un docente del dipartimento.">Docente</a> con i valori da modificare </td></tr>
+    <tr><td class="paramname">penotazione_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> con i valori da modificare </td></tr>
   </table>
   </dd>
 </dl>
@@ -299,7 +299,7 @@ Attributi privati</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Inserisce nel database una nuova prenotazione passata come parametro. </p>
-<p>È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.</p>
+<p>È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporrebbe.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione</td><td>La prenotazione da inserire </td></tr>
@@ -347,7 +347,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.<a class="el" href="#a708d33c64264ffb3778db3b9ecb72f76">remove</a> </td>
+          <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.<a class="el" href="#a21e0006c68a7d8b809527fe180c186db">remove</a> </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
           <td></td>
@@ -371,8 +371,8 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="a708d33c64264ffb3778db3b9ecb72f76" name="a708d33c64264ffb3778db3b9ecb72f76"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a708d33c64264ffb3778db3b9ecb72f76">&#9670;&#160;</a></span>remove() <span class="overload">[2/2]</span></h2>
+<a id="a21e0006c68a7d8b809527fe180c186db" name="a21e0006c68a7d8b809527fe180c186db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21e0006c68a7d8b809527fe180c186db">&#9670;&#160;</a></span>remove() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -380,7 +380,7 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.PrenotazioneArchivio.remove </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>penotazione_da_rimuovere</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione_da_rimuovere</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -389,11 +389,11 @@ Attributi privati</h2></td></tr>
 <p>Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">penotazione_da_rimuovere</td><td>Preotazione da rimuovere </td></tr>
+    <tr><td class="paramname">prenotazione_da_rimuovere</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> da rimuovere </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Il parametro rimosso, <code class="JavaDocCode">obj</code> se era stato già rimosso, <code class="JavaDocCode">null</code> se la rimozione fallisce </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il parametro rimosso, <code class="JavaDocCode">penotazione_da_rimuovere</code> se era stato già rimosso, <code class="JavaDocCode">null</code> se la rimozione fallisce </dd></dl>
 
 </div>
 </div>
@@ -471,7 +471,7 @@ Attributi privati</h2></td></tr>
 <div class="line">+ <span class="stringliteral">&quot; idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; codiceAulaPrenotata           VARCHAR(100) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; emailDocenteResponsabile      VARCHAR(150) NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; idPrimaPrenotazioneRicorrente INTEGER,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; idRicorrenza                  INTEGER,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; tipoAttivita                  VARCHAR(100) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; denominazioneAttivita         VARCHAR(100) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; dataEOraInizio                DATETIME NOT NULL,&quot;</span></div>
@@ -481,10 +481,10 @@ Attributi privati</h2></td></tr>
 <div class="line">+ <span class="stringliteral">&quot;   CHECK (dataEOraFine &gt; dataEOraInizio),&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; CONSTRAINT fk_prenotazione_aula&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot;   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula),&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot;   ON DELETE CASCADE,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; CONSTRAINT fk_prenotazione_docente&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot;   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email),&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; CONSTRAINT fk_prenotazione_prima_ricorrente&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot;   FOREIGN KEY (idPrimaPrenotazioneRicorrente) REFERENCES Prenotazione(idPrenotazione)&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot;   ON DELETE CASCADE&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot;)&quot;</span></div>
 </div><!-- fragment -->
 </div>

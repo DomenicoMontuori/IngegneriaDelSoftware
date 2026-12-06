@@ -7,8 +7,7 @@ Rappresenta il file database nel quale vengono salvati le aule, i docenti e le p
 
 
 
-Diagramma di collaborazione per it.\+unisa.\+db.\+Archivio:
-\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+db.\+Archivio:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -31,16 +30,16 @@ boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_acf57a6f98df0c0f
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a0e12e916c6e6ab21f49df7f7edc5cc3a}{edit\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+modificata)
 \begin{DoxyCompactList}\small\item\em Modifica un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a440824df2cbb53c76f499ada00e668fa}{edit\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+modificata)
-\begin{DoxyCompactList}\small\item\em Modifica un docente presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Modifica un docente presente nell\textquotesingle{}archivio identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_aceacff6ab53da224d0031d5151670089}{edit\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+modificata)
-\begin{DoxyCompactList}\small\item\em Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Modifica una prenotazione presente nell\textquotesingle{}archivio identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a23fd00120833575ad4bfed5ce65296f4}{remove\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac3fb75dffcddd8d5cb13a84188300088}{remove\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em Rimuove un docente presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a7db938323472e6ad67569f9ce70a5060}{remove\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} penotazione\+\_\+da\+\_\+rimuovere)
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ae24cab42e0ae18d2a572eb8cafa1e0e2}{remove\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_afce858b1fb290eeed93a21ca259d9314}{remove\+Serie}} (int id\+Serie)
+boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_aa2885976483bd6dd4813176eb2ba2b33}{remove\+Serie}} (int id\+Serie, Local\+Date\+Time data\+\_\+di\+\_\+inizio)
 \begin{DoxyCompactList}\small\item\em Rimuove tutte le prenotazioni il cui id della serie combacia con l\textquotesingle{}argomento passato. \end{DoxyCompactList}\item 
 Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a283c5c0694a4ec35a8864d69d436d2f4}{get\+Aule}} ()
 \begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le aule presenti in memoria. \end{DoxyCompactList}\item 
@@ -65,7 +64,7 @@ static \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a0d00de8a38c2aec6
 \begin{DoxyCompactItemize}
 \item 
 final Connection \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a5880550f9e342f04d9c4bcc484d2598d}{conn}}
-\begin{DoxyCompactList}\small\item\em Connessione aperta verso il database il cui riferimento viene passato agli {\ttfamily \doxylink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{Archivio\+Singolo}} quando inizializzati dal costruttore di {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}}. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Connessione aperta verso il database il cui riferimento viene passato alle tre implementazioni di {\ttfamily \doxylink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{Archivio\+Singolo}}: {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1AulaArchivio}{Aula\+Archivio}},{\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1DocenteArchivio}{Docente\+Archivio}},{\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio}{Prenotazione\+Archivio}} quando inizializzati dal costruttore di {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}}. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1AulaArchivio}{Aula\+Archivio}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_abb4bfebaf6f84d7570e83c82e3554320}{aula}}
 \begin{DoxyCompactList}\small\item\em \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio} singolo che si occupa di gestire le aule. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio}{Docente\+Archivio}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a8daaea351273f278efffdf170bcd6d71}{docente}}
@@ -97,9 +96,12 @@ Costruttore della classe \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}
 {\em db} & utilizzato per aprire una connessione. {\ttfamily "{}jdbc:\+sqlite:\+archivio.\+db"{}} \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPostcond}{Postcondizione}
+Sono inizializzati le tabelle per aula, docente e prenotazione 
+\end{DoxyPostcond}
 
 \begin{DoxyExceptions}{Eccezioni}
-{\em SQLException} & \\
+{\em SQLException} & La connessione termina e viene propagata l\textquotesingle{}eccezione \\
 \hline
 \end{DoxyExceptions}
 
@@ -119,6 +121,12 @@ Modifica un\textquotesingle{}aula presente nell\textquotesingle{}archivio identi
 
 È possibile modificare un\textquotesingle{}aula se e solo se esiste in memoria un\textquotesingle{}aula con uno stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}}
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle aule deve essere inizializzata. L\textquotesingle{}aula esiste nella tabella. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}aula è stata modificata. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em aula\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula} con i valori da modificare \\
@@ -135,10 +143,14 @@ boolean it.\+unisa.\+db.\+Archivio.\+edit\+Docente (\begin{DoxyParamCaption}\ite
 
 
 
-Modifica un docente presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. 
+Modifica un docente presente nell\textquotesingle{}archivio identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. 
 
-È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}}
-
+È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} \begin{DoxyPrecond}{Precondizione}
+La tabella dei docenti deve essere inizializzata. Il docente esiste nella tabella. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il docente è stata modificato. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em docente\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente} con i valori da modificare \\
@@ -155,17 +167,23 @@ boolean it.\+unisa.\+db.\+Archivio.\+edit\+Prenotazione (\begin{DoxyParamCaption
 
 
 
-Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. 
+Modifica una prenotazione presente nell\textquotesingle{}archivio identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. 
 
 È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}}
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni deve essere inizializzata. La prenotazione deve esistere nella tabella. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La prenotazione è stata modificata. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em penotazione\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente} con i valori da modificare \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se il docente è stata modificata, {\ttfamily false} se la modifa fallisce 
+{\ttfamily true} se il docente è stata modificata, {\ttfamily false} se la modifica fallisce 
 \end{DoxyReturn}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a283c5c0694a4ec35a8864d69d436d2f4}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getAule@{getAule}}
 \index{getAule@{getAule}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
@@ -177,6 +195,12 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ 
 
 Ottiene la lista di tutte le aule presenti in memoria. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle aule deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di aule presenti nella tabella 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 La lista di tutte le aule presenti in memoria 
 \end{DoxyReturn}
@@ -190,6 +214,12 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ 
 
 Cerca aule disponibili in un dato intervallo di tempo. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni e delle aule deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di aule presenti nella tabella che siano libere nell\textquotesingle{}intervallo dato 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em data\+EOra\+Inizio} & Data e ora di inizio \\
@@ -210,6 +240,12 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}
 
 Ottiene la lista di tutti i docenti presenti in memoria. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella dei docenti deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di docenti presenti nella tabella 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 La lista di tutti i docenti presenti in memoria 
 \end{DoxyReturn}
@@ -223,6 +259,12 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}
 
 Cerca docenti disponibili in un dato intervallo di tempo. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni e dei docenti deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di aule presenti nella tabella che siano libere nell\textquotesingle{}intervallo dato 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em data\+EOra\+Inizio} & Data e ora di inizio \\
@@ -243,6 +285,12 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Pre
 
 Ottiene la lista di tutte le prenotazioni presenti in memoria. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di prenotazioni presenti nella tabella 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 la lista di tutte le prenotazioni presenti in memoria 
 \end{DoxyReturn}
@@ -258,9 +306,15 @@ Ottiene la lista di tutte le prenotazioni presenti in memoria nell\textquotesing
 
 
 \begin{DoxyParams}{Parametri}
-{\em data\+EOra\+Fine} & Data di fine dell\textquotesingle{}intervallo di ricerca\\
+{\em data\+EOra\+Fine} & Data di fine dell\textquotesingle{}intervallo di ricerca \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di prenotazioni presenti nella tabella per l\textquotesingle{}intervallo dato 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 la lista di tutte le prenotazioni presenti in memoria 
 \end{DoxyReturn}
@@ -274,6 +328,12 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Pre
 
 Ottiene la lista di tutte le prenotazioni presenti in memoria nell\textquotesingle{}intervallo compreso tra gli istanti di tempo passati come parametro. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di prenotazioni presenti nella tabella per l\textquotesingle{}intervallo dato 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em data\+EOra\+Inizio} & Data di inizio dell\textquotesingle{}intervallo di ricerca \\
@@ -301,6 +361,12 @@ Inserisce nel database una nuova aula passata come parametro.
 {\em aula} & L\textquotesingle{}aula da inserire \\
 \hline
 \end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle aule deve essere inizializzata 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}aula esiste nella tabella 
+\end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
 {\ttfamily true} se l\textquotesingle{}aula è stata inserita, {\ttfamily false} se l\textquotesingle{}inserimento fallisce 
 \end{DoxyReturn}
@@ -316,6 +382,12 @@ Inserisce nel database un nuovo docente passato come parametro.
 
 È possibile inserire un docente se e solo se non esiste in memoria un altro docente con la stessa email istituzionale.
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella dei docenti deve essere inizializzata 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il docente esiste nella tabella 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em docente} & Il docente da inserire \\
@@ -334,8 +406,14 @@ boolean it.\+unisa.\+db.\+Archivio.\+insert\+Prenotazione (\begin{DoxyParamCapti
 
 Inserisce nel database una nuova prenotazione passata come parametro. 
 
-È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.
+È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporrebbe.
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni deve essere inizializzata 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La prenotazione esiste nella tabella 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em prenotazione} & La prenotazione da inserire \\
@@ -357,8 +435,16 @@ boolean it.\+unisa.\+db.\+Archivio.\+insert\+Serie (\begin{DoxyParamCaption}\ite
 
 Inserisce tutte le prenotazioni di una serie. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prenotazioni deve essere inizializzata 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Le prenotazioni sono state inserite nella tabella 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
+{\em prenotazione} & La prenotazione da inserire \\
+\hline
 {\em prima\+\_\+prenotazione} & La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l\textquotesingle{}id della serie \\
 \hline
 \end{DoxyParams}
@@ -375,6 +461,12 @@ boolean it.\+unisa.\+db.\+Archivio.\+remove\+Aula (\begin{DoxyParamCaption}\item
 
 Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle aule deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+L\textquotesingle{}aula è stata rimossa dalla tabella. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em aula\+\_\+da\+\_\+rimuovere} & \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula} da rimuovere \\
@@ -393,6 +485,12 @@ boolean it.\+unisa.\+db.\+Archivio.\+remove\+Docente (\begin{DoxyParamCaption}\i
 
 Rimuove un docente presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella dei docenti deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Il docente è stato rimosso dalla tabella. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em docente\+\_\+da\+\_\+rimuovere} & \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente} da rimuovere \\
@@ -401,37 +499,51 @@ Rimuove un docente presente nell\textquotesingle{}archivio identificandola con i
 \begin{DoxyReturn}{Restituisce}
 {\ttfamily true} se il docente è stata rimossa, {\ttfamily false} se la rimozione fallisce 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a7db938323472e6ad67569f9ce70a5060}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removePrenotazione@{removePrenotazione}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ae24cab42e0ae18d2a572eb8cafa1e0e2}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removePrenotazione@{removePrenotazione}}
 \index{removePrenotazione@{removePrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{removePrenotazione()}{removePrenotazione()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a7db938323472e6ad67569f9ce70a5060} 
-boolean it.\+unisa.\+db.\+Archivio.\+remove\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{penotazione\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ae24cab42e0ae18d2a572eb8cafa1e0e2} 
+boolean it.\+unisa.\+db.\+Archivio.\+remove\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
 
 
 
 Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prentoazioni deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+La prenotazione è stata rimossa dalla tabella. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
-{\em penotazione\+\_\+da\+\_\+rimuovere} & Preotazione da rimuovere \\
+{\em prenotazione\+\_\+da\+\_\+rimuovere} & \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione} da rimuovere \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
 {\ttfamily true} se la prenotazione è stata rimossa, {\ttfamily false} se la rimozione fallisce 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_afce858b1fb290eeed93a21ca259d9314}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeSerie@{removeSerie}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_aa2885976483bd6dd4813176eb2ba2b33}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeSerie@{removeSerie}}
 \index{removeSerie@{removeSerie}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{removeSerie()}{removeSerie()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_afce858b1fb290eeed93a21ca259d9314} 
-boolean it.\+unisa.\+db.\+Archivio.\+remove\+Serie (\begin{DoxyParamCaption}\item[{int}]{id\+Serie}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_aa2885976483bd6dd4813176eb2ba2b33} 
+boolean it.\+unisa.\+db.\+Archivio.\+remove\+Serie (\begin{DoxyParamCaption}\item[{int}]{id\+Serie}{, }\item[{Local\+Date\+Time}]{data\+\_\+di\+\_\+inizio}{}\end{DoxyParamCaption})}
 
 
 
 Rimuove tutte le prenotazioni il cui id della serie combacia con l\textquotesingle{}argomento passato. 
 
+\begin{DoxyPrecond}{Precondizione}
+La tabella delle prentoazioni deve essere inizializzata. 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Le prenotazioni sono state rimossa dalla tabella. 
+\end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
 {\em id\+Serie} & id della serie da rimuovere \\
+\hline
+{\em data\+\_\+di\+\_\+inizio} & data inclusa dalla quale iniziare a rimuovere le occorrenze della serie \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
@@ -460,7 +572,7 @@ final Connection it.\+unisa.\+db.\+Archivio.\+conn\hspace{0.3cm}{\ttfamily [priv
 
 
 
-Connessione aperta verso il database il cui riferimento viene passato agli {\ttfamily \doxylink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{Archivio\+Singolo}} quando inizializzati dal costruttore di {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}}. 
+Connessione aperta verso il database il cui riferimento viene passato alle tre implementazioni di {\ttfamily \doxylink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{Archivio\+Singolo}}: {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1AulaArchivio}{Aula\+Archivio}},{\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1DocenteArchivio}{Docente\+Archivio}},{\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio}{Prenotazione\+Archivio}} quando inizializzati dal costruttore di {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}}. 
 
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a8daaea351273f278efffdf170bcd6d71}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!docente@{docente}}
 \index{docente@{docente}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}

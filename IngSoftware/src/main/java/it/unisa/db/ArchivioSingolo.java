@@ -3,7 +3,6 @@ package it.unisa.db;
 /**
  * Rappresentazione di una tabella in un database
  * Fornisce le più generiche funzioni per interagire con essa
- * gestendola sulla base della classe passata  
  * @param <T> Classe descrittiva del tipo della tabella a cui la classe si lega
  */
 public interface ArchivioSingolo<T> {
@@ -34,7 +33,6 @@ public interface ArchivioSingolo<T> {
     T remove(T obj);
     /**
      * Ritorna la collezione degli elementi salvata nella tabella
-     * @param <T> La collezione ritornata è associata al tipo associato all'archivio
      * @return la collezione degli elementi salvata nella tabella
      */
     Iterable<T> getAll();

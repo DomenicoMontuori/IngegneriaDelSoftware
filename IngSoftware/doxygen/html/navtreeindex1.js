@@ -1,5 +1,9 @@
 var NAVTREEINDEX1 =
 {
+"classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f":[3,0,0,0,2,2,5],
+"classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f":[4,0,0,0,2,2,5],
+"classit_1_1unisa_1_1models_1_1Prenotazione.html#ae28ea5e3c391d9a0614db98f22a464c4":[3,0,0,0,2,2,22],
+"classit_1_1unisa_1_1models_1_1Prenotazione.html#ae28ea5e3c391d9a0614db98f22a464c4":[4,0,0,0,2,2,22],
 "classit_1_1unisa_1_1models_1_1Prenotazione.html#ae8c0e8a04af09a38fe8d10355fbd1474":[3,0,0,0,2,2,8],
 "classit_1_1unisa_1_1models_1_1Prenotazione.html#ae8c0e8a04af09a38fe8d10355fbd1474":[4,0,0,0,2,2,8],
 "classit_1_1unisa_1_1ui_1_1AulaSezione.html":[3,0,0,0,3,2],
@@ -245,9 +249,5 @@ var NAVTREEINDEX1 =
 "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a0f83a492a20f79c154864de1754cd1e9":[4,0,0,0,0,1,1],
 "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a6c9df6907c6dd75f50ec7698c43a3229":[3,0,0,0,0,1,0],
 "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a6c9df6907c6dd75f50ec7698c43a3229":[4,0,0,0,0,1,0],
-"interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582":[3,0,0,0,0,1,2],
-"interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582":[4,0,0,0,0,1,2],
-"namespaceit_1_1unisa.html":[3,0,0,0],
-"namespaceit_1_1unisa_1_1db.html":[3,0,0,0,0],
-"namespaceit_1_1unisa_1_1exception.html":[3,0,0,0,1]
+"interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582":[3,0,0,0,0,1,2]
 };

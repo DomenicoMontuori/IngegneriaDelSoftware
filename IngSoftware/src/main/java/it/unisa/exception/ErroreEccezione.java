@@ -5,5 +5,10 @@ package it.unisa.exception;
  */
 public class ErroreEccezione extends NotificaEccezione {
     private String message;
-	ErroreEccezione(String message) {super(message);}
+    ErroreEccezione(String message) {super(message);}
+    
+    @Override 
+	public String getMessage() {
+        return message;
+    }
 }

@@ -19,7 +19,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         + " idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,"
         + " codiceAulaPrenotata           VARCHAR(100) NOT NULL,"
         + " emailDocenteResponsabile      VARCHAR(150) NOT NULL,"
-        + " idPrimaPrenotazioneRicorrente INTEGER,"
+        + " idRicorrenza                  INTEGER,"
         + " tipoAttivita                  VARCHAR(100) NOT NULL,"
         + " denominazioneAttivita         VARCHAR(100) NOT NULL,"
         + " dataEOraInizio                DATETIME NOT NULL,"
@@ -29,15 +29,16 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         + "   CHECK (dataEOraFine > dataEOraInizio),"
         + " CONSTRAINT fk_prenotazione_aula"
         + "   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula),"
+        + "   ON DELETE CASCADE,"
         + " CONSTRAINT fk_prenotazione_docente"
         + "   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email),"
-        + " CONSTRAINT fk_prenotazione_prima_ricorrente"
-        + "   FOREIGN KEY (idPrimaPrenotazioneRicorrente) REFERENCES Prenotazione(idPrenotazione)"
+        + "   ON DELETE CASCADE"
         + ")";
 
     /**
      * Inizializza con la connessione verso il database
      * @param conn Connessione sql verso il database
+     * @pre Esistono le tabelle di Aula e Docente.
      * @throws SQLException 
      */
     PrenotazioneArchivio(Connection conn) throws SQLException {
@@ -57,7 +58,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     /**
      * Inserisce nel database una nuova prenotazione passata come parametro
      * 
-     * È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.
+     * È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporrebbe.
      * 
      * @param prenotazione La prenotazione da inserire
      * @return Il parametro inserito, {@code null} se l'inserimento fallisce
@@ -83,7 +84,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * 
      * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
      * 
-     * @param penotazione_modificata Docente con i valori da modificare
+     * @param penotazione_modificata Prenotazione con i valori da modificare
      * @return Il parametro modificato, {@code null} se la modifica fallisce
      */
     @Override 
@@ -96,11 +97,11 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     /**
      * Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * 
-     * @param penotazione_da_rimuovere Preotazione da rimuovere
-     * @return Il parametro rimosso, {@code obj} se era stato già rimosso, {@code null} se la rimozione fallisce
+     * @param prenotazione_da_rimuovere Prenotazione da rimuovere
+     * @return Il parametro rimosso, {@code penotazione_da_rimuovere} se era stato già rimosso, {@code null} se la rimozione fallisce
      */
     @Override 
-    public Prenotazione remove(Prenotazione penotazione_da_rimuovere) {return null;}
+    public Prenotazione remove(Prenotazione prenotazione_da_rimuovere) {return null;}
 
     /**
      * Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato

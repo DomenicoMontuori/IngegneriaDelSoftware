@@ -7,8 +7,7 @@ L\textquotesingle{}archivio che si occupa di gestire le prenotazioni salvate nel
 
 
 
-Diagramma delle classi per it.\+unisa.\+db.\+Prenotazione\+Archivio
-\nopagebreak
+Diagramma delle classi per it.\+unisa.\+db.\+Prenotazione\+Archivio\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -17,8 +16,7 @@ Diagramma delle classi per it.\+unisa.\+db.\+Prenotazione\+Archivio
 \end{figure}
 
 
-Diagramma di collaborazione per it.\+unisa.\+db.\+Prenotazione\+Archivio:
-\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+db.\+Prenotazione\+Archivio:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -34,7 +32,7 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Pre
 \begin{DoxyCompactList}\small\item\em Inserisce tutte le prenotazioni di una serie. \end{DoxyCompactList}\item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a8d5390febbf04e358c48bc358bcedc13}{edit}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+modificata)
 \begin{DoxyCompactList}\small\item\em Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a708d33c64264ffb3778db3b9ecb72f76}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} penotazione\+\_\+da\+\_\+rimuovere)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a21e0006c68a7d8b809527fe180c186db}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+da\+\_\+rimuovere)
 \begin{DoxyCompactList}\small\item\em Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a6f2905fedfb83cb1f5bddf97c061dc0e}{remove\+Serie}} (int id\+Serie)
 \begin{DoxyCompactList}\small\item\em Rimuove tutte le prenotazioni il cui id della serie combacia con l\textquotesingle{}argomento passato. \end{DoxyCompactList}\item 
@@ -95,7 +93,7 @@ Modifica una prenotazione presente nell\textquotesingle{}archivio identificandol
 
 
 \begin{DoxyParams}{Parametri}
-{\em penotazione\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente} con i valori da modificare \\
+{\em penotazione\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione} con i valori da modificare \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
@@ -144,7 +142,7 @@ Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallis
 
 Inserisce nel database una nuova prenotazione passata come parametro. 
 
-È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.
+È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporrebbe.
 
 
 \begin{DoxyParams}{Parametri}
@@ -179,7 +177,7 @@ Le prenotazioni inserite, {\ttfamily null} se l\textquotesingle{}inserimento fal
 \index{remove@{remove}!it.unisa.db.PrenotazioneArchivio@{it.unisa.db.PrenotazioneArchivio}}
 \doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d} 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.\doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a708d33c64264ffb3778db3b9ecb72f76}{remove}} (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.\doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a21e0006c68a7d8b809527fe180c186db}{remove}} (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
 
 
 
@@ -193,11 +191,11 @@ Elimina il parametro dalla tabella associata.
 \begin{DoxyReturn}{Restituisce}
 Il parametro rimosso, {\ttfamily obj} se era stato già rimosso, {\ttfamily null} se la rimozione fallisce 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a708d33c64264ffb3778db3b9ecb72f76}\index{it.unisa.db.PrenotazioneArchivio@{it.unisa.db.PrenotazioneArchivio}!remove@{remove}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a21e0006c68a7d8b809527fe180c186db}\index{it.unisa.db.PrenotazioneArchivio@{it.unisa.db.PrenotazioneArchivio}!remove@{remove}}
 \index{remove@{remove}!it.unisa.db.PrenotazioneArchivio@{it.unisa.db.PrenotazioneArchivio}}
 \doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a708d33c64264ffb3778db3b9ecb72f76} 
-\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} it.\+unisa.\+db.\+Prenotazione\+Archivio.\+remove (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{penotazione\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a21e0006c68a7d8b809527fe180c186db} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} it.\+unisa.\+db.\+Prenotazione\+Archivio.\+remove (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
 
 
 
@@ -205,11 +203,11 @@ Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola
 
 
 \begin{DoxyParams}{Parametri}
-{\em penotazione\+\_\+da\+\_\+rimuovere} & Preotazione da rimuovere \\
+{\em prenotazione\+\_\+da\+\_\+rimuovere} & \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione} da rimuovere \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
-Il parametro rimosso, {\ttfamily obj} se era stato già rimosso, {\ttfamily null} se la rimozione fallisce 
+Il parametro rimosso, {\ttfamily penotazione\+\_\+da\+\_\+rimuovere} se era stato già rimosso, {\ttfamily null} se la rimozione fallisce 
 \end{DoxyReturn}
 \Hypertarget{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_a6f2905fedfb83cb1f5bddf97c061dc0e}\index{it.unisa.db.PrenotazioneArchivio@{it.unisa.db.PrenotazioneArchivio}!removeSerie@{removeSerie}}
 \index{removeSerie@{removeSerie}!it.unisa.db.PrenotazioneArchivio@{it.unisa.db.PrenotazioneArchivio}}
@@ -256,7 +254,7 @@ final String it.\+unisa.\+db.\+Prenotazione\+Archivio.\+sql\+\_\+init\hspace{0.3
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ idPrenotazione\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INTEGER\ PRIMARY\ KEY\ AUTOINCREMENT,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ codiceAulaPrenotata\ \ \ \ \ \ \ \ \ \ \ VARCHAR(100)\ NOT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ emailDocenteResponsabile\ \ \ \ \ \ VARCHAR(150)\ NOT\ NULL,"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ idPrimaPrenotazioneRicorrente\ INTEGER,"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ idRicorrenza\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INTEGER,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ tipoAttivita\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ VARCHAR(100)\ NOT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ denominazioneAttivita\ \ \ \ \ \ \ \ \ VARCHAR(100)\ NOT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ dataEOraInizio\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DATETIME\ NOT\ NULL,"{}}}
@@ -266,10 +264,10 @@ final String it.\+unisa.\+db.\+Prenotazione\+Archivio.\+sql\+\_\+init\hspace{0.3
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ CHECK\ (dataEOraFine\ >\ dataEOraInizio),"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ CONSTRAINT\ fk\_prenotazione\_aula"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ FOREIGN\ KEY\ (codiceAulaPrenotata)\ REFERENCES\ Aula(codiceAula),"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ ON\ DELETE\ CASCADE,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ CONSTRAINT\ fk\_prenotazione\_docente"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ FOREIGN\ KEY\ (emailDocenteResponsabile)\ REFERENCES\ Docente(email),"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ CONSTRAINT\ fk\_prenotazione\_prima\_ricorrente"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ FOREIGN\ KEY\ (idPrimaPrenotazioneRicorrente)\ REFERENCES\ Prenotazione(idPrenotazione)"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ ON\ DELETE\ CASCADE"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{})"{}}}
 
 \end{DoxyCode}

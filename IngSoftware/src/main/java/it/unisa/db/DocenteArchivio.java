@@ -56,7 +56,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      ********************************************************************************************************************/
 
     /**
-     * Modifica un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * Modifica un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
      * 
      * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
@@ -72,7 +72,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      ********************************************************************************************************************/
 
     /**
-     * Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
+     * Rimuove un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * 
      * @param docente_da_rimuovere Docente da rimuovere
      * @return Il parametro rimosso, {@code obj} se era stato già rimosso, {@code null} se la rimozione fallisce
