@@ -135,15 +135,6 @@ public class Aula {
     public void setPiano(int piano) {
         this.piano = piano;
     }
-
-
-    /**
-     * Controlla se l'aula è libera per una data e ora passati come parametro
-     * @param dataOra Data e ora per cui controllare
-     */
-    public boolean isLibera(LocalDateTime dataOra) {return false;}
-
-    
 }
 
 /**

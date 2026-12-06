@@ -22,6 +22,17 @@ import it.unisa.models.Prenotazione;
  */
 public class Archivio {
     /**
+     * Inizializzazione dell'archivio che si occupa di gestire i dati salvati nel database sqlite e di rendere questi accessibili a tutta l'applicazione
+     */
+    public static Archivio gestioneArchivio;   
+    static {
+        try {
+            gestioneArchivio = new Archivio("archivio.db");
+        } catch (SQLException e) {
+            throw new ExceptionInInitializerError(e);
+        }
+    }
+    /**
      * Schema di inizializzazione del database (SQLite).
      *
      * <p>Crea le seguenti tabelle:
@@ -41,7 +52,7 @@ public class Archivio {
         + ")",
 
         "CREATE TABLE IF NOT EXISTS Docente ("
-        + " email  git submodule status VARCHAR(150) NOT NULL PRIMARY KEY,"
+        + " email   VARCHAR(150) NOT NULL PRIMARY KEY,"
         + " nome    VARCHAR(30),"
         + " cognome VARCHAR(30)"
         + ")",
@@ -75,15 +86,15 @@ public class Archivio {
     /**
      * Archivio singolo che si occupa di gestire le aule
      */
-    private ArchivioSingolo<Aula> aula;
+    private AulaArchivio aula;
     /**
      * Archivio singolo che si occupa di gestire i docenti
      */
-    private ArchivioSingolo<Docente> docente;
+    private DocenteArchivio docente;
     /**
      * Archivio singolo che si occupa di gestire le prenotazioni
      */
-    private ArchivioSingolo<Prenotazione> prenotazione;
+    private PrenotazioneArchivio prenotazione;
     
 
     /**
@@ -115,9 +126,9 @@ public class Archivio {
             conn.close();
             throw e;
         }
-        this.aula = new ArchivioSingolo<Aula>(conn, "Aula");
-        this.docente = new ArchivioSingolo<Docente>(conn, "Docente");
-        this.prenotazione = new ArchivioSingolo<Prenotazione>(conn, "prenotazione");
+        this.aula = new AulaArchivio(conn);
+        this.docente = new DocenteArchivio(conn);
+        this.prenotazione = new PrenotazioneArchivio(conn);
     }
     /********************************************************************************************************************
      * Inserimento
@@ -158,36 +169,6 @@ public class Archivio {
      */
     public boolean insertSerie(Prenotazione prima_prenotazione) {return this.prenotazione.insert(prima_prenotazione)!=null;}
 
-    /**
-     * (Overload) Inserisce nel database una nuova aula passata come parametro.
-     * 
-     * È possibile inserire un'aula se e solo se non esiste in memoria un'altra aula con lo stesso codice identificativo {@link Aula#getCodice()}
-     * 
-     * 
-     * @param aula L'aula da inserire
-     * @return {@code true} se l'aula è stata inserita, {@code false} se l'inserimento fallisce
-     */
-    public boolean insert(Aula aula) {return this.aula.insert(aula)!=null;}
-    /**
-     * (Overload) Inserisce nel database un nuovo docente passato come parametro
-     * 
-     * È possibile inserire un docente se e solo se non esiste in memoria un altro docente con la stessa email istituzionale. {@link Docente#getEmail()}
-     * 
-     * @param docente Il docente da inserire
-     * @return {@code true} se il docente è stato inserito, {@code false} se l'inserimento fallisce
-     */
-    public boolean insert(Docente docente) {return this.docente.insert(docente)!=null;}
-    /**
-     * (Overload) Inserisce nel database una nuova prenotazione passata come parametro
-     * 
-     * È possibile inserire una prenotazione se e solo se non esiste in memoria un altra prenotazione che si sovrapporebbe.
-     * 
-     * @param prenotazione La prenotazione da inserire
-     * @return {@code true} se la prenotazione è stata inserita, {@code false} se l'inserimento fallisce
-     * @see @ref sovrapposizioneprenotazione
-     */
-    public boolean insert(Prenotazione prenotazione) {return this.prenotazione.insert(prenotazione)!=null;}
-
 
     /********************************************************************************************************************
      * Modifica
@@ -224,37 +205,6 @@ public class Archivio {
      */
     public boolean editPrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata)!=null;} 
 
-    /**
-     * (Overload) Modifica un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
-     * e modificando i campi che differiscono.
-     * 
-     * È possibile modificare un'aula se e solo se esiste in memoria un'aula con uno stesso {@link Aula#getCodice()}
-     * 
-     * @param aula_modificata Aula con i valori da modificare
-     * @return {@code true} se l'aula è stata modificata, {@code false} se la modifica fallisce
-     */
-    public boolean edit(Aula aula_modificata) {return this.aula.edit(aula_modificata)!=null;} 
-    /**
-     * (Overload) Modifica un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
-     * e modificando i campi che differiscono.
-     * 
-     * È possibile modificare un docente se e solo se esiste in memoria un docente con uno stesso {@link Docente#getEmail()}
-     * 
-     * @param docente_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stata modificata, {@code false} se la modifica fallisce
-     */
-    public boolean edit(Docente docente_modificata) {return this.docente.edit(docente_modificata)!=null;} 
-    /**
-     * (Overload) Modifica una prenotazione presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
-     * e modificando i campi che differiscono.
-     * 
-     * È possibile modificare una prenotazione se e solo se esiste in memoria una prenotazione con uno stesso {@link Prenotazione#getIdPrenotazione()}
-     * 
-     * @param penotazione_modificata Docente con i valori da modificare
-     * @return {@code true} se il docente è stata modifica, {@code false} se la modifica fallisce
-     */
-    public boolean edit(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata)!=null;} 
-
     /********************************************************************************************************************
      * Rimuovere
      ********************************************************************************************************************/
@@ -286,29 +236,7 @@ public class Archivio {
      * @param idSerie id della serie da rimuovere
      * @return {@code true} se le prenotazioni sono state rimosse, {@code false} se la rimozione fallisce
      */
-    public boolean removeSerie(int idSerie) {return this.prenotazione.removeByCustomFilter("idPrimaPrenotazioneRicorrente",String.valueOf(idSerie));}
-
-    /**
-     * (Overload) Rimuove un'aula presente nell'archivio identificandola con il {@link Aula#getCodice()} del parametro
-     * 
-     * @param aula_da_rimuovere Aula da rimuovere
-     * @return {@code true} se l'aula è stata rimossa, {@code false} se la rimozione fallisce
-     */
-    public boolean remove(Aula aula_da_rimuovere) {return this.aula.remove(aula_da_rimuovere)!=null;} 
-   /**
-     * (Overload) Rimuove un docente presente nell'archivio identificandola con il {@link Docente#getEmail()} del parametro
-     * 
-     * @param docente_da_rimuovere Docente con i valori da modificare
-     * @return {@code true} se il docente è stata rimossa, {@code false} se la rimozione fallisce
-     */
-    public boolean remove(Docente docente_da_rimuovere) {return this.docente.remove(docente_da_rimuovere)!=null;} 
-    /**
-     * (Overload) Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
-     * 
-     * @param penotazione_da_rimuovere Preotazione da rimuovere
-     * @return {@code true} se la prenotazione è stata rimossa, {@code false} se la rimozione fallisce
-     */
-    public boolean remove(Prenotazione penotazione_da_rimuovere) {return this.prenotazione.remove(penotazione_da_rimuovere)!=null;} 
+    public boolean removeSerie(int idSerie) {return this.prenotazione.removeSerie(idSerie);}
 
 
 

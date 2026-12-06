@@ -14,10 +14,6 @@ import javafx.stage.Stage;
  */
 public class Main extends Application {
     /**
-     * Inizializzazione dell'archivio che si occupa di gestire i dati salvati nel database sqlite e di rendere questi accessibili a tutta l'applicazione
-     */
-    public static Archivio archivio;   
-    /**
      * Main dell'applicazione
      * 
      * Prende come parametro una lista di argomenti {@code Sring[]} 
@@ -26,12 +22,6 @@ public class Main extends Application {
      * @param args Lista di argomenti da passare all'applicazione
      */
     public static void main(String[] args) {
-        try {
-            archivio = new Archivio("archivio.db");
-        } catch (SQLException e) {
-            //
-            System.exit(1);
-        }
         launch(args);
     }
 
