@@ -3335,7 +3335,7 @@
 											"top": 1339,
 											"width": 231,
 											"height": 13,
-											"text": "dialogPrenotazione"
+											"text": "DialogPrenotazione"
 										},
 										{
 											"_type": "LabelView",
@@ -4099,7 +4099,7 @@
 											"top": 1021,
 											"width": 151,
 											"height": 13,
-											"text": "dialogAula"
+											"text": "DialogAula"
 										},
 										{
 											"_type": "LabelView",
@@ -4436,7 +4436,7 @@
 											"top": 870,
 											"width": 181.857421875,
 											"height": 13,
-											"text": "dialogAuleDisponibili"
+											"text": "DialogAuleDisponibili"
 										},
 										{
 											"_type": "LabelView",
@@ -4737,7 +4737,7 @@
 											"top": 1203,
 											"width": 294.1474609375,
 											"height": 13,
-											"text": "dialogConfermaEliminazione"
+											"text": "DialogConfermaEliminazione"
 										},
 										{
 											"_type": "LabelView",
@@ -5002,7 +5002,7 @@
 											"top": 1198,
 											"width": 175,
 											"height": 13,
-											"text": "dialogDocente"
+											"text": "DialogDocente"
 										},
 										{
 											"_type": "LabelView",
@@ -7883,7 +7883,7 @@
 											"top": 1605,
 											"width": 295,
 											"height": 13,
-											"text": "dialogConfermaElPrenotazioni"
+											"text": "DialogConfermaElPrenotazioni"
 										},
 										{
 											"_type": "LabelView",
@@ -23871,7 +23871,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGiQLhWFaMd8go="
 							},
-							"name": "dialogPrenotazione",
+							"name": "DialogPrenotazione",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
@@ -24035,7 +24035,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGiQLhWFaMd8go="
 							},
-							"name": "dialogAula",
+							"name": "DialogAula",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
@@ -24169,7 +24169,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGiQLhWFaMd8go="
 							},
-							"name": "dialogAuleDisponibili",
+							"name": "DialogAuleDisponibili",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
@@ -24283,7 +24283,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGiQLhWFaMd8go="
 							},
-							"name": "dialogConfermaEliminazione",
+							"name": "DialogConfermaEliminazione",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
@@ -24377,7 +24377,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGiQLhWFaMd8go="
 							},
-							"name": "dialogConfermaElPrenotazioni",
+							"name": "DialogConfermaElPrenotazioni",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
@@ -24481,7 +24481,7 @@
 							"_parent": {
 								"$ref": "AAAAAAGiQLhWFaMd8go="
 							},
-							"name": "dialogDocente",
+							"name": "DialogDocente",
 							"ownedElements": [
 								{
 									"_type": "UMLAssociation",
