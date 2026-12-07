@@ -1,0 +1,122 @@
+package it.unisa.db;
+
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+
+import it.unisa.models.Aula;
+
+/**
+ * Archivio che si occupa di gestire le aule salvate nella tabella {@code Aula} del database.
+ * 
+ * <p>Ogni aula è identificata dal proprio codice ({@link Aula#getCodice()}). La tabella ha le seguenti colonne:
+ * 
+ * | Colonna      | Tipo         | Vincoli                                   |
+ * |--------------|--------------|-------------------------------------------|
+ * | {@code codiceAula} | VARCHAR(100) | chiave primaria univoca             |
+ * | {@code nome}       | VARCHAR(100) | non vuota spazi esclusi             |
+ * | {@code edificio}   | VARCHAR(100) | non vuoto spazi esclusi             |
+ * | {@code piano}      | INT          |                                     |
+ * | {@code capienza}   | INT          | obbligatoria, strettamente maggiore di 0 |
+ * 
+ * <p>Rimuovere un'aula elimina a cascata le prenotazioni associate (vedi {@link PrenotazioneArchivio}).
+ * 
+ * @invariant Dopo la costruzione la tabella {@code Aula} esiste nel database.
+ * @see sovrapposizioneaula
+ */
+public class AulaArchivio implements ArchivioSingolo<Aula> {
+    /**
+     * Connessione aperta verso il database, passata da {@link Archivio} che ne è il proprietario
+     * e la condivide con le altre tabelle.
+     */
+    private final Connection conn;
+
+    /**
+     * Istruzione SQL che crea la tabella {@code Aula} se non esiste già.
+     * Il vincolo {@code CHECK (capienza > 0)} replica a livello di database il controllo del costruttore di {@link Aula}.
+     */
+    private final String sql_init = "CREATE TABLE IF NOT EXISTS Aula ("
+        + " codiceAula VARCHAR(100) NOT NULL PRIMARY KEY,"
+        + " nome       VARCHAR(100),"
+        + " edificio   VARCHAR(100),"
+        + " piano      INT,"
+        + " capienza   INT NOT NULL DEFAULT 1 CHECK (capienza > 0)"
+        + ")"; 
+    /**
+     * Inizializza con la connessione verso il database e crea la tabella delle aule se non esiste.
+     * 
+     * @param conn Connessione sql verso il database
+     * @pre {@code conn != null} e la connessione è aperta
+     * @post La tabella {@code Aula} esiste e le chiavi esterne sono attive sulla connessione
+     * @throws SQLException se la creazione della tabella fallisce; la connessione viene chiusa prima di propagare l'eccezione
+     */
+    AulaArchivio(Connection conn) throws SQLException {
+        this.conn = conn;
+        try (Statement st = conn.createStatement()) {
+            st.execute(this.sql_init);
+        } catch (SQLException | RuntimeException e) {
+            conn.close();
+            throw e;
+        }
+    }
+
+    /********************************************************************************************************************
+     * Inserimento
+     ********************************************************************************************************************/
+    /**
+     * Inserisce nella tabella {@code Aula} una nuova aula passata come parametro.
+     * 
+     * @param aula L'aula da inserire
+     * @pre {@code aula != null}
+     * @post Se il risultato non è {@code null} l'aula è presente nella tabella; altrimenti la tabella è invariata
+     * @return L'aula inserita, {@code null} se esiste già un'aula con lo stesso codice (vedi @ref sovrapposizioneaula) o se l'inserimento fallisce
+     * @see sovrapposizioneaula
+     */
+    @Override
+    public Aula insert(Aula aula) {return null;}
+
+    /********************************************************************************************************************
+     * Modifica
+     ********************************************************************************************************************/
+
+    /**
+     * Modifica un'aula presente nella tabella {@code Aula} identificandola con il {@link Aula#getCodice()} del parametro
+     * e modificando i campi che differiscono.
+     * 
+     * @param aula_modificata Aula con i valori da modificare
+     * @pre {@code aula_modificata != null}
+     * @post Se il risultato non è {@code null} la tabella contiene l'aula con i valori di {@code aula_modificata}; altrimenti la tabella è invariata
+     * @return L'aula modificata, {@code null} se non esiste un'aula con lo stesso {@link Aula#getCodice()} o se la modifica fallisce
+     */
+    @Override 
+    public Aula edit(Aula aula_modificata) {return null;}
+
+    /********************************************************************************************************************
+     * Rimuovere
+     ********************************************************************************************************************/
+
+    /**
+     * Rimuove un'aula presente nella tabella {@code Aula} identificandola con il {@link Aula#getCodice()} del parametro.
+     * Le prenotazioni associate all'aula vengono eliminate a cascata.
+     * 
+     * @param aula_da_rimuovere Aula da rimuovere
+     * @pre {@code aula_da_rimuovere != null}
+     * @post Se il risultato non è {@code null} l'aula e le sue prenotazioni non sono più presenti nel database; altrimenti il database è invariato
+     * @return L'aula rimossa, {@code aula_da_rimuovere} se era già stata rimossa, {@code null} se la rimozione fallisce
+     */
+    @Override
+    public Aula remove(Aula aula_da_rimuovere) {return null;}
+
+    /********************************************************************************************************************
+     * Lista tutti
+     ********************************************************************************************************************/
+    /**
+     * Ottiene la lista di tutte le aule presenti nella tabella {@code Aula}.
+     * 
+     * @post La tabella non è modificata
+     * @return Una copia delle aule presenti nella tabella, vuota se non ce ne sono (mai {@code null})
+     */
+    @Override 
+    public Iterable<Aula> getAll() {return new ArrayList<Aula>();}
+}

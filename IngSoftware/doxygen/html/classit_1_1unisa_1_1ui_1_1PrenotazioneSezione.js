@@ -8,5 +8,5 @@ var classit_1_1unisa_1_1ui_1_1PrenotazioneSezione =
     [ "cerca", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a6312af541ca667c9143ae208cc2d1dcb", null ],
     [ "docenti", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a68b93c25108ade9b0fc260d7560fb8e9", null ],
     [ "nuova", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a2f298c71686bcc189d98ff689323087f", null ],
-    [ "table", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#aabad774a480e43a03139930ff47d95e0", null ]
+    [ "tabella", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a62ec633b0742a6d30a4305989b109714", null ]
 ];

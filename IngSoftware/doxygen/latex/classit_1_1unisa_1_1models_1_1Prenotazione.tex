@@ -10,6 +10,8 @@ Rappresenta la prenotazione di un\textquotesingle{}aula per un docente.
 \item 
 int \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{get\+Id\+Prenotazione}} ()
 \begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}identificativo della prenotazione. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_aa4958c7241d8675f60811a93f77f32f7}{get\+Id\+Prenotazione}} (int id)
+\begin{DoxyCompactList}\small\item\em Imposta l\textquotesingle{}identificativo della prenotazione. \end{DoxyCompactList}\item 
 String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_adefc72f15c0ab67e0e0c0fb1e892ae8a}{get\+Aula\+Codice}} ()
 \begin{DoxyCompactList}\small\item\em Restituisce il codice dell\textquotesingle{}aula prenotata. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_a92721206ed6d368bb5382481c0769b2c}{set\+Aula\+Codice}} (String aula\+Codice)
@@ -39,7 +41,9 @@ Local\+Date \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_a8b6
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_a0c2bb95fd6977cc5eaea6f8105ad06bd}{set\+Fine\+Ricorrenza}} (Local\+Date fine\+Ricorrenza)
 \begin{DoxyCompactList}\small\item\em Imposta la data di fine della ricorrenza. \end{DoxyCompactList}\item 
 int \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_ac108ff701ee8aea2286359e53e5ef4a3}{get\+Id\+Ricorrenza}} ()
-\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}identificativo della ricorrenza. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Restituisce l\textquotesingle{}identificativo della ricorrenza. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione_a1104d94fbd5d547afc2497658be6afa6}{set\+Id\+Ricorrenza}} (int id)
+\begin{DoxyCompactList}\small\item\em Imposta l\textquotesingle{}identificativo della ricorrenza. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
@@ -138,7 +142,7 @@ la data (inclusa) fino alla quale la prenotazione si ripete, oppure {\ttfamily n
 \end{DoxyReturn}
 \Hypertarget{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}\index{it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}!getIdPrenotazione@{getIdPrenotazione}}
 \index{getIdPrenotazione@{getIdPrenotazione}!it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}}
-\doxysubsubsection{\texorpdfstring{getIdPrenotazione()}{getIdPrenotazione()}}
+\doxysubsubsection{\texorpdfstring{getIdPrenotazione()}{getIdPrenotazione()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f} 
 int it.\+unisa.\+models.\+Prenotazione.\+get\+Id\+Prenotazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
@@ -149,6 +153,21 @@ Restituisce l\textquotesingle{}identificativo della prenotazione.
 \begin{DoxyReturn}{Restituisce}
 l\textquotesingle{}identificativo della prenotazione. {\ttfamily -\/1} o {\ttfamily null} se non ancora definito. {\ttfamily $>$=0} id assegnato 
 \end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1models_1_1Prenotazione_aa4958c7241d8675f60811a93f77f32f7}\index{it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}!getIdPrenotazione@{getIdPrenotazione}}
+\index{getIdPrenotazione@{getIdPrenotazione}!it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}}
+\doxysubsubsection{\texorpdfstring{getIdPrenotazione()}{getIdPrenotazione()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Prenotazione_aa4958c7241d8675f60811a93f77f32f7} 
+void it.\+unisa.\+models.\+Prenotazione.\+get\+Id\+Prenotazione (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Imposta l\textquotesingle{}identificativo della prenotazione. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em id} & Iidentificativo della prenotazione {\ttfamily -\/1} o {\ttfamily null} se non ancora definito. {\ttfamily $>$=0} id assegnato \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1models_1_1Prenotazione_ac108ff701ee8aea2286359e53e5ef4a3}\index{it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}!getIdRicorrenza@{getIdRicorrenza}}
 \index{getIdRicorrenza@{getIdRicorrenza}!it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}}
 \doxysubsubsection{\texorpdfstring{getIdRicorrenza()}{getIdRicorrenza()}}
@@ -261,6 +280,21 @@ Imposta la data di fine della ricorrenza.
 
 \begin{DoxyParams}{Parametri}
 {\em fine\+Ricorrenza} & la data (inclusa) fino alla quale la prenotazione si ripete, oppure {\ttfamily null} se la prenotazione non è ricorrente \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1models_1_1Prenotazione_a1104d94fbd5d547afc2497658be6afa6}\index{it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}!setIdRicorrenza@{setIdRicorrenza}}
+\index{setIdRicorrenza@{setIdRicorrenza}!it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}}
+\doxysubsubsection{\texorpdfstring{setIdRicorrenza()}{setIdRicorrenza()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Prenotazione_a1104d94fbd5d547afc2497658be6afa6} 
+void it.\+unisa.\+models.\+Prenotazione.\+set\+Id\+Ricorrenza (\begin{DoxyParamCaption}\item[{int}]{id}{}\end{DoxyParamCaption})}
+
+
+
+Imposta l\textquotesingle{}identificativo della ricorrenza. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em id} & l\textquotesingle{}identificativo della ricorrenza a cui appartiene la prenotazione. {\ttfamily -\/1} o {\ttfamily null} se non ancora definito. {\ttfamily $>$=0} id assegnato \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1models_1_1Prenotazione_aaf0517ab23648d287b5deb1dec41a5ba}\index{it.unisa.models.Prenotazione@{it.unisa.models.Prenotazione}!setInizio@{setInizio}}

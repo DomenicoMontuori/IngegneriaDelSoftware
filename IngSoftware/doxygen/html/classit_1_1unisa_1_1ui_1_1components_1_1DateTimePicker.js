@@ -1,6 +1,7 @@
 var classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker =
 [
-    [ "getValore", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#ab96fac98c414dc3ca6e6a1e0ae23dff7", null ],
-    [ "setValore", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a9477c0f364e04a89fe4e3cd97d6a37ac", null ],
-    [ "valore", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a3dc68a263453496b92c7c992f7d25c9a", null ]
+    [ "getData", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a4e6a56573f39670bc020d82c2ed785d4", null ],
+    [ "data", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a8364970046643aeece5a01b8989a6461", null ],
+    [ "datePicker", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a3051ab3420c3a1f34ce672c46cbc2add", null ],
+    [ "timePicker", "classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a4139ce2661704e9d7e26e8528220293b", null ]
 ];

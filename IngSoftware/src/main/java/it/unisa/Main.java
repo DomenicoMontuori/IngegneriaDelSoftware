@@ -1,5 +1,8 @@
 package it.unisa;
 
+import java.sql.SQLException;
+
+import it.unisa.db.Archivio;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -16,7 +19,7 @@ public class Main extends Application {
      * Prende come parametro una lista di argomenti {@code Sring[]} 
      * e li passa all'applicazione.
      * 
-     * @param args Listwa di argomenti da passare all'applicazione
+     * @param args Lista di argomenti da passare all'applicazione
      */
     public static void main(String[] args) {
         launch(args);

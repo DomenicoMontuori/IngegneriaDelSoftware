@@ -19,11 +19,11 @@ public class TimePicker extends HBox {
     /**
 	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del campo di testo dell'ora; 
 	 */
-	@FXML private TextField ore;
+	@FXML private TextField tfOre;
     /**
 	 * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del campo di testo dei minuti;
 	 */
-	@FXML private TextField minuti;
+	@FXML private TextField tfMinuti;
     public ObjectProperty<LocalTime> getOra() {
         return ora;
     }

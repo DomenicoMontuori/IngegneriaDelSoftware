@@ -4,7 +4,10 @@ var annotated_dup =
       [ "unisa", "namespaceit_1_1unisa.html", [
         [ "db", "namespaceit_1_1unisa_1_1db.html", [
           [ "Archivio", "classit_1_1unisa_1_1db_1_1Archivio.html", "classit_1_1unisa_1_1db_1_1Archivio" ],
-          [ "ArchivioSingolo", "classit_1_1unisa_1_1db_1_1ArchivioSingolo.html", "classit_1_1unisa_1_1db_1_1ArchivioSingolo" ]
+          [ "ArchivioSingolo", "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html", "interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo" ],
+          [ "AulaArchivio", "classit_1_1unisa_1_1db_1_1AulaArchivio.html", "classit_1_1unisa_1_1db_1_1AulaArchivio" ],
+          [ "DocenteArchivio", "classit_1_1unisa_1_1db_1_1DocenteArchivio.html", "classit_1_1unisa_1_1db_1_1DocenteArchivio" ],
+          [ "PrenotazioneArchivio", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio" ]
         ] ],
         [ "exception", "namespaceit_1_1unisa_1_1exception.html", [
           [ "ErroreEccezione", "classit_1_1unisa_1_1exception_1_1ErroreEccezione.html", "classit_1_1unisa_1_1exception_1_1ErroreEccezione" ],
@@ -32,7 +35,6 @@ var annotated_dup =
           [ "DocenteSezione", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html", "classit_1_1unisa_1_1ui_1_1DocenteSezione" ],
           [ "HomeSezione", "classit_1_1unisa_1_1ui_1_1HomeSezione.html", "classit_1_1unisa_1_1ui_1_1HomeSezione" ],
           [ "NavBar", "classit_1_1unisa_1_1ui_1_1NavBar.html", "classit_1_1unisa_1_1ui_1_1NavBar" ],
-          [ "NuovaPrenotazione", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione.html", "classit_1_1unisa_1_1ui_1_1NuovaPrenotazione" ],
           [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione" ]
         ] ],
         [ "Main", "classit_1_1unisa_1_1Main.html", "classit_1_1unisa_1_1Main" ]

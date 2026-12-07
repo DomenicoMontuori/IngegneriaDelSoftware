@@ -1,0 +1,286 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+db.\+Docente\+Archivio}
+\hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio}{}\label{classit_1_1unisa_1_1db_1_1DocenteArchivio}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+
+
+L\textquotesingle{}archivio che si occupa di gestire i docenti salvati nella tabella {\ttfamily Docente} del database.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+db.\+Docente\+Archivio\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classit_1_1unisa_1_1db_1_1DocenteArchivio__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Diagramma di collaborazione per it.\+unisa.\+db.\+Docente\+Archivio:\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=230pt]{classit_1_1unisa_1_1db_1_1DocenteArchivio__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Membri pubblici}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_ab12614944d7680a71eb8aff2d2b9acaf}{insert}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente)
+\begin{DoxyCompactList}\small\item\em Inserisce nella tabella {\ttfamily Docente} un nuovo docente passato come parametro. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_a93cfca7652f53ac1f2fae750e185bd87}{edit}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+modificata)
+\begin{DoxyCompactList}\small\item\em Modifica un docente presente nella tabella {\ttfamily Docente} identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_a18db04ab8ab50f6ec058505cf77f818b}{remove}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+da\+\_\+rimuovere)
+\begin{DoxyCompactList}\small\item\em Rimuove un docente presente nella tabella {\ttfamily Docente} identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro. \end{DoxyCompactList}\item 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_a4797e2e896504c3086a9b6e1bf8abf59}{get\+All}} ()
+\begin{DoxyCompactList}\small\item\em Ottiene la lista di tutti i docenti presenti nella tabella {\ttfamily Docente}. \end{DoxyCompactList}\item 
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}{insert}} (T obj)
+\begin{DoxyCompactList}\small\item\em Inserisce il parametro preso nella tabella associata. \end{DoxyCompactList}\item 
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229}{edit}} (T obj)
+\begin{DoxyCompactList}\small\item\em Modifica il parametro cercandolo nella tabella associata. \end{DoxyCompactList}\item 
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d}{remove}} (T obj)
+\begin{DoxyCompactList}\small\item\em Elimina il parametro dalla tabella associata. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi privati}
+\begin{DoxyCompactItemize}
+\item 
+final Connection \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_a03be455a4768af474d4d845e6742ecd9}{conn}}
+\begin{DoxyCompactList}\small\item\em Connessione aperta verso il database, passata da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}} che ne è il proprietario e la condivide con le altre tabelle. \end{DoxyCompactList}\item 
+final String \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_ae326aae3e86f9b1ed38776fd14dec6c5}{sql\+\_\+init}}
+\begin{DoxyCompactList}\small\item\em Istruzione SQL che crea la tabella {\ttfamily Docente} se non esiste già. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Descrizione dettagliata}
+L\textquotesingle{}archivio che si occupa di gestire i docenti salvati nella tabella {\ttfamily Docente} del database. 
+
+Ogni docente è identificato dalla propria email istituzionale ({\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}}). La tabella ha le seguenti colonne:
+
+
+\begin{DoxyTable}{3}{}{}{1}
+\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Colonna  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Tipo  &\SetCell{c,bg=\tableheadbgcolor,font=\bfseries}Vincoli  \\
+{\ttfamily email} &VARCHAR(150)  &chiave primaria univoca  \\
+{\ttfamily nome} &VARCHAR(30)  &\\
+{\ttfamily cognome} &VARCHAR(30)  &\\
+\end{DoxyTable}
+
+
+Rimuovere un docente elimina a cascata le prenotazioni di cui è responsabile (vedi {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio}{Prenotazione\+Archivio}}).
+
+\begin{DoxyInvariant}{Invariante}
+Dopo la costruzione la tabella {\ttfamily Docente} esiste nel database. 
+\end{DoxyInvariant}
+\begin{DoxySeeAlso}{Si veda anche}
+sovrapposizionedocente 
+\end{DoxySeeAlso}
+
+
+\label{classit_1_1unisa_1_1db_1_1DocenteArchivio_doc-func-members}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!edit@{edit}}
+\index{edit@{edit}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{edit()}{edit()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229} 
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.\doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_a93cfca7652f53ac1f2fae750e185bd87}{edit}} (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+
+
+Modifica il parametro cercandolo nella tabella associata. 
+
+È possibile modificare solo un oggetto il cui identificativo trovi riscontro in tabella
+
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente modificato nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Ciò che va modificato in tabella \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Il parametro modificato, {\ttfamily null} se la modifica fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_a93cfca7652f53ac1f2fae750e185bd87}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!edit@{edit}}
+\index{edit@{edit}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{edit()}{edit()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1DocenteArchivio_a93cfca7652f53ac1f2fae750e185bd87} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} it.\+unisa.\+db.\+Docente\+Archivio.\+edit (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente\+\_\+modificata}{}\end{DoxyParamCaption})}
+
+
+
+Modifica un docente presente nella tabella {\ttfamily Docente} identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em docente\+\_\+modificata} & \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente} con i valori da modificare \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily docente\+\_\+modificata != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} la tabella contiene il docente con i valori di {\ttfamily docente\+\_\+modificata}; altrimenti la tabella è invariata 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Il docente modificato, {\ttfamily null} se non esiste un docente con la stessa {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} o se la modifica fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_a4797e2e896504c3086a9b6e1bf8abf59}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!getAll@{getAll}}
+\index{getAll@{getAll}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{getAll()}{getAll()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1DocenteArchivio_a4797e2e896504c3086a9b6e1bf8abf59} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Docente\+Archivio.\+get\+All (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Ottiene la lista di tutti i docenti presenti nella tabella {\ttfamily Docente}. 
+
+\begin{DoxyPostcond}{Postcondizione}
+La tabella non è modificata 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Una copia dei docenti presenti nella tabella, vuota se non ce ne sono (mai {\ttfamily null}) 
+\end{DoxyReturn}
+\Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!insert@{insert}}
+\index{insert@{insert}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582} 
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.\doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_ab12614944d7680a71eb8aff2d2b9acaf}{insert}} (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+
+
+Inserisce il parametro preso nella tabella associata. 
+
+È possibile inserire solo un oggetto il cui identificativo non sia presente in tabella
+
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Ciò che va inserito in tabella \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente inserito nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_ab12614944d7680a71eb8aff2d2b9acaf}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!insert@{insert}}
+\index{insert@{insert}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{insert()}{insert()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1DocenteArchivio_ab12614944d7680a71eb8aff2d2b9acaf} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} it.\+unisa.\+db.\+Docente\+Archivio.\+insert (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente}{}\end{DoxyParamCaption})}
+
+
+
+Inserisce nella tabella {\ttfamily Docente} un nuovo docente passato come parametro. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em docente} & Il docente da inserire \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily docente != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il docente è presente nella tabella; altrimenti la tabella è invariata 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Il docente inserito, {\ttfamily null} se esiste già un docente con la stessa email istituzionale (vedi \doxysectlink{sovrapposizionedocente}{Sovrapposizione di docenti}{0}) o se l\textquotesingle{}inserimento fallisce 
+\end{DoxyReturn}
+\begin{DoxySeeAlso}{Si veda anche}
+sovrapposizionedocente 
+\end{DoxySeeAlso}
+\Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!remove@{remove}}
+\index{remove@{remove}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d} 
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.\doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1DocenteArchivio_a18db04ab8ab50f6ec058505cf77f818b}{remove}} (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+
+
+Elimina il parametro dalla tabella associata. 
+
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily obj != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il valore è stato correttamente rimosso nella tabella, altrimenti è invariata. 
+\end{DoxyPostcond}
+
+\begin{DoxyParams}{Parametri}
+{\em obj} & Ciò che si vuole rimuovere \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Il parametro rimosso, {\ttfamily obj} se era stato già rimosso, {\ttfamily null} se la rimozione fallisce 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_a18db04ab8ab50f6ec058505cf77f818b}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!remove@{remove}}
+\index{remove@{remove}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1DocenteArchivio_a18db04ab8ab50f6ec058505cf77f818b} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} it.\+unisa.\+db.\+Docente\+Archivio.\+remove (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
+
+
+
+Rimuove un docente presente nella tabella {\ttfamily Docente} identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro. 
+
+Le prenotazioni di cui il docente è responsabile vengono eliminate a cascata.
+
+
+\begin{DoxyParams}{Parametri}
+{\em docente\+\_\+da\+\_\+rimuovere} & \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente} da rimuovere \\
+\hline
+\end{DoxyParams}
+\begin{DoxyPrecond}{Precondizione}
+{\ttfamily docente\+\_\+da\+\_\+rimuovere != null} 
+\end{DoxyPrecond}
+\begin{DoxyPostcond}{Postcondizione}
+Se il risultato non è {\ttfamily null} il docente e le sue prenotazioni non sono più presenti nel database; altrimenti il database è invariato 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Il docente rimosso, {\ttfamily docente\+\_\+da\+\_\+rimuovere} se era già stato rimosso, {\ttfamily null} se la rimozione fallisce 
+\end{DoxyReturn}
+
+
+\label{classit_1_1unisa_1_1db_1_1DocenteArchivio_doc-variable-members}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_a03be455a4768af474d4d845e6742ecd9}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!conn@{conn}}
+\index{conn@{conn}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{conn}{conn}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1DocenteArchivio_a03be455a4768af474d4d845e6742ecd9} 
+final Connection it.\+unisa.\+db.\+Docente\+Archivio.\+conn\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Connessione aperta verso il database, passata da {\ttfamily \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}} che ne è il proprietario e la condivide con le altre tabelle. 
+
+\Hypertarget{classit_1_1unisa_1_1db_1_1DocenteArchivio_ae326aae3e86f9b1ed38776fd14dec6c5}\index{it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}!sql\_init@{sql\_init}}
+\index{sql\_init@{sql\_init}!it.unisa.db.DocenteArchivio@{it.unisa.db.DocenteArchivio}}
+\doxysubsubsection{\texorpdfstring{sql\_init}{sql\_init}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1DocenteArchivio_ae326aae3e86f9b1ed38776fd14dec6c5} 
+final String it.\+unisa.\+db.\+Docente\+Archivio.\+sql\+\_\+init\hspace{0.3cm}{\ttfamily [private]}}
+
+{\bfseries Valore iniziale:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{stringliteral}{"{}CREATE\ TABLE\ IF\ NOT\ EXISTS\ Docente\ ("{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ email\ \ \ VARCHAR(150)\ NOT\ NULL\ PRIMARY\ KEY,"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ nome\ \ \ \ VARCHAR(30),"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ cognome\ VARCHAR(30)"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{})"{}}}
+
+\end{DoxyCode}
+
+
+Istruzione SQL che crea la tabella {\ttfamily Docente} se non esiste già. 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+db/\doxymbox{\hyperlink{DocenteArchivio_8java}{Docente\+Archivio.\+java}}\end{DoxyCompactItemize}

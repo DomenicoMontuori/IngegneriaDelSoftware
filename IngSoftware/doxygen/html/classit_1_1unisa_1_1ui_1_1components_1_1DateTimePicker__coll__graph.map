@@ -1,0 +1,7 @@
+<map id="it.unisa.ui.components.DateTimePicker" name="it.unisa.ui.components.DateTimePicker">
+<area shape="rect" id="Node000001" title="Raggruppa un DatePicker e un TimePicker, il suo valore è gestito tramite la classe LocalDateTime." alt="" coords="6,200,211,245"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html" title="Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati." alt="" coords="5,82,212,127"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,141,111,200,106,199,107,145"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="80,5,137,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="109,46,111,82,106,81,108,51"/>
+</map>

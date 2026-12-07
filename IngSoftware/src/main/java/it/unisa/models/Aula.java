@@ -1,4 +1,7 @@
 package it.unisa.models;
+
+import java.time.LocalDateTime;
+
 /**
 * Rappresenta l'aula del dipartimento.
 * <p>
@@ -132,8 +135,6 @@ public class Aula {
     public void setPiano(int piano) {
         this.piano = piano;
     }
-
-    
 }
 
 /**

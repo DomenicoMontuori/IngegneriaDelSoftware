@@ -3,7 +3,7 @@ package it.unisa.ui.dialogs;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
 import it.unisa.models.Prenotazione;
-import it.unisa.ui.components.TimePicker;
+import it.unisa.ui.components.DateTimePicker;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -25,21 +25,13 @@ public class dialogPrenotazione extends Dialog<Boolean> {
 	 */
 	@FXML private TextField denominazione;
 	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link DatePicker} della data di inizio della prenotazione
+	 * [Form di Inserimento] Bind {@link FXML} al {@link DatePicker} della data e ora di inizio della prenotazione
 	 */
-	@FXML private DatePicker dataInizio;
+	@FXML private DateTimePicker dataOraInizio;
 	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link TimePicker} dell'ora di inizio della prenotazione
+	 * [Form di Inserimento] Bind {@link FXML} al {@link DatePicker} della data e ora di fine della prenotazione
 	 */
-	@FXML private TimePicker oraInizio;
-	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link DatePicker} della data di fine della prenotazione
-	 */
-	@FXML private DatePicker dataFine;
-	/**
-	 * [Form di Inserimento] Bind {@link FXML} al {@link TimePicker} dell'ora di fine della prenotazione
-	 */
-	@FXML private TimePicker oraFine;
+	@FXML private DateTimePicker dataOraFine;
 	/**
 	 * [Form di Inserimento] Bind {@link FXML} al {@link ChoiceBox} di selezione di un'aula
 	 */
@@ -68,4 +60,8 @@ public class dialogPrenotazione extends Dialog<Boolean> {
 	 * [Utilità] Bind {@link FXML} al {@link Button} per la ricerca di aule disponibili
      */
 	@FXML private Button cercaAuleDisponibili;
+	@FXML
+	private void initialize() {
+
+    }
 }

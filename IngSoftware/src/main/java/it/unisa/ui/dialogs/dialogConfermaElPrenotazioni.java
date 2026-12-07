@@ -25,4 +25,9 @@ public class dialogConfermaElPrenotazioni extends Dialog<Boolean> {
      * [Conferma Eliminazione] Bind {@link FXML} al {@link Button} per annullare l'eliminazione della/delle {@link Prenotazione}
      */
 	@FXML private Button annulla;
+	@FXML
+	private void initialize() {
+
+    }
+
 }

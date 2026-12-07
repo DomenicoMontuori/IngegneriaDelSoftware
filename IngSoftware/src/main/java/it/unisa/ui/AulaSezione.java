@@ -4,9 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.Pane;
 
-public class AulaSezione extends VBox {
+public class AulaSezione extends Pane {
 	/**
 	 * [Form di Ricerca] Bind {@link FXML} al {@link TextField} del codice dell'aula
 	 */
@@ -42,7 +42,7 @@ public class AulaSezione extends VBox {
 	/**
 	 * [Tabella] Bind {@link FXML} al {@link TableView} dove sono listate le aule
 	 */
-	@FXML private TableView<Aula> table; 
+	@FXML private TableView<Aula> tabella; 
 
 	public AulaSezione() {
 		// import fxml and css

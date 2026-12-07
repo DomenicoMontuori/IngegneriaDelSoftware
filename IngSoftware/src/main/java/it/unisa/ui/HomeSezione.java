@@ -10,7 +10,7 @@ public class HomeSezione extends Pane {
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra la data e l'ora attuale
 	 */
-	@FXML private Label DataOra;
+	@FXML private Label dataOra; 
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di aule libere per l'attuale data e ora
 	 */
@@ -37,5 +37,7 @@ public class HomeSezione extends Pane {
 	}
 	
 	@FXML
-	private void initialize() {}
+	private void initialize() {
+		
+	}
 }

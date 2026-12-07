@@ -69,6 +69,14 @@ public class Prenotazione {
     public int getIdPrenotazione() {
         return idPrenotazione;
     }
+    /**
+     * Imposta l'identificativo della prenotazione
+     * @param id Iidentificativo della prenotazione {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
+     */
+    public void getIdPrenotazione(int id) {
+        this.idPrenotazione = id;
+    }
+
 
     /**
      * Restituisce il codice dell'aula prenotata.
@@ -207,7 +215,14 @@ public class Prenotazione {
         return idRicorrenza;
     }
     
-    
+    /**
+     * Imposta l'identificativo della ricorrenza.
+     *
+     * @param id l'identificativo della ricorrenza a cui appartiene la prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
+     */
+    public void setIdRicorrenza(int id) {
+        this.idRicorrenza = id;
+    }
 }
 
 /**

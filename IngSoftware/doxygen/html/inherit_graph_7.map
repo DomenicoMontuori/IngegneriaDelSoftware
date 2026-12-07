@@ -1,3 +1,5 @@
 <map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
-<area shape="rect" id="Node000000" href="$classit_1_1unisa_1_1models_1_1Docente.html" title="Rappresenta un docente del dipartimento." alt="" coords="5,5,185,33"/>
+<area shape="rect" id="Node000000" href="$interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="5,5,200,50"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html" title="L&#39;archivio che si occupa di gestire le prenotazioni salvate nella tabella Prenotazione del database." alt="" coords="248,5,426,50"/>
+<area shape="poly" id="edge13_Node000000_Node000001" title=" " alt="" coords="215,25,250,28,245,28,215,30"/>
 </map>

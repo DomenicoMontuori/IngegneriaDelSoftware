@@ -36,7 +36,7 @@ public class DocenteSezione extends Pane {
 	/**
 	 * [Tabella] Bind {@link FXML} al {@link TableView} dove sono listati i docenti
 	 */
-	@FXML private TableView<Docente> table; 
+	@FXML private TableView<Docente> tabella; 
 
 	public DocenteSezione() {
 		// import fxml and css

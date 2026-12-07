@@ -25,7 +25,7 @@ public class NavBar extends Pane {
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link ChoiceBox} di selezione del tema
 	 */
-	@FXML private ChoiceBox<String> theme;
+	@FXML private ChoiceBox<String> aspetto;
 	public NavBar() {
 		// import fxml and css
 	}

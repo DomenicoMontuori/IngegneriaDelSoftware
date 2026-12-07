@@ -10,5 +10,5 @@ var classit_1_1unisa_1_1ui_1_1AulaSezione =
     [ "nome", "classit_1_1unisa_1_1ui_1_1AulaSezione.html#ac3b9b55ce16d71f5568847acb1ead45e", null ],
     [ "nuova", "classit_1_1unisa_1_1ui_1_1AulaSezione.html#a584caf69f8875b21b842be7212f9e965", null ],
     [ "piano", "classit_1_1unisa_1_1ui_1_1AulaSezione.html#a93d0d1613a489ea1c3f4f198e634bab2", null ],
-    [ "table", "classit_1_1unisa_1_1ui_1_1AulaSezione.html#a2a10ee21369dca9331b20a24b8b1290a", null ]
+    [ "tabella", "classit_1_1unisa_1_1ui_1_1AulaSezione.html#af2ffe7327708ba60b2536a6073ee08ea", null ]
 ];

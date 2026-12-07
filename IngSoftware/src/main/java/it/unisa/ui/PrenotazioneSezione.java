@@ -21,7 +21,7 @@ public class PrenotazioneSezione extends Pane {
 	// Nuova
 	@FXML private Button nuova;
 	// visualizzazione
-	@FXML private TableView<Prenotazione> table; 
+	@FXML private TableView<Prenotazione> tabella; 
 
 	public PrenotazioneSezione() {
 		// import fxml and css
