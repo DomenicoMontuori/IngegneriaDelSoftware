@@ -338,13 +338,13 @@ final String it.\+unisa.\+db.\+Prenotazione\+Archivio.\+sql\+\_\+init\hspace{0.3
 \DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ =\ \textcolor{stringliteral}{"{}CREATE\ TABLE\ IF\ NOT\ EXISTS\ Prenotazione\ ("{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ idPrenotazione\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INTEGER\ PRIMARY\ KEY\ AUTOINCREMENT,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ codiceAulaPrenotata\ \ \ \ \ \ \ \ \ \ \ VARCHAR(100)\ NOT\ NULL,"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ emailDocenteResponsabile\ \ \ \ \ \ VARCHAR(150)\ NOT\ NULL,"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ idRicorrenza\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INTEGER,"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ emailDocenteResponsabile\ \ \ \ \ \ VARCHAR(254)\ NOT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ tipoAttivita\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ VARCHAR(100)\ NOT\ NULL,"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ denominazioneAttivita\ \ \ \ \ \ \ \ \ VARCHAR(100)\ NOT\ NULL,"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ denominazioneAttivita\ \ \ \ \ \ \ \ \ VARCHAR(256)\ NOT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ dataEOraInizio\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DATETIME\ NOT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ dataEOraFine\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DATETIME\ NOT\ NULL,"{}}}
-\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ dataFineSerie\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DATE,"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ idRicorrenza\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INTEGER\ DEFAULT\ NULL,"{}}}
+\DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ dataFineSerie\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ DATE\ DEFAULT\ NULL,"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ CONSTRAINT\ ck\_prenotazione\_date"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ \ \ CHECK\ (dataEOraFine\ >\ dataEOraInizio),"{}}}
 \DoxyCodeLine{+\ \textcolor{stringliteral}{"{}\ CONSTRAINT\ fk\_prenotazione\_aula"{}}}

@@ -34,7 +34,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * Istruzione SQL che crea la tabella {@code Docente} se non esiste già.
      */
     private final String sql_init = "CREATE TABLE IF NOT EXISTS Docente ("
-        + " email   VARCHAR(150) NOT NULL PRIMARY KEY,"
+        + " email   VARCHAR(254) NOT NULL PRIMARY KEY,"
         + " nome    VARCHAR(30),"
         + " cognome VARCHAR(30)"
         + ")";

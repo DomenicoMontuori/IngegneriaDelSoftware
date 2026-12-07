@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="620.0" spacing="18.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefWidth="620.0" spacing="18.0" styleClass="dialog-page" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="28.0" left="30.0" right="30.0" top="28.0" />
     </padding>
@@ -17,7 +17,7 @@
     <VBox spacing="5.0">
         <Label styleClass="eyebrow" text="ANAGRAFICA" />
         <Label fx:id="titoloDialogAula" styleClass="dialog-title" text="Nuova aula" />
-        <Label styleClass="muted" text="Inserisci le informazioni relative all’aula." />
+        <Label styleClass="muted" text="Inserisci le informazioni relative all'aula." />
     </VBox>
 
     <Separator />
@@ -29,7 +29,7 @@
         </VBox>
         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Nome *" />
-            <TextField fx:id="campoNome" maxWidth="Infinity" promptText="Nome dell’aula" />
+            <TextField fx:id="campoNome" maxWidth="Infinity" promptText="Nome dell'aula" />
         </VBox>
     </HBox>
 

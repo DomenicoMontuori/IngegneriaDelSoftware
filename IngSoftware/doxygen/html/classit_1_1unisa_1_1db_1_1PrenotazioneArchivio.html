@@ -522,13 +522,13 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 <b>Valore iniziale:</b><div class="fragment"><div class="line">                          = <span class="stringliteral">&quot;CREATE TABLE IF NOT EXISTS Prenotazione (&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; codiceAulaPrenotata           VARCHAR(100) NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; emailDocenteResponsabile      VARCHAR(150) NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; idRicorrenza                  INTEGER,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; emailDocenteResponsabile      VARCHAR(254) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; tipoAttivita                  VARCHAR(100) NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; denominazioneAttivita         VARCHAR(100) NOT NULL,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; denominazioneAttivita         VARCHAR(256) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; dataEOraInizio                DATETIME NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; dataEOraFine                  DATETIME NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; dataFineSerie                 DATE,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; idRicorrenza                  INTEGER DEFAULT NULL,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; dataFineSerie                 DATE DEFAULT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; CONSTRAINT ck_prenotazione_date&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot;   CHECK (dataEOraFine &gt; dataEOraInizio),&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; CONSTRAINT fk_prenotazione_aula&quot;</span></div>

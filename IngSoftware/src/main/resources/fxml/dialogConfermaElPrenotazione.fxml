@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="500.0" prefWidth="620.0" spacing="15.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="500.0" prefWidth="620.0" spacing="15.0" styleClass="dialog-page" xmlns:fx="http://javafx.com/fxml/1">
     <fx:define>
         <ToggleGroup fx:id="gruppoEliminazione" />
     </fx:define>
@@ -27,12 +27,12 @@
 
     <Separator />
 
-    <RadioButton fx:id="radioSingola" selected="true" text="Solo l’occorrenza selezionata" toggleGroup="$gruppoEliminazione" />
+    <RadioButton fx:id="radioSingola" selected="true" text="Solo l'occorrenza selezionata" toggleGroup="$gruppoEliminazione" />
     <RadioButton fx:id="radioSerie" text="Dalla data selezionata in poi (stessa serie)" toggleGroup="$gruppoEliminazione" />
 
     <Label styleClass="section-title" text="Occorrenze interessate" />
     <ListView fx:id="listaOccorrenze" prefHeight="150.0" VBox.vgrow="ALWAYS" />
-    <Label styleClass="hint" text="Controlla l’elenco prima di confermare." wrapText="true" />
+    <Label styleClass="hint" text="Controlla l'elenco prima di confermare." wrapText="true" />
 
     <HBox alignment="CENTER_RIGHT" spacing="10.0">
         <Button fx:id="btnAnnulla" styleClass="quiet" text="Annulla" />

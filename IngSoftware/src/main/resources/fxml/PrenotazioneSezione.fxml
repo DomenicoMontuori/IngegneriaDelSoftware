@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="20.0" styleClass="page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="20.0" styleClass="page" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="32.0" left="38.0" right="38.0" top="36.0" />
     </padding>
@@ -44,7 +44,7 @@
             <Button fx:id="btnFiltraPrenotazioni" styleClass="primary" text="Cerca" />
             <Button fx:id="btnAzzeraFiltri" styleClass="quiet" text="Azzera" />
         </HBox>
-        <Label styleClass="hint" text="Combina i criteri per filtrare l’elenco delle prenotazioni." wrapText="true" />
+        <Label styleClass="hint" text="Combina i criteri per filtrare l'elenco delle prenotazioni." wrapText="true" />
     </VBox>
 
     <VBox spacing="14.0" styleClass="surface-card" VBox.vgrow="ALWAYS">

@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="22.0" styleClass="page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="22.0" styleClass="page" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="36.0" left="38.0" right="38.0" top="36.0" />
     </padding>
@@ -25,7 +25,7 @@
     </HBox>
 
     <VBox spacing="14.0" styleClass="surface-card">
-        <Label styleClass="section-title" text="Cerca un’aula" />
+        <Label styleClass="section-title" text="Cerca un'aula" />
         <HBox alignment="BOTTOM_LEFT" spacing="12.0">
             <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Codice" />
@@ -33,7 +33,7 @@
             </VBox>
             <VBox spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Nome" />
-                <TextField fx:id="txtNomeAula" maxWidth="Infinity" promptText="Nome dell’aula" />
+                <TextField fx:id="txtNomeAula" maxWidth="Infinity" promptText="Nome dell'aula" />
             </VBox>
             <VBox maxWidth="80.0" spacing="6.0">
                 <Label styleClass="field-label" text="Capienza" />
