@@ -18,7 +18,7 @@ public class Prenotazione {
      * {@code -1} o {@code null} se non ancora definito
      * {@code >=0} id assegnato
      */
-    private int idPrenotazione;
+    private Integer idPrenotazione;
 
     /**
      * Codice dell'aula prenotata 
@@ -60,9 +60,9 @@ public class Prenotazione {
     /**
      * Identificativo della ricorrenza a cui appartiene la prenotazione
      */
-    private int idRicorrenza;
+    private Integer idRicorrenza;
 
-    public Prenotazione(int idPrenotazione,String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, int idRiccorenza, LocalDate fineRicorrenza) {
+    public Prenotazione(Integer idPrenotazione,String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, Integer idRiccorenza, LocalDate fineRicorrenza) {
         this.idPrenotazione = idPrenotazione;
         this.aulaCodice = aulaCodice;
         this.docenteEmail = docenteEmail;
@@ -77,14 +77,14 @@ public class Prenotazione {
      * Restituisce l'identificativo della prenotazione
      * @return l'identificativo della prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public int getIdPrenotazione() {
+    public Integer getIdPrenotazione() {
         return idPrenotazione;
     }
     /**
      * Imposta l'identificativo della prenotazione
      * @param id Iidentificativo della prenotazione {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public void getIdPrenotazione(int id) {
+    public void setIdPrenotazione(Integer id) {
         this.idPrenotazione = id;
     }
 
@@ -222,7 +222,7 @@ public class Prenotazione {
      *
      * @return l'identificativo della ricorrenza a cui appartiene la prenotazione
      */
-    public int getIdRicorrenza() {
+    public Integer getIdRicorrenza() {
         return idRicorrenza;
     }
     
@@ -231,7 +231,7 @@ public class Prenotazione {
      *
      * @param id l'identificativo della ricorrenza a cui appartiene la prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public void setIdRicorrenza(int id) {
+    public void setIdRicorrenza(Integer id) {
         this.idRicorrenza = id;
     }
 }
