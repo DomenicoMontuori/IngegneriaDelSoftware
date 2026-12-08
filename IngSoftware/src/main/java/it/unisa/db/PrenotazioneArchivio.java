@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.DayOfWeek;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -26,11 +27,11 @@ import it.unisa.models.Prenotazione;
  * | {@code idPrenotazione}           | INTEGER      | chiave primaria, autoincrementale          |
  * | {@code codiceAulaPrenotata}      | VARCHAR(100) | obbligatoria, chiave esterna verso {@code Aula}, eliminazione a cascata |
  * | {@code emailDocenteResponsabile} | VARCHAR(150) | obbligatoria, chiave esterna verso {@code Docente}, eliminazione a cascata |
- * | {@code idRicorrenza}             | INTEGER      | identificativo della serie, assente per le prenotazioni singole |
- * | {@code tipoAttivita}             | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
  * | {@code denominazioneAttivita}    | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
+ * | {@code tipoAttivita}             | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
  * | {@code dataEOraInizio}           | VARCHAR(16)  | obbligatoria                               |
  * | {@code dataEOraFine}             | VARCHAR(16)  | obbligatoria, successiva a {@code dataEOraInizio} |
+ * | {@code idRicorrenza}             | INTEGER      | identificativo della serie, assente per le prenotazioni singole |
  * | {@code dataFineSerie}            | VARCHAR(10)  | data (inclusa) di fine della serie, assente per le prenotazioni singole |
  * 
  * <p>La colonna {@code idRicorrenza} non è una chiave esterna. Eliminare una singola occorrenza, anche nel caso sia la prima,
@@ -108,7 +109,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     @Override
     public Prenotazione insert(Prenotazione prenotazione) {
         Prenotazione result = null;
-        try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Docente (email, nome, cognome) VALUES (?,?,?) RETURNING email,nome,cognome;")){
+        try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
             st.setString(2, prenotazione.getDocenteEmail());
             st.setInt(3, prenotazione.getIdRicorrenza());
@@ -123,19 +124,23 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         rs.getInt("idPrenotazione"),
                         rs.getString("codiceAulaPrenotata"),
                         rs.getString("emailDocenteResponsabile"),
-                        rs.getInt("idRicorrenza"),
-                        rs.getString("tipoAttivita"),
                         rs.getString("denominazioneAttivita"),
-                        rs.getString("dataEOraInizio"),
-                        rs.getString("dataEOraFine"),
-                        rs.getString("dataFineSerie")
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
+                        rs.getInt("idRicorrenza"),
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                 }
             }
-            st.close();
-        }
 
-        return null;
+            st.close();
+        }catch(SQLException e){
+
+        }
+        
+
+        return result;
     }
     
     /**
@@ -148,7 +153,71 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @return Le prenotazioni inserite, {@code null} se almeno un'occorrenza si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione) o se l'inserimento fallisce
      * @see sovrapposizioneprenotazione
      */
-    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) {return null;}
+    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) {
+        // var
+        Prenotazione resultPrenotazioniEsistenti = null;
+        ArrayList<Prenotazione> prenotazioniEsistenti = new ArrayList<Prenotazione>();
+        ArrayList<Prenotazione> prenotazioniSovrapposte = new ArrayList<Prenotazione>();
+        // prima query: cerco se ci sono prenotazioni di quell'aula e/o di quel docente per evitare conflitti
+        //CAMBIA QUERY 
+        /* devi ottenere una lista di prenotazioni con data e ora dove l'id è diverso dalla prenotazione 
+            passata come parametro , dove il docente è lo stesso della prenotazione parametro,così come aula
+
+        */
+        try (PreparedStatement st = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine WHERE codiceAulaPrenotata = ? OR emailDocenteResponsabile = ? FROM Prenotazione")){
+            st.setString(1, prima_prenotazione.getAulaCodice());
+            st.setString(2, prima_prenotazione.getDocenteEmail());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    resultPrenotazioniEsistenti = new Prenotazione(
+                        rs.getInt("idPrenotazione"),
+                        rs.getString("codiceAulaPrenotata"),
+                        rs.getString("emailDocenteResponsabile"),
+                        rs.getString("denominazioneAttivita"),
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
+                        rs.getInt("idRicorrenza"),
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                    );
+                    prenotazioniEsistenti.add(resultPrenotazioniEsistenti);
+                }
+
+            }
+            
+            st.close();
+        }catch(SQLException e){
+
+        }
+        //ora bisogna capire se le date coincidono,se il prof è impegnato, ricavare il giorno dalla date ecc
+        // devo prendere il pacchetto di Dom che fa il confronto
+        for( int i = 0; i < prenotazioniEsistenti.size(); i++){
+            //ricavo il giorno
+            DayOfWeek giornoPrenotazione = prenotazioniEsistenti.get(i).getInizio().getDayOfWeek();
+            //controllo se c'è sovrapposizione di giorni
+            if(prima_prenotazione.getInizio().getDayOfWeek() == giornoPrenotazione || prima_prenotazione.getFine().getDayOfWeek() == giornoPrenotazione){
+                //controllo sovrapposizione di orari 
+                if(prima_prenotazione.getFine().isAfter(prenotazioniEsistenti.get(i)) &&  > )   
+                prenotazioniSovrapposte.add(prenotazioniEsistenti.get(i));
+            }
+        }
+        if (prenotazioniSovrapposte.size() != 0){
+            //throw new ErroreEccezione("Ci sono sovrapposizioni");
+            // TO-DO: eccezione custom
+
+        }
+
+        //senza conflitti si può procedere a fare l'inserimento, si procede alla query 2 
+        //pensa alla query per aggiungere le serie ricorrenti
+        try (PreparedStatement st2 = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine WHERE codiceAulaPrenotata = ? OR emailDocenteResponsabile = ? FROM Prenotazione")){
+
+        }catch(SQLException e){
+
+        }
+        
+        
+        return null;
+    }
 
     /********************************************************************************************************************
      * Modifica
