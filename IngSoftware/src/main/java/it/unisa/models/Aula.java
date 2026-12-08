@@ -1,7 +1,5 @@
 package it.unisa.models;
 
-import java.time.LocalDateTime;
-
 /**
 * Rappresenta l'aula del dipartimento.
 * <p>
@@ -52,7 +50,7 @@ public class Aula {
      * @param capienza  capienza dell'aula, intero strettamente maggiore di 0
      * @throws IllegalArgumentException se {@code capienza <= 0}
      */
-    public Aula(String codice, String nome, String edificio, int piano, int capienza) {
+    public Aula(String codice, String nome, String edificio, int piano, int capienza) throws IllegalArgumentException {
         if (capienza <= 0) {
             throw new IllegalArgumentException("La capienza deve essere maggiore di 0");
         }

@@ -1,11 +1,18 @@
 package it.unisa.db;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
+import org.sqlite.SQLiteException;
+
+import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Prenotazione;
 
 /**
@@ -22,9 +29,9 @@ import it.unisa.models.Prenotazione;
  * | {@code idRicorrenza}             | INTEGER      | identificativo della serie, assente per le prenotazioni singole |
  * | {@code tipoAttivita}             | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
  * | {@code denominazioneAttivita}    | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
- * | {@code dataEOraInizio}           | DATETIME     | obbligatoria                               |
- * | {@code dataEOraFine}             | DATETIME     | obbligatoria, successiva a {@code dataEOraInizio} |
- * | {@code dataFineSerie}            | DATE         | data (inclusa) di fine della serie, assente per le prenotazioni singole |
+ * | {@code dataEOraInizio}           | VARCHAR(16)  | obbligatoria                               |
+ * | {@code dataEOraFine}             | VARCHAR(16)  | obbligatoria, successiva a {@code dataEOraInizio} |
+ * | {@code dataFineSerie}            | VARCHAR(10)  | data (inclusa) di fine della serie, assente per le prenotazioni singole |
  * 
  * <p>La colonna {@code idRicorrenza} non è una chiave esterna. Eliminare una singola occorrenza, anche nel caso sia la prima,
  * non deve coinvolgere le altre occorrenze della serie.
@@ -40,6 +47,9 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      */
     private final Connection conn;
 
+    
+    private static final DateTimeFormatter DateFMT     = DateTimeFormatter.ofPattern("yyyy-MM-dd"); 
+    private static final DateTimeFormatter DateTimeFMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     /**
      * Istruzione SQL che crea la tabella {@code Prenotazione} se non esiste già.
      * Definisce il vincolo sulle date e le chiavi esterne verso {@code Aula} e {@code Docente},
@@ -51,10 +61,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         + " emailDocenteResponsabile      VARCHAR(254) NOT NULL,"
         + " tipoAttivita                  VARCHAR(100) NOT NULL,"
         + " denominazioneAttivita         VARCHAR(256) NOT NULL,"
-        + " dataEOraInizio                DATETIME NOT NULL,"
-        + " dataEOraFine                  DATETIME NOT NULL,"
+        + " dataEOraInizio                VARCHAR(16) NOT NULL,"
+        + " dataEOraFine                  VARCHAR(16) NOT NULL,"
         + " idRicorrenza                  INTEGER DEFAULT NULL,"
-        + " dataFineSerie                 DATE DEFAULT NULL,"
+        + " dataFineSerie                 VARCHAR(10) DEFAULT NULL,"
         + " CONSTRAINT ck_prenotazione_date"
         + "   CHECK (dataEOraFine > dataEOraInizio),"
         + " CONSTRAINT fk_prenotazione_aula"
@@ -96,11 +106,41 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione) {return null;}
+    public Prenotazione insert(Prenotazione prenotazione) {
+        Prenotazione result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Docente (email, nome, cognome) VALUES (?,?,?) RETURNING email,nome,cognome;")){
+            st.setString(1, prenotazione.getAulaCodice());
+            st.setString(2, prenotazione.getDocenteEmail());
+            st.setInt(3, prenotazione.getIdRicorrenza());
+            st.setString(4, prenotazione.getTipo());
+            st.setString(5, prenotazione.getDenominazione());
+            st.setString(6, prenotazione.getInizio().format(DateTimeFMT));
+            st.setString(7, prenotazione.getFine().format(DateTimeFMT));
+            st.setString(8, prenotazione.getFineRicorrenza().format(DateFMT));
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result = new Prenotazione(
+                        rs.getInt("idPrenotazione"),
+                        rs.getString("codiceAulaPrenotata"),
+                        rs.getString("emailDocenteResponsabile"),
+                        rs.getInt("idRicorrenza"),
+                        rs.getString("tipoAttivita"),
+                        rs.getString("denominazioneAttivita"),
+                        rs.getString("dataEOraInizio"),
+                        rs.getString("dataEOraFine"),
+                        rs.getString("dataFineSerie")
+                    );
+                }
+            }
+            st.close();
+        }
+
+        return null;
+    }
     
     /**
      * Inserisce tutte le prenotazioni di una serie.
-     * L'operazione è atomica: o vengono inserite tutte le occorrenze, o nessuna.
+     * L'operazione fallisce se non è possibile una delle prenotazioni.
      * 
      * @param prima_prenotazione La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l'id della serie
      * @pre {@code prima_prenotazione != null} e ha una data di fine della ricorrenza; l'aula e il docente indicati esistono nel database
@@ -115,7 +155,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      ********************************************************************************************************************/
 
     /**
-     * Modifica una prenotazione presente nella tabella {@code Prenotazione} identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
+     * Modifica la singola prenotazione presente nella tabella {@code Prenotazione} identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * e modificando i campi che differiscono.
      * 
      * @param prenotazione_modificata Prenotazione con i valori da modificare
@@ -125,7 +165,53 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @see sovrapposizioneprenotazione
      */
     @Override 
-    public Prenotazione edit(Prenotazione prenotazione_modificata) {return null;}
+    public Prenotazione edit(Prenotazione prenotazione_modificata) {
+        Prenotazione result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Prenotazione SET (codiceAulaPrenotata = ?, emailDocenteResponsabile = ?, denominazioneAttivita = ?, tipoAttivita = ?, dataEOraInizio = ?, dataEOraFine = ?, idRiccorenza = ?, dataFineSerie = ?) WHERE idPrenotazione = ? RETURNING idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRiccorenza, dataFineSerie")){
+            st.setString(1, prenotazione_modificata.getAulaCodice());
+            st.setString(2, prenotazione_modificata.getDocenteEmail());
+            st.setString(3, prenotazione_modificata.getDenominazione());
+            st.setString(4, prenotazione_modificata.getTipo());
+            st.setString(5, prenotazione_modificata.getInizio().format(DateTimeFMT));
+            st.setString(6, prenotazione_modificata.getFine().format(DateTimeFMT));
+            st.setInt   (7, prenotazione_modificata.getIdRicorrenza());
+            st.setString(8, prenotazione_modificata.getFineRicorrenza().format(DateFMT));
+            st.setInt   (9, prenotazione_modificata.getIdPrenotazione());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Prenotazione(
+                        rs.getInt("idPrenotazione"),
+                        rs.getString("codiceAulaPrenotata"),
+                        rs.getString("emailDocenteResponsabile"),
+                        rs.getString("denominazioneAttivita"),
+                        rs.getString("tipoAttivita"), 
+                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
+                        LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                        rs.getInt("idRicorrenza"),
+                        LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                    );
+                } else {
+                    throw new ErroreEccezione("Prenotazione non trovata. Id: "+prenotazione_modificata.getIdPrenotazione());
+                }
+                rs.close();
+            }
+            st.close();
+        } catch (SQLException e) {
+            if (e instanceof SQLiteException) {
+                switch (((SQLiteException) e).getResultCode()) {
+                    case SQLITE_CONSTRAINT_CHECK:
+                        throw new ErroreEccezione(String.format("Capienza deve essere maggiore di 0). Capienza = %d", aula_modificata.getCapienza()));
+                    default:
+                        if (e.getErrorCode() == 19) {
+                            throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
+                        } else {
+                            throw new ErroreEccezione(e.getMessage());
+                        }
+                }
+            }
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Rimuovere
@@ -141,7 +227,32 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @return La prenotazione rimossa, {@code prenotazione_da_rimuovere} se era già stata rimossa, {@code null} se la rimozione fallisce
      */
     @Override 
-    public Prenotazione remove(Prenotazione prenotazione_da_rimuovere) {return null;}
+    public Prenotazione remove(Prenotazione prenotazione_da_rimuovere) {
+        Prenotazione result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? RETURNING idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRiccorenza, dataFineSerie")) {
+            st.setInt(1, prenotazione_da_rimuovere.getIdPrenotazione());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result = new Prenotazione(
+                        rs.getInt("idPrenotazione"),
+                        rs.getString("codiceAulaPrenotata"),
+                        rs.getString("emailDocenteResponsabile"),
+                        rs.getString("denominazioneAttivita"),
+                        rs.getString("tipoAttivita"), 
+                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
+                        LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                        rs.getInt("idRicorrenza"),
+                        LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                    );
+                } else {
+                    result = prenotazione_da_rimuovere;
+                }
+            }
+        } catch (SQLException e) {
+            // TODO
+        }
+        return result;
+    }
 
     /**
      * Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato
@@ -151,7 +262,29 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @post Se il risultato è {@code true} nella tabella non esistono più prenotazioni con quell'{@code idRicorrenza}; altrimenti la tabella è invariata
      * @return {@code true} se le prenotazioni sono state rimosse, {@code false} se la rimozione fallisce
      */
-    public boolean removeSerie(int idSerie, LocalDateTime data_di_inizio) {return false;}
+    public boolean removeSerie(int idSerie, LocalDateTime data_di_inizio) {
+        try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, dataEOraInizio WHERE idRicorrenza = ? FROM Prenotazione")) {
+            st.setInt(1, idSerie);
+            ResultSet rs = st.executeQuery();
+            try (PreparedStatement del = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? AND idRiccorenza = ?")) {
+                while (rs.next()) {
+                    if (!LocalDateTime.parse(rs.getString("dataEOraInizio")).isBefore(data_di_inizio)) {
+                        del.setString(1, rs.getString("idPrenotazione"));
+                        del.setString(2, rs.getString("idRiccorenza")); // TODO - Forse un controllo inutile, nel caso rimuovere dalla query
+                        del.executeUpdate();
+                    }
+                }
+                del.close();
+            } catch (SQLException e) {
+                throw e;
+            }
+            rs.close();
+            st.close();
+        } catch (SQLException e) {
+            // TODO Auto-generated catch block
+        }
+        return false;
+    }
 
     /********************************************************************************************************************
      * Lista tutti
@@ -163,5 +296,29 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @return Una copia delle prenotazioni presenti nella tabella, vuota se non ce ne sono (mai {@code null})
      */
     @Override 
-    public Iterable<Prenotazione> getAll() {return new ArrayList<Prenotazione>();}
+    public Iterable<Prenotazione> getAll() {
+        ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();
+        try (Statement st = this.conn.createStatement()) {
+            ResultSet rs = st.executeQuery("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRiccorenza, dataFineSerie FROM Prenotazione");
+            while (rs.next()) {
+                Prenotazione a = new Prenotazione(
+                    rs.getInt("idPrenotazione"),
+                    rs.getString("codiceAulaPrenotata"),
+                    rs.getString("emailDocenteResponsabile"),
+                    rs.getString("denominazioneAttivita"),
+                    rs.getString("tipoAttivita"), 
+                    LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
+                    LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                    rs.getInt("idRicorrenza"),
+                    LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                );
+                result.add(a);
+            }
+            rs.close();
+            st.close();
+        } catch (Exception e) {
+            //TODO - Gestire le eccezioni
+        }
+        return result;
+    }
 }

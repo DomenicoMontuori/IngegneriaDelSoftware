@@ -10,7 +10,10 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
+import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
 import it.unisa.models.Prenotazione;
@@ -104,7 +107,9 @@ public class Archivio {
      * @post Se il risultato è {@code true} l'aula è presente nell'archivio, altrimenti l'archivio è invariato
      * @return {@code true} se l'aula è stata inserita, {@code false} se esiste già un'aula con lo stesso codice identificativo o se l'inserimento fallisce
      */
-    public boolean insertAula(Aula aula) {return this.aula.insert(aula)!=null;}
+    public boolean insertAula(Aula aula) throws ErroreEccezione {
+        return this.aula.insert(aula)!=null;
+    }
     /**
      * Inserisce nell'archivio un nuovo docente passato come parametro
      * 
@@ -113,7 +118,7 @@ public class Archivio {
      * @post Se il risultato è {@code true} il docente è presente nell'archivio, altrimenti l'archivio è invariato
      * @return {@code true} se il docente è stato inserito, {@code false} se esiste già un docente con la stessa email istituzionale o se l'inserimento fallisce
      */
-    public boolean insertDocente(Docente docente) {return this.docente.insert(docente)!=null;}
+    public boolean insertDocente(Docente docente) throws ErroreEccezione {return this.docente.insert(docente)!=null;}
     /**
      * Inserisce nell'archivio una nuova prenotazione passata come parametro
      * 
@@ -150,7 +155,7 @@ public class Archivio {
      * @post Se il risultato è {@code true} l'aula nell'archivio ha i valori di {@code aula_modificata}, altrimenti l'archivio è invariato
      * @return {@code true} se l'aula è stata modificata, {@code false} se non esiste un'aula con lo stesso {@link Aula#getCodice()} o se la modifica fallisce
      */
-    public boolean editAula(Aula aula_modificata) {return this.aula.edit(aula_modificata)!=null;} 
+    public boolean editAula(Aula aula_modificata) throws ErroreEccezione {return this.aula.edit(aula_modificata)!=null;} 
    /**
      * Modifica un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
@@ -160,7 +165,7 @@ public class Archivio {
      * @post Se il risultato è {@code true} il docente nell'archivio ha i valori di {@code docente_modificata}, altrimenti l'archivio è invariato
      * @return {@code true} se il docente è stato modificato, {@code false} se non esiste un docente con la stessa {@link Docente#getEmail()} o se la modifica fallisce
      */
-    public boolean editDocente(Docente docente_modificata) {return this.docente.edit(docente_modificata)!=null;} 
+    public boolean editDocente(Docente docente_modificata) throws ErroreEccezione {return this.docente.edit(docente_modificata)!=null;} 
     /**
      * Modifica una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * e modificando i campi che differiscono.
@@ -227,20 +232,20 @@ public class Archivio {
      * @post Ottenuta la collezione di aule presenti nella tabella
      * @return La lista di tutte le aule presenti in memoria
      */
-    public Iterable<Aula> getAule() {return new ArrayList<Aula>();}
+    public Iterable<Aula> getAule() {return this.aula.getAll();}
     /**
      * Ottiene la lista di tutti i docenti presenti in memoria
      * @post Ottenuta la collezione di docenti presenti nella tabella
      * @return La lista di tutti i docenti presenti in memoria
      */
-    public Iterable<Docente> getDocente() {return new ArrayList<Docente>();}
+    public Iterable<Docente> getDocente() {return this.docente.getAll();}
 
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella
      * @return la lista di tutte le prenotazioni presenti in memoria
      */
-    public Iterable<Prenotazione> getPrenotazione() {return new ArrayList<Prenotazione>();}
+    public Iterable<Prenotazione> getPrenotazione() {return this.prenotazione.getAll();}
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra l'istante di tempo {@code now()} e quello passato come parametro 
      * 
@@ -249,7 +254,11 @@ public class Archivio {
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato
      * @return la lista di tutte le prenotazioni presenti in memoria
      */
-    public Iterable<Prenotazione> getPrenotazione(LocalDateTime dataEOraFine) {return new ArrayList<Prenotazione>();}
+    public Iterable<Prenotazione> getPrenotazione(LocalDateTime dataEOraFine) {
+        ArrayList<Prenotazione> a  = (ArrayList<Prenotazione>) this.getPrenotazione();
+        LocalDateTime n = LocalDateTime.now();
+        return a.stream().filter(p-> !p.getFine().isAfter(dataEOraFine)).filter(p -> !p.getInizio().isBefore(n)).collect(Collectors.toList());
+    }
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra gli istanti di tempo passati come parametro
      * 
@@ -260,7 +269,10 @@ public class Archivio {
      * 
      * @return la lista di tutte le prenotazioni presenti in memoria
      */
-    public Iterable<Prenotazione> getPrenotazione(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {return new ArrayList<Prenotazione>();}
+    public Iterable<Prenotazione> getPrenotazione(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
+        ArrayList<Prenotazione> a  = (ArrayList<Prenotazione>) this.getPrenotazione();
+        return a.stream().filter(p-> !p.getFine().isAfter(dataEOraFine)).filter(p -> !p.getInizio().isBefore(dataEOraInizio)).collect(Collectors.toList());
+    }
 
     /********************************************************************************************************************
      * Non prenotati
@@ -274,7 +286,11 @@ public class Archivio {
      * @return lista delle aule disponibili per quell'intervallo
      */
     public Iterable<Aula> getAuleLibere(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
-        return new ArrayList<Aula>();
+        ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
+        ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazione(dataEOraInizio, dataEOraFine);
+        Stream<Prenotazione> stream = pren.stream();
+        
+        return aule.stream().filter(a-> !stream.anyMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
     }
     /**
      * Cerca docenti disponibili in un dato intervallo di tempo
@@ -285,7 +301,11 @@ public class Archivio {
      * @return Lista dei docenti disponibili per quell'intervallo
      */
     public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
-        return new ArrayList<Docente>();
+        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocente();
+        ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazione(dataEOraInizio, dataEOraFine);
+        Stream<Prenotazione> stream = pren.stream();
+        
+        return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
     }
 
 }
