@@ -1,7 +1,13 @@
 package it.unisa.models;
 
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Set;
+
+import it.unisa.utility.Utility;
 
 
 /**
@@ -18,7 +24,7 @@ public class Prenotazione {
      * {@code -1} o {@code null} se non ancora definito
      * {@code >=0} id assegnato
      */
-    private int idPrenotazione;
+    private Integer idPrenotazione;
 
     /**
      * Codice dell'aula prenotata 
@@ -60,20 +66,31 @@ public class Prenotazione {
     /**
      * Identificativo della ricorrenza a cui appartiene la prenotazione
      */
-    private int idRicorrenza;
+    private Integer idRicorrenza;
 
+    public Prenotazione(Integer idPrenotazione,String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, Integer idRiccorenza, LocalDate fineRicorrenza) {
+        this.idPrenotazione = idPrenotazione;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = fineRicorrenza;
+        this.idRicorrenza = idRiccorenza;
+    }
     /**
      * Restituisce l'identificativo della prenotazione
      * @return l'identificativo della prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public int getIdPrenotazione() {
+    public Integer getIdPrenotazione() {
         return idPrenotazione;
     }
     /**
      * Imposta l'identificativo della prenotazione
      * @param id Iidentificativo della prenotazione {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public void getIdPrenotazione(int id) {
+    public void setIdPrenotazione(Integer id) {
         this.idPrenotazione = id;
     }
 
@@ -211,7 +228,7 @@ public class Prenotazione {
      *
      * @return l'identificativo della ricorrenza a cui appartiene la prenotazione
      */
-    public int getIdRicorrenza() {
+    public Integer getIdRicorrenza() {
         return idRicorrenza;
     }
     
@@ -220,8 +237,34 @@ public class Prenotazione {
      *
      * @param id l'identificativo della ricorrenza a cui appartiene la prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public void setIdRicorrenza(int id) {
+    public void setIdRicorrenza(Integer id) {
         this.idRicorrenza = id;
+    }
+
+
+    // TODO
+    public Iterable<Prenotazione> filterSovrapposizioni(Iterable<Prenotazione> others) {
+        ArrayList<Prenotazione> arr = new ArrayList<>();
+        for (Prenotazione other : others) {
+            if (other.getAulaCodice()==this.getAulaCodice() || other.getDocenteEmail()==this.getDocenteEmail()) {
+                if ( this.getInizio().isBefore(other.getFine()) && other.getInizio().isBefore(this.getFine())) {
+                    arr.add(other);
+                }
+            }
+        }
+        return arr;
+    }
+    public Iterable<Prenotazione> filterSovrapposizioniConRipetizione(Iterable<Prenotazione> others) {
+        ArrayList<Prenotazione> arr = new ArrayList<>();
+        for (Prenotazione other : others) {
+            if (other.getAulaCodice()==this.getAulaCodice() || other.getDocenteEmail()==this.getDocenteEmail()) {
+                boolean ricorrenzanonfinita = this.getFineRicorrenza()==null?true:!other.getInizio().toLocalDate().isAfter(this.fineRicorrenza);
+                if (Utility.checkSovrapposizioneIntervalli(this.getInizio(), this.getFine(), other.getInizio(), other.getFine())&&ricorrenzanonfinita) {
+                    arr.add(other);
+                }
+            }
+        }
+        return arr;
     }
 }
 
