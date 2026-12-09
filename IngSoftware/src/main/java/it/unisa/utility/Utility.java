@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class Utility {
-    static long settimana = 7L * 60 * 24;
+    public final static long settimana = 7L * 60 * 24;
     public static boolean checkSovrapposizioneIntervalli(LocalDateTime aInizio, LocalDateTime aFine,LocalDateTime bInizio, LocalDateTime bFine) {
         long durataA = Duration.between(aInizio, aFine).toMinutes();
         long DurataB = Duration.between(bInizio, bFine).toMinutes();
