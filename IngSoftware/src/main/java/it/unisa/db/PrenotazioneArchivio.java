@@ -895,6 +895,35 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         }
         return result;
     }
+    
+    public Iterable<Prenotazione> getInCorso() {
+        ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();
+        try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione WHERE dataEOraInizio <= ? AND dataEOraFine >= ?")) {
+            LocalDateTime now = LocalDateTime.now();
+            st.setString(0, now.format(DateTimeFMT));
+            st.setString(1, now.format(DateTimeFMT));
+            ResultSet rs = st.executeQuery();
+            while (rs.next()) {
+                Prenotazione a = new Prenotazione(
+                    rs.getInt("idPrenotazione"),
+                    rs.getString("codiceAulaPrenotata"),
+                    rs.getString("emailDocenteResponsabile"),
+                    rs.getString("denominazioneAttivita"),
+                    rs.getString("tipoAttivita"), 
+                    LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
+                    LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                    rs.getInt("idRicorrenza"),
+                    LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                );
+                result.add(a);
+            }
+            rs.close();
+            st.close();
+        } catch (Exception e) {
+            //TODO - Gestire le eccezioni
+        }
+        return result;
+    } 
 
     public Iterable<Prenotazione> getSerie(Integer idRicorrenza) {
         ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();

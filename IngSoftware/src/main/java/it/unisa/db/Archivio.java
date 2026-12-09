@@ -275,6 +275,10 @@ public class Archivio {
         return a.stream().filter(p-> !p.getFine().isAfter(dataEOraFine)).filter(p -> !p.getInizio().isBefore(dataEOraInizio)).collect(Collectors.toList());
     }
 
+    public Iterable<Prenotazione> getPrenotazioniInCorso() {
+        return this.prenotazione.getInCorso();
+    }
+
     /********************************************************************************************************************
      * Non prenotati
      ********************************************************************************************************************/
@@ -293,6 +297,13 @@ public class Archivio {
         
         return aule.stream().filter(a-> !stream.anyMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
     }
+    public Iterable<Aula> getAuleLibere() {
+        ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
+        ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
+        Stream<Prenotazione> stream = pren.stream();
+        
+        return aule.stream().filter(a-> !stream.anyMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
+    }
     /**
      * Cerca docenti disponibili in un dato intervallo di tempo
      * @pre {@code dataEOraInizio!=null && dataEOraFine!=null} e {dataEOraInizio<dataEOraFine}
@@ -304,6 +315,13 @@ public class Archivio {
     public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
         ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocente();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazione(dataEOraInizio, dataEOraFine);
+        Stream<Prenotazione> stream = pren.stream();
+        
+        return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
+    }
+    public Iterable<Docente> getDocentiLiberi() {
+        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocente();
+        ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
         Stream<Prenotazione> stream = pren.stream();
         
         return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
