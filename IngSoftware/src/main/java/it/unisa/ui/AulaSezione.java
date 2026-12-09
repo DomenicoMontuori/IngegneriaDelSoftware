@@ -18,6 +18,14 @@ import javafx.collections.ObservableList;
 import javafx.scene.control.Alert;
 import it.unisa.ui.dialogs.DialogAula;
 import java.util.Optional;
+import it.unisa.models.Prenotazione;
+import it.unisa.ui.dialogs.DialogConfermaEliminazione;
+import java.util.ArrayList;
+import java.util.List;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TableCell;
 
 public class AulaSezione extends Pane {
 	
@@ -73,6 +81,7 @@ public class AulaSezione extends Pane {
 		btnCercaAule.setOnAction(e -> cercaAule());
 		btnTutteAule.setOnAction(e -> azzeraRicerca());
 		btnNuovaAula.setOnAction(e -> nuovaAula());
+		configuraColonnaAzioni();
 	}
 
 	private void caricaAule() {
@@ -163,6 +172,89 @@ public class AulaSezione extends Pane {
 		alert.setHeaderText(null);
 		alert.setContentText(testo);
 		alert.showAndWait();
+	}
+
+	private void configuraColonnaAzioni() {
+		colAzioniAula.setCellFactory(col -> new TableCell<Aula, Void>() {
+			private final Button btnAzioni = new Button("...");
+
+			{
+				MenuItem voceModifica = new MenuItem("Modifica");
+				MenuItem voceElimina = new MenuItem("Elimina");
+				ContextMenu menu = new ContextMenu(voceModifica, voceElimina);
+
+				voceModifica.setOnAction(e -> {
+					Aula aula = getTableView().getItems().get(getIndex());
+					modificaAula(aula);
+				});
+
+				voceElimina.setOnAction(e -> {
+					Aula aula = getTableView().getItems().get(getIndex());
+					eliminaAula(aula);
+				});
+
+				btnAzioni.setOnAction(e -> menu.show(btnAzioni, javafx.geometry.Side.BOTTOM, 0, 0));
+			}
+
+			@Override
+			protected void updateItem(Void item, boolean empty) {
+				super.updateItem(item, empty);
+				setGraphic(empty ? null : btnAzioni);
+			}
+		});
+	}
+
+	private void modificaAula(Aula aula) {
+		DialogAula dialog = new DialogAula(aula);
+		Optional<Aula> risultato = dialog.showAndWait();
+
+		if (risultato.isPresent()) {
+			Aula aulaModificata = risultato.get();
+			if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editAula(aulaModificata)) {
+				caricaAule();
+			} else {
+				mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare l'aula.");
+			}
+		}
+	}
+
+	private void eliminaAula(Aula aula) {
+		// 1. Prima conferma semplice (UC03, passi 3-4)
+		Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
+		conferma.setTitle("Conferma eliminazione");
+		conferma.setHeaderText(null);
+		conferma.setContentText("Vuoi davvero eliminare l'aula " + aula.getCodice() + "?");
+
+		Optional<ButtonType> scelta = conferma.showAndWait();
+		if (!scelta.isPresent() || scelta.get() != ButtonType.OK) {
+			return;
+		}
+
+		// 2. Controlla se ci sono prenotazioni collegate a questa aula (UC03, passo 5)
+		List<Prenotazione> prenotazioniAssociate = new ArrayList<>();
+		if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.getPrenotazione() != null) {
+			for (Prenotazione p : Archivio.gestioneArchivio.getPrenotazione()) {
+				if (p.getAulaCodice().equals(aula.getCodice())) {
+					prenotazioniAssociate.add(p);
+				}
+			}
+		}
+
+		// 3. Se ci sono prenotazioni collegate, mostra il dialog dedicato (UC03, flussi 5a/5b)
+		if (!prenotazioniAssociate.isEmpty()) {
+			DialogConfermaEliminazione dialogConferma = new DialogConfermaEliminazione(prenotazioniAssociate);
+			Optional<Boolean> confermaSerie = dialogConferma.showAndWait();
+			if (!confermaSerie.isPresent() || !confermaSerie.get()) {
+				return;
+			}
+		}
+
+		// 4. Elimina l'aula dall'archivio (e a cascata le prenotazioni) e aggiorna la tabella
+		if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.removeAula(aula)) {
+			caricaAule();
+		} else {
+			mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare l'aula.");
+		}
 	}
 
 }
