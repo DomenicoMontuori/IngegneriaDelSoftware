@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="720.0" prefWidth="720.0" styleClass="dialog-page" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefWidth="720.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
     <top>
         <VBox spacing="5.0">
             <padding>
@@ -33,62 +33,58 @@
                     <padding>
                         <Insets bottom="16.0" left="30.0" right="30.0" top="8.0" />
                     </padding>
-
-                    <Label styleClass="section-title" text="Quando" />
                     <HBox spacing="12.0">
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                            <Label styleClass="field-label" text="Data inizio *" />
+                            <Label styleClass="field-label" text="Data inizio" />
                             <DatePicker fx:id="dataInizio" maxWidth="Infinity" promptText="gg/mm/aaaa" />
                         </VBox>
                         <VBox spacing="6.0">
-                            <Label styleClass="field-label" text="Ora inizio *" />
+                            <Label styleClass="field-label" text="Ora inizio" />
                      <HBox alignment="CENTER" spacing="4.0">
                         <children>
-                                  <TextField fx:id="oreInizio" prefWidth="50.0" promptText="hh" />
+                                  <TextField fx:id="oreInizio" alignment="CENTER" prefWidth="50.0" promptText="hh" />
                            <Label alignment="CENTER" contentDisplay="CENTER" styleClass="field-label" text=":" />
-                           <TextField fx:id="minutiInizio" prefWidth="50.0" promptText="mm" />
+                           <TextField fx:id="minutiInizio" alignment="CENTER" prefWidth="50.0" promptText="mm" />
                         </children>
                      </HBox>
                         </VBox>
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                            <Label styleClass="field-label" text="Data fine *" />
+                            <Label styleClass="field-label" text="Data fine" />
                             <DatePicker fx:id="dataFine" maxWidth="Infinity" promptText="gg/mm/aaaa" />
                         </VBox>
                         <VBox spacing="6.0">
-                            <Label styleClass="field-label" text="Ora fine *" />
+                            <Label styleClass="field-label" text="Ora fine" />
                      <HBox alignment="CENTER" spacing="4.0">
                         <children>
-                           <TextField fx:id="oreFine" prefWidth="50.0" promptText="hh" />
+                           <TextField fx:id="oreFine" alignment="CENTER" prefWidth="50.0" promptText="hh" />
                            <Label alignment="CENTER" contentDisplay="CENTER" styleClass="field-label" text=":" />
-                           <TextField fx:id="minutiFine" prefWidth="50.0" promptText="mm" />
+                           <TextField fx:id="minutiFine" alignment="CENTER" prefWidth="50.0" promptText="mm" />
                         </children>
                      </HBox>
                         </VBox>
                     </HBox>
 
                     <Separator />
-
-                    <Label styleClass="section-title" text="Dove e con chi" />
                     <HBox alignment="BOTTOM_LEFT" spacing="12.0">
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                            <Label styleClass="field-label" text="Aula *" />
+                            <Label styleClass="field-label" text="Aula" />
                             <ComboBox fx:id="sceltaAula" maxWidth="Infinity" promptText="Seleziona un'aula" />
                         </VBox>
                         <Button fx:id="btnCercaDisponibili" styleClass="primary" text="Cerca aule disponibili" />
                     </HBox>
 
                     <VBox spacing="6.0">
-                        <Label styleClass="field-label" text="Docente responsabile *" />
+                        <Label styleClass="field-label" text="Docente responsabile" />
                         <ComboBox fx:id="sceltaDocente" maxWidth="Infinity" promptText="Seleziona un docente" />
                     </VBox>
 
                     <HBox spacing="12.0">
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                            <Label styleClass="field-label" text="Tipo di attività *" />
+                            <Label styleClass="field-label" text="Tipo di attività" />
                             <TextField fx:id="tipoAttivita" maxWidth="Infinity" promptText="Es. lezione, esame, seminario" />
                         </VBox>
                         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-                            <Label styleClass="field-label" text="Denominazione *" />
+                            <Label styleClass="field-label" text="Denominazione" />
                             <TextField fx:id="denominazione" maxWidth="Infinity" promptText="Nome del corso o attività" />
                         </VBox>
                     </HBox>
@@ -115,7 +111,6 @@
             <padding>
                 <Insets bottom="22.0" left="30.0" right="30.0" top="16.0" />
             </padding>
-            <Label styleClass="hint" text="* Campi obbligatori" />
             <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="btnAnnulla" styleClass="quiet" text="Annulla" />
             <Button fx:id="btnSalva" styleClass="primary" text="Salva prenotazione" />

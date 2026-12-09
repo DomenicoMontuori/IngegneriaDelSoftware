@@ -11,9 +11,9 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="800.0" prefWidth="1300.0" styleClass="app-shell" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="800.0" prefWidth="1300.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
     <left>
-        <VBox minWidth="210.0" prefWidth="230.0" spacing="12.0" styleClass="sidebar">
+        <VBox minWidth="210.0" prefWidth="230.0" spacing="12.0" styleClass="navbar">
             <padding>
                 <Insets bottom="22.0" left="18.0" right="18.0" top="28.0" />
             </padding>
@@ -26,7 +26,7 @@
                 </VBox>
             </HBox>
 
-            <Label styleClass="sidebar-caption" text="NAVIGAZIONE">
+            <Label styleClass="navbar-caption" text="NAVIGAZIONE">
                 <VBox.margin>
                     <Insets bottom="4.0" top="32.0" />
                 </VBox.margin>
@@ -41,14 +41,14 @@
 
             <Separator />
 
-            <Label styleClass="sidebar-caption" text="ASPETTO">
+            <Label styleClass="navbar-caption" text="ASPETTO">
                 <VBox.margin>
                     <Insets top="8.0" />
                 </VBox.margin>
             </Label>
 
             <ComboBox fx:id="comboTema" accessibleText="Seleziona il tema chiaro o scuro" maxWidth="Infinity" promptText="Seleziona tema" />
-            <Label styleClass="sidebar-footer" text="Archivio locale" />
+            <Label styleClass="navbar-footer" text="Archivio locale" />
         </VBox>
     </left>
 

@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="620.0" spacing="18.0" styleClass="dialog-page" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefWidth="620.0" spacing="18.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="28.0" left="30.0" right="30.0" top="28.0" />
     </padding>
@@ -24,24 +24,23 @@
 
     <HBox spacing="14.0">
         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Nome *" />
+            <Label styleClass="field-label" text="Nome" />
             <TextField fx:id="campoNome" maxWidth="Infinity" promptText="Nome" />
         </VBox>
         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Cognome *" />
+            <Label styleClass="field-label" text="Cognome" />
             <TextField fx:id="campoCognome" maxWidth="Infinity" promptText="Cognome" />
         </VBox>
     </HBox>
 
     <VBox spacing="6.0">
-        <Label styleClass="field-label" text="Email istituzionale *" />
+        <Label styleClass="field-label" text="Email istituzionale" />
         <TextField fx:id="campoEmail" promptText="nome.cognome@universita.it" />
     </VBox>
 
     <Label fx:id="messaggioDocente" managed="false" styleClass="error-message" text="" visible="false" wrapText="true" />
 
     <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <Label styleClass="hint" text="* Campi obbligatori" />
         <Region HBox.hgrow="ALWAYS" />
         <Button fx:id="btnAnnulla" styleClass="quiet" text="Annulla" />
         <Button fx:id="btnSalva" styleClass="primary" text="Salva docente" />
