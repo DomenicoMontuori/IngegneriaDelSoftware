@@ -4,13 +4,17 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import java.io.IOException;
+import java.lang.classfile.Label;
+
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import it.unisa.db.Archivio;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class AulaSezione extends Pane {
 	
@@ -34,6 +38,9 @@ public class AulaSezione extends Pane {
 	@FXML private TableColumn<Aula, Integer> colCapienzaAula;
 	@FXML private TableColumn<Aula, Void> colAzioniAula;
 
+	// Lista dinamica collegata alla tabella: quando cambia, la grafica si aggiorna da sola
+	private ObservableList<Aula> listaAule = FXCollections.observableArrayList();
+
 	public AulaSezione() {
 		try {
 			// 1. Carica il layout grafico dal file FXML in resources/fxml
@@ -52,12 +59,26 @@ public class AulaSezione extends Pane {
 	
 	@FXML
 	private void initialize() {
-		// Collega ogni colonna della tabella al relativo attributo della classe Aula
 		colCodiceAula.setCellValueFactory(new PropertyValueFactory<>("codice"));
 		colNomeAula.setCellValueFactory(new PropertyValueFactory<>("nome"));
 		colEdificioAula.setCellValueFactory(new PropertyValueFactory<>("edificio"));
 		colPianoAula.setCellValueFactory(new PropertyValueFactory<>("piano"));
 		colCapienzaAula.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+
+		tabellaAule.setItems(listaAule);
+		caricaAule();
 	}
-	
+
+	private void caricaAule() {
+		listaAule.clear();
+		if (Archivio.gestioneArchivio != null) {
+			Iterable<Aula> aule = Archivio.gestioneArchivio.getAule();
+			if (aule != null) {
+				for (Aula a : aule) {
+					listaAule.add(a);
+				}
+			}
+		}
+	}
+
 }
