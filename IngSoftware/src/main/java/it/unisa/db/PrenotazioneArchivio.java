@@ -64,26 +64,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * Definisce il vincolo sulle date e le chiavi esterne verso {@code Aula} e {@code Docente},
      * con eliminazione a cascata delle prenotazioni quando l'aula o il docente vengono rimossi.
      */
-    private final String sql_init = "CREATE TABLE IF NOT EXISTS Prenotazione ("
-        + " idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,"
-        + " codiceAulaPrenotata           VARCHAR(100) NOT NULL,"
-        + " emailDocenteResponsabile      VARCHAR(254) NOT NULL,"
-        + " tipoAttivita                  VARCHAR(100) NOT NULL,"
-        + " denominazioneAttivita         VARCHAR(256) NOT NULL,"
-        + " dataEOraInizio                VARCHAR(16) NOT NULL,"
-        + " dataEOraFine                  VARCHAR(16) NOT NULL,"
-        + " idRicorrenza                  INTEGER DEFAULT NULL,"
-        + " dataFineSerie                 VARCHAR(10) DEFAULT NULL,"
-        + " CONSTRAINT ck_prenotazione_date"
-        + "   CHECK (dataEOraFine > dataEOraInizio),"
-        + " CONSTRAINT fk_prenotazione_aula"
-        + "   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula)"
-        + "   ON DELETE CASCADE,"
-        + " CONSTRAINT fk_prenotazione_docente"
-        + "   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email)"
-        + "   ON DELETE CASCADE"
-        + ")";
 
+    
     /**
      * Inizializza con la connessione verso il database e crea la tabella delle prenotazioni se non esiste.
      * 
