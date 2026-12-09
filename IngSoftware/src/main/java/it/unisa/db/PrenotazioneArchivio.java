@@ -111,20 +111,21 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @pre {@code prenotazione != null}; l'aula e il docente indicati nella prenotazione esistono nel database
      * @post Se il risultato non è {@code null} la prenotazione è presente nella tabella con l'id assegnato dal database; altrimenti la tabella è invariata
      * @return La prenotazione inserita, {@code null} se si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione), se un vincolo della tabella è violato o se l'inserimento fallisce
+     * @throws SQLException 
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione) throws SQLException {
+    public Prenotazione insert(Prenotazione prenotazione) {
         Prenotazione result = null;
         try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
             st.setString(2, prenotazione.getDocenteEmail());
-            st.setString(3, prenotazione.getDenominazione());
-            st.setString(4, prenotazione.getTipo());
+            st.setString(3, prenotazione.getTipo());
+            st.setString(4, prenotazione.getDenominazione());
             st.setString(5, prenotazione.getInizio().format(DateTimeFMT));
             st.setString(6, prenotazione.getFine().format(DateTimeFMT));
-            st.setInt   (7, null);
-            st.setString(8, null);
+            st.setNull  (7, Types.INTEGER);
+            st.setNull  (8, Types.VARCHAR);
             //st.setInt   (7, prenotazione.getIdRicorrenza());
             //st.setString(8, prenotazione.getFineRicorrenza().format(DateFMT));
             try (ResultSet rs = st.executeQuery()) {
@@ -141,11 +142,12 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                 }
+            rs.close();
             }
-
+            
             st.close();
         }catch(SQLException e){
-
+            
         }
         
 
