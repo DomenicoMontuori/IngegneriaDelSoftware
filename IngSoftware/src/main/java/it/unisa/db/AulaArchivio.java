@@ -1,10 +1,15 @@
 package it.unisa.db;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
+import org.sqlite.SQLiteException;
+
+import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
 
 /**
@@ -74,7 +79,46 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @see sovrapposizioneaula
      */
     @Override
-    public Aula insert(Aula aula) {return null;}
+    public Aula insert(Aula aula) throws ErroreEccezione {
+        Aula result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Aula (codiceAula, nome, edificio, piano, capienza) VALUES (?,?,?,?,?) RETURNING codiceAula, nome, edificio, piano, capienza")){
+            st.setString(1, aula.getCodice());
+            st.setString(2, aula.getNome());
+            st.setString(3, aula.getEdificio());
+            st.setInt   (4, aula.getPiano());
+            st.setInt   (5, aula.getCapienza());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Aula(
+                        rs.getString("codiceAula"),
+                        rs.getString("nome"),
+                        rs.getString("edificio"),
+                        rs.getInt("piano"),
+                        rs.getInt("capienza")
+                    );
+                }
+                rs.close();
+            }
+            st.close();
+        } catch (SQLException e) {
+            if (e instanceof SQLiteException) {
+                switch (((SQLiteException) e).getResultCode()) {
+                    case SQLITE_CONSTRAINT_PRIMARYKEY:
+                    case SQLITE_CONSTRAINT_UNIQUE:
+                        throw new ErroreEccezione("Il codice "+aula.getCodice()+" è già presente nell'archivio");
+                    case SQLITE_CONSTRAINT_CHECK:
+                        throw new ErroreEccezione(String.format("Capienza deve essere maggiore di 0). Capienza = %d", aula.getCapienza()));
+                    default:
+                        if (e.getErrorCode() == 19) {
+                            throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
+                        } else {
+                            throw new ErroreEccezione(e.getMessage());
+                        }
+                }
+            }
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Modifica
@@ -88,9 +132,48 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @pre {@code aula_modificata != null}
      * @post Se il risultato non è {@code null} la tabella contiene l'aula con i valori di {@code aula_modificata}; altrimenti la tabella è invariata
      * @return L'aula modificata, {@code null} se non esiste un'aula con lo stesso {@link Aula#getCodice()} o se la modifica fallisce
+     * @throws ErroreEccezione 
      */
     @Override 
-    public Aula edit(Aula aula_modificata) {return null;}
+    public Aula edit(Aula aula_modificata) throws ErroreEccezione {
+        Aula result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Aula SET (nome = ?, edificio = ?, piano = ?, capienza = ?) WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
+            st.setString(1, aula_modificata.getNome());
+            st.setString(2, aula_modificata.getEdificio());
+            st.setInt   (3, aula_modificata.getPiano());
+            st.setInt   (4, aula_modificata.getCapienza());
+            st.setString(5, aula_modificata.getCodice());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Aula(
+                        rs.getString("codiceAula"),
+                        rs.getString("nome"),
+                        rs.getString("edificio"),
+                        rs.getInt("piano"),
+                        rs.getInt("capienza")
+                    );
+                } else {
+                    throw new ErroreEccezione("Aula non trovata. Codice: "+aula_modificata.getCodice());
+                }
+                rs.close();
+            }
+            st.close();
+        } catch (SQLException e) {
+            if (e instanceof SQLiteException) {
+                switch (((SQLiteException) e).getResultCode()) {
+                    case SQLITE_CONSTRAINT_CHECK:
+                        throw new ErroreEccezione(String.format("Capienza deve essere maggiore di 0). Capienza = %d", aula_modificata.getCapienza()));
+                    default:
+                        if (e.getErrorCode() == 19) {
+                            throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
+                        } else {
+                            throw new ErroreEccezione(e.getMessage());
+                        }
+                }
+            }
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Rimuovere
@@ -106,7 +189,30 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @return L'aula rimossa, {@code aula_da_rimuovere} se era già stata rimossa, {@code null} se la rimozione fallisce
      */
     @Override
-    public Aula remove(Aula aula_da_rimuovere) {return null;}
+    public Aula remove(Aula aula_da_rimuovere) {
+        Aula result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("DELETE Aula WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
+            st.setString(1, aula_da_rimuovere.getCodice());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Aula(
+                        rs.getString("codiceAula"),
+                        rs.getString("nome"),
+                        rs.getString("edificio"),
+                        rs.getInt("piano"),
+                        rs.getInt("capienza")
+                    );
+                } else {
+                    result = aula_da_rimuovere;
+                }
+                rs.close();
+            }
+            st.close();
+        } catch (SQLException e) {
+            // TODO
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Lista tutti
@@ -118,5 +224,19 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @return Una copia delle aule presenti nella tabella, vuota se non ce ne sono (mai {@code null})
      */
     @Override 
-    public Iterable<Aula> getAll() {return new ArrayList<Aula>();}
+    public Iterable<Aula> getAll() {
+        ArrayList<Aula> result = new ArrayList<Aula>(); // TODO - Valutare la giusta collezione da usare 
+        try (Statement st = this.conn.createStatement()) {
+            ResultSet rs = st.executeQuery("SELECT codiceAula, nome, edificio, piano, capienza FROM Aula");
+            while (rs.next()) {
+                Aula a = new Aula(rs.getString("codiceAula"), rs.getString("nome"), rs.getString("edificio"), rs.getInt("piano"), rs.getInt("capienza"));
+                result.add(a);
+            }
+            rs.close();
+            st.close();
+        } catch (Exception e) {
+            //TODO - Gestire le eccezioni
+        }
+        return result;
+    }
 }

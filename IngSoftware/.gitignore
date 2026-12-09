@@ -39,3 +39,6 @@ build/
 ### Mac OS ###
 .DS_Store
 *.sh
+
+### File di libreria
+./src/main/java/it/unisa/db/SQLiteErrorCode.java

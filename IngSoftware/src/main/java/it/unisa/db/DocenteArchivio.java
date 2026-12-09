@@ -1,10 +1,15 @@
 package it.unisa.db;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 
+import org.sqlite.SQLiteException;
+
+import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Docente;
 
 /**
@@ -70,7 +75,39 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * @see sovrapposizionedocente
      */
     @Override 
-    public Docente insert(Docente docente) {return null;}
+    public Docente insert(Docente docente) throws ErroreEccezione {
+        Docente result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Docente (email, nome, cognome) VALUES (?,?,?) RETURNING email,nome,cognome;")){
+            st.setString(1, docente.getEmail());
+            st.setString(2, docente.getNome());
+            st.setString(3, docente.getCognome());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Docente(
+                        rs.getString("email"),
+                        rs.getString("nome"),
+                        rs.getString("cognome")
+                    );
+                }
+            }
+            st.close();
+        }catch (SQLException e) {
+            if (e instanceof SQLiteException) {
+                switch (((SQLiteException) e).getResultCode()) {
+                    case SQLITE_CONSTRAINT_PRIMARYKEY:
+                    case SQLITE_CONSTRAINT_UNIQUE:
+                        throw new ErroreEccezione("La mail "+docente.getEmail()+" è già presente nell'archivio");
+                    default:
+                        if (e.getErrorCode() == 19) {
+                            throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
+                        } else {
+                            throw new ErroreEccezione(e.getMessage());
+                        }
+                }
+            }
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Modifica
@@ -86,7 +123,29 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * @return Il docente modificato, {@code null} se non esiste un docente con la stessa {@link Docente#getEmail()} o se la modifica fallisce
      */
     @Override 
-    public Docente edit(Docente docente_modificata) {return null;}
+    public Docente edit(Docente docente_modificata) throws ErroreEccezione {
+        Docente result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Docente SET (nome = ?, cognome = ?) WHERE email = ? RETURNING email, nome,cognome;")){
+            st.setString(1, docente_modificata.getNome());
+            st.setString(2, docente_modificata.getCognome());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Docente(
+                        rs.getString("email"),
+                        rs.getString("nome"),
+                        rs.getString("cognome")
+                    );
+                } else {
+                    throw new ErroreEccezione("Docente non trovato. Email: "+docente_modificata.getEmail());
+                }
+                rs.close();
+            }
+            st.close();
+        }catch(SQLException e){
+            throw new ErroreEccezione("Si è verificato un errore nella modficia del docente con email: " +docente_modificata.getEmail());
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Rimuovere
@@ -102,7 +161,28 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * @return Il docente rimosso, {@code docente_da_rimuovere} se era già stato rimosso, {@code null} se la rimozione fallisce
      */
     @Override
-    public Docente remove(Docente docente_da_rimuovere) {return null;}
+    public Docente remove(Docente docente_da_rimuovere) {
+        Docente result = null;
+        try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Docente WHERE email = ? RETURNING email,nome,cognome;")){
+            st.setString(1, docente_da_rimuovere.getEmail());
+            try (ResultSet rs = st.executeQuery()) {
+                if (rs.next()) {
+                    result=new Docente(
+                        rs.getString("email"),
+                        rs.getString("nome"),
+                        rs.getString("cognome")
+                    );
+                } else {
+                    result = docente_da_rimuovere;
+                }
+                rs.close();
+            }
+            st.close();
+        }catch(SQLException e){
+            // pass
+        }
+        return result;
+    }
 
     /********************************************************************************************************************
      * Lista tutti
@@ -114,5 +194,19 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * @return Una copia dei docenti presenti nella tabella, vuota se non ce ne sono (mai {@code null})
      */
     @Override 
-    public Iterable<Docente> getAll() {return new ArrayList<Docente>();}
+    public Iterable<Docente> getAll() {
+        ArrayList<Docente> resultDocenti = new ArrayList<Docente>();
+        try (Statement st = this.conn.createStatement()){
+            ResultSet rs = st.executeQuery("SELECT email,nome,cognome FROM Docente;");
+            while (rs.next()) {
+                Docente d = new Docente(rs.getString("email"), rs.getString("nome"), rs.getString("cognome"));
+                resultDocenti.add(d);
+            }
+            rs.close();
+            st.close();
+        }catch(Exception e){
+            // pass
+        }
+        return resultDocenti;
+    }
 }
