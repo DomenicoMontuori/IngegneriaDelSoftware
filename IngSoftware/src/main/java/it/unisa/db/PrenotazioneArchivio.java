@@ -5,17 +5,21 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Types;
 import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.sqlite.SQLiteException;
 
+import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Prenotazione;
 import it.unisa.utility.Utility;
@@ -239,6 +243,254 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      */
     @Override 
     public Prenotazione edit(Prenotazione prenotazione_modificata) throws ErroreEccezione {
+        // Check iniziali
+        if (prenotazione_modificata == null) throw new ErroreEccezione("Prenotazione assente.");
+        if (prenotazione_modificata.getIdPrenotazione() == null || prenotazione_modificata.getIdPrenotazione() < 0) {
+            throw new ErroreEccezione("Id prenotazione non valido: " + prenotazione_modificata.getIdPrenotazione());
+        }
+        
+        if (prenotazione_modificata.getFineRicorrenza() != null) {
+            if (prenotazione_modificata.getFineRicorrenza().isBefore(prenotazione_modificata.getInizio().toLocalDate())) {
+                throw new ErroreEccezione("La fine della ricorrenza precede l'inizio della prenotazione.");
+            }
+            if (prenotazione_modificata.getFine().isAfter(prenotazione_modificata.getInizio().plusWeeks(1))) {
+                throw new ErroreEccezione("Una prenotazione ricorrente non può durare più di una settimana");
+            }
+        }
+        // disabilitazione temporanea di autocommit in modo da inviare le modifiche solo alla fine
+        boolean defaultautocommit = true; 
+        boolean inviaAggiornamenti = false;
+        Prenotazione result = null;
+        // tutto nel try in quanto un errore deve riportare allo stato precedente, solo questo catch cattura, al più gli altri catch propagano l'errore
+        try {
+            defaultautocommit = this.conn.getAutoCommit();
+            this.conn.setAutoCommit(false);
+            // ottiene il valore com'è in memoria per confrontare ciò che è stato modificato
+            Prenotazione inMemoria = this.get(prenotazione_modificata.getIdPrenotazione());
+
+            // se non lo trova non può modificarlo, va prima inserito
+            if (inMemoria == null) {
+                throw new ErroreEccezione("Nessuna prenotazione corrispondente trovata in memoria.");
+            }
+            List<TuplaIdInizio> precedenti = new ArrayList<>();
+            List<TuplaIdInizio> successive = new ArrayList<>();
+            // si ottengono tutte le occorrenze della stessa serie della prenotazione e le catalogo per precedenti e successive in questo modo posso 
+            // andare ad aggiornare i vecchi in conformità con in nuovi (tipo dataFineRicorrenza). I successivi possono subire variazioni come eliminazioni se fineRicorrenza si anticipa
+            // o inserimenti se procrastino. Se in memoria la prenotazione era singola, allora non c'è alcun id Ricorrenza e prec e succ rimangono vuoti.
+            // se in memoria c'ea una serie e ora non c'è più allora sono eliminate solo le occorrenze succesive.
+            if (inMemoria.getIdRicorrenza() != null) {
+                for (TuplaIdInizio r : this.getSerieShort(inMemoria.getIdRicorrenza())) {
+                    if (r.id == prenotazione_modificata.getIdPrenotazione()) continue;
+                    if (r.inizio.isBefore(inMemoria.getInizio())) {
+                        precedenti.add(r);
+                    } else {
+                        successive.add(r);
+                    };
+                }
+            }
+
+            // Qui genero tutte le occorrenze per cui poi devo verificare i conflitti, sfruttando autocommit false posso generare, 
+            // validarle una ad una e se una genera un errore allora c'è stato un conflitto e torno indietro
+            // Per ora lascio questo ConflictsEccezione perchè c'era l'idea di mostrare i conflitti
+            // TODO qualora non si volesse fare allora si può volendo semplificare ulteriormente
+            List<TuplaIntervallo> occorrenze = generaOccorrenze(prenotazione_modificata);
+
+            // dalla ricerca dei conflitti vanno esclusi la prenotazione stessa e le successive in quanto presenti in memoria sicuramente avranno conflitti con la medesima o al più saranno modificate e scompariranno da quello slot. ad es. intervallo cambiato, la prenotazione successiva non si troverà più lì
+            Set<Integer> esclusiDaiCheck = new HashSet<>();
+            esclusiDaiCheck.add(prenotazione_modificata.getIdPrenotazione());
+            for (TuplaIdInizio r : successive) {
+                esclusiDaiCheck.add(r.id);
+            }
+            // penso che trovaconflitti possa tornare utile, la lascio come funzione indipendente così come lo è generaOccorrenza. Credo possa essere riusata anche da inserisci serie o funzioni. simili
+            Set<Integer> conflitti = trovaConflitti(prenotazione_modificata,occorrenze, esclusiDaiCheck);
+            if (!conflitti.isEmpty()) {
+                throw new ConflictsEccezione("Conflitti trovati", conflitti);
+            }
+
+
+            // tutti i precedenti alla data di fine serie devono avere ovviamente dataFineSerie uguale alla modifica fatta
+            if (!precedenti.isEmpty()) {
+                try (PreparedStatement st = this.conn.prepareStatement("UPDATE Prenotazione SET dataFineSerie = ? WHERE idRicorrenza = ? AND dataEOraInizio < ?")) {
+                    st.setString(1, inMemoria.getFineRicorrenza().format(DateFMT));
+                    st.setInt(2, inMemoria.getIdRicorrenza());
+                    st.setString(3, prenotazione_modificata.getInizio().format(DateTimeFMT));
+                    st.executeUpdate();
+                }
+            }
+            
+            // TODO - da confermare, sono ancora un po' in dubbio su questa parte del ragionamento
+            // l'id della prenotazione corrente diventa una nuova serie. trovo sia il modo più intuitivo per gestire insieme il cambiamento di un prenotazione in mezzo a una serie che effettua
+            // modifiche anche sulla prenotazione stess, tipo sul docente o su aula, se dovesse ritoccare solo una cosa, avremmo due prenotazioni staccate, certo forse scomodo ma non credo sia totalmente scorretto
+            // non so se vada contro un requisito, devo controllare. 
+            Integer nuovoIdSerie = (prenotazione_modificata.getFineRicorrenza() == null) ? null : Integer.valueOf(prenotazione_modificata.getIdPrenotazione());
+            if (occorrenze.size()>0){
+                try (PreparedStatement st_update = this.conn.prepareStatement("UPDATE Prenotazione SET codiceAulaPrenotata = ?, emailDocenteResponsabile = ?, denominazioneAttivita = ?, tipoAttivita = ?, dataEOraInizio = ?, dataEOraFine = ?, idRicorrenza = ?, dataFineSerie = ? WHERE idPrenotazione = ?")) {
+                    st_update.setString(1, prenotazione_modificata.getAulaCodice());
+                    st_update.setString(2, prenotazione_modificata.getDocenteEmail());
+                    st_update.setString(3, prenotazione_modificata.getDenominazione());
+                    st_update.setString(4, prenotazione_modificata.getTipo());;
+                    st_update.setInt(9, prenotazione_modificata.getIdPrenotazione());
+                    if (nuovoIdSerie == null) st_update.setNull(7, Types.INTEGER);
+                    else st_update.setInt(7, nuovoIdSerie);
+                    if (prenotazione_modificata.getFineRicorrenza() == null) st_update.setNull(8, Types.VARCHAR);
+                    else st_update.setString(8, prenotazione_modificata.getFineRicorrenza().format(DateFMT));
+                    // se vi sono successive da aggiornare, aggiornale, altrimenti creale nuove
+                    // essenzialmente prima aggiorna le esistenti, poi crea. così è inutili cancellarle per poi reinserirle. mi salvo le successive e le modifico.
+                    // noncausano sovrapposizioni perchè escluse dalla ricerca. 
+                    // TODO - controllare se le collezioni sono giuste, o se si possono cambiare
+                    for (int k = 0; k < occorrenze.size(); k++) {
+                        if (k - 1 < successive.size()) {
+                            st_update.setString(5, occorrenze.get(k).inizio.format(DateTimeFMT));
+                            st_update.setString(6, occorrenze.get(k).fine.format(DateTimeFMT));
+                            if (st_update.executeUpdate() != 1) {
+                                throw new ErroreEccezione("Prenotazione non trovata. Id: " + prenotazione_modificata.getIdPrenotazione());
+                            }
+                        } else {
+                            try (PreparedStatement st_insert = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
+                                st_insert.setString(1, prenotazione_modificata.getAulaCodice());
+                                st_insert.setString(2, prenotazione_modificata.getDocenteEmail());
+                                st_insert.setString(3, prenotazione_modificata.getDenominazione());
+                                st_insert.setString(4, prenotazione_modificata.getTipo());
+                                st_insert.setString(5, occorrenze.get(k).inizio.format(DateTimeFMT));
+                                st_insert.setString(6, occorrenze.get(k).fine.format(DateTimeFMT));
+                                st_insert.executeUpdate();
+                            }
+                        }
+                    }
+                    // se sono finite le occorrenze generate allora sono finite le occorenze ceh questa prenotazione modificata possiede dunque bisogna togliere le successive in avanzo
+                    for (int k = occorrenze.size() - 1; k < successive.size(); k++) {
+                         try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ?")) {
+                            st.setInt(1, successive.get(k).id);
+                            st.executeUpdate();
+                        }
+                    }
+                }
+            }
+            // se arriva qui senza errori allora posso confermare le modifiche
+            inviaAggiornamenti = true;
+            // leggo il risultato in memoria, evito di usare qui returnings. più che altro perchè non ho un punto esatto in cui faccio questa modifica e potrei salvarla. quindi piuttosto uso una query in più
+            // per ritornarla 
+            result = get(prenotazione_modificata.getIdPrenotazione());
+            // non dovrebbe essere possibile ma meglio controllare, penso che possa accadere solo con della concorrenza se viene eliminato mentre la modifica avviene, al momento non è thread safe quindi
+            // non credo verrà usato in un thread, spero. Nel caso penso serva un mutex su this.conn
+            if (result == null) {
+                throw new ErroreEccezione("Prenotazione non trovata dopo la modifica. Id: " +prenotazione_modificata.getIdPrenotazione());
+            }
+        } catch (SQLException e) {
+
+        } finally {
+            // eseguito a priori che vi sia stato un catch error o meno. controlla se in auto commit o meno, dovrebbe per flusso non essere ma la wiki dice che non va usato rolback senza
+            // disattivare autocommit quindi meglio il controllo. commit se tutto bene, rollback se c'è stato un errore. dunque ripristina lo stato di autocommit di default. qui serve un trycatch
+            // potrebbero trovare la connessione chiusa, strano, idealmente posssibile, meglio metterci un try/catch
+            try {
+                if (!this.conn.getAutoCommit()) {
+                    if (inviaAggiornamenti) {
+                        this.conn.commit();
+                    } else {
+                        this.conn.rollback();
+                    }
+                }
+                this.conn.setAutoCommit(defaultautocommit);
+            } catch (SQLException e) {
+            }
+        }
+        // TODO fine ritorna result, al momento crusha se result e null, bisogna scegliere una delle due, cambiare questo codice o cambiare la documetnazione 
+        return result;
+    }
+
+    public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
+        List<TuplaIntervallo> occorrenze = new ArrayList<>();
+        LocalDate limite = p.getFineRicorrenza();
+        LocalDateTime inizio = p.getInizio().plusWeeks(1);
+        long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
+        while (inizio.toLocalDate().isAfter(limite)) {
+            occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
+            inizio = inizio.plusWeeks(1);
+        }
+        return occorrenze;
+    }
+    private class TuplaIdInizio {
+        final int id;
+        final LocalDateTime inizio;
+
+        TuplaIdInizio(int id, LocalDateTime inizio) {
+            this.id = id;
+            this.inizio = inizio;
+        }
+    }
+    private class TuplaIntervallo {
+        final LocalDateTime inizio;
+        final LocalDateTime fine;
+
+        TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
+            this.inizio = inizio;
+            this.fine = fine;
+        }
+    }
+    public List<TuplaIdInizio> getSerieShort(Integer idSerie) {
+        List<TuplaIdInizio> r = new ArrayList<>();
+        try (PreparedStatement st = this.conn.prepareStatement(
+                "SELECT idPrenotazione, dataEOraInizio FROM Prenotazione WHERE idRicorrenza = ? ORDER BY dataEOraInizio")) {
+            st.setInt(1, idSerie);
+            try (ResultSet rs = st.executeQuery()) {
+                while (rs.next()) {
+                    r.add(new TuplaIdInizio(
+                        rs.getInt("idPrenotazione"),
+                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT)));
+                }
+            }
+        } catch (SQLException e) {
+            // TODO
+        }
+        return r;
+    }
+    public Prenotazione get(Integer id) {
+        Prenotazione result = null;
+        if (id != null){
+            try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione WHERE idPrenotazione = ?")) {
+                st.setInt(1, id);
+                try (ResultSet rs = st.executeQuery()) {
+                    if (rs.next()) {
+                        result = new Prenotazione(
+                            rs.getInt("idPrenotazione"),
+                            rs.getString("codiceAulaPrenotata"),
+                            rs.getString("emailDocenteResponsabile"),
+                            rs.getString("denominazioneAttivita"),
+                            rs.getString("tipoAttivita"), 
+                            LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
+                            LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                            rs.getInt("idRicorrenza"),
+                            LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                        );
+                    }
+                    rs.close();
+                } catch (SQLException e) {
+                    // TODO
+                }
+            } catch (SQLException e) {
+                // TODO
+            }
+        }
+        return result;
+    }
+
+
+    /**
+     * !
+     * 
+     * TODO
+     * 
+     * Prima implementazione di edit, non mi piace, da rimuovere, salvata per prendere spunto. Sto cercando di ottimizzare questo codice
+     * non avevo compreso che la forma iso è usata in quanto l'ordine alfabeti coincide con quello temporale. Lo posso sfruttare in tanti punti.
+     * E non sapevo sql avesse una funzione di auto commit che può essere disattivata, ho scelto di farlo temporaneamente perchè non mi piace dover obbligatoriamente fare commit tutto insieme sempre, può cambiare ciò.Per ora lo cambio all'interno della funzione stessa.
+     * Molto utile perchè non devo validare prima di inserire, piuttosto se lancio un errore posso non inviare notifiche e ritornare.
+     * Per come sta venenedo necessito delle tuple o uso una lista di oggetti o mi creo classi di appoggio. non so se ci sia una scelta migliore. al momento creo classi di appoggio poi snellirò
+     * @param prenotazione_modificata
+     * @return
+     * @throws ErroreEccezione
+     */
+    @Deprecated
+    private Prenotazione oldedit(Prenotazione prenotazione_modificata) throws ErroreEccezione {
         Prenotazione result = null;
         try (PreparedStatement st = this.conn.prepareStatement("SELECT dataFineSerie, idRicorrenza FROM Prenotazione WHERE idPrenotazione = ?")) {
             st.setInt(1, prenotazione_modificata.getIdPrenotazione());
@@ -592,6 +844,25 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         return result;
     }
 
-
+    public Set<Integer> trovaConflitti(Prenotazione p, List<TuplaIntervallo> occorrenze, Set<Integer> esclusiDaiCheck) {
+        Set<Integer> result = new HashSet<>();
+        try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione FROM Prenotazione WHERE (codiceAulaPrenotata = ? OR emailDocenteResponsabile = ?) AND dataEOraInizio < ? AND dataEOraFine > ?")) {
+            st.setString(1, p.getAulaCodice());
+            st.setString(2, p.getDocenteEmail());
+            for (TuplaIntervallo o : occorrenze) {
+                st.setString(3, o.fine.format(DateTimeFMT));
+                st.setString(4, o.inizio.format(DateTimeFMT));
+                try (ResultSet rs = st.executeQuery()) {
+                    while (rs.next()) {
+                        int idTrovato = rs.getInt(1);
+                        if (!esclusiDaiCheck.contains(idTrovato)) result.add(idTrovato);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            // TODO Auto-
+        }
+        return result;
+    }
     
 }
