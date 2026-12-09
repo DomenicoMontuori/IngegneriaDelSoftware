@@ -6,7 +6,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
-import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -64,8 +63,26 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * Definisce il vincolo sulle date e le chiavi esterne verso {@code Aula} e {@code Docente},
      * con eliminazione a cascata delle prenotazioni quando l'aula o il docente vengono rimossi.
      */
+    private final String sql_init = "CREATE TABLE IF NOT EXISTS Prenotazione ("
+        + " idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,"
+        + " codiceAulaPrenotata           VARCHAR(100) NOT NULL,"
+        + " emailDocenteResponsabile      VARCHAR(254) NOT NULL,"
+        + " tipoAttivita                  VARCHAR(100) NOT NULL,"
+        + " denominazioneAttivita         VARCHAR(256) NOT NULL,"
+        + " dataEOraInizio                VARCHAR(16) NOT NULL,"
+        + " dataEOraFine                  VARCHAR(16) NOT NULL,"
+        + " idRicorrenza                  INTEGER DEFAULT NULL,"
+        + " dataFineSerie                 VARCHAR(10) DEFAULT NULL,"
+        + " CONSTRAINT ck_prenotazione_date"
+        + "   CHECK (dataEOraFine > dataEOraInizio),"
+        + " CONSTRAINT fk_prenotazione_aula"
+        + "   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula)"
+        + "   ON DELETE CASCADE,"
+        + " CONSTRAINT fk_prenotazione_docente"
+        + "   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email)"
+        + "   ON DELETE CASCADE"
+        + ")";
 
-    
     /**
      * Inizializza con la connessione verso il database e crea la tabella delle prenotazioni se non esiste.
      * 
@@ -97,7 +114,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione) throws SQLException {
+    public Prenotazione insert(Prenotazione prenotazione) {
         Prenotazione result = null;
         try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
@@ -106,8 +123,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             st.setString(4, prenotazione.getTipo());
             st.setString(5, prenotazione.getInizio().format(DateTimeFMT));
             st.setString(6, prenotazione.getFine().format(DateTimeFMT));
-            st.setInt   (7, null);
-            st.setString(8, null);
+            st.setNull  (7, Types.INTEGER);
+            st.setNull  (8, Types.VARCHAR);
             //st.setInt   (7, prenotazione.getIdRicorrenza());
             //st.setString(8, prenotazione.getFineRicorrenza().format(DateFMT));
             try (ResultSet rs = st.executeQuery()) {
@@ -156,21 +173,18 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         boolean inviaAggiornamenti = false;
         Prenotazione result = null;
         try {
-            defaultautocommit = this.conn.getAutoCommit();
+            defaultAutoCommit = this.conn.getAutoCommit();
             this.conn.setAutoCommit(false);
 
             //devo inserire la prima prenotazione
-            try {
+            
             tmpPrenotazione = this.insert(prima_prenotazione);
-
-            }catch(SQLException e){
-                
-            }
+            
 
             //devo fare un edit di questa prenotazione perchè la prima avrà idRicorrenza null e non va bene
             try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET idRicorrenza= ?,dataFineSerie=? WHERE idPrenotazione = ?;")){
-                st.setInt(1,tmpPrenotazione.getIdPrenotazione());
-                st.setString(2,prima_prenotazione.getFineRicorrenza().format(DateFMT));
+                st2.setInt(1,tmpPrenotazione.getIdPrenotazione());
+                st2.setString(2,prima_prenotazione.getFineRicorrenza().format(DateFMT));
 
             }catch(SQLException e){
             
@@ -181,14 +195,14 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             //ora inseriamo a cascata le altre
             for (TuplaIntervallo o : occorrenze){
                 try (PreparedStatement st3 = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
-                    st.setString(1, prima_prenotazione.getAulaCodice());
-                    st.setString(2, prima_prenotazione.getDocenteEmail());
-                    st.setString(3, prima_prenotazione.getDenominazione());
-                    st.setString(4, prima_prenotazione.getTipo());
-                    st.setString(5, o.inizio.format(DateTimeFMT));
-                    st.setString(6, o.fine.format(DateTimeFMT));
-                    st.setInt   (7, prima_prenotazione.getIdPrenotazione());
-                    st.setString(8, prima_prenotazione.getFineRicorrenza().format(DateFMT));
+                    st3.setString(1, prima_prenotazione.getAulaCodice());
+                    st3.setString(2, prima_prenotazione.getDocenteEmail());
+                    st3.setString(3, prima_prenotazione.getDenominazione());
+                    st3.setString(4, prima_prenotazione.getTipo());
+                    st3.setString(5, o.inizio.format(DateTimeFMT));
+                    st3.setString(6, o.fine.format(DateTimeFMT));
+                    st3.setInt   (7, prima_prenotazione.getIdPrenotazione());
+                    st3.setString(8, prima_prenotazione.getFineRicorrenza().format(DateFMT));
 
                 }catch(SQLException e){
 
@@ -213,6 +227,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             } catch (SQLException e) {
             }
         }
+
+        return null;
 
         // prima query: cerco se ci sono prenotazioni di quell'aula e/o di quel docente per evitare conflitti
         //CAMBIA QUERY 

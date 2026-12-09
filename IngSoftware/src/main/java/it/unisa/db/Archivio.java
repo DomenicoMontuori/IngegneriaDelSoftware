@@ -174,9 +174,10 @@ public class Archivio {
      * @pre {@code prenotazione_modificata != null}
      * @post Se il risultato è {@code true} la prenotazione nell'archivio ha i valori di {@code prenotazione_modificata}, altrimenti l'archivio è invariato
      * @return {@code true} se la prenotazione è stata modificata, {@code false} se non esiste una prenotazione con lo stesso {@link Prenotazione#getIdPrenotazione()}, se la modifica la farebbe sovrapporre a un'altra prenotazione o se la modifica fallisce
+     * @throws ErroreEccezione 
      * @see sovrapposizioneprenotazione
      */
-    public boolean editPrenotazione(Prenotazione prenotazione_modificata) {return this.prenotazione.edit(prenotazione_modificata)!=null;} 
+    public boolean editPrenotazione(Prenotazione prenotazione_modificata) throws ErroreEccezione {return this.prenotazione.edit(prenotazione_modificata)!=null;} 
 
     /********************************************************************************************************************
      * Rimuovere
