@@ -5,6 +5,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.Pane;
+import java.io.IOException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 
 public class AulaSezione extends Pane {
 	/**
@@ -45,7 +48,19 @@ public class AulaSezione extends Pane {
 	@FXML private TableView<Aula> tabella; 
 
 	public AulaSezione() {
-		// import fxml and css
+		try {
+			// 1. Carica il layout grafico dal file FXML in resources/fxml
+			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AulaSezione.fxml"));
+			// 2. Indica a JavaFX che questa classe Java gestisce gli eventi dell'FXML
+			loader.setController(this);
+			// 3. Crea i nodi grafici e li aggiunge dentro questo Pane
+			Parent root = loader.load();
+			this.getChildren().add(root);
+			// 4. Applica il foglio di stile CSS presente in resources/css
+			this.getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 	}
 	
 	@FXML
