@@ -64,26 +64,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * Definisce il vincolo sulle date e le chiavi esterne verso {@code Aula} e {@code Docente},
      * con eliminazione a cascata delle prenotazioni quando l'aula o il docente vengono rimossi.
      */
-    private final String sql_init = "CREATE TABLE IF NOT EXISTS Prenotazione ("
-        + " idPrenotazione                INTEGER PRIMARY KEY AUTOINCREMENT,"
-        + " codiceAulaPrenotata           VARCHAR(100) NOT NULL,"
-        + " emailDocenteResponsabile      VARCHAR(254) NOT NULL,"
-        + " tipoAttivita                  VARCHAR(100) NOT NULL,"
-        + " denominazioneAttivita         VARCHAR(256) NOT NULL,"
-        + " dataEOraInizio                VARCHAR(16) NOT NULL,"
-        + " dataEOraFine                  VARCHAR(16) NOT NULL,"
-        + " idRicorrenza                  INTEGER DEFAULT NULL,"
-        + " dataFineSerie                 VARCHAR(10) DEFAULT NULL,"
-        + " CONSTRAINT ck_prenotazione_date"
-        + "   CHECK (dataEOraFine > dataEOraInizio),"
-        + " CONSTRAINT fk_prenotazione_aula"
-        + "   FOREIGN KEY (codiceAulaPrenotata) REFERENCES Aula(codiceAula)"
-        + "   ON DELETE CASCADE,"
-        + " CONSTRAINT fk_prenotazione_docente"
-        + "   FOREIGN KEY (emailDocenteResponsabile) REFERENCES Docente(email)"
-        + "   ON DELETE CASCADE"
-        + ")";
 
+    
     /**
      * Inizializza con la connessione verso il database e crea la tabella delle prenotazioni se non esiste.
      * 
@@ -115,7 +97,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione) {
+    public Prenotazione insert(Prenotazione prenotazione) throws SQLException {
         Prenotazione result = null;
         try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
@@ -124,8 +106,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             st.setString(4, prenotazione.getTipo());
             st.setString(5, prenotazione.getInizio().format(DateTimeFMT));
             st.setString(6, prenotazione.getFine().format(DateTimeFMT));
-            st.setInt   (7, prenotazione.getIdRicorrenza());
-            st.setString(8, prenotazione.getFineRicorrenza().format(DateFMT));
+            st.setInt   (7, null);
+            st.setString(8, null);
+            //st.setInt   (7, prenotazione.getIdRicorrenza());
+            //st.setString(8, prenotazione.getFineRicorrenza().format(DateFMT));
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
                     result = new Prenotazione(
@@ -161,20 +145,85 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @return Le prenotazioni inserite, {@code null} se almeno un'occorrenza si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione) o se l'inserimento fallisce
      * @see sovrapposizioneprenotazione
      */
-    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) {
+    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws SQLException{
         // var
         Prenotazione resultPrenotazioniEsistenti = null;
         ArrayList<Prenotazione> prenotazioniEsistenti = new ArrayList<Prenotazione>();
         ArrayList<Prenotazione> prenotazioniSovrapposte = new ArrayList<Prenotazione>();
+
+        Prenotazione tmpPrenotazione = null;
+        boolean defaultAutoCommit = true; 
+        boolean inviaAggiornamenti = false;
+        Prenotazione result = null;
+        try {
+            defaultautocommit = this.conn.getAutoCommit();
+            this.conn.setAutoCommit(false);
+
+            //devo inserire la prima prenotazione
+            try {
+            tmpPrenotazione = this.insert(prima_prenotazione);
+
+            }catch(SQLException e){
+                
+            }
+
+            //devo fare un edit di questa prenotazione perchè la prima avrà idRicorrenza null e non va bene
+            try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET idRicorrenza= ?,dataFineSerie=? WHERE idPrenotazione = ?;")){
+                st.setInt(1,tmpPrenotazione.getIdPrenotazione());
+                st.setString(2,prima_prenotazione.getFineRicorrenza().format(DateFMT));
+
+            }catch(SQLException e){
+            
+            }
+            //calcolo occorrenze
+            List<TuplaIntervallo> occorrenze = generaOccorrenze(prima_prenotazione);
+
+            //ora inseriamo a cascata le altre
+            for (TuplaIntervallo o : occorrenze){
+                try (PreparedStatement st3 = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
+                    st.setString(1, prima_prenotazione.getAulaCodice());
+                    st.setString(2, prima_prenotazione.getDocenteEmail());
+                    st.setString(3, prima_prenotazione.getDenominazione());
+                    st.setString(4, prima_prenotazione.getTipo());
+                    st.setString(5, o.inizio.format(DateTimeFMT));
+                    st.setString(6, o.fine.format(DateTimeFMT));
+                    st.setInt   (7, prima_prenotazione.getIdPrenotazione());
+                    st.setString(8, prima_prenotazione.getFineRicorrenza().format(DateFMT));
+
+                }catch(SQLException e){
+
+                }
+            }
+
+
+
+        }catch(SQLException e){
+
+        }finally {
+
+            try {
+                if (!this.conn.getAutoCommit()) {
+                    if (inviaAggiornamenti) {
+                        this.conn.commit();
+                    } else {
+                        this.conn.rollback();
+                    }
+                }
+                this.conn.setAutoCommit(defaultAutoCommit);
+            } catch (SQLException e) {
+            }
+        }
+
         // prima query: cerco se ci sono prenotazioni di quell'aula e/o di quel docente per evitare conflitti
         //CAMBIA QUERY 
         /* devi ottenere una lista di prenotazioni con data e ora dove l'id è diverso dalla prenotazione 
             passata come parametro , dove il docente è lo stesso della prenotazione parametro,così come aula
 
         */
-        try (PreparedStatement st = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine WHERE codiceAulaPrenotata = ? OR emailDocenteResponsabile = ? FROM Prenotazione")){
+        /*try (PreparedStatement st = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine WHERE (codiceAulaPrenotata = ? OR emailDocenteResponsabile = ?) AND idPrenotazione != ? FROM Prenotazione")){
             st.setString(1, prima_prenotazione.getAulaCodice());
             st.setString(2, prima_prenotazione.getDocenteEmail());
+            st.setInt(3, prima_prenotazione.getIdPrenotazione());
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
                     resultPrenotazioniEsistenti = new Prenotazione(
@@ -200,31 +249,48 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         //ora bisogna capire se le date coincidono,se il prof è impegnato, ricavare il giorno dalla date ecc
         // devo prendere il pacchetto di Dom che fa il confronto
         for( int i = 0; i < prenotazioniEsistenti.size(); i++){
-            //ricavo il giorno
-            DayOfWeek giornoPrenotazione = prenotazioniEsistenti.get(i).getInizio().getDayOfWeek();
-            //controllo se c'è sovrapposizione di giorni
-            if(prima_prenotazione.getInizio().getDayOfWeek() == giornoPrenotazione || prima_prenotazione.getFine().getDayOfWeek() == giornoPrenotazione){
-                //controllo sovrapposizione di orari 
-                if(prima_prenotazione.getFine().isAfter(prenotazioniEsistenti.get(i)) &&  > )   
+            if ( checkSovrapposizioneIntervalli(prima_prenotazione.getInizio(),prima_prenotazione.getFine(),prenotazioniEsistenti.get(i).getInizio(),prenotazioniEsistenti.get(i).getFine()) ){
                 prenotazioniSovrapposte.add(prenotazioniEsistenti.get(i));
             }
+        //(prenotazioniSovrapposte.size() != 0 allora ci sono sovrapposizioni            
         }
         if (prenotazioniSovrapposte.size() != 0){
             //throw new ErroreEccezione("Ci sono sovrapposizioni");
             // TO-DO: eccezione custom
-
         }
 
-        //senza conflitti si può procedere a fare l'inserimento, si procede alla query 2 
-        //pensa alla query per aggiungere le serie ricorrenti
-        try (PreparedStatement st2 = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine WHERE codiceAulaPrenotata = ? OR emailDocenteResponsabile = ? FROM Prenotazione")){
+        //senza conflitti si può procedere a fare l'inserimento
+        //creo le occorrenze
+        List<TuplaIntervallo> occorrenze = generaOccorrenze(prima_prenotazione);
+        //devo inserire la prima prenotazione
+        try {
+            tmpPrenotazione = this.insert(prima_prenotazione);
 
         }catch(SQLException e){
+            
+        }
 
+        //devo fare un edit di questa prenotazione perchè la prima avrà idRicorrenza null e non va bene
+        
+        try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET idRicorrenza= ?,dataFineSerie=? WHERE idPrenotazione = ?;")){
+            st.setInt(1,tmpPrenotazione.get)
+
+        }catch(SQLException e){
+            
+        }
+
+        for (int i2 = 0;i2 < occorrenze.size;i2++){
+            try (PreparedStatement st3 = this.conn.prepareStatement("INSERT INTO Prenotazione ")){
+
+
+            }catch(SQLException e){
+
+            }
         }
         
         
-        return null;
+        
+        return null;*/
     }
 
     /********************************************************************************************************************
