@@ -75,10 +75,10 @@
 }
 
 /* ==========================================================================
-   3. SIDEBAR E NAVIGAZIONE
+   3. NAVBAR E NAVIGAZIONE
    ========================================================================== */
-.sidebar {
-    -fx-background-color: -sidebar-bg;
+.navbar {
+    -fx-background-color: -navbar-bg;
     -fx-border-color: transparent -app-border transparent transparent;
     -fx-border-width: 1;
 }
@@ -101,12 +101,12 @@
 }
 
 .brand-subtitle,
-.sidebar-footer {
+.navbar-footer {
     -fx-text-fill: -muted-text;
     -fx-font-size: 11px;
 }
 
-.sidebar-caption {
+.navbar-caption {
     -fx-text-fill: -muted-text;
     -fx-font-size: 11px;
     -fx-font-weight: bold;
@@ -212,6 +212,12 @@
     -fx-text-fill: -muted-text;
 }
 
+.action-button {
+    -fx-padding: 0 6 2;
+    -fx-min-width: 30px;
+    -fx-min-height: 24px;
+}
+
 .secondary:hover,
 .quiet:hover {
     -fx-background-color: -hover-bg;
@@ -226,6 +232,11 @@
 
 .danger:hover {
     -fx-background-color: -danger-hover;
+}
+
+#btnChiudi {
+    -fx-padding: 2 9;
+    -fx-font-size: 16px;
 }
 
 /* ==========================================================================
@@ -254,8 +265,7 @@
     -fx-border-width: 2;
 }
 
-#dataInizio .text-field,
-#dataFine .text-field {
+.date-picker .text-field {
     -fx-border-color: none;
 }
 
@@ -278,6 +288,13 @@
 .combo-box-popup .list-cell:selected {
     -fx-background-color: -accent-soft;
     -fx-text-fill: -app-text;
+}
+
+.action-menu {
+    -fx-background-color: -input-bg;
+    -fx-border-color: -control-border;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.35), 20, 0, 0, 0);
 }
 
 /* ==========================================================================
@@ -346,4 +363,26 @@
 .list-cell:filled:selected {
     -fx-background-color: -accent-soft;
     -fx-text-fill: -app-text;
+}
+
+/* ==========================================================================
+   8. OVERLAY
+   ========================================================================== */
+.modal-overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.58);
+}
+
+.overlay-scroll,
+.overlay-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
+
+.overlay-dialog,
+.overlay-header {
+    -fx-background-color: -surface-bg;
+}
+
+.overlay-header {
+    -fx-padding: 8 12 0 12;
 }

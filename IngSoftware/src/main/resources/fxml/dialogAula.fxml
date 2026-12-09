@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox prefWidth="620.0" spacing="18.0" styleClass="dialog-page" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="18.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="28.0" left="30.0" right="30.0" top="28.0" />
     </padding>
@@ -24,11 +24,11 @@
 
     <HBox maxWidth="360.0" spacing="14.0">
         <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Codice *" />
+            <Label styleClass="field-label" text="Codice" />
             <TextField fx:id="campoCodice" maxWidth="Infinity" promptText="AUL-01" />
         </VBox>
         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Nome *" />
+            <Label styleClass="field-label" text="Nome" />
             <TextField fx:id="campoNome" maxWidth="Infinity" promptText="Nome dell'aula" />
         </VBox>
     </HBox>
@@ -36,23 +36,22 @@
     <HBox spacing="14.0">
    
        <VBox spacing="6.0">
-           <Label styleClass="field-label" text="Edificio *" />
+           <Label styleClass="field-label" text="Edificio" />
            <TextField fx:id="campoEdificio" promptText="Edificio E1" />
        </VBox>
         <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Piano *" />
+            <Label styleClass="field-label" text="Piano" />
             <TextField fx:id="campoPiano" maxWidth="Infinity" promptText="Terra" />
         </VBox>
         <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Capienza *" />
-            <TextField fx:id="campoCapienza" maxWidth="Infinity" promptText="00" />
+            <Label styleClass="field-label" text="Capienza" />
+            <TextField fx:id="campoCapienza" maxWidth="Infinity" promptText="50" />
         </VBox>
     </HBox>
 
     <Label fx:id="messaggioAula" managed="false" styleClass="error-message" text="" visible="false" wrapText="true" />
 
     <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <Label styleClass="hint" text="* Campi obbligatori" />
         <Region HBox.hgrow="ALWAYS" />
         <Button fx:id="btnAnnulla" styleClass="quiet" text="Annulla" />
         <Button fx:id="btnSalva" styleClass="primary" text="Salva aula" />
