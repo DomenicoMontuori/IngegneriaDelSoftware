@@ -9,12 +9,12 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import java.io.IOException;
 import java.lang.classfile.Label;
-
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import it.unisa.db.Archivio;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.control.Alert;
 
 public class AulaSezione extends Pane {
 	
@@ -67,6 +67,8 @@ public class AulaSezione extends Pane {
 
 		tabellaAule.setItems(listaAule);
 		caricaAule();
+		btnCercaAule.setOnAction(e -> cercaAule());
+		btnTutteAule.setOnAction(e -> azzeraRicerca());
 	}
 
 	private void caricaAule() {
@@ -79,6 +81,71 @@ public class AulaSezione extends Pane {
 				}
 			}
 		}
+	}
+	private void cercaAule() {
+		String codice = txtCodiceAula.getText().trim().toLowerCase();
+		String nome = txtNomeAula.getText().trim().toLowerCase();
+		String edificio = txtEdificio.getText().trim().toLowerCase();
+		String capienzaStr = txtCapienzaMinima.getText().trim();
+		String pianoStr = txtPiano.getText().trim();
+
+		Integer capienzaMin = null;
+		Integer piano = null;
+
+		try {
+			if (!capienzaStr.isEmpty()) {
+				capienzaMin = Integer.parseInt(capienzaStr);
+				if (capienzaMin < 0) {
+					mostraMessaggio(Alert.AlertType.ERROR, "Criterio non valido", "La capienza minima deve essere un numero positivo.");
+					return;
+				}
+			}
+			if (!pianoStr.isEmpty()) {
+				piano = Integer.parseInt(pianoStr);
+			}
+		} catch (NumberFormatException ex) {
+			mostraMessaggio(Alert.AlertType.ERROR, "Criterio non valido", "Capienza e piano devono essere numeri interi.");
+			return;
+		}
+
+		listaAule.clear();
+		if (Archivio.gestioneArchivio != null) {
+			Iterable<Aula> aule = Archivio.gestioneArchivio.getAule();
+			if (aule != null) {
+				for (Aula a : aule) {
+					boolean okCodice = codice.isEmpty() || a.getCodice().toLowerCase().contains(codice);
+					boolean okNome = nome.isEmpty() || a.getNome().toLowerCase().contains(nome);
+					boolean okEdificio = edificio.isEmpty() || a.getEdificio().toLowerCase().contains(edificio);
+					boolean okCapienza = (capienzaMin == null) || (a.getCapienza() >= capienzaMin);
+					boolean okPiano = (piano == null) || (a.getPiano() == piano);
+
+					if (okCodice && okNome && okEdificio && okCapienza && okPiano) {
+						listaAule.add(a);
+					}
+				}
+			}
+		}
+
+		if (listaAule.isEmpty()) {
+			mostraMessaggio(Alert.AlertType.INFORMATION, "Ricerca aule", "Nessuna aula trovata.");
+		}
+	}
+
+	private void azzeraRicerca() {
+		txtCodiceAula.clear();
+		txtNomeAula.clear();
+		txtCapienzaMinima.clear();
+		txtEdificio.clear();
+		txtPiano.clear();
+		caricaAule();
+	}
+
+	private void mostraMessaggio(Alert.AlertType tipo, String titolo, String testo) {
+		Alert alert = new Alert(tipo);
+		alert.setTitle(titolo);
+		alert.setHeaderText(null);
+		alert.setContentText(testo);
+		alert.showAndWait();
 	}
 
 }
