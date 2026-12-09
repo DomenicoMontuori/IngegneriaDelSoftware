@@ -2,14 +2,17 @@ package it.unisa.ui;
 
 import java.io.IOException;
 import java.time.format.DateTimeFormatter;
+import java.util.function.Function;
 
 import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.TableColumn;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.BorderPane;
 
@@ -124,5 +127,15 @@ public class NavBar extends BorderPane {
 			.setAll(
 				NavBar.class.getResource("/css/base.css").toExternalForm(),
 				NavBar.class.getResource("/css/" + tema + ".css").toExternalForm());
+	}
+
+	/**
+	 * Crea una colonna per una {@link TableView} che mostra una stringa.
+	 * @param column La colonna da configurare.
+	 * @param valore La funzione che restituisce la stringa da mostrare.
+	 * @param <T> Il tipo di oggetto nella tabella.
+	 */
+	public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
+		column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
 	}
 }
