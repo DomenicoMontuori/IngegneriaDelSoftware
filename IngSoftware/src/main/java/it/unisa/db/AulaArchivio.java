@@ -101,6 +101,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             }
             st.close();
         } catch (SQLException e) {
+            e.printStackTrace();
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
                     case SQLITE_CONSTRAINT_PRIMARYKEY:
@@ -137,7 +138,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
     @Override 
     public Aula edit(Aula aula_modificata) throws ErroreEccezione {
         Aula result = null;
-        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Aula SET (nome = ?, edificio = ?, piano = ?, capienza = ?) WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
+        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Aula SET nome = ?, edificio = ?, piano = ?, capienza = ? WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
             st.setString(1, aula_modificata.getNome());
             st.setString(2, aula_modificata.getEdificio());
             st.setInt   (3, aula_modificata.getPiano());
@@ -159,6 +160,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             }
             st.close();
         } catch (SQLException e) {
+            e.printStackTrace();
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
                     case SQLITE_CONSTRAINT_CHECK:
@@ -191,7 +193,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
     @Override
     public Aula remove(Aula aula_da_rimuovere) {
         Aula result = null;
-        try (PreparedStatement st = this.conn.prepareStatement("DELETE Aula WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
+        try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Aula WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
             st.setString(1, aula_da_rimuovere.getCodice());
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
@@ -209,7 +211,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             }
             st.close();
         } catch (SQLException e) {
-            // TODO
+            e.printStackTrace();
         }
         return result;
     }
@@ -236,6 +238,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             st.close();
         } catch (Exception e) {
             //TODO - Gestire le eccezioni
+            e.printStackTrace();
         }
         return result;
     }
