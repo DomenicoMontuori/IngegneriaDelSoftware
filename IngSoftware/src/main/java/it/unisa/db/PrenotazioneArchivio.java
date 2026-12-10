@@ -21,6 +21,7 @@ import org.sqlite.SQLiteException;
 import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Prenotazione;
+import  it.unisa.utility.Utility;
 
 /**
  * L'archivio che si occupa di gestire le prenotazioni salvate nella tabella {@code Prenotazione} del database.
@@ -100,6 +101,36 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         }
     }
 
+
+    public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
+        List<TuplaIntervallo> occorrenze = new ArrayList<>();
+        LocalDate limite = p.getFineRicorrenza();
+        LocalDateTime inizio = p.getInizio().plusWeeks(1);
+        long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
+        while (inizio.toLocalDate().isAfter(limite)) {
+            occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
+            inizio = inizio.plusWeeks(1);
+        }
+        return occorrenze;
+    }
+    private class TuplaIdInizio {
+        final int id;
+        final LocalDateTime inizio;
+
+        TuplaIdInizio(int id, LocalDateTime inizio) {
+            this.id = id;
+            this.inizio = inizio;
+        }
+    }
+    private class TuplaIntervallo {
+        final LocalDateTime inizio;
+        final LocalDateTime fine;
+
+        TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
+            this.inizio = inizio;
+            this.fine = fine;
+        }
+    }
     /********************************************************************************************************************
      * Inserimento
      ********************************************************************************************************************/
@@ -114,8 +145,38 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione) {
+    public Prenotazione insert(Prenotazione prenotazione)  throws ErroreEccezione{
         Prenotazione result = null;
+        ArrayList<TuplaIntervallo> prenotazioniStessoGiorno = new ArrayList<>();
+        if (prenotazione == null){
+            throw new ErroreEccezione(("prenotazione vuota")); 
+        }
+
+        try(PreparedStatement stSel = this.conn.prepareStatement("SELECT dataEOraInizio,dataEOraFine INTO Prenotazione enteResponsabi,,,) WHERE dataEOraInizio > ? AND dataEOraFine < ?;")){
+                stSel.setString(1,prenotazione.getInizio().withHour(0).withMinute(0).withSecond(0).format(DateTimeFMT));
+                stSel.setString(2,prenotazione.getFine().withHour(0).withMinute(0).withSecond(0).format(DateTimeFMT));
+                try (ResultSet rsSel = stSel.executeQuery()) {
+                    if (rsSel.next()) {
+                        TuplaIntervallo ti = new TuplaIntervallo(
+                            (rsSel.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                            (rsSel.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT)
+                        );
+                        prenotazioniStessoGiorno.add(ti);
+                    }
+                    rsSel.close();
+                }
+        }catch(SQLException e){
+
+        }
+        for(int i = 0;i< prenotazioniStessoGiorno.size(); i++){
+            try{
+                checkSovrapposizioneIntervalli(prenotazione.getInizio(),prenotazione.getFine(),prenotazioniStessoGiorno.get(i).inizio,prenotazioniStessoGiorno.get(i).fine);
+            }catch(){
+
+            }
+        }
+        
+
         try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
             st.setString(2, prenotazione.getDocenteEmail());
@@ -162,7 +223,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @return Le prenotazioni inserite, {@code null} se almeno un'occorrenza si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione) o se l'inserimento fallisce
      * @see sovrapposizioneprenotazione
      */
-    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws SQLException{
+    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws SQLException,ErroreEccezione{
         // var
         ArrayList<Prenotazione> prenotazioni = new ArrayList<Prenotazione>();
         Prenotazione tmpPrenotazione = null;
@@ -171,6 +232,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         boolean defaultAutoCommit = true; 
         boolean inviaAggiornamenti = false;
 
+        if (prima_prenotazione == null){
+            throw new ErroreEccezione(("prenotazione vuota")); 
+        }
+
         try { // try per il commit sql
             defaultAutoCommit = this.conn.getAutoCommit();
             this.conn.setAutoCommit(false);
@@ -178,6 +243,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             //try per inserire la prima prenotazione
             tmpPrenotazione = this.insert(prima_prenotazione);
 
+            if (tmpPrenotazione == null) {throw new SQLException("Impossibile inserire la prima prenotazione");}
             //devo fare un edit di questa prenotazione perchè la prima avrà idRicorrenza null e non va bene
             //try per l'update
             try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET idRicorrenza= ?,dataFineSerie=? WHERE idPrenotazione = ? RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
@@ -246,6 +312,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
            inviaAggiornamenti = true;
         }catch(SQLException e){//catch del commit sql
             inviaAggiornamenti = false;
+            prenotazioni = null;
         }finally {//finally del commit sql
 
             try {
@@ -435,35 +502,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         return result;
     }
 
-    public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
-        List<TuplaIntervallo> occorrenze = new ArrayList<>();
-        LocalDate limite = p.getFineRicorrenza();
-        LocalDateTime inizio = p.getInizio().plusWeeks(1);
-        long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
-        while (inizio.toLocalDate().isAfter(limite)) {
-            occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
-            inizio = inizio.plusWeeks(1);
-        }
-        return occorrenze;
-    }
-    private class TuplaIdInizio {
-        final int id;
-        final LocalDateTime inizio;
-
-        TuplaIdInizio(int id, LocalDateTime inizio) {
-            this.id = id;
-            this.inizio = inizio;
-        }
-    }
-    private class TuplaIntervallo {
-        final LocalDateTime inizio;
-        final LocalDateTime fine;
-
-        TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
-            this.inizio = inizio;
-            this.fine = fine;
-        }
-    }
     public List<TuplaIdInizio> getSerieShort(Integer idSerie) {
         List<TuplaIdInizio> r = new ArrayList<>();
         try (PreparedStatement st = this.conn.prepareStatement(
