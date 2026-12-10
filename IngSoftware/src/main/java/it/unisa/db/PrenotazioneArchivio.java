@@ -21,7 +21,6 @@ import org.sqlite.SQLiteException;
 import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Prenotazione;
-import it.unisa.utility.Utility;
 
 /**
  * L'archivio che si occupa di gestire le prenotazioni salvate nella tabella {@code Prenotazione} del database.
@@ -56,7 +55,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     private final Connection conn;
 
     
-    private static final DateTimeFormatter DateFMT     = DateTimeFormatter.ofPattern("yyyy-MM-dd"); 
+    private static final DateTimeFormatter DateFMT     = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     private static final DateTimeFormatter DateTimeFMT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
     /**
      * Istruzione SQL che crea la tabella {@code Prenotazione} se non esiste già.
@@ -177,12 +176,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             this.conn.setAutoCommit(false);
 
             //try per inserire la prima prenotazione
-            try {
-                tmpPrenotazione = this.insert(prima_prenotazione);
-
-            }catch(SQLException e){
-                throw e;
-            }
+            tmpPrenotazione = this.insert(prima_prenotazione);
 
             //devo fare un edit di questa prenotazione perchè la prima avrà idRicorrenza null e non va bene
             //try per l'update
@@ -567,9 +561,9 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                 LocalDateTime checkSlotInizio = LocalDateTime.parse(rs_checkSlot.getString("dataEOraInizio"), DateTimeFMT);
                                 LocalDateTime checkSlotFine = LocalDateTime.parse(rs_checkSlot.getString("dataEOraFine"), DateTimeFMT);
                                 if (!prenotazione_modificata.getFineRicorrenza().isBefore(checkSlotInizio.toLocalDate())) {
-                                    if (Utility.checkSovrapposizioneIntervalli(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), checkSlotInizio, checkSlotFine)) {
-                                        conflicts.add(rs_checkSlot.getInt("idPrenotazione"));
-                                    }
+                                    // if (Utility.checkSovrapposizioneIntervalli(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), checkSlotInizio, checkSlotFine)) {
+                                    //     conflicts.add(rs_checkSlot.getInt("idPrenotazione"));
+                                    // }
                                 }
                             }
                             if (conflicts.size()>0) {
@@ -652,9 +646,9 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                             LocalDateTime checkSlotInizio = LocalDateTime.parse(rs_checkSlots.getString("dataEOraInizio"), DateTimeFMT);
                                             LocalDateTime checkSlotFine = LocalDateTime.parse(rs_checkSlots.getString("dataEOraFine"), DateTimeFMT);
                                             if (!prenotazione_modificata.getFineRicorrenza().isBefore(checkSlotInizio.toLocalDate())) {
-                                                if (Utility.checkSovrapposizioneIntervalli(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), checkSlotInizio, checkSlotFine)) {
-                                                    conflicts.add(rs_checkSlots.getInt("idPrenotazione"));
-                                                }
+                                                // if (checkSovrapposizioneIntervalli(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), checkSlotInizio, checkSlotFine)) {
+                                                //     conflicts.add(rs_checkSlots.getInt("idPrenotazione"));
+                                                // }
                                             }
                                         }
                                         if (conflicts.size()>0) {
@@ -817,6 +811,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             st.close();
         } catch (SQLException e) {
             // TODO Auto-generated catch block
+            
         }
         return false;
     }
