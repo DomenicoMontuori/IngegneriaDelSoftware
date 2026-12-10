@@ -66,6 +66,34 @@ public class DialogAula extends Dialog<Aula> {
 	}
 
 	private void salvaAula() {
+		String codice = campoCodice.getText().trim();
+		String nome = campoNome.getText().trim();
+		String edificio = campoEdificio.getText().trim();
+		String pianoStr = campoPiano.getText().trim();
+		String capienzaStr = campoCapienza.getText().trim();
+
+		// 1. Verifica che non ci siano campi vuoti
+		if (codice.isEmpty() || nome.isEmpty() || edificio.isEmpty() || pianoStr.isEmpty() || capienzaStr.isEmpty()) {
+			mostraErrore("Tutti i campi sono obbligatori.");
+			return;
+		}
+
+		// 2. Converte piano e capienza da testo a numeri interi
+		int piano;
+		int capienza;
+		try {
+			piano = Integer.parseInt(pianoStr);
+			capienza = Integer.parseInt(capienzaStr);
+		} catch (NumberFormatException e) {
+			mostraErrore("Piano e capienza devono essere numeri interi.");
+			return;
+		}
+
+		// 3. Controlla che la capienza sia positiva (vincolo del costruttore Aula)
+		if (capienza <= 0) {
+			mostraErrore("La capienza deve essere maggiore di 0.");
+			return;
+		}
+
 		
-	}
 }
