@@ -164,7 +164,7 @@ public class ArchivioTest {
         for (Docente d : docenti) {
             if (i%2 == 0) {
                 String v = d.getNome()+randomchar.charAt(r.nextInt(6));
-                d.setNome(randomchar);
+                d.setNome(v);
                 assertEquals(d.getNome(), v, "{"+d.getNome()+"} setCapienza non ha correttamente impostato il valore: "+v);
                 try {
                     this.a.editDocente(d);
@@ -202,4 +202,5 @@ public class ArchivioTest {
         }
     }
 
+    
 }
