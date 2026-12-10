@@ -5,13 +5,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
-import java.io.IOException;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import it.unisa.db.Archivio;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -22,9 +18,7 @@ import it.unisa.ui.dialogs.DialogConfermaEliminazione;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.control.ButtonType;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableCell;
+
 
 public class AulaSezione extends Pane {
 	
@@ -38,7 +32,6 @@ public class AulaSezione extends Pane {
 	@FXML private Button btnTutteAule;
 	@FXML private Button btnNuovaAula;
 
-	@FXML private Label lblConteggioAule;
 	@FXML private TableView<Aula> tabellaAule;
 
 	@FXML private TableColumn<Aula, String> colCodiceAula;
@@ -52,19 +45,8 @@ public class AulaSezione extends Pane {
 	private ObservableList<Aula> listaAule = FXCollections.observableArrayList();
 
 	public AulaSezione() {
-		try {
-			// 1. Carica il layout grafico dal file FXML in resources/fxml
-			FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/AulaSezione.fxml"));
-			// 2. Indica a JavaFX che questa classe Java gestisce gli eventi dell'FXML
-			loader.setController(this);
-			// 3. Crea i nodi grafici e li aggiunge dentro questo Pane
-			Parent root = loader.load();
-			this.getChildren().add(root);
-			// 4. Applica il foglio di stile CSS presente in resources/css
-			this.getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
-		} catch (IOException e) {
-			e.printStackTrace();
-		}
+		this.getChildren().add(UiUtility.load(this, "AulaSezione.fxml"));
+		this.getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
 	}
 	
 	@FXML
@@ -80,7 +62,7 @@ public class AulaSezione extends Pane {
 		btnCercaAule.setOnAction(e -> cercaAule());
 		btnTutteAule.setOnAction(e -> azzeraRicerca());
 		btnNuovaAula.setOnAction(e -> nuovaAula());
-		configuraColonnaAzioni();
+		UiUtility.azioni(colAzioniAula, this::modificaAula, this::eliminaAula);
 	}
 
 	private void caricaAule() {
@@ -173,35 +155,6 @@ public class AulaSezione extends Pane {
 		alert.showAndWait();
 	}
 
-	private void configuraColonnaAzioni() {
-		colAzioniAula.setCellFactory(col -> new TableCell<Aula, Void>() {
-			private final Button btnAzioni = new Button("...");
-
-			{
-				MenuItem voceModifica = new MenuItem("Modifica");
-				MenuItem voceElimina = new MenuItem("Elimina");
-				ContextMenu menu = new ContextMenu(voceModifica, voceElimina);
-
-				voceModifica.setOnAction(e -> {
-					Aula aula = getTableView().getItems().get(getIndex());
-					modificaAula(aula);
-				});
-
-				voceElimina.setOnAction(e -> {
-					Aula aula = getTableView().getItems().get(getIndex());
-					eliminaAula(aula);
-				});
-
-				btnAzioni.setOnAction(e -> menu.show(btnAzioni, javafx.geometry.Side.BOTTOM, 0, 0));
-			}
-
-			@Override
-			protected void updateItem(Void item, boolean empty) {
-				super.updateItem(item, empty);
-				setGraphic(empty ? null : btnAzioni);
-			}
-		});
-	}
 
 	private void modificaAula(Aula aula) {
 		DialogAula dialog = new DialogAula(aula);
