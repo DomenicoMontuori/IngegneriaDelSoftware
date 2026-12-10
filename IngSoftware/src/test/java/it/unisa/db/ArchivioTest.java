@@ -20,6 +20,7 @@ import org.junit.jupiter.api.Test;
 
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
+import it.unisa.models.Docente;
 import it.unisa.utility.TestUtility;
 
 public class ArchivioTest {
@@ -105,8 +106,15 @@ public class ArchivioTest {
         // print all
         TestUtility.printSection("Print");
         form.reset(aule.size());
-        for (Aula a : this.a.getAule()) {
-            form.list(a.getCodice(),a.toString());
+        ArrayList<Aula> read_aule = (ArrayList<Aula>) this.a.getAule();
+        for (int b = 0; b < read_aule.size(); b++) {
+            form.list(read_aule.get(b).getCodice(), read_aule.get(b).toString());
+            String startmsg = "{"+aule.get(b).getCodice()+"} - {"+read_aule.get(b).getCodice()+"}";
+            assertEquals(aule.get(b).getCodice(),read_aule.get(b).getCodice(), startmsg + "codice non combiacia");
+            assertEquals(aule.get(b).getNome(),read_aule.get(b).getNome(), startmsg + "nome non combiacia");
+            assertEquals(aule.get(b).getEdificio(),read_aule.get(b).getEdificio(), startmsg + "edificio non combiacia");
+            assertEquals(aule.get(b).getPiano(),read_aule.get(b).getPiano(), startmsg + "piano non combiacia");
+            assertEquals(aule.get(b).getCapienza(),read_aule.get(b).getCapienza(), startmsg + "capienza non combiacia");
         }
 
         // remove first and print
@@ -115,9 +123,83 @@ public class ArchivioTest {
         this.a.removeAula(a_to_remove);
         
         form.reset(aule.size());
-        
-        for (Aula a : this.a.getAule()) {
-            form.list(a.getCodice(),a.toString());
+        read_aule = (ArrayList<Aula>) this.a.getAule();
+        for (int b = 0; b < read_aule.size(); b++) {
+            form.list(read_aule.get(b).getCodice(), read_aule.get(b).toString());
+            String startmsg = "{"+aule.get(b).getCodice()+"} - {"+read_aule.get(b).getCodice()+"}";
+            assertEquals(aule.get(b).getCodice(),read_aule.get(b).getCodice(), startmsg + "codice non combiacia");
+            assertEquals(aule.get(b).getNome(),read_aule.get(b).getNome(), startmsg + "nome non combiacia");
+            assertEquals(aule.get(b).getEdificio(),read_aule.get(b).getEdificio(), startmsg + "edificio non combiacia");
+            assertEquals(aule.get(b).getPiano(),read_aule.get(b).getPiano(), startmsg + "piano non combiacia");
+            assertEquals(aule.get(b).getCapienza(),read_aule.get(b).getCapienza(), startmsg + "capienza non combiacia");
         }
     }
+    @Test
+    void gestioneArchivioDocente() {
+        // Crea nuove aule
+        ArrayList<Docente> docenti = new ArrayList<>();
+            docenti.add(new Docente("a.b@gmail.com","a","b"));
+            docenti.add(new Docente("d.m@gmail.com","Domenico","Montuori"));
+            docenti.add(new Docente("c.d@gmail.com","c","d"));
+            docenti.add(new Docente("e.f@gmail.com","e","f"));
+            docenti.add(new Docente("g.h@gmail.com","g","h"));
+        
+        // inserisci aule in archivio
+        TestUtility.printSection("Insert");
+        TestUtility.Formatter form = new TestUtility.Formatter(Integer.valueOf(docenti.size()));
+        for (Docente d : docenti) {
+            try {
+                assertTrue(this.a.insertDocente(d));
+                form.add(d.getEmail());
+            } catch (ErroreEccezione e) {
+                form.notAdd(d.getEmail(),e.getMessage());
+            }
+        }
+
+        // edit 2 aule aumentando la loro capienza di un numero casuale
+        TestUtility.printSection("Edit");
+        Random r = new Random();
+        int i = 0;
+        String randomchar = "abcdef";
+        for (Docente d : docenti) {
+            if (i%2 == 0) {
+                String v = d.getNome()+randomchar.charAt(r.nextInt(6));
+                d.setNome(randomchar);
+                assertEquals(d.getNome(), v, "{"+d.getNome()+"} setCapienza non ha correttamente impostato il valore: "+v);
+                try {
+                    this.a.editDocente(d);
+                } catch (ErroreEccezione e) {
+                    TestUtility.printWarning(d.getEmail()+":"+e.getMessage());
+                }
+            }
+        }
+
+        // print all
+        TestUtility.printSection("Print");
+        form.reset(docenti.size());
+        ArrayList<Docente> read_doc = (ArrayList<Docente>) this.a.getDocente();
+        for (int b = 0; b < read_doc.size(); b++) {
+            form.list(read_doc.get(b).getEmail(), read_doc.get(b).toString());
+            String startmsg = "{"+docenti.get(b).getEmail()+"} - {"+read_doc.get(b).getEmail()+"}";
+            assertEquals(docenti.get(b).getEmail(),read_doc.get(b).getEmail(), startmsg + "email non combiacia");
+            assertEquals(docenti.get(b).getNome(),read_doc.get(b).getNome(), startmsg + "nome non combiacia");
+            assertEquals(docenti.get(b).getCognome(),read_doc.get(b).getCognome(), startmsg + "nome non combiacia");
+        }
+
+        // remove first and print
+        TestUtility.printSection("Remove first");
+        Docente d_to_remove = docenti.remove(0);
+        this.a.removeDocente(d_to_remove);
+        
+        form.reset(docenti.size());
+        read_doc = (ArrayList<Docente>) this.a.getDocente();
+        for (int b = 0; b < read_doc.size(); b++) {
+            form.list(read_doc.get(b).getEmail(), read_doc.get(b).toString());
+            String startmsg = "{"+docenti.get(b).getEmail()+"} - {"+read_doc.get(b).getEmail()+"}";
+            assertEquals(docenti.get(b).getEmail(),read_doc.get(b).getEmail(), startmsg + "email non combiacia");
+            assertEquals(docenti.get(b).getNome(),read_doc.get(b).getNome(), startmsg + "nome non combiacia");
+            assertEquals(docenti.get(b).getCognome(),read_doc.get(b).getCognome(), startmsg + "nome non combiacia");
+        }
+    }
+
 }
