@@ -19,7 +19,7 @@ public class TestUtility {
 
     public static class Formatter {
         Integer len;
-        Integer i;
+        private Integer i;
         public Formatter(Integer a) {this.len = a;this.i = Integer.valueOf(0);printInfo("Iniziando l'inserimento di "+len.toString()+" elementi");}
         public void add(String id) {
             this.i+=1;
@@ -37,5 +37,6 @@ public class TestUtility {
             this.i=0;
             this.len = len;
         }
+        public int getI() {return this.i;}
     }
 }
