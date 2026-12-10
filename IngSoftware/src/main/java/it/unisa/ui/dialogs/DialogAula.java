@@ -47,6 +47,25 @@ public class DialogAula extends Dialog<Aula> {
 
 	@FXML
 	private void initialize() {
+		btnAnnulla.setOnAction(e -> annulla());
+		btnSalva.setOnAction(e -> salvaAula());
+	}
 
-    }
+	private void annulla() {
+		setResult(null);
+		close();
+	}
+
+	private void mostraErrore(String testo) {
+		messaggioAula.setText(testo);
+		messaggioAula.setVisible(true);
+		messaggioAula.setManaged(true);
+		if (getDialogPane().getScene() != null && getDialogPane().getScene().getWindow() != null) {
+			getDialogPane().getScene().getWindow().sizeToScene();
+		}
+	}
+
+	private void salvaAula() {
+		
+	}
 }
