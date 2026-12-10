@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import it.unisa.ui.UiUtility;
 import javafx.scene.Parent;
+import it.unisa.db.Archivio;
 
 /**
  * {@link Dialog} di inserimento di una nuova Aula
@@ -95,5 +96,21 @@ public class DialogAula extends Dialog<Aula> {
 			return;
 		}
 
+		// 4. Se stiamo creando una nuova aula (campoCodice abilitato), verifica che il codice sia univoco (UC01, flusso 5a)
+		if (!campoCodice.isDisabled() && Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.getAule() != null) {
+			for (Aula esistente : Archivio.gestioneArchivio.getAule()) {
+				if (esistente.getCodice().equalsIgnoreCase(codice)) {
+					mostraErrore("Esiste già un'aula con questo codice.");
+					return;
+				}
+			}
+		}
+
+		// 5. Crea l'oggetto Aula, imposta il risultato del Dialog e chiude la finestra
+		Aula aula = new Aula(codice, nome, edificio, piano, capienza);
+		setResult(aula);
+		close();
+
+	}
 		
 }
