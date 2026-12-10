@@ -60,10 +60,10 @@ public class NavBar extends BorderPane {
 	 */
     @FXML
 	private void initialize() {
-		home.setOnAction(e -> onNavigate.accept("home"));
-		aule.setOnAction(e -> onNavigate.accept("aule"));
-		docenti.setOnAction(e -> onNavigate.accept("docenti"));
-		prenotazioni.setOnAction(e -> onNavigate.accept("prenotazioni"));
+		home.setOnAction(e -> seleziona("home", home));
+		aule.setOnAction(e -> seleziona("aule", aule));
+		docenti.setOnAction(e -> seleziona("docenti", docenti));
+		prenotazioni.setOnAction(e -> seleziona("prenotazioni", prenotazioni));
 
 		aspetto.getItems().setAll("Chiaro", "Scuro");
         aspetto.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
