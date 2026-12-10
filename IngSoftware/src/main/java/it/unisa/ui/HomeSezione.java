@@ -1,8 +1,6 @@
 package it.unisa.ui;
 
 import it.unisa.db.Archivio;
-import it.unisa.models.Aula;
-import it.unisa.models.Docente;
 import it.unisa.models.Prenotazione;
 
 import java.time.LocalDateTime;
@@ -51,19 +49,21 @@ public class HomeSezione extends BorderPane {
 	 * Costruttore della sezione home.
 	 */
 	public HomeSezione() {
-		setCenter(NavBar.load(this, "HomeSezione.fxml"));
-		NavBar.colonna(aula, Prenotazione::getAulaCodice);
-		NavBar.colonna(attivita, Prenotazione::getDenominazione);
-		NavBar.colonna(docente, Prenotazione::getDocenteEmail);
-		NavBar.colonna(
-			orario,
-			p -> NavBar.DATA.format(p.getInizio()) + " - " + NavBar.DATA.format(p.getFine()));
-		update();
+		setCenter(UiUtility.load(this, "HomeSezione.fxml"));
 	}
 	
+	/**
+	 * Inizializza la sezione home.
+	 */
 	@FXML
 	private void initialize() {
-		
+		UiUtility.colonna(aula, Prenotazione::getAulaCodice);
+		UiUtility.colonna(attivita, Prenotazione::getDenominazione);
+		UiUtility.colonna(docente, Prenotazione::getDocenteEmail);
+		UiUtility.colonna(
+			orario,
+			p -> UiUtility.DATA.format(p.getInizio()) + " - " + UiUtility.DATA.format(p.getFine()));
+		update();
 	}
 
 	/**
@@ -73,20 +73,18 @@ public class HomeSezione extends BorderPane {
 		Archivio db = Archivio.gestioneArchivio;
 		LocalDateTime now = LocalDateTime.now();
 
-		Iterable<Aula> dbAuleLibere = db.getAuleLibere(now, now.plusSeconds(1));
-		Iterable<Docente> dbDocentiLiberi = db.getDocentiLiberi(now, now.plusSeconds(1));
-		int al = ((Collection<?>) dbAuleLibere).size();
-		int dl = ((Collection<?>) dbDocentiLiberi).size();
+		int al = ((Collection<?>) db.getAuleLibere()).size();
+		int dl = ((Collection<?>) db.getDocentiLiberi()).size();
 		int ap = ((Collection<?>) db.getAule()).size() - al;
 		int dp = ((Collection<?>) db.getDocente()).size() - dl;
-		dataOra.setText(NavBar.DATA.format(now));
+		dataOra.setText(UiUtility.DATA.format(now));
 		aulelibere.setText("" + al);
 		auleprenotate.setText("" + ap);
 		docentiliberi.setText("" + dl);
 		docentiprenotati.setText("" + dp);
 
 		ArrayList<Prenotazione> active = new ArrayList<>();
-		db.getPrenotazione(now, now.plusSeconds(1)).forEach(active::add);
+		db.getPrenotazioniInCorso().forEach(active::add);
 		table.setItems(FXCollections.observableArrayList(active));
 	}
 }
