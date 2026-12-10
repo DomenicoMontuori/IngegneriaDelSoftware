@@ -5,17 +5,26 @@ import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 public class UiUtility {
     /**
@@ -111,5 +120,91 @@ public class UiUtility {
                 setGraphic(empty ? null : button);
             }
         });
+    }
+
+    /**
+     * Mostra un pannello modale sovrapposto alla finestra principale.
+     * 
+     * @param chiamante   il nodo che richiede l'apertura del dialog
+     * @param contenuto   il contenuto del dialog
+     * @param onClose     callback chiamata quando il dialog viene chiuso
+     * @param <T>         tipo del risultato
+     */
+    public static <T> void mostraDialog(Node chiamante, Parent contenuto, Consumer<T> onClose) {
+        if (chiamante.getScene() == null || !(chiamante.getScene().getRoot() instanceof StackPane)) {
+            throw new IllegalStateException("La finestra deve avere uno StackPane come radice");
+        }
+        Scene scena = chiamante.getScene();
+        StackPane livelli = (StackPane) scena.getRoot();
+        Node precedente = livelli.getChildren().get(livelli.getChildren().size() - 1);
+        boolean eraDisabilitato = precedente.isDisable();
+        Node focus = scena.getFocusOwner();
+
+        VBox pannello = new VBox(contenuto);
+        pannello.getStyleClass().add("overlay-dialog");
+        pannello.setMaxWidth(Region.USE_PREF_SIZE);
+        pannello.setMaxHeight(Region.USE_PREF_SIZE);
+
+        StackPane centro = new StackPane(pannello);
+        centro.setPadding(new Insets(24));
+
+        ScrollPane scroll = new ScrollPane(centro);
+        scroll.setFitToWidth(true);
+        scroll.setFitToHeight(true);
+        scroll.getStyleClass().add("overlay-scroll");
+
+        StackPane overlay = new StackPane(scroll);
+        overlay.getStyleClass().add("modal-overlay");
+
+        Consumer<T> chiudi = new Consumer<T>() {
+            private boolean chiuso = false;
+
+            @Override
+            public void accept(T risultato) {
+                int ultimo = livelli.getChildren().size() - 1;
+                if (chiuso || ultimo < 1 || livelli.getChildren().get(ultimo) != overlay) return;
+                chiuso = true;
+                livelli.getChildren().remove(overlay);
+                precedente.setDisable(eraDisabilitato);
+                if (focus != null && focus.getScene() == scena && !focus.isDisabled()) {
+                    focus.requestFocus();
+                }
+                if (onClose != null) {
+                    onClose.accept(risultato);
+                }
+            }
+        };
+
+        overlay.getProperties().put("chiudi", chiudi);
+        overlay.addEventFilter(KeyEvent.KEY_PRESSED, e -> {
+            if (e.getCode() == KeyCode.ESCAPE) {
+                chiudi.accept(null);
+                e.consume();
+            }
+        });
+
+        precedente.setDisable(true);
+        livelli.getChildren().add(overlay);
+        Platform.runLater(() -> {
+            if (overlay.getScene() != null) contenuto.requestFocus();
+        });
+    }
+
+    /**
+     * Chiude l'overlay corrente restituendo un risultato (oppure null se annullato).
+     * 
+     * @param pulsante il nodo che ha triggerato la chiusura
+     * @param risultato il risultato da restituire al callback
+     * @param <T> tipo del risultato
+     */
+    @SuppressWarnings("unchecked")
+    public static <T> void chiudiDialog(Node pulsante, T risultato) {
+        for (Node nodo = pulsante; nodo != null; nodo = nodo.getParent()) {
+            Object handler = nodo.getProperties().get("chiudi");
+            if (handler instanceof Consumer) {
+                ((Consumer<T>) handler).accept(risultato);
+                return;
+            }
+        }
     }
 }

@@ -1,15 +1,11 @@
 package it.unisa;
 
-import java.io.IOException;
-
 import it.unisa.ui.AulaSezione;
 import it.unisa.ui.DocenteSezione;
 import it.unisa.ui.HomeSezione;
 import it.unisa.ui.NavBar;
 import it.unisa.ui.PrenotazioneSezione;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.BorderPane;
@@ -57,7 +53,7 @@ public class Main extends Application {
         root.setCenter(areaContenuto);
 
         stage.setTitle("Gestore prenotazioni aule");
-        stage.setScene(new Scene(root, 1300, 680));
+        stage.setScene(new Scene(new StackPane(root), 1300, 680));
         stage.setMinWidth(1050);
         stage.setMinHeight(680);
         stage.show();
