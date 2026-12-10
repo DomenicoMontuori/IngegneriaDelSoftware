@@ -109,38 +109,36 @@ public class DocenteSezione extends Pane {
 
     private void nuovoDocente() {
         DialogDocente dialog = new DialogDocente();
-        Optional<Docente> risultato = dialog.showAndWait();
-
-        if (risultato.isPresent()) {
-            Docente nuovo = risultato.get();
-            try {
-                if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertDocente(nuovo)) {
-                    caricaDocenti();
-                } else {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", "Email docente già esistente o dati non validi.");
+        UiUtility.mostraDialog(this, dialog, (Docente nuovo) -> {
+            if (nuovo != null) {
+                try {
+                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertDocente(nuovo)) {
+                        caricaDocenti();
+                    } else {
+                        mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", "Email docente già esistente o dati non validi.");
+                    }
+                } catch (ErroreEccezione ex) {
+                    mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", ex.getMessage());
                 }
-            } catch (ErroreEccezione ex) {
-                mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", ex.getMessage());
             }
-        }
+        });
     }
 
     private void modificaDocente(Docente docente) {
         DialogDocente dialog = new DialogDocente(docente);
-        Optional<Docente> risultato = dialog.showAndWait();
-
-        if (risultato.isPresent()) {
-            Docente docenteModificato = risultato.get();
-            try {
-                if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editDocente(docenteModificato)) {
-                    caricaDocenti();
-                } else {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare il docente.");
+        UiUtility.mostraDialog(this, dialog, (Docente docenteModificato) -> {
+            if (docenteModificato != null) {
+                try {
+                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editDocente(docenteModificato)) {
+                        caricaDocenti();
+                    } else {
+                        mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare il docente.");
+                    }
+                } catch (ErroreEccezione ex) {
+                    mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", ex.getMessage());
                 }
-            } catch (ErroreEccezione ex) {
-                mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", ex.getMessage());
             }
-        }
+        });
     }
 
     private void eliminaDocente(Docente docente) {
