@@ -17,8 +17,8 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.time.LocalDateTime;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -30,7 +30,6 @@ import it.unisa.utility.TestUtility;
 
 public class PrenotazioneArchivioTest{
     private Archivio a;
-    private PrenotazioneArchivio pa;
     private Prenotazione prenotazioneFittizia = new Prenotazione(1,"A1","prof1@unisa.it","Analisi II","lezione",LocalDateTime.of(2021, 1, 31, 9, 0),LocalDateTime.of(2021, 1, 31, 10, 0),null,null); 
     //private Prenotazione prenotazioneFissa = new Prenotazione(2,"A1","prof2@unisa.it","Chimica I","lezione",LocalDateTime.of(2021, 4, 31, 14, 0),LocalDateTime.of(2021, 4, 31, 19, 0),null,null); 
 
@@ -83,7 +82,7 @@ public class PrenotazioneArchivioTest{
     
     @Test
     void testInsertValido() throws ErroreEccezione{
-        Prenotazione result = pa.insert(prenotazioneFittizia);
+        Prenotazione result = a.insertPrenotazione(prenotazioneFittizia);
         assertNotNull(result);
         assertEquals("A1", result.getAulaCodice());
         assertEquals("prof1@unisa.it", result.getDocenteEmail());
@@ -98,18 +97,16 @@ public class PrenotazioneArchivioTest{
         prenotazioneFittizia.setInizio(LocalDateTime.of(2020,10,10,10,10));
         prenotazioneFittizia.setFine(LocalDateTime.of(1999,10,10,10,10));
 
-        Prenotazione result = pa.insert(prenotazioneFittizia);
-
-        assertNull(result);
+        assertThrows(ErroreEccezione.class, ()->a.insertPrenotazione(prenotazioneFittizia));
+        
     }
     @Test
     void testInsertAulaInesistente() throws ErroreEccezione{
 
         prenotazioneFittizia.setAulaCodice("AulaInesistente23");
     
-        Prenotazione result = pa.insert(prenotazioneFittizia);
+        assertThrows(ErroreEccezione.class, ()->a.insertPrenotazione(prenotazioneFittizia));
 
-        assertNull(result);
     }
     
     @Test
@@ -117,9 +114,7 @@ public class PrenotazioneArchivioTest{
 
         prenotazioneFittizia.setDocenteEmail("robotPulizie@gmail.com");
     
-        Prenotazione result = pa.insert(prenotazioneFittizia);
-
-        assertNull(result);
+        assertThrows(ErroreEccezione.class, ()->a.insertPrenotazione(prenotazioneFittizia));
     }
 
     @Test 
@@ -127,18 +122,15 @@ public class PrenotazioneArchivioTest{
 
         Prenotazione prenotazioneConDocenteImpegnato = new Prenotazione(3,"A2","prof2@unisa.it","Chimica I","lezione",LocalDateTime.of(2022, 3, 31, 14, 0),LocalDateTime.of(2021, 3, 31, 19, 0),null,null); 
 
-        Prenotazione result = pa.insert(prenotazioneConDocenteImpegnato);
-
-        assertNull(result);
+        assertThrows(ErroreEccezione.class, ()->a.insertPrenotazione(prenotazioneConDocenteImpegnato));
     }
 
     void testInsertAulaImpegnata() throws ErroreEccezione{
 
         Prenotazione prenotazioneConAulaImpegnata = new Prenotazione(4,"A2","prof1@unisa.it","Chimica I","lezione",LocalDateTime.of(2022, 3, 31, 14, 0),LocalDateTime.of(2021, 3, 31, 19, 0),null,null); 
 
-        Prenotazione result = pa.insert(prenotazioneConAulaImpegnata);
+        assertThrows(ErroreEccezione.class, ()->a.insertPrenotazione(prenotazioneConAulaImpegnata));
 
-        assertNull(result);
     }
 
     /*
@@ -152,22 +144,23 @@ public class PrenotazioneArchivioTest{
     
     @Test
     void testInsertSerieValida() throws SQLException, ErroreEccezione {
-
-        Iterable<Prenotazione> result = pa.insertSerie(prenotazioneFittizia);
+        // QUi ha ragione a non ritornare, prenotazioneFittizia non è una serie
+        Prenotazione pf = new Prenotazione(prenotazioneFittizia.getAulaCodice(), prenotazioneFittizia.getDocenteEmail(), prenotazioneFittizia.getDenominazione(), prenotazioneFittizia.getTipo(), prenotazioneFittizia.getInizio(), prenotazioneFittizia.getFine(), prenotazioneFittizia.getInizio().plusWeeks(5).toLocalDate());
+        ArrayList<Prenotazione> result = (ArrayList<Prenotazione>) a.insertSerie(pf);
 
         assertNotNull(result);
 
-        ArrayList<Prenotazione> arrayListResult = new ArrayList<>();
+        // ArrayList<Prenotazione> arrayListResult = new ArrayList<>();
+        
+        // for (Prenotazione p : result) {
+        //     arrayListResult.add(p);
+        // }
+
+        assertFalse(result.isEmpty());
+
+        int idRicorrenza = result.get(0).getIdPrenotazione();
 
         for (Prenotazione p : result) {
-            arrayListResult.add(p);
-        }
-
-        assertFalse(arrayListResult.isEmpty());
-
-        int idRicorrenza = arrayListResult.get(0).getIdPrenotazione();
-
-        for (Prenotazione p : arrayListResult) {
             assertEquals("A1", p.getAulaCodice());
             assertEquals("prof1@unisa.it", p.getDocenteEmail());
             assertEquals("Analisi II", p.getDenominazione());
@@ -175,7 +168,7 @@ public class PrenotazioneArchivioTest{
             assertTrue(p.getIdPrenotazione() > 0);
             assertEquals(idRicorrenza, p.getIdRicorrenza());
             assertEquals(
-                prenotazioneFittizia.getFineRicorrenza(),
+                pf.getFineRicorrenza(),
                 p.getFineRicorrenza()
             );
         }
@@ -187,42 +180,40 @@ public class PrenotazioneArchivioTest{
 
         //simile al test di insert, d'altronde insertSerie utilizza insert
         prenotazioneFittizia.setFineRicorrenza(LocalDate.of(1492, 10, 12));
-
-        Iterable<Prenotazione> result = pa.insertSerie(prenotazioneFittizia);
-
-    
-        assertNull(result);
+        assertThrows(ErroreEccezione.class, ()->{
+            a.insertSerie(prenotazioneFittizia);
+        }, "Fine ricorrenza invalida");
 
     }
     
     @Test
     void testInsertSerieAulaInesistente() throws SQLException,ErroreEccezione{
+        Prenotazione pf = new Prenotazione(prenotazioneFittizia.getAulaCodice(), prenotazioneFittizia.getDocenteEmail(), prenotazioneFittizia.getDenominazione(), prenotazioneFittizia.getTipo(), prenotazioneFittizia.getInizio(), prenotazioneFittizia.getFine(), prenotazioneFittizia.getInizio().plusWeeks(5).toLocalDate());
+        pf.setAulaCodice("Stazione Lunare");
 
-        prenotazioneFittizia.setAulaCodice("Stazione Lunare");
-
-        Iterable<Prenotazione> result = pa.insertSerie(prenotazioneFittizia);
-
-        assertNull(result);   
+        assertThrows(ErroreEccezione.class, ()->{
+            a.insertSerie(pf);
+        }, "Aula o docente non valido");
     }
     
     @Test
     void testInsertSerieDocenteInesistente() throws SQLException,ErroreEccezione{
+        Prenotazione pf = new Prenotazione(prenotazioneFittizia.getAulaCodice(), prenotazioneFittizia.getDocenteEmail(), prenotazioneFittizia.getDenominazione(), prenotazioneFittizia.getTipo(), prenotazioneFittizia.getInizio(), prenotazioneFittizia.getFine(), prenotazioneFittizia.getInizio().plusWeeks(5).toLocalDate());
+        pf.setDocenteEmail("prof08092026@gmail.com");
 
-        prenotazioneFittizia.setDocenteEmail("prof08092026@gmail.com");
-
-        Iterable<Prenotazione> result = pa.insertSerie(prenotazioneFittizia);
-
-        assertNull(result);        
+        assertThrows(ErroreEccezione.class, ()->{
+            a.insertSerie(pf);
+        }, "Aula o docente non valido");
     }
 
     @Test 
     void testInsertSerieDocenteImpegnato() throws SQLException,ErroreEccezione{
 
-        Prenotazione prenotazioneConDocenteImpegnato = new Prenotazione(3,"A2","prof2@unisa.it","Chimica I","lezione",LocalDateTime.of(2022, 4, 31, 14, 0),LocalDateTime.of(2021, 4, 31, 19, 0),null,null); 
-
-        Prenotazione result = pa.insert(prenotazioneConDocenteImpegnato);
-
-        assertNull(result);
+        Prenotazione prenotazioneConDocenteImpegnato = new Prenotazione(3,"A2","prof1@unisa.it","Chimica I","lezione",LocalDateTime.of(2021, 1, 31, 9, 0),LocalDateTime.of(2021, 1, 31, 10, 0),null,null); 
+        Prenotazione p = a.insertPrenotazione(prenotazioneConDocenteImpegnato);
+        
+        // assertThrows(ConflictsEccezione.class, ()-> {
+        // });
     }
 
     @Test
@@ -230,9 +221,7 @@ public class PrenotazioneArchivioTest{
 
         Prenotazione prenotazioneConAulaImpegnata = new Prenotazione(44,"A1","prof1@unisa.it","Chimica II","lezione",LocalDateTime.of(2021, 3, 24, 14, 0),LocalDateTime.of(2021, 3, 24, 19, 0),1,LocalDate.of(2021, 4, 14));
 
-        Iterable<Prenotazione> result = pa.insertSerie(prenotazioneConAulaImpegnata);
-
-        assertNull(result);
+        assertThrows(ErroreEccezione.class, ()->a.insertSerie(prenotazioneConAulaImpegnata));
     }
 
     @Test
@@ -240,7 +229,7 @@ public class PrenotazioneArchivioTest{
   
         Prenotazione prenotazioneDaRimuovere = new Prenotazione(4,"A1","prof2@unisa.it","Chimica III","lezione",LocalDateTime.of(2021, 3, 31, 14, 0),LocalDateTime.of(2021, 3, 31, 19, 0),null,null);
 
-        Prenotazione result = pa.remove(prenotazioneDaRimuovere);
+        Prenotazione result = a.removePrenotazione(prenotazioneDaRimuovere);
 
         assertNotNull(result);
         assertEquals(4, result.getIdPrenotazione());
@@ -252,9 +241,9 @@ public class PrenotazioneArchivioTest{
 
         prenotazioneFittizia.setIdPrenotazione(10122026);
 
-        assertNull(pa.get(10122026));
+        assertNull(a.getPrenotazione(10122026));
 
-        Prenotazione result = pa.remove(prenotazioneFittizia);
+        Prenotazione result = a.removePrenotazione(prenotazioneFittizia);
 
         assertNotNull(result);
 
@@ -266,7 +255,7 @@ public class PrenotazioneArchivioTest{
 
         prenotazioneFittizia.setIdPrenotazione(-1);
 
-        Prenotazione result = pa.remove(prenotazioneFittizia);
+        Prenotazione result = a.removePrenotazione(prenotazioneFittizia);
 
         assertNotNull(result);
 

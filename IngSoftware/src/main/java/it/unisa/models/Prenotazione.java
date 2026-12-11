@@ -79,6 +79,28 @@ public class Prenotazione {
         this.fineRicorrenza = fineRicorrenza;
         this.idRicorrenza = idRiccorenza;
     }
+    public Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine) {
+        this.idPrenotazione = null;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = null;
+        this.idRicorrenza = null;
+    }
+    public Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, LocalDate fineRicorrenza) {
+        this.idPrenotazione = null;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = fineRicorrenza;
+        this.idRicorrenza = null;
+    }
     /**
      * Restituisce l'identificativo della prenotazione
      * @return l'identificativo della prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato

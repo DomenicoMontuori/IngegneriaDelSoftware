@@ -143,7 +143,6 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
             }
             st.close();
         }catch(SQLException e){
-            e.printStackTrace();
             throw new ErroreEccezione("Si è verificato un errore nella modficia del docente con email: " +docente_modificata.getEmail());
         }
         return result;

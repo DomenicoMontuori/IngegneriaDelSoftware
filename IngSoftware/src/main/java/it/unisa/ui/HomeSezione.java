@@ -86,7 +86,7 @@ public class HomeSezione extends BorderPane {
 		docentiprenotati.setText("" + dp);
 
 		ArrayList<Prenotazione> active = new ArrayList<>();
-		db.getPrenotazione(now, now.plusSeconds(1)).forEach(active::add);
+		db.getPrenotazioni(now, now.plusSeconds(1)).forEach(active::add);
 		table.setItems(FXCollections.observableArrayList(active));
 	}
 }

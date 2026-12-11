@@ -1,7 +1,7 @@
 package it.unisa.db;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assumptions.abort;
 
 import java.net.URISyntaxException;
@@ -79,7 +79,7 @@ public class ArchivioTest {
         TestUtility.Formatter form = new TestUtility.Formatter(Integer.valueOf(aule.size()));
         for (Aula a : aule) {
             try {
-                assertTrue(this.a.insertAula(a));
+                assertNotNull(this.a.insertAula(a));
                 form.add(a.getCodice());
             } catch (ErroreEccezione e) {
                 form.notAdd(a.getCodice(),e.getMessage());
@@ -149,7 +149,7 @@ public class ArchivioTest {
         TestUtility.Formatter form = new TestUtility.Formatter(Integer.valueOf(docenti.size()));
         for (Docente d : docenti) {
             try {
-                assertTrue(this.a.insertDocente(d));
+                assertNotNull(this.a.insertDocente(d));
                 form.add(d.getEmail());
             } catch (ErroreEccezione e) {
                 form.notAdd(d.getEmail(),e.getMessage());
