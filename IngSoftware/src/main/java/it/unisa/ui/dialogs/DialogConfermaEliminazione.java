@@ -1,5 +1,6 @@
 package it.unisa.ui.dialogs;
 
+import java.util.Collections;
 import java.util.List;
 
 import it.unisa.models.Prenotazione;
@@ -28,10 +29,14 @@ public class DialogConfermaEliminazione extends VBox {
     private final String avvisoPersonalizzato;
 
     /**
-     * Costruttore standard per confermare l'eliminazione di una lista di prenotazioni associate
-     * (es. eliminazione a cascata di un'aula o di un docente, oppure rimozione di una serie).
-     *
-     * @param prenotazioni lista delle prenotazioni che verranno eliminate
+     * Costruttore per conferma semplice senza prenotazioni associate.
+     */
+    public DialogConfermaEliminazione(String titolo, String testo) {
+        this(Collections.emptyList(), titolo, testo, "L'operazione non può essere annullata.");
+    }
+
+    /**
+     * Costruttore standard per confermare l'eliminazione di una lista di prenotazioni associate.
      */
     public DialogConfermaEliminazione(List<Prenotazione> prenotazioni) {
         this(
@@ -43,8 +48,7 @@ public class DialogConfermaEliminazione extends VBox {
     }
 
     /**
-     * Costruttore con testi personalizzabili per adattarsi sia all'eliminazione a cascata
-     * di aule/docenti sia all'eliminazione di occorrenze di una prenotazione ricorrente.
+     * Costruttore completo con testi personalizzabili.
      */
     public DialogConfermaEliminazione(List<Prenotazione> prenotazioni, String titolo, String testo, String avviso) {
         this.prenotazioni = prenotazioni;
@@ -66,7 +70,6 @@ public class DialogConfermaEliminazione extends VBox {
             avvisoConferma.setText(avvisoPersonalizzato);
         }
 
-        // Formattazione leggibile di ogni Prenotazione nella ListView
         listaElementi.setCellFactory(lv -> new ListCell<Prenotazione>() {
             @Override
             protected void updateItem(Prenotazione p, boolean empty) {
@@ -83,9 +86,17 @@ public class DialogConfermaEliminazione extends VBox {
             }
         });
 
-        if (prenotazioni != null) {
+        boolean ciSonoPrenotazioni = (prenotazioni != null && !prenotazioni.isEmpty());
+        titoloElementi.setVisible(ciSonoPrenotazioni);
+        titoloElementi.setManaged(ciSonoPrenotazioni);
+        listaElementi.setVisible(ciSonoPrenotazioni);
+        listaElementi.setManaged(ciSonoPrenotazioni);
+
+        if (ciSonoPrenotazioni) {
             listaElementi.setItems(FXCollections.observableArrayList(prenotazioni));
             titoloElementi.setText("Prenotazioni coinvolte (" + prenotazioni.size() + ")");
+        } else {
+            setPrefHeight(240.0);
         }
 
         btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(btnAnnulla, false));
