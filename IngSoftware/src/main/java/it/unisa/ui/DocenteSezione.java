@@ -19,7 +19,6 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
 public class DocenteSezione extends Pane {
@@ -49,9 +48,9 @@ public class DocenteSezione extends Pane {
 
     @FXML
     private void initialize() {
-        colCognomeDocente.setCellValueFactory(new PropertyValueFactory<>("cognome"));
-        colNomeDocente.setCellValueFactory(new PropertyValueFactory<>("nome"));
-        colEmailDocente.setCellValueFactory(new PropertyValueFactory<>("email"));
+        UiUtility.colonna(colCognomeDocente, Docente::getCognome);
+        UiUtility.colonna(colNomeDocente, Docente::getNome);
+        UiUtility.colonna(colEmailDocente, Docente::getEmail);
 
         tabellaDocenti.setItems(listaDocenti);
         caricaDocenti();
