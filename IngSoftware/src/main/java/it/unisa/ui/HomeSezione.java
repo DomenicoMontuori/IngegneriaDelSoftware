@@ -71,13 +71,12 @@ public class HomeSezione extends BorderPane {
 	 */
 	public void update() {
 		Archivio db = Archivio.gestioneArchivio;
-		LocalDateTime now = LocalDateTime.now();
 
 		int al = ((Collection<?>) db.getAuleLibere()).size();
 		int dl = ((Collection<?>) db.getDocentiLiberi()).size();
 		int ap = ((Collection<?>) db.getAule()).size() - al;
 		int dp = ((Collection<?>) db.getDocente()).size() - dl;
-		dataOra.setText(UiUtility.DATA.format(now));
+		dataOra.setText(UiUtility.DATA.format(LocalDateTime.now()));
 		aulelibere.setText("" + al);
 		auleprenotate.setText("" + ap);
 		docentiliberi.setText("" + dl);
