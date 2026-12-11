@@ -2,7 +2,6 @@ package it.unisa.ui;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import it.unisa.db.Archivio;
 import it.unisa.exception.ErroreEccezione;
@@ -15,7 +14,6 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -38,12 +36,11 @@ public class DocenteSezione extends Pane {
     @FXML private TableColumn<Docente, String> colEmailDocente;
     @FXML private TableColumn<Docente, Void> colAzioniDocente;
 
-    // Lista dinamica collegata alla tabella
-    private ObservableList<Docente> listaDocenti = FXCollections.observableArrayList();
+    private final ObservableList<Docente> listaDocenti = FXCollections.observableArrayList();
 
     public DocenteSezione() {
-        this.getChildren().add(UiUtility.load(this, "DocenteSezione.fxml"));
-        this.getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
+        getChildren().setAll(UiUtility.load(this, "DocenteSezione.fxml"));
+        getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
     }
 
     @FXML
@@ -107,11 +104,10 @@ public class DocenteSezione extends Pane {
     }
 
     private void nuovoDocente() {
-        DialogDocente dialog = new DialogDocente();
-        UiUtility.mostraDialog(this, dialog, (Docente nuovo) -> {
+        UiUtility.<Docente>mostraDialog(this, new DialogDocente(), nuovo -> {
             if (nuovo != null) {
                 try {
-                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertDocente(nuovo)) {
+                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertDocente(nuovo) != null) {
                         caricaDocenti();
                     } else {
                         mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", "Email docente già esistente o dati non validi.");
@@ -124,11 +120,10 @@ public class DocenteSezione extends Pane {
     }
 
     private void modificaDocente(Docente docente) {
-        DialogDocente dialog = new DialogDocente(docente);
-        UiUtility.mostraDialog(this, dialog, (Docente docenteModificato) -> {
+        UiUtility.<Docente>mostraDialog(this, new DialogDocente(docente), docenteModificato -> {
             if (docenteModificato != null) {
                 try {
-                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editDocente(docenteModificato)) {
+                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editDocente(docenteModificato) != null) {
                         caricaDocenti();
                     } else {
                         mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare il docente.");
@@ -141,42 +136,27 @@ public class DocenteSezione extends Pane {
     }
 
     private void eliminaDocente(Docente docente) {
-        // 1. Prima conferma semplice
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText("Vuoi davvero eliminare il docente " + docente.getNome() + " " + docente.getCognome() + "?");
+        if (Archivio.gestioneArchivio == null) return;
 
-        Optional<ButtonType> scelta = conferma.showAndWait();
-        if (!scelta.isPresent() || scelta.get() != ButtonType.OK) {
-            return;
-        }
-
-        // 2. Controlla se ci sono prenotazioni collegate a questo docente
         List<Prenotazione> prenotazioniAssociate = new ArrayList<>();
-        if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.getPrenotazione() != null) {
-            for (Prenotazione p : Archivio.gestioneArchivio.getPrenotazione()) {
-                if (p.getDocenteEmail().equals(docente.getEmail())) {
+        Iterable<Prenotazione> tutte = Archivio.gestioneArchivio.getPrenotazioni();
+        if (tutte != null) {
+            for (Prenotazione p : tutte) {
+                if (docente.getEmail().equals(p.getDocenteEmail())) {
                     prenotazioniAssociate.add(p);
                 }
             }
         }
 
-        // 3. Se ci sono prenotazioni collegate, mostra il dialog dedicato
-        if (!prenotazioniAssociate.isEmpty()) {
-            DialogConfermaEliminazione dialogConferma = new DialogConfermaEliminazione(prenotazioniAssociate);
-            Optional<Boolean> confermaSerie = dialogConferma.showAndWait();
-            if (!confermaSerie.isPresent() || !confermaSerie.get()) {
-                return;
+        UiUtility.<Boolean>mostraDialog(this, new DialogConfermaEliminazione(docente, prenotazioniAssociate), confermato -> {
+            if (Boolean.TRUE.equals(confermato)) {
+                if (Archivio.gestioneArchivio.removeDocente(docente) != null) {
+                    caricaDocenti();
+                } else {
+                    mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare il docente.");
+                }
             }
-        }
-
-        // 4. Elimina il docente dall'archivio (e a cascata le prenotazioni) e aggiorna la tabella
-        if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.removeDocente(docente)) {
-            caricaDocenti();
-        } else {
-            mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare il docente.");
-        }
+        });
     }
 
     private void mostraMessaggio(Alert.AlertType tipo, String titolo, String testo) {
