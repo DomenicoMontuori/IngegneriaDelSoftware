@@ -157,7 +157,7 @@ public class Archivio {
      * @post Se il risultato è {@code true} l'aula nell'archivio ha i valori di {@code aula_modificata}, altrimenti l'archivio è invariato
      * @return L'Aula modificata o {@code null}
      */
-    public boolean editAula(Aula aula_modificata) throws ErroreEccezione {return this.aula.edit(aula_modificata)!=null;} 
+    public Aula editAula(Aula aula_modificata) throws ErroreEccezione {return this.aula.edit(aula_modificata);} 
    /**
      * Modifica un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * e modificando i campi che differiscono.
