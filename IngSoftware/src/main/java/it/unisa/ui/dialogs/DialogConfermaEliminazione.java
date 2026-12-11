@@ -1,29 +1,94 @@
 package it.unisa.ui.dialogs;
 
+import java.util.List;
+
 import it.unisa.models.Prenotazione;
+import it.unisa.ui.UiUtility;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Dialog;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.VBox;
 
-/**
- * 
- */
-public class DialogConfermaEliminazione extends Dialog<Boolean> {
+public class DialogConfermaEliminazione extends VBox {
+
+    @FXML private Label titoloConferma;
+    @FXML private Label testoConferma;
+    @FXML private Label titoloElementi;
+    @FXML private ListView<Prenotazione> listaElementi;
+    @FXML private Label avvisoConferma;
+    @FXML private Button btnAnnulla;
+    @FXML private Button btnConferma;
+
+    private final List<Prenotazione> prenotazioni;
+    private final String titoloPersonalizzato;
+    private final String testoPersonalizzato;
+    private final String avvisoPersonalizzato;
+
     /**
-	 * [Visualizzazione] Bind {@link FXML} al {@link ListView} per la visualizzazione delle prenotazioni che saranno eliminate
-	 */
-	@FXML private ListView<Prenotazione> prenotazioniDaEliminare;
-    /**
-	 * [Conferma Eliminazione] Bind {@link FXML} al {@link Button} per confermare l'eliminazione della/delle {@link Prenotazione}
-	 */
-	@FXML private Button conferma;
-    /**
-     * [Conferma Eliminazione] Bind {@link FXML} al {@link Button} per annullare l'eliminazione della/delle {@link Prenotazione}
+     * Costruttore standard per confermare l'eliminazione di una lista di prenotazioni associate
+     * (es. eliminazione a cascata di un'aula o di un docente, oppure rimozione di una serie).
+     *
+     * @param prenotazioni lista delle prenotazioni che verranno eliminate
      */
-	@FXML private Button annulla;
-	@FXML
-	private void initialize() {
+    public DialogConfermaEliminazione(List<Prenotazione> prenotazioni) {
+        this(
+            prenotazioni,
+            "Conferma eliminazione",
+            "Verranno eliminate anche le seguenti prenotazioni associate:",
+            "L'operazione non può essere annullata."
+        );
+    }
 
+    /**
+     * Costruttore con testi personalizzabili per adattarsi sia all'eliminazione a cascata
+     * di aule/docenti sia all'eliminazione di occorrenze di una prenotazione ricorrente.
+     */
+    public DialogConfermaEliminazione(List<Prenotazione> prenotazioni, String titolo, String testo, String avviso) {
+        this.prenotazioni = prenotazioni;
+        this.titoloPersonalizzato = titolo;
+        this.testoPersonalizzato = testo;
+        this.avvisoPersonalizzato = avviso;
+        this.getChildren().add(UiUtility.load(this, "dialogConfermaEliminazione.fxml"));
+    }
+
+    @FXML
+    private void initialize() {
+        if (titoloPersonalizzato != null) {
+            titoloConferma.setText(titoloPersonalizzato);
+        }
+        if (testoPersonalizzato != null) {
+            testoConferma.setText(testoPersonalizzato);
+        }
+        if (avvisoPersonalizzato != null) {
+            avvisoConferma.setText(avvisoPersonalizzato);
+        }
+
+        // Formattazione leggibile di ogni Prenotazione nella ListView
+        listaElementi.setCellFactory(lv -> new ListCell<Prenotazione>() {
+            @Override
+            protected void updateItem(Prenotazione p, boolean empty) {
+                super.updateItem(p, empty);
+                if (empty || p == null) {
+                    setText(null);
+                } else {
+                    String inizio = UiUtility.DATA.format(p.getInizio());
+                    String fine = UiUtility.DATA.format(p.getFine());
+                    setText(p.getDenominazione() + " (" + p.getTipo() + ") — Aula: "
+                            + p.getAulaCodice() + " | Docente: " + p.getDocenteEmail()
+                            + " [" + inizio + " - " + fine + "]");
+                }
+            }
+        });
+
+        if (prenotazioni != null) {
+            listaElementi.setItems(FXCollections.observableArrayList(prenotazioni));
+            titoloElementi.setText("Prenotazioni coinvolte (" + prenotazioni.size() + ")");
+        }
+
+        btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(btnAnnulla, false));
+        btnConferma.setOnAction(e -> UiUtility.chiudiDialog(btnConferma, true));
     }
 }
