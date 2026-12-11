@@ -9,6 +9,7 @@ import javafx.application.Platform;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.geometry.Side;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -16,12 +17,14 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ContextMenu;
+import javafx.scene.control.Label;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -206,5 +209,27 @@ public class UiUtility {
                 return;
             }
         }
+    }
+
+    public static void mostraMessaggio(Node chiamante, String titolo, String messaggio) {
+        Label titoloLabel = new Label(titolo);
+        titoloLabel.getStyleClass().add("dialog-title");
+
+        Label testo = new Label(messaggio);
+        testo.setWrapText(true);
+
+        Button ok = new Button("OK");
+        ok.getStyleClass().add("primary");
+        ok.setOnAction(e -> chiudiDialog(ok, null));
+
+        HBox barraAzioni = new HBox(ok);
+        barraAzioni.setAlignment(Pos.CENTER_RIGHT);
+
+        VBox contenuto = new VBox(16, titoloLabel, testo, barraAzioni);
+        contenuto.getStyleClass().add("dialog-page");
+        contenuto.setPadding(new Insets(22, 30, 28, 30));
+        contenuto.setPrefWidth(480);
+
+        mostraDialog(chiamante, contenuto, null);
     }
 }
