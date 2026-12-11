@@ -53,12 +53,12 @@ public class AulaSezione extends Pane {
 
     @FXML
     private void initialize() {
-        colCodiceAula.setCellValueFactory(new PropertyValueFactory<>("codice"));
-        colNomeAula.setCellValueFactory(new PropertyValueFactory<>("nome"));
-        colEdificioAula.setCellValueFactory(new PropertyValueFactory<>("edificio"));
-        colPianoAula.setCellValueFactory(new PropertyValueFactory<>("piano"));
-        colCapienzaAula.setCellValueFactory(new PropertyValueFactory<>("capienza"));
-
+        UiUtility.colonna(colCodiceAula, Aula::getCodice);
+        UiUtility.colonna(colNomeAula, Aula::getNome);
+        UiUtility.colonna(colEdificioAula, Aula::getEdificio);
+        UiUtility.colonna(colPianoAula, a -> String.valueOf(a.getPiano()));
+        UiUtility.colonna(colCapienzaAula, a -> String.valueOf(a.getCapienza()));
+        
         tabellaAule.setItems(listaAule);
         caricaAule();
         btnCercaAule.setOnAction(e -> cercaAule());
