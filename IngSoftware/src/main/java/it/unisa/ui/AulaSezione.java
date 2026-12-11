@@ -2,7 +2,6 @@ package it.unisa.ui;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import it.unisa.db.Archivio;
 import it.unisa.exception.ErroreEccezione;
@@ -15,11 +14,9 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
 public class AulaSezione extends Pane {
@@ -39,16 +36,15 @@ public class AulaSezione extends Pane {
     @FXML private TableColumn<Aula, String> colCodiceAula;
     @FXML private TableColumn<Aula, String> colNomeAula;
     @FXML private TableColumn<Aula, String> colEdificioAula;
-    @FXML private TableColumn<Aula, Integer> colPianoAula;
-    @FXML private TableColumn<Aula, Integer> colCapienzaAula;
+    @FXML private TableColumn<Aula, String> colPianoAula;
+    @FXML private TableColumn<Aula, String> colCapienzaAula;
     @FXML private TableColumn<Aula, Void> colAzioniAula;
 
-    // Lista dinamica collegata alla tabella: quando cambia, la grafica si aggiorna da sola
-    private ObservableList<Aula> listaAule = FXCollections.observableArrayList();
+    private final ObservableList<Aula> listaAule = FXCollections.observableArrayList();
 
     public AulaSezione() {
-        this.getChildren().add(UiUtility.load(this, "AulaSezione.fxml"));
-        this.getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
+        getChildren().setAll(UiUtility.load(this, "AulaSezione.fxml"));
+        getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
     }
 
     @FXML
@@ -58,9 +54,10 @@ public class AulaSezione extends Pane {
         UiUtility.colonna(colEdificioAula, Aula::getEdificio);
         UiUtility.colonna(colPianoAula, a -> String.valueOf(a.getPiano()));
         UiUtility.colonna(colCapienzaAula, a -> String.valueOf(a.getCapienza()));
-        
+
         tabellaAule.setItems(listaAule);
         caricaAule();
+
         btnCercaAule.setOnAction(e -> cercaAule());
         btnTutteAule.setOnAction(e -> azzeraRicerca());
         btnNuovaAula.setOnAction(e -> nuovaAula());
@@ -138,11 +135,10 @@ public class AulaSezione extends Pane {
     }
 
     private void nuovaAula() {
-        DialogAula dialog = new DialogAula();
-        UiUtility.mostraDialog(this, dialog, (Aula nuova) -> {
+        UiUtility.<Aula>mostraDialog(this, new DialogAula(), nuova -> {
             if (nuova != null) {
                 try {
-                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertAula(nuova)) {
+                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertAula(nuova) != null) {
                         caricaAule();
                     } else {
                         mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", "Codice aula già esistente o dati non validi.");
@@ -155,11 +151,10 @@ public class AulaSezione extends Pane {
     }
 
     private void modificaAula(Aula aula) {
-        DialogAula dialog = new DialogAula(aula);
-        UiUtility.mostraDialog(this, dialog, (Aula aulaModificata) -> {
+        UiUtility.<Aula>mostraDialog(this, new DialogAula(aula), aulaModificata -> {
             if (aulaModificata != null) {
                 try {
-                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editAula(aulaModificata)) {
+                    if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editAula(aulaModificata) != null) {
                         caricaAule();
                     } else {
                         mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare l'aula.");
@@ -171,50 +166,35 @@ public class AulaSezione extends Pane {
         });
     }
 
+    private void eliminaAula(Aula aula) {
+        if (Archivio.gestioneArchivio == null) return;
+
+        List<Prenotazione> prenotazioniAssociate = new ArrayList<>();
+        Iterable<Prenotazione> tutte = Archivio.gestioneArchivio.getPrenotazioni();
+        if (tutte != null) {
+            for (Prenotazione p : tutte) {
+                if (aula.getCodice().equals(p.getAulaCodice())) {
+                    prenotazioniAssociate.add(p);
+                }
+            }
+        }
+
+        UiUtility.<Boolean>mostraDialog(this, new DialogConfermaEliminazione(aula, prenotazioniAssociate), confermato -> {
+            if (Boolean.TRUE.equals(confermato)) {
+                if (Archivio.gestioneArchivio.removeAula(aula) != null) {
+                    caricaAule();
+                } else {
+                    mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare l'aula.");
+                }
+            }
+        });
+    }
+
     private void mostraMessaggio(Alert.AlertType tipo, String titolo, String testo) {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
         alert.setContentText(testo);
         alert.showAndWait();
-    }
-
-    private void eliminaAula(Aula aula) {
-        // 1. Prima conferma semplice (UC03, passi 3-4)
-        Alert conferma = new Alert(Alert.AlertType.CONFIRMATION);
-        conferma.setTitle("Conferma eliminazione");
-        conferma.setHeaderText(null);
-        conferma.setContentText("Vuoi davvero eliminare l'aula " + aula.getCodice() + "?");
-
-        Optional<ButtonType> scelta = conferma.showAndWait();
-        if (!scelta.isPresent() || scelta.get() != ButtonType.OK) {
-            return;
-        }
-
-        // 2. Controlla se ci sono prenotazioni collegate a questa aula (UC03, passo 5)
-        List<Prenotazione> prenotazioniAssociate = new ArrayList<>();
-        if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.getPrenotazione() != null) {
-            for (Prenotazione p : Archivio.gestioneArchivio.getPrenotazione()) {
-                if (p.getAulaCodice().equals(aula.getCodice())) {
-                    prenotazioniAssociate.add(p);
-                }
-            }
-        }
-
-        // 3. Se ci sono prenotazioni collegate, mostra il dialog dedicato (UC03, flussi 5a/5b)
-        if (!prenotazioniAssociate.isEmpty()) {
-            DialogConfermaEliminazione dialogConferma = new DialogConfermaEliminazione(prenotazioniAssociate);
-            Optional<Boolean> confermaSerie = dialogConferma.showAndWait();
-            if (!confermaSerie.isPresent() || !confermaSerie.get()) {
-                return;
-            }
-        }
-
-        // 4. Elimina l'aula dall'archivio (e a cascata le prenotazioni) e aggiorna la tabella
-        if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.removeAula(aula)) {
-            caricaAule();
-        } else {
-            mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare l'aula.");
-        }
     }
 }
