@@ -12,7 +12,6 @@ import it.unisa.ui.dialogs.DialogDocente;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -92,7 +91,7 @@ public class DocenteSezione extends Pane {
         }
 
         if (listaDocenti.isEmpty()) {
-            mostraMessaggio(Alert.AlertType.INFORMATION, "Ricerca docenti", "Nessun docente trovato.");
+            UiUtility.mostraMessaggio(this, "Ricerca docenti", "Nessun docente trovato.");
         }
     }
 
@@ -110,10 +109,10 @@ public class DocenteSezione extends Pane {
                     if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertDocente(nuovo) != null) {
                         caricaDocenti();
                     } else {
-                        mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", "Email docente già esistente o dati non validi.");
+                        UiUtility.mostraMessaggio(this, "Errore inserimento", "Email docente già esistente o dati non validi.");
                     }
                 } catch (ErroreEccezione ex) {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", ex.getMessage());
+                    UiUtility.mostraMessaggio(this, "Errore inserimento", ex.getMessage());
                 }
             }
         });
@@ -126,10 +125,10 @@ public class DocenteSezione extends Pane {
                     if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editDocente(docenteModificato) != null) {
                         caricaDocenti();
                     } else {
-                        mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare il docente.");
+                        UiUtility.mostraMessaggio(this, "Errore modifica", "Impossibile aggiornare il docente.");
                     }
                 } catch (ErroreEccezione ex) {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", ex.getMessage());
+                    UiUtility.mostraMessaggio(this, "Errore modifica", ex.getMessage());
                 }
             }
         });
@@ -153,17 +152,9 @@ public class DocenteSezione extends Pane {
                 if (Archivio.gestioneArchivio.removeDocente(docente) != null) {
                     caricaDocenti();
                 } else {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare il docente.");
+                    UiUtility.mostraMessaggio(this, "Errore eliminazione", "Impossibile eliminare il docente.");
                 }
             }
         });
-    }
-
-    private void mostraMessaggio(Alert.AlertType tipo, String titolo, String testo) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(testo);
-        alert.showAndWait();
     }
 }
