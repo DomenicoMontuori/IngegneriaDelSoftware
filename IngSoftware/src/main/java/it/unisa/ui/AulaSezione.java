@@ -12,7 +12,6 @@ import it.unisa.ui.dialogs.DialogConfermaEliminazione;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -90,7 +89,7 @@ public class AulaSezione extends Pane {
             if (!capienzaStr.isEmpty()) {
                 capienzaMin = Integer.parseInt(capienzaStr);
                 if (capienzaMin < 0) {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Criterio non valido", "La capienza minima deve essere un numero positivo.");
+                    UiUtility.mostraMessaggio(this, "Criterio non valido", "La capienza minima deve essere un numero positivo.");
                     return;
                 }
             }
@@ -98,7 +97,7 @@ public class AulaSezione extends Pane {
                 piano = Integer.parseInt(pianoStr);
             }
         } catch (NumberFormatException ex) {
-            mostraMessaggio(Alert.AlertType.ERROR, "Criterio non valido", "Capienza e piano devono essere numeri interi.");
+            UiUtility.mostraMessaggio(this, "Criterio non valido", "Capienza e piano devono essere numeri interi.");
             return;
         }
 
@@ -121,7 +120,7 @@ public class AulaSezione extends Pane {
         }
 
         if (listaAule.isEmpty()) {
-            mostraMessaggio(Alert.AlertType.INFORMATION, "Ricerca aule", "Nessuna aula trovata.");
+            UiUtility.mostraMessaggio(this, "Ricerca aule", "Nessuna aula trovata.");
         }
     }
 
@@ -141,10 +140,10 @@ public class AulaSezione extends Pane {
                     if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.insertAula(nuova) != null) {
                         caricaAule();
                     } else {
-                        mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", "Codice aula già esistente o dati non validi.");
+                        UiUtility.mostraMessaggio(this, "Errore inserimento", "Codice aula già esistente o dati non validi.");
                     }
                 } catch (ErroreEccezione ex) {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore inserimento", ex.getMessage());
+                    UiUtility.mostraMessaggio(this, "Errore inserimento", ex.getMessage());
                 }
             }
         });
@@ -157,10 +156,10 @@ public class AulaSezione extends Pane {
                     if (Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.editAula(aulaModificata) != null) {
                         caricaAule();
                     } else {
-                        mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", "Impossibile aggiornare l'aula.");
+                        UiUtility.mostraMessaggio(this, "Errore modifica", "Impossibile aggiornare l'aula.");
                     }
                 } catch (ErroreEccezione ex) {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore modifica", ex.getMessage());
+                    UiUtility.mostraMessaggio(this, "Errore modifica", ex.getMessage());
                 }
             }
         });
@@ -184,17 +183,9 @@ public class AulaSezione extends Pane {
                 if (Archivio.gestioneArchivio.removeAula(aula) != null) {
                     caricaAule();
                 } else {
-                    mostraMessaggio(Alert.AlertType.ERROR, "Errore eliminazione", "Impossibile eliminare l'aula.");
+                    UiUtility.mostraMessaggio(this, "Errore eliminazione", "Impossibile eliminare l'aula.");
                 }
             }
         });
-    }
-
-    private void mostraMessaggio(Alert.AlertType tipo, String titolo, String testo) {
-        Alert alert = new Alert(tipo);
-        alert.setTitle(titolo);
-        alert.setHeaderText(null);
-        alert.setContentText(testo);
-        alert.showAndWait();
     }
 }
