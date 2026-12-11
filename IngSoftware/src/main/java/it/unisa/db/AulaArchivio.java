@@ -155,9 +155,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
                 } else {
                     throw new ErroreEccezione("Aula non trovata. Codice: "+aula_modificata.getCodice());
                 }
-                rs.close();
             }
-            st.close();
         } catch (SQLException e) {
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {

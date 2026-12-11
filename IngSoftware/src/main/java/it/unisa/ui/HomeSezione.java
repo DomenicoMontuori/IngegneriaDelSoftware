@@ -1,19 +1,18 @@
 package it.unisa.ui;
 
-import it.unisa.db.Archivio;
-import it.unisa.models.Aula;
-import it.unisa.models.Docente;
-import it.unisa.models.Prenotazione;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import it.unisa.db.Archivio;
+import it.unisa.models.Aula;
+import it.unisa.models.Docente;
+import it.unisa.models.Prenotazione;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
 
 public class HomeSezione extends BorderPane {
@@ -78,7 +77,7 @@ public class HomeSezione extends BorderPane {
 		int al = ((Collection<?>) dbAuleLibere).size();
 		int dl = ((Collection<?>) dbDocentiLiberi).size();
 		int ap = ((Collection<?>) db.getAule()).size() - al;
-		int dp = ((Collection<?>) db.getDocente()).size() - dl;
+		int dp = ((Collection<?>) db.getDocenti()).size() - dl;
 		dataOra.setText(NavBar.DATA.format(now));
 		aulelibere.setText("" + al);
 		auleprenotate.setText("" + ap);

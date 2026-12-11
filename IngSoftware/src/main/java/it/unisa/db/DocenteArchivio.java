@@ -125,24 +125,23 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
     @Override 
     public Docente edit(Docente docente_modificata) throws ErroreEccezione {
         Docente result = null;
-        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Docente SET nome = ?, cognome = ? WHERE email = ? RETURNING email, nome,cognome;")){
+        try (PreparedStatement st = this.conn.prepareStatement("UPDATE Docente SET nome = ?, cognome = ? WHERE email = ? RETURNING email, nome, cognome")){
             st.setString(1, docente_modificata.getNome());
             st.setString(2, docente_modificata.getCognome());
             st.setString(3, docente_modificata.getEmail());
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
-                    result=new Docente(
+                    result = new Docente(
                         rs.getString("email"),
                         rs.getString("nome"),
                         rs.getString("cognome")
                     );
                 } else {
-                    throw new ErroreEccezione("Docente non trovato. Email: "+docente_modificata.getEmail());
+                    throw new ErroreEccezione("Docente non presente nell'archivio.");
                 }
-                rs.close();
             }
-            st.close();
-        }catch(SQLException e){
+        } catch(SQLException e) {
+            e.printStackTrace();
             throw new ErroreEccezione("Si è verificato un errore nella modficia del docente con email: " +docente_modificata.getEmail());
         }
         return result;

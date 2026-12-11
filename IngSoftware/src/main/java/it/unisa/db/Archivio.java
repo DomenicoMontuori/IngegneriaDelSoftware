@@ -241,7 +241,7 @@ public class Archivio {
      * @post Ottenuta la collezione di docenti presenti nella tabella
      * @return La lista di tutti i docenti presenti in memoria
      */
-    public Iterable<Docente> getDocente() {return this.docente.getAll();}
+    public Iterable<Docente> getDocenti() {return this.docente.getAll();}
 
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria
@@ -318,14 +318,14 @@ public class Archivio {
      * @return Lista dei docenti disponibili per quell'intervallo
      */
     public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
-        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocente();
+        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
         Stream<Prenotazione> stream = pren.stream();
         
         return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
     }
     public Iterable<Docente> getDocentiLiberi() {
-        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocente();
+        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
         Stream<Prenotazione> stream = pren.stream();
         
