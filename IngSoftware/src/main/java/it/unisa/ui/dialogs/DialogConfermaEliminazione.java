@@ -1,8 +1,9 @@
 package it.unisa.ui.dialogs;
 
-import java.util.Collections;
 import java.util.List;
 
+import it.unisa.models.Aula;
+import it.unisa.models.Docente;
 import it.unisa.models.Prenotazione;
 import it.unisa.ui.UiUtility;
 import javafx.collections.FXCollections;
@@ -29,20 +30,41 @@ public class DialogConfermaEliminazione extends VBox {
     private final String avvisoPersonalizzato;
 
     /**
-     * Costruttore per conferma semplice senza prenotazioni associate.
+     * Costruttore per confermare l'eliminazione di un'Aula (con eventuali prenotazioni associate).
      */
-    public DialogConfermaEliminazione(String titolo, String testo) {
-        this(Collections.emptyList(), titolo, testo, "L'operazione non può essere annullata.");
+    public DialogConfermaEliminazione(Aula aula, List<Prenotazione> prenotazioni) {
+        this(
+            prenotazioni,
+            "Conferma eliminazione aula",
+            (prenotazioni == null || prenotazioni.isEmpty())
+                ? "Vuoi davvero eliminare l'aula " + aula.getCodice() + " (" + aula.getNome() + ")?"
+                : "Eliminando l'aula " + aula.getCodice() + " verranno eliminate anche le seguenti prenotazioni associate:",
+            "L'operazione non può essere annullata."
+        );
     }
 
     /**
-     * Costruttore standard per confermare l'eliminazione di una lista di prenotazioni associate.
+     * Costruttore per confermare l'eliminazione di un Docente (con eventuali prenotazioni associate).
+     */
+    public DialogConfermaEliminazione(Docente docente, List<Prenotazione> prenotazioni) {
+        this(
+            prenotazioni,
+            "Conferma eliminazione docente",
+            (prenotazioni == null || prenotazioni.isEmpty())
+                ? "Vuoi davvero eliminare il docente " + docente.getNome() + " " + docente.getCognome() + "?"
+                : "Eliminando il docente " + docente.getNome() + " " + docente.getCognome() + " verranno eliminate anche le seguenti prenotazioni associate:",
+            "L'operazione non può essere annullata."
+        );
+    }
+
+    /**
+     * Costruttore generico per lista di prenotazioni (es. eliminazione serie ricorrente).
      */
     public DialogConfermaEliminazione(List<Prenotazione> prenotazioni) {
         this(
             prenotazioni,
             "Conferma eliminazione",
-            "Verranno eliminate anche le seguenti prenotazioni associate:",
+            "Verranno eliminate anche le seguenti prenotazioni:",
             "L'operazione non può essere annullata."
         );
     }
