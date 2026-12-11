@@ -14,7 +14,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.sqlite.SQLiteException;
 
@@ -100,6 +99,37 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         }
     }
 
+
+    public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
+        List<TuplaIntervallo> occorrenze = new ArrayList<>();
+        LocalDate limite = p.getFineRicorrenza();
+        LocalDateTime inizio = p.getInizio().plusWeeks(1);
+        long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
+        // ! Qui errore mio è finchè inizio non è dopo limite -> Aggiunto ! davanti alla condizione
+        while (!inizio.toLocalDate().isAfter(limite)) {
+            occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
+            inizio = inizio.plusWeeks(1);
+        }
+        return occorrenze;
+    }
+    private class TuplaIdInizio {
+        final int id;
+        final LocalDateTime inizio;
+
+        TuplaIdInizio(int id, LocalDateTime inizio) {
+            this.id = id;
+            this.inizio = inizio;
+        }
+    }
+    private class TuplaIntervallo {
+        final LocalDateTime inizio;
+        final LocalDateTime fine;
+
+        TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
+            this.inizio = inizio;
+            this.fine = fine;
+        }
+    }
     /********************************************************************************************************************
      * Inserimento
      ********************************************************************************************************************/
@@ -114,8 +144,63 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione) {
+    public Prenotazione insert(Prenotazione prenotazione)  throws ErroreEccezione{
         Prenotazione result = null;
+        Set<Integer> prenotazioniStessoGiorno = new HashSet<>();
+        if (prenotazione == null){
+            throw new ErroreEccezione(("prenotazione vuota")); 
+        } else if (prenotazione.getFineRicorrenza()!=null&&prenotazione.getFineRicorrenza().isBefore(prenotazione.getInizio().toLocalDate())) {
+            throw new ErroreEccezione("Fine ricorrenza invalida"); 
+        }
+
+
+        try(PreparedStatement stSel = this.conn.prepareStatement("SELECT idPrenotazione FROM Prenotazione WHERE dataEOraInizio < ? AND dataEOraFine > ?;")){ 
+            // ? 1. Questi erano da scambiare, inizio_sql <= fine_p && fine_sql >= inizio_p;
+            // ? 2. Perchè con hour, minute e second a 0? deve controllare anche quelli e se li controlla non serve verificare se sono sovrapposti, otterresti ovviamente vero a tutti
+            // ? abbiamo già verificato sono conflitti
+            // ? controlla solo se l'array è vuoto o meno
+            stSel.setString(1,prenotazione.getFine().format(DateTimeFMT));
+            stSel.setString(2,prenotazione.getInizio().format(DateTimeFMT));
+                try (ResultSet rsSel = stSel.executeQuery()) {
+                    if (rsSel.next()) {
+                        // TuplaIntervallo ti = new TuplaIntervallo(
+                        //     (rsSel.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rsSel.getString("dataEOraInizio"), DateTimeFMT),
+                        //     (rsSel.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rsSel.getString("dataEOraFine"), DateTimeFMT)
+                        // );
+                        prenotazioniStessoGiorno.add(rsSel.getInt("idPrenotazione"));
+                    }
+                    rsSel.close();
+                }
+                stSel.close();
+        } catch(SQLException e){
+            if (e instanceof SQLiteException) {
+                switch (((SQLiteException) e).getResultCode()) {
+                    case SQLITE_CONSTRAINT_CHECK:
+                        throw new ErroreEccezione("Aula o docente non valido");
+                    default:
+                        if (e.getErrorCode() == 19) {
+                            throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
+                        } else {
+                            throw new ErroreEccezione(e.getMessage());
+                        }
+                }
+            }
+        }
+
+        // ? Non comprendo perchè ricontrolli se sono sovrapposte
+        if (!prenotazioniStessoGiorno.isEmpty()) {
+            throw new ConflictsEccezione("Sono stati trovati dei conflitti", prenotazioniStessoGiorno);
+        }
+        // for(int i = 0;i< prenotazioniStessoGiorno.size(); i++){
+        //     // try{
+        //     //     checkSovrapposizioneIntervalli(prenotazione.getInizio(),prenotazione.getFine(),prenotazioniStessoGiorno.get(i).inizio,prenotazioniStessoGiorno.get(i).fine);
+        //     // }catch(){
+
+        //     // }
+
+        // }
+        
+        // ? Se arriviamo qui, non ci sono conflitti, è sicuro inserire.
         try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
             st.setString(2, prenotazione.getDocenteEmail());
@@ -141,14 +226,24 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                 }
-            rs.close();
+                rs.close();
             }
-            
+
             st.close();
-        }catch(SQLException e){
-            
+        } catch (SQLException e) {
+            if (e instanceof SQLiteException) {
+                switch (((SQLiteException) e).getResultCode()) {
+                    case SQLITE_CONSTRAINT_CHECK:
+                        throw new ErroreEccezione("Aula o docente non valido");
+                    default:
+                        if (e.getErrorCode() == 19) {
+                            throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
+                        } else {
+                            throw new ErroreEccezione(e.getMessage());
+                        }
+                }
+            }
         }
-        
 
         return result;
     }
@@ -158,18 +253,22 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * 
      * @param prima_prenotazione La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l'id della serie
      * @pre {@code prima_prenotazione != null} e ha una data di fine della ricorrenza; l'aula e il docente indicati esistono nel database
-     * @post Se il risultato non è {@code null} tutte le occorrenze sono presenti nella tabella e condividono lo stesso {@code idRicorrenza}; altrimenti la tabella è invariata
-     * @return Le prenotazioni inserite, {@code null} se almeno un'occorrenza si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione) o se l'inserimento fallisce
+     * @post Se il risultato non è {@code Empty} tutte le occorrenze sono presenti nella tabella e condividono lo stesso {@code idRicorrenza}; altrimenti la tabella è invariata
+     * @return Le prenotazioni inserite
      * @see sovrapposizioneprenotazione
      */
-    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws SQLException{
+    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws ErroreEccezione{
         // var
         ArrayList<Prenotazione> prenotazioni = new ArrayList<Prenotazione>();
         Prenotazione tmpPrenotazione = null;
-        Prenotazione result = null;
+        Prenotazione pResult = null;
         List<TuplaIntervallo> occorrenze = generaOccorrenze(prima_prenotazione);
         boolean defaultAutoCommit = true; 
         boolean inviaAggiornamenti = false;
+
+        if (prima_prenotazione == null){
+            throw new ErroreEccezione("prenotazione vuota"); 
+        }
 
         try { // try per il commit sql
             defaultAutoCommit = this.conn.getAutoCommit();
@@ -178,9 +277,11 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             //try per inserire la prima prenotazione
             tmpPrenotazione = this.insert(prima_prenotazione);
 
+            if (tmpPrenotazione == null) {throw new ErroreEccezione("Impossibile inserire la prima prenotazione");}
             //devo fare un edit di questa prenotazione perchè la prima avrà idRicorrenza null e non va bene
             //try per l'update
-            try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET idRicorrenza= ?,dataFineSerie=? WHERE idPrenotazione = ? RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
+
+            try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET idRicorrenza = ?,dataFineSerie = ? WHERE idPrenotazione = ? RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
                 st2.setInt(1,tmpPrenotazione.getIdPrenotazione());
                 st2.setString(2,prima_prenotazione.getFineRicorrenza().format(DateFMT));
                 st2.setInt(3,tmpPrenotazione.getIdPrenotazione());
@@ -200,10 +301,18 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         prenotazioni.add(tmpPrenotazione);
                     }
                 }
-            }catch(SQLException e){
+            } catch(SQLException e){
                 throw e;
             }
             
+            // ! devi controllare per conflitti prima. Il database non ha check di questo tipo quindi va controllato prima di inserire. Inserisci se nessuna occorrenza è un conflitto.
+            // Escludo dalla ricerca quella già inserita
+            Set<Integer> exclude = new HashSet<>();
+            exclude.add(tmpPrenotazione.getIdPrenotazione()); 
+            Set<Integer> s = trovaConflitti(tmpPrenotazione, occorrenze, exclude);
+            if (!s.isEmpty()) {
+                throw new ConflictsEccezione("Trovati conflitti", s);
+            }
 
             //ora inseriamo a cascata le altre
             for (TuplaIntervallo o : occorrenze){
@@ -219,7 +328,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     st3.setString(8, prima_prenotazione.getFineRicorrenza().format(DateFMT));
                     try (ResultSet rs3 = st3.executeQuery()) {
                         if (rs3.next()) {
-                            result = new Prenotazione(
+                            pResult = new Prenotazione(
                                 rs3.getInt("idPrenotazione"),
                                 rs3.getString("codiceAulaPrenotata"),
                                 rs3.getString("emailDocenteResponsabile"),
@@ -230,22 +339,24 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                 rs3.getInt("idRicorrenza"),
                                 (rs3.getString("dataFineSerie") == null)? null :LocalDate.parse(rs3.getString("dataFineSerie"), DateFMT)
                             );
-                            prenotazioni.add(result);
+                            prenotazioni.add(pResult);
                         }
                     }catch(SQLException e){
                         throw e;
                     }
-                    
+
                 }catch(SQLException e){
                     throw e;
                 }
-            
-            }//chiusura for
-            // non devo scrivere inviaAggiornamenti = true;
 
-           inviaAggiornamenti = true;
+            }//chiusura for
+
+            inviaAggiornamenti = true;
         }catch(SQLException e){//catch del commit sql
             inviaAggiornamenti = false;
+            prenotazioni = null;
+        } catch (ErroreEccezione e) {
+            throw e;
         }finally {//finally del commit sql
 
             try {
@@ -328,10 +439,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
 
             // Qui genero tutte le occorrenze per cui poi devo verificare i conflitti, sfruttando autocommit false posso generare, 
             // validarle una ad una e se una genera un errore allora c'è stato un conflitto e torno indietro
-            // Per ora lascio questo ConflictsEccezione perchè c'era l'idea di mostrare i conflitti
-            // TODO qualora non si volesse fare allora si può volendo semplificare ulteriormente
             List<TuplaIntervallo> occorrenze = generaOccorrenze(prenotazione_modificata);
-
+            
             // dalla ricerca dei conflitti vanno esclusi la prenotazione stessa e le successive in quanto presenti in memoria sicuramente avranno conflitti con la medesima o al più saranno modificate e scompariranno da quello slot. ad es. intervallo cambiato, la prenotazione successiva non si troverà più lì
             Set<Integer> esclusiDaiCheck = new HashSet<>();
             esclusiDaiCheck.add(prenotazione_modificata.getIdPrenotazione());
@@ -340,6 +449,9 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             }
             // penso che trovaconflitti possa tornare utile, la lascio come funzione indipendente così come lo è generaOccorrenza. Credo possa essere riusata anche da inserisci serie o funzioni. simili
             Set<Integer> conflitti = trovaConflitti(prenotazione_modificata,occorrenze, esclusiDaiCheck);
+            
+            // Per ora lascio questo ConflictsEccezione perchè c'era l'idea di mostrare i conflitti
+            // TODO qualora non si volesse fare allora si può volendo semplificare ulteriormente
             if (!conflitti.isEmpty()) {
                 throw new ConflictsEccezione("Conflitti trovati", conflitti);
             }
@@ -375,10 +487,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     // essenzialmente prima aggiorna le esistenti, poi crea. così è inutili cancellarle per poi reinserirle. mi salvo le successive e le modifico.
                     // noncausano sovrapposizioni perchè escluse dalla ricerca. 
                     // TODO - controllare se le collezioni sono giuste, o se si possono cambiare
-                    for (int k = 0; k < occorrenze.size(); k++) {
-                        if (k - 1 < successive.size()) {
-                            st_update.setString(5, occorrenze.get(k).inizio.format(DateTimeFMT));
-                            st_update.setString(6, occorrenze.get(k).fine.format(DateTimeFMT));
+                    for (int i = 0; i < occorrenze.size(); i++) {
+                        if (i - 1 < successive.size()) {
+                            st_update.setString(5, occorrenze.get(i).inizio.format(DateTimeFMT));
+                            st_update.setString(6, occorrenze.get(i).fine.format(DateTimeFMT));
                             if (st_update.executeUpdate() != 1) {
                                 throw new ErroreEccezione("Prenotazione non trovata. Id: " + prenotazione_modificata.getIdPrenotazione());
                             }
@@ -388,16 +500,16 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                 st_insert.setString(2, prenotazione_modificata.getDocenteEmail());
                                 st_insert.setString(3, prenotazione_modificata.getDenominazione());
                                 st_insert.setString(4, prenotazione_modificata.getTipo());
-                                st_insert.setString(5, occorrenze.get(k).inizio.format(DateTimeFMT));
-                                st_insert.setString(6, occorrenze.get(k).fine.format(DateTimeFMT));
+                                st_insert.setString(5, occorrenze.get(i).inizio.format(DateTimeFMT));
+                                st_insert.setString(6, occorrenze.get(i).fine.format(DateTimeFMT));
                                 st_insert.executeUpdate();
                             }
                         }
                     }
                     // se sono finite le occorrenze generate allora sono finite le occorenze ceh questa prenotazione modificata possiede dunque bisogna togliere le successive in avanzo
-                    for (int k = occorrenze.size() - 1; k < successive.size(); k++) {
+                    for (int i = occorrenze.size() - 1; i < successive.size(); i++) {
                          try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ?")) {
-                            st.setInt(1, successive.get(k).id);
+                            st.setInt(1, successive.get(i).id);
                             st.executeUpdate();
                         }
                     }
@@ -435,35 +547,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         return result;
     }
 
-    public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
-        List<TuplaIntervallo> occorrenze = new ArrayList<>();
-        LocalDate limite = p.getFineRicorrenza();
-        LocalDateTime inizio = p.getInizio().plusWeeks(1);
-        long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
-        while (inizio.toLocalDate().isAfter(limite)) {
-            occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
-            inizio = inizio.plusWeeks(1);
-        }
-        return occorrenze;
-    }
-    private class TuplaIdInizio {
-        final int id;
-        final LocalDateTime inizio;
-
-        TuplaIdInizio(int id, LocalDateTime inizio) {
-            this.id = id;
-            this.inizio = inizio;
-        }
-    }
-    private class TuplaIntervallo {
-        final LocalDateTime inizio;
-        final LocalDateTime fine;
-
-        TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
-            this.inizio = inizio;
-            this.fine = fine;
-        }
-    }
     public List<TuplaIdInizio> getSerieShort(Integer idSerie) {
         List<TuplaIdInizio> r = new ArrayList<>();
         try (PreparedStatement st = this.conn.prepareStatement(
@@ -508,237 +591,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                 // TODO
             }
         }
-        return result;
-    }
-
-
-    /**
-     * !
-     * 
-     * TODO
-     * 
-     * Prima implementazione di edit, non mi piace, da rimuovere, salvata per prendere spunto. Sto cercando di ottimizzare questo codice
-     * non avevo compreso che la forma iso è usata in quanto l'ordine alfabeti coincide con quello temporale. Lo posso sfruttare in tanti punti.
-     * E non sapevo sql avesse una funzione di auto commit che può essere disattivata, ho scelto di farlo temporaneamente perchè non mi piace dover obbligatoriamente fare commit tutto insieme sempre, può cambiare ciò.Per ora lo cambio all'interno della funzione stessa.
-     * Molto utile perchè non devo validare prima di inserire, piuttosto se lancio un errore posso non inviare notifiche e ritornare.
-     * Per come sta venenedo necessito delle tuple o uso una lista di oggetti o mi creo classi di appoggio. non so se ci sia una scelta migliore. al momento creo classi di appoggio poi snellirò
-     * @param prenotazione_modificata
-     * @return
-     * @throws ErroreEccezione
-     */
-    @Deprecated
-    private Prenotazione oldedit(Prenotazione prenotazione_modificata) throws ErroreEccezione {
-        Prenotazione result = null;
-        try (PreparedStatement st = this.conn.prepareStatement("SELECT dataFineSerie, idRicorrenza FROM Prenotazione WHERE idPrenotazione = ?")) {
-            st.setInt(1, prenotazione_modificata.getIdPrenotazione());
-            ResultSet rs = st.executeQuery();
-            if (rs.next()) {
-                // trovata una prenotazione in memoria
-                if ((prenotazione_modificata.getFineRicorrenza()==null && rs.getString("dataFineSerie")==null) ||(prenotazione_modificata.getFineRicorrenza()!=null && rs.getString("dataFineSerie")!=null&&prenotazione_modificata.getFineRicorrenza().format(DateFMT).equals(rs.getString("dataFineSerie")))) {
-                    // non è cambiato nulla, non tocca i parametri di ricorrenza
-                } else if (prenotazione_modificata.getFineRicorrenza()==null && rs.getString("dataFineSerie")!=null) {
-                    // da riccorente a singola
-                    try (PreparedStatement st_deleteSeries = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idRicorrenza = ? AND idPrenotazione != ?")) {
-                        st_deleteSeries.setInt(1, rs.getInt("idRicorrenza"));
-                        st_deleteSeries.setInt(2, prenotazione_modificata.getIdPrenotazione());
-                        st_deleteSeries.executeUpdate();
-                    }
-                    try (PreparedStatement st_clearDataOnCurrent = this.conn.prepareStatement("UPDATE Prenotazione SET (idRicorrenza = ?, dataFineSerie = ?) WHERE idPrenotazione = ?")) {
-                        st_clearDataOnCurrent.setNull(1, java.sql.Types.INTEGER);
-                        st_clearDataOnCurrent.setNull(2, java.sql.Types.VARCHAR);
-                        st_clearDataOnCurrent.setInt (3, prenotazione_modificata.getIdPrenotazione());
-                        st_clearDataOnCurrent.execute();
-                    }
-                } else if (prenotazione_modificata.getFineRicorrenza()!=null &&  rs.getString("dataFineSerie")==null) {
-                    // da singola a ricorrente
-                    try (PreparedStatement st_checkSlots = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine, idPrenotazione FROM Prenotazione WHERE idPrenotazione != ? AND (codiceAulaPrenotata = ? OR emailDocenteResponsabile = ?) ")) {
-                        st_checkSlots.setInt   (1, prenotazione_modificata.getIdPrenotazione());
-                        st_checkSlots.setString(2, prenotazione_modificata.getAulaCodice());
-                        st_checkSlots.setString(3, prenotazione_modificata.getDocenteEmail());
-                        try (ResultSet rs_checkSlot = st_checkSlots.executeQuery()) {
-                            ArrayList<Integer> conflicts = new ArrayList<>(); 
-                            while (rs_checkSlot.next()) {
-                                LocalDateTime checkSlotInizio = LocalDateTime.parse(rs_checkSlot.getString("dataEOraInizio"), DateTimeFMT);
-                                LocalDateTime checkSlotFine = LocalDateTime.parse(rs_checkSlot.getString("dataEOraFine"), DateTimeFMT);
-                                if (!prenotazione_modificata.getFineRicorrenza().isBefore(checkSlotInizio.toLocalDate())) {
-                                    // if (Utility.checkSovrapposizioneIntervalli(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), checkSlotInizio, checkSlotFine)) {
-                                    //     conflicts.add(rs_checkSlot.getInt("idPrenotazione"));
-                                    // }
-                                }
-                            }
-                            if (conflicts.size()>0) {
-                                // usa conflicts list
-                                throw new ErroreEccezione("Conflitti trovati: "+conflicts.toString()); // TODO - Ritorna errori conflitti
-                            } else {
-                                try (PreparedStatement st_insert = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")){
-                                    Prenotazione pdaInserire = new Prenotazione(null, prenotazione_modificata.getAulaCodice(), prenotazione_modificata.getDocenteEmail(), prenotazione_modificata.getDenominazione(), prenotazione_modificata.getTipo(), prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), prenotazione_modificata.getIdPrenotazione(), prenotazione_modificata.getFineRicorrenza());
-                                    pdaInserire.setInizio(pdaInserire.getInizio().plusWeeks(1));
-                                    pdaInserire.setFine(pdaInserire.getFine().plusWeeks(1));
-                                    while (!pdaInserire.getInizio().toLocalDate().isAfter(prenotazione_modificata.getFineRicorrenza())) {
-                                        st_insert.setString(1, pdaInserire.getAulaCodice());
-                                        st_insert.setString(2, pdaInserire.getDocenteEmail());
-                                        st_insert.setString(3, pdaInserire.getDenominazione());
-                                        st_insert.setString(4, pdaInserire.getTipo());
-                                        st_insert.setString(5, pdaInserire.getInizio().format(DateTimeFMT));
-                                        st_insert.setString(6, pdaInserire.getFine().format(DateTimeFMT));
-                                        st_insert.setInt   (7, pdaInserire.getIdRicorrenza());
-                                        st_insert.setString(8, pdaInserire.getFineRicorrenza().format(DateFMT));
-                                        st_insert.execute();
-                                        pdaInserire.setInizio(pdaInserire.getInizio().plusWeeks(1));
-                                        pdaInserire.setFine(pdaInserire.getFine().plusWeeks(1));
-                                    }
-                                    
-                                    st_insert.close();
-                                } catch (SQLException e) {
-                                    // TODO - eccezioni
-                                }
-                                try (PreparedStatement st_clearDataOnCurrent = this.conn.prepareStatement("UPDATE Prenotazione SET (idRicorrenza = ?, dataFineSerie = ?) WHERE idPrenotazione = ?")) {
-                                    st_clearDataOnCurrent.setInt   (1, prenotazione_modificata.getIdPrenotazione());
-                                    st_clearDataOnCurrent.setString(2, prenotazione_modificata.getFineRicorrenza().format(DateTimeFMT));
-                                    st_clearDataOnCurrent.setInt   (3, prenotazione_modificata.getIdPrenotazione());
-                                    st_clearDataOnCurrent.execute();
-                                }
-                            }
-                        }
-                    }
-                } else if (prenotazione_modificata.getFineRicorrenza()!=null && rs.getString("dataFineSerie")!=null) {
-                    // nessuno dei due è nullo ma
-                    LocalDate ld = LocalDate.parse(rs.getString("dataFineSerie"), DateFMT);
-                    if (prenotazione_modificata.getFineRicorrenza().isEqual(ld)) {
-                        // sono uguali nessuna modifica
-                    } else if (prenotazione_modificata.getFineRicorrenza().isBefore(ld)) {
-                        // è stata anticipata
-                        // quindi vedere se bisogna rimuovere prenotazioni nell'arco di tempo getFineRicorrenza ld
-                        List<Prenotazione> ar = (List<Prenotazione>) this.getSerie(prenotazione_modificata.getIdRicorrenza());
-                        List<Prenotazione> a  = ar.stream().filter(p -> prenotazione_modificata.getFineRicorrenza().isBefore(p.getInizio().toLocalDate())).collect(Collectors.toList());
-                        try (PreparedStatement del = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? AND idRicorrenza = ?")) {
-                            for (Prenotazione prenotazione_da_cancellare : a) {
-                                del.setInt(1, prenotazione_da_cancellare.getIdPrenotazione());
-                                del.setInt(2, prenotazione_modificata.getIdRicorrenza()); // TODO - Forse un controllo inutile, nel caso rimuovere dalla query
-                                del.executeUpdate();
-                            }
-                            del.close();
-                        }
-                    } else {
-                        // è stata posticipata 
-                        // check delle occorrenze da inserire - dunque inserisci o lancia errore
-                        // ! 
-                        List<Prenotazione> serie = (List<Prenotazione>) this.getSerie(prenotazione_modificata.getIdRicorrenza());
-                        LocalDate last = null;
-                        for (Prenotazione p : serie) {
-                            if (last == null) last = p.getInizio().toLocalDate();
-                            else if (p.getInizio().toLocalDate().isAfter(last)) last = p.getInizio().toLocalDate();
-                        }
-                        if (last ==null) {
-                            throw new ErroreEccezione("Riscontrato un errore a livello della logica del codice. Nessuna prenotazione della serie trovata. La prenotazione non esiste più in memoria");
-                        } else {
-                            last = last.plusWeeks(1);
-                            if (!last.isAfter(prenotazione_modificata.getFineRicorrenza())) {
-                                // bisogna aggiungere altre prenotazioni
-                                // controllare conflitti
-                                try (PreparedStatement st_checkSlots = this.conn.prepareStatement("SELECT dataEOraInizio, dataEOraFine, idPrenotazione FROM Prenotazione WHERE idRicorrenza != ? AND (codiceAulaPrenotata = ? OR emailDocenteResponsabile = ?)")) {
-                                    st_checkSlots.setInt(1, prenotazione_modificata.getIdRicorrenza());
-                                    st_checkSlots.setString(2, prenotazione_modificata.getAulaCodice());
-                                    st_checkSlots.setString(3, prenotazione_modificata.getDocenteEmail());
-                                    try (ResultSet rs_checkSlots = st_checkSlots.executeQuery()) {
-                                        ArrayList<Integer> conflicts = new ArrayList<>(); 
-                                        while (rs_checkSlots.next()) {
-                                            LocalDateTime checkSlotInizio = LocalDateTime.parse(rs_checkSlots.getString("dataEOraInizio"), DateTimeFMT);
-                                            LocalDateTime checkSlotFine = LocalDateTime.parse(rs_checkSlots.getString("dataEOraFine"), DateTimeFMT);
-                                            if (!prenotazione_modificata.getFineRicorrenza().isBefore(checkSlotInizio.toLocalDate())) {
-                                                // if (checkSovrapposizioneIntervalli(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine(), checkSlotInizio, checkSlotFine)) {
-                                                //     conflicts.add(rs_checkSlots.getInt("idPrenotazione"));
-                                                // }
-                                            }
-                                        }
-                                        if (conflicts.size()>0) {
-                                            // userà conflicts list
-                                            throw new ErroreEccezione("Conflitti trovati: "+conflicts.toString()); // TODO - Ritorna errori conflitti
-                                        } else {
-                                            try (PreparedStatement st_insert = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")){
-                                                // La prima da inserire è quella traslata di una settimana quindi inizio l'inserimento da quella
-                                                LocalDateTime lastInizio = prenotazione_modificata.getInizio().withYear(last.getYear()).withDayOfYear(last.getDayOfYear());
-                                                LocalDateTime lastFine = lastInizio.plusMinutes(Duration.between(prenotazione_modificata.getInizio(), prenotazione_modificata.getFine()).toMinutes());
-                                                Prenotazione pdaInserire = new Prenotazione(null, prenotazione_modificata.getAulaCodice(), prenotazione_modificata.getDocenteEmail(), prenotazione_modificata.getDenominazione(), prenotazione_modificata.getTipo(), lastInizio, lastFine, prenotazione_modificata.getIdPrenotazione(), prenotazione_modificata.getFineRicorrenza());
-                                                while (!pdaInserire.getInizio().toLocalDate().isAfter(prenotazione_modificata.getFineRicorrenza())) {
-                                                    st_insert.setString(1, pdaInserire.getAulaCodice());
-                                                    st_insert.setString(2, pdaInserire.getDocenteEmail());
-                                                    st_insert.setString(3, pdaInserire.getDenominazione());
-                                                    st_insert.setString(4, pdaInserire.getTipo());
-                                                    st_insert.setString(5, pdaInserire.getInizio().format(DateTimeFMT));
-                                                    st_insert.setString(6, pdaInserire.getFine().format(DateTimeFMT));
-                                                    st_insert.setInt   (7, prenotazione_modificata.getIdRicorrenza());
-                                                    st_insert.setString(8, pdaInserire.getFineRicorrenza().format(DateFMT));
-                                                    st_insert.execute();
-                                                    pdaInserire.setInizio(pdaInserire.getInizio().plusWeeks(1));
-                                                    pdaInserire.setFine(pdaInserire.getFine().plusWeeks(1));
-                                                }
-                                                
-                                                st_insert.close();
-                                            } catch (SQLException e) {
-                                                // TODO - eccezioni
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                        //FINE
-                    }
-                }
-
-                // Dunque aggiorna anche gli altri campi
-                try (PreparedStatement st2 = this.conn.prepareStatement("UPDATE Prenotazione SET (codiceAulaPrenotata = ?, emailDocenteResponsabile = ?, denominazioneAttivita = ?, tipoAttivita = ?, dataEOraInizio = ?, dataEOraFine = ?) WHERE idPrenotazione = ? RETURNING idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie")){
-                        st2.setString(1, prenotazione_modificata.getAulaCodice());
-                        st2.setString(2, prenotazione_modificata.getDocenteEmail());
-                        st2.setString(3, prenotazione_modificata.getDenominazione());
-                        st2.setString(4, prenotazione_modificata.getTipo());
-                        st2.setString(5, prenotazione_modificata.getInizio().format(DateTimeFMT));
-                        st2.setString(6, prenotazione_modificata.getFine().format(DateTimeFMT));
-                        st2.setInt   (7, prenotazione_modificata.getIdRicorrenza());
-                        try (ResultSet rs2 = st2.executeQuery()) {
-                            if (rs2.next()) {
-                                result=new Prenotazione(
-                                    rs2.getInt("idPrenotazione"),
-                                    rs2.getString("codiceAulaPrenotata"),
-                                    rs2.getString("emailDocenteResponsabile"),
-                                    rs2.getString("denominazioneAttivita"),
-                                    rs2.getString("tipoAttivita"), 
-                                    LocalDateTime.parse(rs2.getString("dataEOraInizio"), DateTimeFMT), 
-                                    LocalDateTime.parse(rs2.getString("dataEOraFine"), DateTimeFMT), 
-                                    rs2.getInt("idRicorrenza"),
-                                    LocalDate.parse(rs2.getString("dataFineSerie"), DateFMT)
-                                );
-                            } else {
-                                throw new ErroreEccezione("Prenotazione non trovata. Id: "+prenotazione_modificata.getIdPrenotazione());
-                            }
-                            rs.close();
-                        }
-                        st2.close();
-                    } catch (SQLException e) {
-                        // TODO
-                        if (e instanceof SQLiteException) {
-                            switch (((SQLiteException) e).getResultCode()) {
-                                default:
-                                    if (e.getErrorCode() == 19) {
-                                        throw new ErroreEccezione("Vincolo violato: " + e.getMessage());
-                                    } else {
-                                        throw new ErroreEccezione(e.getMessage());
-                                    }
-                            }
-                        }
-                    }
-            } else {
-                throw new ErroreEccezione("Nessuna prenotazione corrispondente trovata in memoria.");
-            }
-        } catch (SQLException e) {
-
-        }
-
-
-
-        // Poi 
-        
         return result;
     }
 

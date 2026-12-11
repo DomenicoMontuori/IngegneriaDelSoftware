@@ -133,6 +133,30 @@ public class Aula {
     public void setPiano(int piano) {
         this.piano = piano;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Aula{");
+
+        sb.append(this.getCodice());
+        sb.append(";");
+
+        sb.append(this.getNome());
+        sb.append(";");
+
+        sb.append(this.getEdificio());
+        sb.append(";");
+
+        sb.append(this.getPiano());
+        sb.append(";");
+
+        sb.append(this.getCapienza());
+        sb.append(";");
+
+        sb.append("}");
+        return sb.toString();
+    }
 }
 
 /**
