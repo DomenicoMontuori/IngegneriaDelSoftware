@@ -79,6 +79,28 @@ public class Prenotazione {
         this.fineRicorrenza = fineRicorrenza;
         this.idRicorrenza = idRiccorenza;
     }
+    public Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine) {
+        this.idPrenotazione = null;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = null;
+        this.idRicorrenza = null;
+    }
+    public Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, LocalDate fineRicorrenza) {
+        this.idPrenotazione = null;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = fineRicorrenza;
+        this.idRicorrenza = null;
+    }
     /**
      * Restituisce l'identificativo della prenotazione
      * @return l'identificativo della prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
@@ -243,29 +265,17 @@ public class Prenotazione {
 
 
     // TODO
-    public Iterable<Prenotazione> filterSovrapposizioni(Iterable<Prenotazione> others) {
-        ArrayList<Prenotazione> arr = new ArrayList<>();
-        for (Prenotazione other : others) {
-            if (other.getAulaCodice()==this.getAulaCodice() || other.getDocenteEmail()==this.getDocenteEmail()) {
-                if ( this.getInizio().isBefore(other.getFine()) && other.getInizio().isBefore(this.getFine())) {
-                    arr.add(other);
-                }
-            }
-        }
-        return arr;
-    }
-    public Iterable<Prenotazione> filterSovrapposizioniConRipetizione(Iterable<Prenotazione> others) {
-        ArrayList<Prenotazione> arr = new ArrayList<>();
-        for (Prenotazione other : others) {
-            if (other.getAulaCodice()==this.getAulaCodice() || other.getDocenteEmail()==this.getDocenteEmail()) {
-                boolean ricorrenzanonfinita = this.getFineRicorrenza()==null?true:!other.getInizio().toLocalDate().isAfter(this.fineRicorrenza);
-                if (Utility.checkSovrapposizioneIntervalli(this.getInizio(), this.getFine(), other.getInizio(), other.getFine())&&ricorrenzanonfinita) {
-                    arr.add(other);
-                }
-            }
-        }
-        return arr;
-    }
+    // public Iterable<Prenotazione> filterSovrapposizioni(Iterable<Prenotazione> others) {
+    //     ArrayList<Prenotazione> arr = new ArrayList<>();
+    //     for (Prenotazione other : others) {
+    //         if (other.getAulaCodice()==this.getAulaCodice() || other.getDocenteEmail()==this.getDocenteEmail()) {
+    //             if ( this.getInizio().isBefore(other.getFine()) && other.getInizio().isBefore(this.getFine())) {
+    //                 arr.add(other);
+    //             }
+    //         }
+    //     }
+    //     return arr;
+    // }
 }
 
 /**

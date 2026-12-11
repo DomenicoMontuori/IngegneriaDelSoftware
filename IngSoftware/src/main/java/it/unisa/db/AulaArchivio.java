@@ -101,7 +101,6 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             }
             st.close();
         } catch (SQLException e) {
-            e.printStackTrace();
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
                     case SQLITE_CONSTRAINT_PRIMARYKEY:
@@ -160,7 +159,6 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             }
             st.close();
         } catch (SQLException e) {
-            e.printStackTrace();
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
                     case SQLITE_CONSTRAINT_CHECK:
@@ -211,7 +209,6 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             }
             st.close();
         } catch (SQLException e) {
-            e.printStackTrace();
         }
         return result;
     }
@@ -238,7 +235,6 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
             st.close();
         } catch (Exception e) {
             //TODO - Gestire le eccezioni
-            e.printStackTrace();
         }
         return result;
     }
