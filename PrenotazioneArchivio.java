@@ -6,7 +6,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
-import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -125,9 +124,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     );
                 }
             }
-
-            st.close();
-        }catch(SQLException e){
+        } catch(SQLException e){
 
         }
         
@@ -482,14 +479,13 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                             rs.getString("codiceAulaPrenotata"),
                             rs.getString("emailDocenteResponsabile"),
                             rs.getString("denominazioneAttivita"),
-                            rs.getString("tipoAttivita"), 
-                            LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                            LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                            rs.getString("tipoAttivita"),
+                            (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                            (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                             rs.getInt("idRicorrenza"),
-                            LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                            (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                         );
                     }
-                    rs.close();
                 } catch (SQLException e) {
                     // TODO
                 }
@@ -576,8 +572,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                         pdaInserire.setInizio(pdaInserire.getInizio().plusWeeks(1));
                                         pdaInserire.setFine(pdaInserire.getFine().plusWeeks(1));
                                     }
-                                    
-                                    st_insert.close();
                                 } catch (SQLException e) {
                                     // TODO - eccezioni
                                 }
@@ -606,7 +600,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                 del.setInt(2, prenotazione_modificata.getIdRicorrenza()); // TODO - Forse un controllo inutile, nel caso rimuovere dalla query
                                 del.executeUpdate();
                             }
-                            del.close();
                         }
                     } else {
                         // è stata posticipata 
@@ -662,8 +655,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                                     pdaInserire.setInizio(pdaInserire.getInizio().plusWeeks(1));
                                                     pdaInserire.setFine(pdaInserire.getFine().plusWeeks(1));
                                                 }
-                                                
-                                                st_insert.close();
                                             } catch (SQLException e) {
                                                 // TODO - eccezioni
                                             }
@@ -692,18 +683,16 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                     rs2.getString("codiceAulaPrenotata"),
                                     rs2.getString("emailDocenteResponsabile"),
                                     rs2.getString("denominazioneAttivita"),
-                                    rs2.getString("tipoAttivita"), 
-                                    LocalDateTime.parse(rs2.getString("dataEOraInizio"), DateTimeFMT), 
-                                    LocalDateTime.parse(rs2.getString("dataEOraFine"), DateTimeFMT), 
+                                    rs2.getString("tipoAttivita"),
+                                    (rs2.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs2.getString("dataEOraInizio"), DateTimeFMT),
+                                    (rs2.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs2.getString("dataEOraFine"), DateTimeFMT),
                                     rs2.getInt("idRicorrenza"),
-                                    LocalDate.parse(rs2.getString("dataFineSerie"), DateFMT)
-                                );
+                                    (rs2.getString("dataFineSerie") == null)? null :LocalDate.parse(rs2.getString("dataFineSerie"), DateFMT)
+                                );;
                             } else {
                                 throw new ErroreEccezione("Prenotazione non trovata. Id: "+prenotazione_modificata.getIdPrenotazione());
                             }
-                            rs.close();
                         }
-                        st2.close();
                     } catch (SQLException e) {
                         // TODO
                         if (e instanceof SQLiteException) {
@@ -756,11 +745,11 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         rs.getString("codiceAulaPrenotata"),
                         rs.getString("emailDocenteResponsabile"),
                         rs.getString("denominazioneAttivita"),
-                        rs.getString("tipoAttivita"), 
-                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                        LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                         rs.getInt("idRicorrenza"),
-                        LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                 } else {
                     result = prenotazione_da_rimuovere;
@@ -792,13 +781,12 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         del.executeUpdate();
                     }
                 }
-                del.close();
             } catch (SQLException e) {
+                e.printStackTrace();
                 throw e;
             }
-            rs.close();
-            st.close();
         } catch (SQLException e) {
+            e.printStackTrace();
             // TODO Auto-generated catch block
         }
         return false;
@@ -820,20 +808,18 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             ResultSet rs = st.executeQuery("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione");
             while (rs.next()) {
                 Prenotazione a = new Prenotazione(
-                    rs.getInt("idPrenotazione"),
-                    rs.getString("codiceAulaPrenotata"),
-                    rs.getString("emailDocenteResponsabile"),
-                    rs.getString("denominazioneAttivita"),
-                    rs.getString("tipoAttivita"), 
-                    LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                    LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
-                    rs.getInt("idRicorrenza"),
-                    LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
-                );
+                        rs.getInt("idPrenotazione"),
+                        rs.getString("codiceAulaPrenotata"),
+                        rs.getString("emailDocenteResponsabile"),
+                        rs.getString("denominazioneAttivita"),
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
+                        rs.getInt("idRicorrenza"),
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                    );
                 result.add(a);
             }
-            rs.close();
-            st.close();
         } catch (Exception e) {
             //TODO - Gestire le eccezioni
         }
@@ -851,19 +837,17 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         rs.getString("codiceAulaPrenotata"),
                         rs.getString("emailDocenteResponsabile"),
                         rs.getString("denominazioneAttivita"),
-                        rs.getString("tipoAttivita"), 
-                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                        LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                         rs.getInt("idRicorrenza"),
-                        LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                     result.add(a);
                 }
-                rs.close();
             } catch (SQLException e) {
                 // TODO
             }
-            st.close();
         } catch (Exception e) {
             //TODO - Gestire le eccezioni
         }
