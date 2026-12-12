@@ -1,10 +1,5 @@
 package it.unisa.ui;
 
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
-
 import it.unisa.db.Archivio;
 import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
@@ -14,6 +9,12 @@ import it.unisa.models.Prenotazione;
 import it.unisa.ui.dialogs.DialogAuleDisponibili;
 import it.unisa.ui.dialogs.DialogConfermaElPrenotazioni;
 import it.unisa.ui.dialogs.DialogPrenotazione;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -118,22 +119,27 @@ public class PrenotazioneSezione extends BorderPane {
             return;
         }
 
-        List<Aula> aule = new ArrayList<>();
-        Iterable<Aula> auleArchivio = Archivio.gestioneArchivio.getAule();
-        if (auleArchivio != null) {
-            for (Aula a : auleArchivio) aule.add(a);
-        }
-        aule.sort(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));
-        filtroAula.getItems().setAll(aule);
+        try {
+            List<Aula> aule = new ArrayList<>();
+            Iterable<Aula> auleArchivio = Archivio.gestioneArchivio.getAule();
+            if (auleArchivio != null) {
+                for (Aula a : auleArchivio) aule.add(a);
+            }
+            aule.sort(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));
+            filtroAula.getItems().setAll(aule);
 
-        List<Docente> docenti = new ArrayList<>();
-        Iterable<Docente> docentiArchivio = Archivio.gestioneArchivio.getDocente();
-        if (docentiArchivio != null) {
-            for (Docente d : docentiArchivio) docenti.add(d);
+            List<Docente> docenti = new ArrayList<>();
+            Iterable<Docente> docentiArchivio = Archivio.gestioneArchivio.getDocenti();
+            if (docentiArchivio != null) {
+                for (Docente d : docentiArchivio) docenti.add(d);
+            }
+            docenti.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                    .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+            filtroDocente.getItems().setAll(docenti);
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore caricamento filtri",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile caricare aule e docenti.");
         }
-        docenti.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
-                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
-        filtroDocente.getItems().setAll(docenti);
     }
 
     /**
@@ -156,25 +162,30 @@ public class PrenotazioneSezione extends BorderPane {
             return;
         }
 
-        Iterable<Prenotazione> tutte = Archivio.gestioneArchivio.getPrenotazioni();
-        if (tutte == null) return;
+        try {
+            Iterable<Prenotazione> tutte = Archivio.gestioneArchivio.getPrenotazioni();
+            if (tutte == null) return;
 
-        Aula aula = filtroAula.getValue();
-        Docente docente = filtroDocente.getValue();
-        String attivita = txtAttivita.getText().trim().toLowerCase(Locale.ROOT);
+            Aula aula = filtroAula.getValue();
+            Docente docente = filtroDocente.getValue();
+            String attivita = txtAttivita.getText().trim().toLowerCase(Locale.ROOT);
 
-        for (Prenotazione p : tutte) {
-            boolean okAula = aula == null || aula.getCodice().equals(p.getAulaCodice());
-            boolean okDocente = docente == null || docente.getEmail().equals(p.getDocenteEmail());
-            boolean okAttivita = attivita.isEmpty()
-                    || p.getDenominazione().toLowerCase(Locale.ROOT).contains(attivita)
-                    || p.getTipo().toLowerCase(Locale.ROOT).contains(attivita);
+            for (Prenotazione p : tutte) {
+                boolean okAula = aula == null || aula.getCodice().equals(p.getAulaCodice());
+                boolean okDocente = docente == null || docente.getEmail().equals(p.getDocenteEmail());
+                boolean okAttivita = attivita.isEmpty()
+                        || p.getDenominazione().toLowerCase(Locale.ROOT).contains(attivita)
+                        || p.getTipo().toLowerCase(Locale.ROOT).contains(attivita);
 
-            if (okAula && okDocente && okAttivita) {
-                lista.add(p);
+                if (okAula && okDocente && okAttivita) {
+                    lista.add(p);
+                }
             }
+            lista.sort(Comparator.comparing(Prenotazione::getInizio));
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore caricamento",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile caricare le prenotazioni.");
         }
-        lista.sort(Comparator.comparing(Prenotazione::getInizio));
     }
 
     /**
@@ -182,7 +193,9 @@ public class PrenotazioneSezione extends BorderPane {
      * @param prenotazione la prenotazione da modificare, o null per crearne una nuova
      */
     private void apri(Prenotazione prenotazione) {
-        DialogPrenotazione dialog = (prenotazione == null) ? new DialogPrenotazione() : new DialogPrenotazione(prenotazione);
+        DialogPrenotazione dialog = (prenotazione == null)
+                ? new DialogPrenotazione()
+                : new DialogPrenotazione(prenotazione);
 
         UiUtility.<Prenotazione>mostraDialog(this, dialog, risultato -> {
             if (risultato == null) return;
@@ -208,8 +221,10 @@ public class PrenotazioneSezione extends BorderPane {
                             "Impossibile salvare la prenotazione. Verifica i dati inseriti.");
                 }
             } catch (ConflictsEccezione ex) {
+                int n = (ex.getConflitti() != null) ? ex.getConflitti().size() : 0;
+                String dettaglio = n > 0 ? " (" + n + " sovrapposizioni rilevate)" : "";
                 UiUtility.mostraMessaggio(this, "Conflitto di orario",
-                        "L'aula o il docente risultano già impegnati nella fascia oraria selezionata.");
+                        "L'aula o il docente risultano già impegnati nella fascia oraria selezionata" + dettaglio + ".");
             } catch (ErroreEccezione ex) {
                 String msg = (ex.getMessage() != null && !ex.getMessage().isEmpty())
                         ? ex.getMessage()
@@ -229,22 +244,36 @@ public class PrenotazioneSezione extends BorderPane {
             return;
         }
 
+        Iterable<Prenotazione> tutte;
+        try {
+            tutte = Archivio.gestioneArchivio.getPrenotazioni();
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile recuperare le prenotazioni della serie.");
+            return;
+        }
+
         UiUtility.<Boolean>mostraDialog(this,
-                new DialogConfermaElPrenotazioni(p, Archivio.gestioneArchivio.getPrenotazioni()),
+                new DialogConfermaElPrenotazioni(p, tutte),
                 serie -> {
                     if (serie == null) return;
 
-                    boolean eliminato;
-                    if (serie && p.getIdRicorrenza() != null) {
-                        eliminato = Archivio.gestioneArchivio.removeSerie(p.getIdRicorrenza(), p.getInizio());
-                    } else {
-                        eliminato = Archivio.gestioneArchivio.removePrenotazione(p) != null;
-                    }
+                    try {
+                        boolean eliminato;
+                        if (serie && p.getIdRicorrenza() != null) {
+                            eliminato = Archivio.gestioneArchivio.removeSerie(p.getIdRicorrenza(), p.getInizio());
+                        } else {
+                            eliminato = Archivio.gestioneArchivio.removePrenotazione(p) != null;
+                        }
 
-                    aggiorna();
-                    if (!eliminato) {
+                        aggiorna();
+                        if (!eliminato) {
+                            UiUtility.mostraMessaggio(this, "Errore eliminazione",
+                                    "Impossibile eliminare la prenotazione selezionata.");
+                        }
+                    } catch (ErroreEccezione ex) {
                         UiUtility.mostraMessaggio(this, "Errore eliminazione",
-                                "Impossibile eliminare la prenotazione selezionata.");
+                                ex.getMessage() != null ? ex.getMessage() : "Impossibile eliminare la prenotazione selezionata.");
                     }
                 });
     }

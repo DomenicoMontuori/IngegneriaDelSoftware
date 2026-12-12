@@ -9,6 +9,7 @@ import it.unisa.models.Aula;
 import it.unisa.models.Prenotazione;
 import it.unisa.ui.dialogs.DialogAula;
 import it.unisa.ui.dialogs.DialogConfermaEliminazione;
+
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -64,13 +65,18 @@ public class AulaSezione extends BorderPane {
 
     private void caricaAule() {
         listaAule.clear();
-        if (Archivio.gestioneArchivio != null) {
+        if (Archivio.gestioneArchivio == null) return;
+
+        try {
             Iterable<Aula> aule = Archivio.gestioneArchivio.getAule();
             if (aule != null) {
                 for (Aula a : aule) {
                     listaAule.add(a);
                 }
             }
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore caricamento",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile caricare le aule.");
         }
     }
 
@@ -102,19 +108,25 @@ public class AulaSezione extends BorderPane {
 
         listaAule.clear();
         if (Archivio.gestioneArchivio != null) {
-            Iterable<Aula> aule = Archivio.gestioneArchivio.getAule();
-            if (aule != null) {
-                for (Aula a : aule) {
-                    boolean okCodice = codice.isEmpty() || a.getCodice().toLowerCase().contains(codice);
-                    boolean okNome = nome.isEmpty() || a.getNome().toLowerCase().contains(nome);
-                    boolean okEdificio = edificio.isEmpty() || a.getEdificio().toLowerCase().contains(edificio);
-                    boolean okCapienza = (capienzaMin == null) || (a.getCapienza() >= capienzaMin);
-                    boolean okPiano = (piano == null) || (a.getPiano() == piano);
+            try {
+                Iterable<Aula> aule = Archivio.gestioneArchivio.getAule();
+                if (aule != null) {
+                    for (Aula a : aule) {
+                        boolean okCodice = codice.isEmpty() || a.getCodice().toLowerCase().contains(codice);
+                        boolean okNome = nome.isEmpty() || a.getNome().toLowerCase().contains(nome);
+                        boolean okEdificio = edificio.isEmpty() || a.getEdificio().toLowerCase().contains(edificio);
+                        boolean okCapienza = (capienzaMin == null) || (a.getCapienza() >= capienzaMin);
+                        boolean okPiano = (piano == null) || (a.getPiano() == piano);
 
-                    if (okCodice && okNome && okEdificio && okCapienza && okPiano) {
-                        listaAule.add(a);
+                        if (okCodice && okNome && okEdificio && okCapienza && okPiano) {
+                            listaAule.add(a);
+                        }
                     }
                 }
+            } catch (ErroreEccezione ex) {
+                UiUtility.mostraMessaggio(this, "Errore ricerca",
+                        ex.getMessage() != null ? ex.getMessage() : "Impossibile eseguire la ricerca.");
+                return;
             }
         }
 
@@ -142,7 +154,8 @@ public class AulaSezione extends BorderPane {
                         UiUtility.mostraMessaggio(this, "Errore inserimento", "Codice aula già esistente o dati non validi.");
                     }
                 } catch (ErroreEccezione ex) {
-                    UiUtility.mostraMessaggio(this, "Errore inserimento", ex.getMessage());
+                    UiUtility.mostraMessaggio(this, "Errore inserimento",
+                            ex.getMessage() != null ? ex.getMessage() : "Impossibile inserire l'aula.");
                 }
             }
         });
@@ -158,7 +171,8 @@ public class AulaSezione extends BorderPane {
                         UiUtility.mostraMessaggio(this, "Errore modifica", "Impossibile aggiornare l'aula.");
                     }
                 } catch (ErroreEccezione ex) {
-                    UiUtility.mostraMessaggio(this, "Errore modifica", ex.getMessage());
+                    UiUtility.mostraMessaggio(this, "Errore modifica",
+                            ex.getMessage() != null ? ex.getMessage() : "Impossibile aggiornare l'aula.");
                 }
             }
         });
@@ -168,21 +182,32 @@ public class AulaSezione extends BorderPane {
         if (Archivio.gestioneArchivio == null) return;
 
         List<Prenotazione> prenotazioniAssociate = new ArrayList<>();
-        Iterable<Prenotazione> tutte = Archivio.gestioneArchivio.getPrenotazioni();
-        if (tutte != null) {
-            for (Prenotazione p : tutte) {
-                if (aula.getCodice().equals(p.getAulaCodice())) {
-                    prenotazioniAssociate.add(p);
+        try {
+            Iterable<Prenotazione> tutte = Archivio.gestioneArchivio.getPrenotazioni();
+            if (tutte != null) {
+                for (Prenotazione p : tutte) {
+                    if (aula.getCodice().equals(p.getAulaCodice())) {
+                        prenotazioniAssociate.add(p);
+                    }
                 }
             }
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile verificare le prenotazioni dell'aula.");
+            return;
         }
 
         UiUtility.<Boolean>mostraDialog(this, new DialogConfermaEliminazione(aula, prenotazioniAssociate), confermato -> {
             if (Boolean.TRUE.equals(confermato)) {
-                if (Archivio.gestioneArchivio.removeAula(aula) != null) {
-                    caricaAule();
-                } else {
-                    UiUtility.mostraMessaggio(this, "Errore eliminazione", "Impossibile eliminare l'aula.");
+                try {
+                    if (Archivio.gestioneArchivio.removeAula(aula) != null) {
+                        caricaAule();
+                    } else {
+                        UiUtility.mostraMessaggio(this, "Errore eliminazione", "Impossibile eliminare l'aula.");
+                    }
+                } catch (ErroreEccezione ex) {
+                    UiUtility.mostraMessaggio(this, "Errore eliminazione",
+                            ex.getMessage() != null ? ex.getMessage() : "Impossibile eliminare l'aula.");
                 }
             }
         });
