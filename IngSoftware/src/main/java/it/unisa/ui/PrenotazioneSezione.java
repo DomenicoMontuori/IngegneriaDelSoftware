@@ -185,8 +185,9 @@ public class PrenotazioneSezione extends BorderPane {
         DialogPrenotazione dialog = (prenotazione == null) ? new DialogPrenotazione() : new DialogPrenotazione(prenotazione);
 
         UiUtility.<Prenotazione>mostraDialog(this, dialog, risultato -> {
-            if (risultato == null || Archivio.gestioneArchivio == null) {
-                UiUtility.mostraMessaggio(this, "Errore", "Impossibile aprire il dialog");
+            if (risultato == null) return;
+            if (Archivio.gestioneArchivio == null) {
+                UiUtility.mostraMessaggio(this, "Errore", "Archivio non disponibile: impossibile salvare la prenotazione.");
                 return;
             }
 
