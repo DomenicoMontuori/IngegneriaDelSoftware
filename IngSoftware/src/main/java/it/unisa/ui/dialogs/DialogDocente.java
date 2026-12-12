@@ -1,8 +1,10 @@
 package it.unisa.ui.dialogs;
 
 import it.unisa.db.Archivio;
+import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Docente;
 import it.unisa.ui.UiUtility;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -55,29 +57,33 @@ public class DialogDocente extends VBox {
         String cognome = campoCognome.getText().trim();
         String email = campoEmail.getText().trim();
 
-        // 1. Verifica che non ci siano campi vuoti
         if (nome.isEmpty() || cognome.isEmpty() || email.isEmpty()) {
             mostraErrore("Tutti i campi sono obbligatori.");
             return;
         }
 
-        // 2. Controllo formato email di base
         if (!email.contains("@") || !email.contains(".")) {
             mostraErrore("Inserisci un indirizzo email istituzionale valido.");
             return;
         }
 
-        // 3. Se stiamo creando un nuovo docente (campoEmail abilitato), verifica che l'email sia univoca
-        if (!campoEmail.isDisabled() && Archivio.gestioneArchivio != null && Archivio.gestioneArchivio.getDocente() != null) {
-            for (Docente esistente : Archivio.gestioneArchivio.getDocente()) {
-                if (esistente.getEmail().equalsIgnoreCase(email)) {
-                    mostraErrore("Esiste già un docente con questa email.");
-                    return;
+        if (!campoEmail.isDisabled() && Archivio.gestioneArchivio != null) {
+            try {
+                Iterable<Docente> docenti = Archivio.gestioneArchivio.getDocenti();
+                if (docenti != null) {
+                    for (Docente esistente : docenti) {
+                        if (esistente.getEmail().equalsIgnoreCase(email)) {
+                            mostraErrore("Esiste già un docente con questa email.");
+                            return;
+                        }
+                    }
                 }
+            } catch (ErroreEccezione ex) {
+                mostraErrore(ex.getMessage() != null ? ex.getMessage() : "Impossibile verificare l'email nel database.");
+                return;
             }
         }
 
-        // 4. Crea l'oggetto Docente e chiude l'overlay restituendo il risultato
         Docente docente = new Docente(email, nome, cognome);
         UiUtility.chiudiDialog(btnSalva, docente);
     }
