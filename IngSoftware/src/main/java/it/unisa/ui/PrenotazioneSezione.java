@@ -10,6 +10,7 @@ import it.unisa.ui.dialogs.DialogAuleDisponibili;
 import it.unisa.ui.dialogs.DialogConfermaElPrenotazioni;
 import it.unisa.ui.dialogs.DialogPrenotazione;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -59,15 +60,15 @@ public class PrenotazioneSezione extends BorderPane {
      */
     @FXML private TableView<Prenotazione> tabellaPrenotazioni;
     /**
-     * [Colonne Tabella] Bind {@link FXML} alle {@link TableColumn} per visualizzare le prenotazioni
+     * [Colonne Tabella] Bind {@link FXML} alle {@link TableColumn} per visualizzare le date di inizio e fine delle prenotazioni
      */
-    @FXML private TableColumn<Prenotazione, String> colInizio, colFine, colAulaPrenotazione;
+    @FXML private TableColumn<Prenotazione, LocalDateTime> colInizio, colFine;
     /**
-     * [Colonne Tabella] Bind {@link FXML} alle {@link TableColumn} per visualizzare le prenotazioni
+     * [Colonne Tabella] Bind {@link FXML} alle {@link TableColumn} per visualizzare le informazioni delle prenotazioni
      */
-    @FXML private TableColumn<Prenotazione, String> colDocentePrenotazione, colTipoAttivita, colDenominazione, colRicorrenza;
+    @FXML private TableColumn<Prenotazione, String> colDocentePrenotazione, colTipoAttivita, colDenominazione, colRicorrenza, colAulaPrenotazione;
     /**
-     * [Colonne Tabella] Bind {@link FXML} alle {@link TableColumn} per visualizzare le prenotazioni
+     * [Colonne Tabella] Bind {@link FXML} alle {@link TableColumn} per visualizzare le azioni delle prenotazioni
      */
     @FXML private TableColumn<Prenotazione, Void> colAzioniPrenotazione;
 
@@ -91,8 +92,8 @@ public class PrenotazioneSezione extends BorderPane {
         UiUtility.scelta(filtroAula, a -> a.getCodice() + " — " + a.getNome());
         UiUtility.scelta(filtroDocente, d -> d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")");
 
-        UiUtility.colonna(colInizio, p -> UiUtility.DATA.format(p.getInizio()));
-        UiUtility.colonna(colFine, p -> UiUtility.DATA.format(p.getFine()));
+        UiUtility.colonnaData(colInizio, Prenotazione::getInizio);
+        UiUtility.colonnaData(colFine, Prenotazione::getFine);
         UiUtility.colonna(colAulaPrenotazione, Prenotazione::getAulaCodice);
         UiUtility.colonna(colDocentePrenotazione, Prenotazione::getDocenteEmail);
         UiUtility.colonna(colTipoAttivita, Prenotazione::getTipo);
