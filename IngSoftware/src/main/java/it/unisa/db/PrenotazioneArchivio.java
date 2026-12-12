@@ -107,11 +107,14 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
         List<TuplaIntervallo> occorrenze = new ArrayList<>();
         LocalDate limite = p.getFineRicorrenza();
-        LocalDateTime inizio = p.getInizio().plusWeeks(1);
-        long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
-        while (!inizio.toLocalDate().isAfter(limite)) {
-            occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
-            inizio = inizio.plusWeeks(1);
+        if (limite!=null){
+            LocalDateTime inizio = p.getInizio().plusWeeks(1);
+            long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
+            while (!inizio.toLocalDate().isAfter(limite)) {
+                occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
+                inizio = inizio.plusWeeks(1);
+            
+            }
         }
         return occorrenze;
     }
@@ -441,7 +444,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             // se in memoria c'ea una serie e ora non c'è più allora sono eliminate solo le occorrenze succesive.
             if (inMemoria.getIdRicorrenza() != null) {
                 for (TuplaIdInizio r : this.getSerieShort(inMemoria.getIdRicorrenza())) {
-                    if (r.id == prenotazione_modificata.getIdPrenotazione()) continue;
+                    if (prenotazione_modificata.getIdPrenotazione().equals(r.id)) continue;
                     if (r.inizio.isBefore(inMemoria.getInizio())) {
                         precedenti.add(r);
                     } else {
@@ -473,8 +476,19 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             // tutti i precedenti alla data di fine serie devono avere ovviamente dataFineSerie uguale alla modifica fatta
             if (!precedenti.isEmpty()) {
                 try (PreparedStatement st = this.conn.prepareStatement("UPDATE Prenotazione SET dataFineSerie = ? WHERE idRicorrenza = ? AND dataEOraInizio < ?")) {
-                    st.setString(1, inMemoria.getFineRicorrenza().format(DateFMT));
-                    st.setInt(2, inMemoria.getIdRicorrenza());
+                    if (prenotazione_modificata.getFineRicorrenza()==null) {
+                        Duration d = Duration.between(inMemoria.getInizio(), inMemoria.getFine());
+                        LocalDateTime last = null;
+                        for (TuplaIdInizio t : precedenti) {
+                            LocalDateTime f = t.inizio.plus(d);
+                            if (last == null || last.isBefore(f)) {
+                                last=f;
+                            }
+                        }
+                        st.setString(1, last.toLocalDate().format(DateFMT));
+                    } else st.setString(1, prenotazione_modificata.getFineRicorrenza().format(DateFMT));
+                    if (inMemoria.getIdRicorrenza()==null) st.setNull(2, Types.INTEGER);
+                    else st.setInt(2, inMemoria.getIdRicorrenza());
                     st.setString(3, prenotazione_modificata.getInizio().format(DateTimeFMT));
                     st.executeUpdate();
                 }
@@ -485,7 +499,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             // modifiche anche sulla prenotazione stess, tipo sul docente o su aula, se dovesse ritoccare solo una cosa, avremmo due prenotazioni staccate, certo forse scomodo ma non credo sia totalmente scorretto
             // non so se vada contro un requisito, devo controllare. 
             Integer nuovoIdSerie = (prenotazione_modificata.getFineRicorrenza() == null) ? null : Integer.valueOf(prenotazione_modificata.getIdPrenotazione());
-            if (occorrenze.size()>0){
+            // if (occorrenze.size()>0){
                 try (PreparedStatement st_update = this.conn.prepareStatement("UPDATE Prenotazione SET codiceAulaPrenotata = ?, emailDocenteResponsabile = ?, denominazioneAttivita = ?, tipoAttivita = ?, dataEOraInizio = ?, dataEOraFine = ?, idRicorrenza = ?, dataFineSerie = ? WHERE idPrenotazione = ?")) {
                     st_update.setString(1, prenotazione_modificata.getAulaCodice());
                     st_update.setString(2, prenotazione_modificata.getDocenteEmail());
@@ -500,10 +514,18 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     // essenzialmente prima aggiorna le esistenti, poi crea. così è inutili cancellarle per poi reinserirle. mi salvo le successive e le modifico.
                     // noncausano sovrapposizioni perchè escluse dalla ricerca. 
                     // TODO - controllare se le collezioni sono giuste, o se si possono cambiare
-                    for (int i = 0; i < occorrenze.size(); i++) {
-                        if (i - 1 < successive.size()) {
+                    for (int i = 0; i < occorrenze.size()+1; i++) {
+                        if (i <= successive.size()) {
                             st_update.setString(5, occorrenze.get(i).inizio.format(DateTimeFMT));
                             st_update.setString(6, occorrenze.get(i).fine.format(DateTimeFMT));
+                            if (i==0) {
+                                st_update.setInt(9, prenotazione_modificata.getIdPrenotazione());
+                                System.out.println(String.valueOf(i)+" "+prenotazione_modificata.getIdPrenotazione());
+
+                            } else {
+                                st_update.setInt(9, successive.get(i-1).id);
+                                System.out.println(String.valueOf(i)+" "+successive.get(i-1).id);
+                            }
                             if (st_update.executeUpdate() != 1) {
                                 throw new ErroreEccezione("Prenotazione non trovata. Id: " + prenotazione_modificata.getIdPrenotazione());
                             }
@@ -515,21 +537,25 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                                 st_insert.setString(4, prenotazione_modificata.getTipo());
                                 st_insert.setString(5, occorrenze.get(i).inizio.format(DateTimeFMT));
                                 st_insert.setString(6, occorrenze.get(i).fine.format(DateTimeFMT));
+                                if (nuovoIdSerie == null) st_insert.setNull(7, Types.INTEGER);
+                                else st_insert.setInt(7, nuovoIdSerie);
+                                if (prenotazione_modificata.getFineRicorrenza() == null) st_insert.setNull(8, Types.VARCHAR);
+                                else st_insert.setString(8, prenotazione_modificata.getFineRicorrenza().format(DateFMT));
                                 st_insert.executeUpdate();
                             }
                         }
                     }
                     // se sono finite le occorrenze generate allora sono finite le occorenze ceh questa prenotazione modificata possiede dunque bisogna togliere le successive in avanzo
                     for (int i = occorrenze.size() - 1; i < successive.size(); i++) {
-                         try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ?")) {
+                        if (i<0) continue;
+                        try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ?")) {
                             st.setInt(1, successive.get(i).id);
                             st.executeUpdate();
                         }
                     }
                 }
-            }
+            
             // se arriva qui senza errori allora posso confermare le modifiche
-            inviaAggiornamenti = true;
             // leggo il risultato in memoria, evito di usare qui returnings. più che altro perchè non ho un punto esatto in cui faccio questa modifica e potrei salvarla. quindi piuttosto uso una query in più
             // per ritornarla 
             result = get(prenotazione_modificata.getIdPrenotazione());
@@ -538,6 +564,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             if (result == null) {
                 throw new ErroreEccezione("Prenotazione non trovata dopo la modifica. Id: " +prenotazione_modificata.getIdPrenotazione());
             }
+            inviaAggiornamenti = true;
         } catch (SQLException e) {
 
         } finally {
@@ -674,7 +701,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @return {@code true} se le prenotazioni sono state rimosse, {@code false} se la rimozione fallisce
      */
     public boolean removeSerie(int idSerie, LocalDateTime data_di_inizio) {
-        try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, dataEOraInizio FROM Prenotazione WHERE idRicorrenza = ?")) {
+        try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, dataEOraInizio, idRicorrenza FROM Prenotazione WHERE idRicorrenza = ?")) {
             st.setInt(1, idSerie);
             try (ResultSet rs = st.executeQuery();PreparedStatement del = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? AND idRicorrenza = ?")) {
                 while (rs.next()) {
@@ -684,8 +711,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         del.executeUpdate();
                     }
                 }
-                del.close();
             } catch (SQLException e) {
+                e.printStackTrace();
                 throw e;
             }
             return true;
