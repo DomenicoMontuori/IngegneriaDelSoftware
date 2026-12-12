@@ -178,7 +178,7 @@ public class Archivio {
      * @pre {@code prenotazione_modificata != null}
      * @post Se il risultato non è {@code null} la prenotazione nell'archivio ha i valori di {@code prenotazione_modificata}, altrimenti l'archivio è invariato
      * @return La Prenotazione modificata o {@code null}
-     * @throws ErroreEccezione 
+     * @throws ErroreEccezione Se si verifica un errore nella query o nella sua esecuzione
      * @see sovrapposizioneprenotazione
      */
     public Prenotazione editPrenotazione(Prenotazione prenotazione_modificata) throws ErroreEccezione {return this.prenotazione.edit(prenotazione_modificata);} 
