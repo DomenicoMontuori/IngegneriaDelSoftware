@@ -14,4 +14,7 @@ public class ConflictsEccezione extends ErroreEccezione {
 	public String getMessage() {
         return message;
     }
+    public Set<Integer> getConflitti() {
+        return this.conflitti;
+    }
 }
