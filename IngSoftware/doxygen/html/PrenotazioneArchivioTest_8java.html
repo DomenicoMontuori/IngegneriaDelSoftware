@@ -1,0 +1,222 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Gestore prenotazioni aule: Riferimenti per il file src/test/java/it/unisa/db/PrenotazioneArchivioTest.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Gestore prenotazioni aule
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generato da Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Cerca" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('PrenotazioneArchivioTest_8java.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Caricamento in corso...</div>
+<div class="SRStatus" id="Searching">Ricerca in corso...</div>
+<div class="SRStatus" id="NoMatches">Nessun risultato</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Riferimenti per il file PrenotazioneArchivioTest.java</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>import org.junit.jupiter.api.Assertions.assertEquals;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertFalse;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertNotNull;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertNull;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertSame;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertThrows;</code><br />
+<code>import org.junit.jupiter.api.Assertions.assertTrue;</code><br />
+<code>import org.junit.jupiter.api.Assumptions.abort;</code><br />
+<code>import java.net.URISyntaxException;</code><br />
+<code>import java.nio.file.Files;</code><br />
+<code>import java.nio.file.Path;</code><br />
+<code>import java.nio.file.Paths;</code><br />
+<code>import java.sql.Connection;</code><br />
+<code>import java.sql.DriverManager;</code><br />
+<code>import java.sql.SQLException;</code><br />
+<code>import java.sql.Statement;</code><br />
+<code>import java.time.LocalDate;</code><br />
+<code>import java.time.LocalDateTime;</code><br />
+<code>import java.util.ArrayList;</code><br />
+<code>import org.junit.jupiter.api.BeforeEach;</code><br />
+<code>import org.junit.jupiter.api.Test;</code><br />
+<code>import it.unisa.exception.ErroreEccezione;</code><br />
+<code>import it.unisa.models.Prenotazione;</code><br />
+<code>import it.unisa.utility.TestUtility;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Grafo delle dipendenze di inclusione per PrenotazioneArchivioTest.java:</div>
+<div class="dyncontent">
+<div class="center"><img src="PrenotazioneArchivioTest_8java__incl.png" border="0" usemap="#asrc_2test_2java_2it_2unisa_2db_2PrenotazioneArchivioTest_8java" loading="lazy" alt=""/></div>
+<map name="asrc_2test_2java_2it_2unisa_2db_2PrenotazioneArchivioTest_8java" id="asrc_2test_2java_2it_2unisa_2db_2PrenotazioneArchivioTest_8java">
+<area shape="rect" title=" " alt="" coords="2952,5,3194,50"/>
+<area shape="rect" title=" " alt="" coords="5,98,266,143"/>
+<area shape="poly" title=" " alt="" coords="2949,30,2418,39,1652,51,869,71,537,84,281,100,281,95,537,79,868,66,1652,46,2418,33,2954,30"/>
+<area shape="rect" title=" " alt="" coords="289,98,550,143"/>
+<area shape="poly" title=" " alt="" coords="2949,30,2467,40,1784,53,1088,73,793,86,565,100,565,95,793,80,1088,68,1784,48,2467,35,2954,30"/>
+<area shape="rect" title=" " alt="" coords="573,98,834,143"/>
+<area shape="poly" title=" " alt="" coords="2949,31,1916,56,1307,75,1049,87,849,101,849,95,1049,82,1307,70,1916,50,2954,31"/>
+<area shape="rect" title=" " alt="" coords="858,106,1144,134"/>
+<area shape="poly" title=" " alt="" coords="2949,29,2639,35,2194,45,1680,66,1415,81,1156,101,1101,107,1101,101,1155,95,1415,76,1679,60,2194,40,2639,30,2955,29"/>
+<area shape="rect" title=" " alt="" coords="1168,106,1466,134"/>
+<area shape="poly" title=" " alt="" coords="2949,31,2686,39,2321,51,1902,71,1477,101,1421,107,1421,101,1477,95,1901,65,2320,45,2686,34,2955,31"/>
+<area shape="rect" title=" " alt="" coords="1489,98,1750,143"/>
+<area shape="poly" title=" " alt="" coords="2949,32,2439,53,2106,72,1765,100,1765,95,2106,67,2439,48,2954,31"/>
+<area shape="rect" title=" " alt="" coords="1773,106,2060,134"/>
+<area shape="poly" title=" " alt="" coords="2954,35,2561,61,2317,79,2073,101,2022,107,2022,101,2073,95,2317,73,2560,55,2949,35"/>
+<area shape="rect" title=" " alt="" coords="2084,106,2355,134"/>
+<area shape="poly" title=" " alt="" coords="2955,39,2684,67,2366,101,2322,106,2321,101,2366,95,2683,61,2949,39"/>
+<area shape="rect" title=" " alt="" coords="2378,106,2589,134"/>
+<area shape="poly" title=" " alt="" coords="2955,45,2601,101,2570,106,2569,101,2600,95,2949,46"/>
+<area shape="rect" title=" " alt="" coords="2612,106,2744,134"/>
+<area shape="poly" title=" " alt="" coords="2969,50,2756,101,2740,105,2740,99,2755,95,2964,51"/>
+<area shape="rect" title=" " alt="" coords="2768,106,2898,134"/>
+<area shape="poly" title=" " alt="" coords="3018,50,2882,103,2881,98,3013,51"/>
+<area shape="rect" title=" " alt="" coords="2922,106,3058,134"/>
+<area shape="poly" title=" " alt="" coords="3056,49,3014,97,3011,92,3051,51"/>
+<area shape="rect" title=" " alt="" coords="3082,106,3232,134"/>
+<area shape="poly" title=" " alt="" coords="3094,48,3137,96,3132,94,3092,53"/>
+<area shape="rect" title=" " alt="" coords="3256,106,3429,134"/>
+<area shape="poly" title=" " alt="" coords="3138,48,3291,102,3286,101,3137,53"/>
+<area shape="rect" title=" " alt="" coords="3453,106,3618,134"/>
+<area shape="poly" title=" " alt="" coords="3194,48,3441,95,3466,103,3461,102,3440,101,3193,53"/>
+<area shape="rect" title=" " alt="" coords="3642,106,3786,134"/>
+<area shape="poly" title=" " alt="" coords="3194,37,3399,60,3631,95,3654,103,3649,102,3630,101,3398,65,3194,42"/>
+<area shape="rect" title=" " alt="" coords="3810,106,3962,134"/>
+<area shape="poly" title=" " alt="" coords="3194,33,3472,54,3635,72,3799,95,3824,103,3819,102,3798,101,3635,77,3471,59,3194,38"/>
+<area shape="rect" title=" " alt="" coords="3987,106,4172,134"/>
+<area shape="poly" title=" " alt="" coords="3194,31,3545,52,3760,70,3975,95,4008,103,4002,103,3974,101,3759,76,3545,57,3194,36"/>
+<area shape="rect" title=" " alt="" coords="4197,106,4333,134"/>
+<area shape="poly" title=" " alt="" coords="3194,26,3385,29,3632,40,3908,61,4048,76,4185,95,4209,103,4204,102,4184,101,4048,81,3908,66,3632,45,3385,35,3194,31"/>
+<area shape="rect" title=" " alt="" coords="4358,106,4580,134"/>
+<area shape="poly" title=" " alt="" coords="3194,28,3410,34,3696,46,4019,66,4345,95,4388,104,4383,103,4345,101,4019,71,3696,51,3410,40,3194,34"/>
+<area shape="rect" title=" " alt="" coords="4604,106,4779,134"/>
+<area shape="poly" title=" " alt="" coords="3194,25,3449,27,3796,35,4192,57,4394,73,4592,95,4625,103,4619,103,4591,101,4393,79,4191,62,3796,41,3449,32,3194,31"/>
+<area shape="rect" title=" " alt="" coords="4803,98,4983,143"/>
+<area shape="poly" title=" " alt="" coords="3194,29,3990,50,4444,70,4636,82,4790,98,4785,98,4636,87,4444,75,3990,55,3194,34"/>
+<area shape="rect" title=" " alt="" coords="5008,106,5218,134"/>
+<area shape="poly" title=" " alt="" coords="3194,28,4100,50,4617,70,4832,82,4996,95,5037,104,5032,103,4995,101,4832,87,4617,75,4099,56,3194,34"/>
+<area shape="rect" title=" " alt="" coords="5242,106,5421,134"/>
+<area shape="poly" title=" " alt="" coords="3194,27,3623,33,4211,45,4799,65,5045,79,5230,95,5265,103,5260,103,5230,101,5044,84,4799,71,4210,51,3622,38,3194,33"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Composti</h2></td></tr>
+<tr class="memitem:it_2Eunisa_2Edb_2EPrenotazioneArchivioTest" id="r_it_2Eunisa_2Edb_2EPrenotazioneArchivioTest"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivioTest.html">it.unisa.db.PrenotazioneArchivioTest</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Package</h2></td></tr>
+<tr class="memitem:it_2Eunisa_2Edb" id="r_it_2Eunisa_2Edb"><td class="memItemLeft">package &#160;</td><td class="memItemRight"><a class="el" href="namespaceit_1_1unisa_1_1db.html">it.unisa.db</a></td></tr>
+</table>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="dir_120ed4da3e3217b1e7fc0b4f48568e79.html">test</a></li><li class="navelem"><a href="dir_97debbc39e3b917fca663601bb2b0709.html">java</a></li><li class="navelem"><a href="dir_8cbe217f081c6dcc6cafb599237d09b5.html">it</a></li><li class="navelem"><a href="dir_666269bb35d7de8d6493ddcf620411f2.html">unisa</a></li><li class="navelem"><a href="dir_a7bd835c23eb1ae59f4ba18cdcc38276.html">db</a></li><li class="navelem"><a href="PrenotazioneArchivioTest_8java.html">PrenotazioneArchivioTest.java</a></li>
+    <li class="footer">Generato da <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

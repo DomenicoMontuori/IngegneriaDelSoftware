@@ -1,0 +1,18 @@
+<map id="it.unisa.db.ArchivioTest" name="it.unisa.db.ArchivioTest">
+<area shape="rect" id="Node000001" title=" " alt="" coords="801,83,973,111"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1db_1_1Archivio.html" title="Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni." alt="" coords="590,83,737,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="752,94,803,97,797,97,752,100"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="644,65,651,59,663,57,676,59,684,65,686,74,682,85,679,81,681,74,679,68,674,64,664,62,653,64,646,70"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1db_1_1AulaArchivio.html" title="Archivio che si occupa di gestire le aule salvate nella tabella Aula del database." alt="" coords="262,16,437,44"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="452,41,567,64,624,83,619,83,566,69,452,47"/>
+<area shape="rect" id="Node000004" href="$interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="5,5,200,50"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="215,26,264,28,259,30,216,31"/>
+<area shape="rect" id="Node000005" href="$classit_1_1unisa_1_1db_1_1DocenteArchivio.html" title="L&#39;archivio che si occupa di gestire i docenti salvati nella tabella Docente del database." alt="" coords="249,83,449,111"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="465,94,592,97,587,97,465,100"/>
+<area shape="rect" id="Node000006" href="$interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="5,75,200,119"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="215,94,251,96,246,98,216,100"/>
+<area shape="rect" id="Node000007" href="$classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html" title="L&#39;archivio che si occupa di gestire le prenotazioni salvate nella tabella Prenotazione del database." alt="" coords="260,139,438,183"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="453,146,566,125,619,112,624,111,567,130,454,151"/>
+<area shape="rect" id="Node000008" href="$interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html" title=" " alt="" coords="5,144,200,189"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="215,161,262,163,257,163,216,167"/>
+</map>
