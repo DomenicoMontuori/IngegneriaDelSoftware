@@ -11,7 +11,6 @@ import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
@@ -320,9 +319,8 @@ public class Archivio {
     public Iterable<Aula> getAuleLibere(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
         ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
-        Stream<Prenotazione> stream = pren.stream();
         
-        return aule.stream().filter(a-> !stream.anyMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
+        return aule.stream().filter(a-> pren.stream().noneMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
     }
     /**
      * Cerca aule disponibili per l'istante di tempo {@code now()}
@@ -333,9 +331,8 @@ public class Archivio {
     public Iterable<Aula> getAuleLibere() throws ErroreEccezione {
         ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
-        Stream<Prenotazione> stream = pren.stream();
         
-        return aule.stream().filter(a-> !stream.anyMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
+        return aule.stream().filter(a-> pren.stream().noneMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
     }
     /**
      * Cerca docenti disponibili in un dato intervallo di tempo
@@ -349,9 +346,8 @@ public class Archivio {
     public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
         ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
-        Stream<Prenotazione> stream = pren.stream();
         
-        return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
+        return docente.stream().filter(a-> pren.stream().noneMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
     }
     /**
      * Cerca docenti disponibili per l'istante di tempo {@code now()}
@@ -362,9 +358,8 @@ public class Archivio {
     public Iterable<Docente> getDocentiLiberi() throws ErroreEccezione {
         ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
-        Stream<Prenotazione> stream = pren.stream();
         
-        return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
+        return docente.stream().filter(a-> pren.stream().noneMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
     }
 
 }
