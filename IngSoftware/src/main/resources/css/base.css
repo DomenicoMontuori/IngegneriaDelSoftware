@@ -165,6 +165,8 @@
 
 .dialog-footer {
     -fx-border-color: -app-border transparent transparent transparent;
+    -fx-background-radius: 0 0 14px 14px;
+    -fx-border-radius: 0 0 14px 14px;
 }
 
 .separator .line {
@@ -385,4 +387,9 @@
 
 .overlay-header {
     -fx-padding: 8 12 0 12;
+}
+
+.overlay-dialog, .dialog-page {
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
 }
