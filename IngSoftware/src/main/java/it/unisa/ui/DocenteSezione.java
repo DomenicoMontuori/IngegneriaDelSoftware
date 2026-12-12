@@ -16,9 +16,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.BorderPane;
 
-public class DocenteSezione extends Pane {
+public class DocenteSezione extends BorderPane {
 
     @FXML private TextField txtCognomeDocente;
     @FXML private TextField txtNomeDocente;
@@ -38,8 +38,7 @@ public class DocenteSezione extends Pane {
     private final ObservableList<Docente> listaDocenti = FXCollections.observableArrayList();
 
     public DocenteSezione() {
-        getChildren().setAll(UiUtility.load(this, "DocenteSezione.fxml"));
-        getStylesheets().add(getClass().getResource("/css/base.css").toExternalForm());
+        setCenter(UiUtility.load(this, "DocenteSezione.fxml"));
     }
 
     @FXML
