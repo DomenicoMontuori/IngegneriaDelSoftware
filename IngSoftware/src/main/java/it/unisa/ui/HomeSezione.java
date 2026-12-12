@@ -2,6 +2,7 @@ package it.unisa.ui;
 
 import it.unisa.db.Archivio;
 import it.unisa.models.Prenotazione;
+import it.unisa.exception.ErroreEccezione;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -74,35 +75,46 @@ public class HomeSezione extends BorderPane {
 
         Archivio db = Archivio.gestioneArchivio;
         if (db == null) {
-            lblAuleLibere.setText("0");
-            lblAulePrenotate.setText("0");
-            lblDocentiLiberi.setText("0");
-            lblDocentiOccupati.setText("0");
-            tabellaInCorso.getItems().clear();
+            azzera();
             return;
         }
 
-        int numAuleLibere = conta(db.getAuleLibere());
-        int numAuleTotali = conta(db.getAule());
-        int numDocentiLiberi = conta(db.getDocentiLiberi());
-        int numDocentiTotali = conta(db.getDocente());
+        try {
+            int numAuleLibere = conta(db.getAuleLibere());
+            int numAuleTotali = conta(db.getAule());
+            int numDocentiLiberi = conta(db.getDocentiLiberi());
+            int numDocentiTotali = conta(db.getDocenti());
 
-        lblAuleLibere.setText(String.valueOf(numAuleLibere));
-        lblAulePrenotate.setText(String.valueOf(Math.max(0, numAuleTotali - numAuleLibere)));
-        lblDocentiLiberi.setText(String.valueOf(numDocentiLiberi));
-        lblDocentiOccupati.setText(String.valueOf(Math.max(0, numDocentiTotali - numDocentiLiberi)));
+            lblAuleLibere.setText(String.valueOf(numAuleLibere));
+            lblAulePrenotate.setText(String.valueOf(Math.max(0, numAuleTotali - numAuleLibere)));
+            lblDocentiLiberi.setText(String.valueOf(numDocentiLiberi));
+            lblDocentiOccupati.setText(String.valueOf(Math.max(0, numDocentiTotali - numDocentiLiberi)));
 
-        List<Prenotazione> attive = new ArrayList<>();
-        Iterable<Prenotazione> inCorso = db.getPrenotazioniInCorso();
-        if (inCorso != null) {
-            for (Prenotazione p : inCorso) {
-                attive.add(p);
+            List<Prenotazione> attive = new ArrayList<>();
+            Iterable<Prenotazione> inCorso = db.getPrenotazioniInCorso();
+            if (inCorso != null) {
+                for (Prenotazione p : inCorso) {
+                    attive.add(p);
+                }
             }
-        }
-        attive.sort(Comparator.comparing(Prenotazione::getFine)
-                .thenComparing(Prenotazione::getAulaCodice, String.CASE_INSENSITIVE_ORDER));
+            attive.sort(Comparator.comparing(Prenotazione::getFine)
+                    .thenComparing(Prenotazione::getAulaCodice, String.CASE_INSENSITIVE_ORDER));
 
-        tabellaInCorso.getItems().setAll(attive);
+            tabellaInCorso.getItems().setAll(attive);
+        } catch (ErroreEccezione ex) {
+            azzera();
+        }
+    }
+
+	/**
+	 * Azzera i dati della sezione home.
+	 */
+	private void azzera() {
+        lblAuleLibere.setText("0");
+        lblAulePrenotate.setText("0");
+        lblDocentiLiberi.setText("0");
+        lblDocentiOccupati.setText("0");
+        tabellaInCorso.getItems().clear();
     }
 
 	/**
