@@ -114,9 +114,9 @@ public class DialogPrenotazione extends VBox {
         pickerInizio = new DateTimePicker(dataInizio, oreInizio, minutiInizio);
         pickerFine = new DateTimePicker(dataFine, oreFine, minutiFine);
 
-        LocalDate oggi = LocalDate.now();
-        pickerInizio.setData(oggi.atTime(9, 0));
-        pickerFine.setData(oggi.atTime(10, 0));
+        LocalDateTime oraCorrente = LocalDateTime.now();
+        pickerInizio.setData(oraCorrente.withMinute(0));
+        pickerFine.setData(oraCorrente.plusHours(1).withMinute(0));
 
         termineRicorrenza.disableProperty().bind(checkRicorrente.selectedProperty().not());
         UiUtility.scelta(sceltaAula, a -> a.getCodice() + " — " + a.getNome());
