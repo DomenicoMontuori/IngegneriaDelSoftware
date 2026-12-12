@@ -6,8 +6,9 @@ import it.unisa.models.Prenotazione;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Comparator;
+import java.util.List;
 
-import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
@@ -39,7 +40,6 @@ public class HomeSezione extends BorderPane {
 	 * [Tabella] Bind {@link FXML} al {@link TableView} dove sono listate le prenotazioni in corso
 	 */
 	@FXML private TableView<Prenotazione> table; 
-
 	/**
 	 * [Colonne Tabella] Bind {@link FXML} alle colonne della tabella.
 	 */
@@ -70,20 +70,56 @@ public class HomeSezione extends BorderPane {
 	 * Aggiorna i dati della sezione home.
 	 */
 	public void update() {
-		Archivio db = Archivio.gestioneArchivio;
+        dataOra.setText(UiUtility.DATA.format(LocalDateTime.now()));
 
-		int al = ((Collection<?>) db.getAuleLibere()).size();
-		int dl = ((Collection<?>) db.getDocentiLiberi()).size();
-		int ap = ((Collection<?>) db.getAule()).size() - al;
-		int dp = ((Collection<?>) db.getDocente()).size() - dl;
-		dataOra.setText(UiUtility.DATA.format(LocalDateTime.now()));
-		aulelibere.setText("" + al);
-		auleprenotate.setText("" + ap);
-		docentiliberi.setText("" + dl);
-		docentiprenotati.setText("" + dp);
+        Archivio db = Archivio.gestioneArchivio;
+        if (db == null) {
+            aulelibere.setText("0");
+            auleprenotate.setText("0");
+            docentiliberi.setText("0");
+            docentiprenotati.setText("0");
+            table.getItems().clear();
+            return;
+        }
 
-		ArrayList<Prenotazione> active = new ArrayList<>();
-		db.getPrenotazioniInCorso().forEach(active::add);
-		table.setItems(FXCollections.observableArrayList(active));
-	}
+        int numAuleLibere = conta(db.getAuleLibere());
+        int numAuleTotali = conta(db.getAule());
+        int numDocentiLiberi = conta(db.getDocentiLiberi());
+        int numDocentiTotali = conta(db.getDocente());
+
+        aulelibere.setText(String.valueOf(numAuleLibere));
+        auleprenotate.setText(String.valueOf(Math.max(0, numAuleTotali - numAuleLibere)));
+        docentiliberi.setText(String.valueOf(numDocentiLiberi));
+        docentiprenotati.setText(String.valueOf(Math.max(0, numDocentiTotali - numDocentiLiberi)));
+
+        List<Prenotazione> attive = new ArrayList<>();
+        Iterable<Prenotazione> inCorso = db.getPrenotazioniInCorso();
+        if (inCorso != null) {
+            for (Prenotazione p : inCorso) {
+                attive.add(p);
+            }
+        }
+        attive.sort(Comparator.comparing(Prenotazione::getFine)
+                .thenComparing(Prenotazione::getAulaCodice, String.CASE_INSENSITIVE_ORDER));
+
+        table.getItems().setAll(attive);
+    }
+
+	/**
+	 * Conta gli elementi in un iterable.
+	 * @param elementi l'iterable da contare
+	 * @return il numero di elementi
+	 */
+    @SuppressWarnings("unused")
+	private static int conta(Iterable<?> elementi) {
+        if (elementi == null) return 0;
+        if (elementi instanceof Collection<?>) {
+            return ((Collection<?>) elementi).size();
+        }
+        int count = 0;
+        for (Object e : elementi) {
+            count++;
+        }
+        return count;
+    }
 }
