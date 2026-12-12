@@ -15,6 +15,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
@@ -28,6 +29,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.util.StringConverter;
 
 public class UiUtility {
     /**
@@ -126,6 +128,26 @@ public class UiUtility {
     }
 
     /**
+     * Configura come una {@link ComboBox} visualizza i propri elementi.
+     * @param combo La ComboBox da configurare.
+     * @param etichetta La funzione che converte ogni elemento nella stringa da mostrare.
+     * @param <T> Il tipo degli elementi nella ComboBox.
+     */
+    public static <T> void scelta(ComboBox<T> combo, Function<T, String> etichetta) {
+        combo.setConverter(new StringConverter<T>() {
+            @Override
+            public String toString(T valore) {
+                return valore == null ? "" : etichetta.apply(valore);
+            }
+
+            @Override
+            public T fromString(String testo) {
+                return null;
+            }
+        });
+    }
+
+    /**
      * Mostra un pannello modale sovrapposto alla finestra principale.
      * 
      * @param chiamante   il nodo che richiede l'apertura del dialog
@@ -211,6 +233,13 @@ public class UiUtility {
         }
     }
 
+    /**
+     * Mostra un messaggio modale in una finestra di dialogo.
+     * 
+     * @param chiamante il nodo che richiede l'apertura del dialog
+     * @param titolo il titolo del messaggio
+     * @param messaggio il testo del messaggio
+     */
     public static void mostraMessaggio(Node chiamante, String titolo, String messaggio) {
         Label titoloLabel = new Label(titolo);
         titoloLabel.getStyleClass().add("dialog-title");
