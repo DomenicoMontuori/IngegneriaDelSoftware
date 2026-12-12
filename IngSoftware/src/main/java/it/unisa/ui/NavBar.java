@@ -1,141 +1,117 @@
 package it.unisa.ui;
 
-import java.io.IOException;
-import java.time.format.DateTimeFormatter;
-import java.util.function.Function;
+import java.net.URL;
+import java.util.function.Consumer;
 
 import javafx.application.Platform;
-import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.layout.StackPane;
+import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 
 public class NavBar extends BorderPane {
-	
-	/** Formato della data da usare nei vari controller. */
-	public static final DateTimeFormatter DATA = DateTimeFormatter.ofPattern("dd/MM/uuuu HH:mm");
-	/** Tema attualmente selezionato. */
-	private static String tema = "chiaro";
-	/** StackPane contenente i livelli di navigazione. */
-	private static StackPane livelli;
+	/**
+	 * Tema corrente (scuro o chiaro).
+	 */
+	private String tema = "chiaro";
 
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Home
 	 */
-	@FXML private Button home;
+	@FXML private Button btnHome;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Aule
 	 */
-	@FXML private Button aule;
+	@FXML private Button btnAule;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Docenti
 	 */
-	@FXML private Button docenti;
+	@FXML private Button btnDocenti;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Prenotazioni
 	 */
-	@FXML private Button prenotazioni;
+	@FXML private Button btnPrenotazioni;
 	/**
-	 * [Navigazione] Bind {@link FXML} al {@link ChoiceBox} di selezione del tema
+	 * [Navigazione] Bind {@link FXML} al {@link ComboBox} di selezione del tema
 	 */
-	@FXML private ChoiceBox<String> aspetto;
-
+	@FXML private ComboBox<String> comboTema;
+	
 	/**
-	 * [Navigazione] Bind {@link FXML} al {@link StackPane} contenente il contenuto delle pagine
+	 * Callback per la navigazione.
 	 */
-	@FXML private StackPane contenuto;
+	private final Consumer<String> onNavigate;
 
 	/**
 	 * Costruttore della barra di navigazione.
 	 */
-	public NavBar() {
-		Parent shell = load(this, "NavBar.fxml");
-		livelli = new StackPane(shell);
-		setCenter(livelli);
-		home.setOnAction(e -> show(new HomeSezione(), home));
-		aule.setOnAction(e -> show(new AulaSezione(), aule));
-		docenti.setOnAction(e -> show(new DocenteSezione(), docenti));
-		prenotazioni.setOnAction(e -> show(new PrenotazioneSezione(), prenotazioni));
-		aspetto.getItems().setAll("Chiaro", "Scuro");
-		aspetto.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
-		aspetto
-			.valueProperty()
-			.addListener(
-				(o, a, b) -> {
-				String selezionato = "Scuro".equals(b) ? "scuro" : "chiaro";
-				aspetto.hide();
-				Platform.runLater(
-					() -> {
-						tema = selezionato;
-						applicaTema(getScene());
-					});
-				});
-		sceneProperty()
-			.addListener(
-				(o, a, b) -> {
-				if (b != null) applicaTema(b);
-				});
-		show(new HomeSezione(), home);
+	public NavBar(Consumer<String> onNavigate) {
+		this.onNavigate = onNavigate;
+		BorderPane layout = (BorderPane) UiUtility.load(this, "NavBar.fxml");
+		Node menu = layout.getLeft();
+		layout.setLeft(null);
+		setCenter(menu);
 	}
 	
-    @FXML
-	private void initialize() {}
-
 	/**
-	 * Mostra il contenuto della pagina e imposta il pulsante attivo.
-	 * @param contenuto Il contenuto della pagina.
-	 * @param attivo Il pulsante attivo.
+	 * Inizializza la barra di navigazione.
 	 */
-	private void show(Parent contenuto, Button attivo) {
-		this.contenuto.getChildren().setAll(contenuto);
-		for (Button button : new Button[] {home, aule, docenti, prenotazioni}) {
-			button.getStyleClass().remove("nav-active");
-			if (button == attivo) button.getStyleClass().add("nav-active");
-		}
+    @FXML
+	private void initialize() {
+		btnHome.setOnAction(e -> seleziona("home", btnHome));
+		btnAule.setOnAction(e -> seleziona("aule", btnAule));
+		btnDocenti.setOnAction(e -> seleziona("docenti", btnDocenti));
+		btnPrenotazioni.setOnAction(e -> seleziona("prenotazioni", btnPrenotazioni));
+
+		comboTema.getItems().setAll("Chiaro", "Scuro");
+		comboTema.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
+		comboTema.valueProperty().addListener((o, vecchio, nuovo) -> {
+			if (nuovo == null) return;
+			String selezionato = "Scuro".equals(nuovo) ? "scuro" : "chiaro";
+			comboTema.hide();
+			Platform.runLater(() -> {
+				tema = selezionato;
+				applicaTema(getScene());
+			});
+		});
+
+		sceneProperty().addListener((o, vecchio, nuovaScena) -> {
+			if (nuovaScena != null) applicaTema(nuovaScena);
+		});
+
+		seleziona("home", btnHome);
 	}
 
 	/**
-	 * Carica uno degli FXML esistenti collegando il relativo controller.
-	 * @param controller Il controller da collegare all'FXML.
-	 * @param nome Il nome del file FXML da caricare.
-	 * @return Il nodo radice del FXML caricato.
+	 * Seleziona una sezione e aggiorna l'UI.
+	 * @param sezione La sezione da selezionare.
+	 * @param attivo Il pulsante da rendere attivo.
 	 */
-	public static Parent load(Object controller, String nome) {
-		FXMLLoader loader = new FXMLLoader(NavBar.class.getResource("/fxml/" + nome));
-		loader.setController(controller);
-		try {
-			return loader.load();
-		} catch (IOException ex) {
-			throw new IllegalStateException("Errore nel caricamento di " + nome, ex);
+	private void seleziona(String sezione, Button attivo) {
+		if (attivo.getStyleClass().contains("nav-active")) return;
+
+		for (Button button : new Button[] {btnHome, btnAule, btnDocenti, btnPrenotazioni}) {
+			button.getStyleClass().remove("nav-active");
 		}
-  	}
+		attivo.getStyleClass().add("nav-active");
+		if (onNavigate != null) {
+			onNavigate.accept(sezione);
+		}
+	}
 
 	/**
 	 * Applica il tema alla scena.
 	 * @param scene La scena a cui applicare il tema.
 	 */
-	private static void applicaTema(Scene scene) {
-		if (scene != null)
-		scene
-			.getStylesheets()
-			.setAll(
-				NavBar.class.getResource("/css/base.css").toExternalForm(),
-				NavBar.class.getResource("/css/" + tema + ".css").toExternalForm());
-	}
+	private void applicaTema(Scene scene) {
+        if (scene == null) return;
 
-	/**
-	 * Crea una colonna per una {@link TableView} che mostra una stringa.
-	 * @param column La colonna da configurare.
-	 * @param valore La funzione che restituisce la stringa da mostrare.
-	 * @param <T> Il tipo di oggetto nella tabella.
-	 */
-	public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
-		column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
-	}
+        URL base = NavBar.class.getResource("/css/base.css");
+        URL fileTema = NavBar.class.getResource("/css/" + tema + ".css");
+        if (base == null || fileTema == null) {
+            throw new IllegalStateException("Fogli di stile del tema non trovati: " + tema);
+        }
+        scene.getStylesheets().setAll(base.toExternalForm(), fileTema.toExternalForm());
+    }
 }

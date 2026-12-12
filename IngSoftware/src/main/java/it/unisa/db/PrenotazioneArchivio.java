@@ -313,6 +313,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     }
                 }
             } catch(SQLException e){
+                e.printStackTrace();
                 throw e;
             }
             
@@ -604,11 +605,11 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                             rs.getString("codiceAulaPrenotata"),
                             rs.getString("emailDocenteResponsabile"),
                             rs.getString("denominazioneAttivita"),
-                            rs.getString("tipoAttivita"), 
-                            LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                            LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                            rs.getString("tipoAttivita"),
+                            (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                            (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                             rs.getInt("idRicorrenza"),
-                            LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                            (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                         );
                     }
                     rs.close();
@@ -648,11 +649,11 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                         rs.getString("codiceAulaPrenotata"),
                         rs.getString("emailDocenteResponsabile"),
                         rs.getString("denominazioneAttivita"),
-                        rs.getString("tipoAttivita"), 
-                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                        LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                         rs.getInt("idRicorrenza"),
-                        LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                 } else {
                     result = prenotazione_da_rimuovere;
@@ -675,10 +676,9 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     public boolean removeSerie(int idSerie, LocalDateTime data_di_inizio) {
         try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, dataEOraInizio FROM Prenotazione WHERE idRicorrenza = ?")) {
             st.setInt(1, idSerie);
-            ResultSet rs = st.executeQuery();
-            try (PreparedStatement del = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? AND idRicorrenza = ?")) {
+            try (ResultSet rs = st.executeQuery();PreparedStatement del = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? AND idRicorrenza = ?")) {
                 while (rs.next()) {
-                    if (!LocalDateTime.parse(rs.getString("dataEOraInizio")).isBefore(data_di_inizio)) {
+                    if (!LocalDateTime.parse(rs.getString("dataEOraInizio"),DateTimeFMT).isBefore(data_di_inizio)) {
                         del.setString(1, rs.getString("idPrenotazione"));
                         del.setString(2, rs.getString("idRicorrenza")); 
                         del.executeUpdate();
@@ -715,11 +715,11 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     rs.getString("codiceAulaPrenotata"),
                     rs.getString("emailDocenteResponsabile"),
                     rs.getString("denominazioneAttivita"),
-                    rs.getString("tipoAttivita"), 
-                    LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                    LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                    rs.getString("tipoAttivita"),
+                    (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                    (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                     rs.getInt("idRicorrenza"),
-                    LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                    (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                 );
                 result.add(a);
             }
@@ -740,8 +740,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();
         try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione WHERE dataEOraInizio <= ? AND dataEOraFine >= ?")) {
             LocalDateTime now = LocalDateTime.now();
-            st.setString(0, now.format(DateTimeFMT));
             st.setString(1, now.format(DateTimeFMT));
+            st.setString(2, now.format(DateTimeFMT));
             ResultSet rs = st.executeQuery();
             while (rs.next()) {
                 Prenotazione a = new Prenotazione(
@@ -749,16 +749,14 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     rs.getString("codiceAulaPrenotata"),
                     rs.getString("emailDocenteResponsabile"),
                     rs.getString("denominazioneAttivita"),
-                    rs.getString("tipoAttivita"), 
-                    LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                    LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                    rs.getString("tipoAttivita"),
+                    (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                    (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                     rs.getInt("idRicorrenza"),
-                    LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                    (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                 );
                 result.add(a);
             }
-            rs.close();
-            st.close();
         } catch (Exception e) {
             throw new ErroreEccezione("Non è possibile ottenere la lista delle prenotazioni");
         }
@@ -771,16 +769,16 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             st.setInt(1, idRicorrenza);
             try (ResultSet rs = st.executeQuery()) {
                 while (rs.next()) {
-                    Prenotazione a = new Prenotazione(
+                    Prenotazione a =new Prenotazione(
                         rs.getInt("idPrenotazione"),
                         rs.getString("codiceAulaPrenotata"),
                         rs.getString("emailDocenteResponsabile"),
                         rs.getString("denominazioneAttivita"),
-                        rs.getString("tipoAttivita"), 
-                        LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT), 
-                        LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT), 
+                        rs.getString("tipoAttivita"),
+                        (rs.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rs.getString("dataEOraInizio"), DateTimeFMT),
+                        (rs.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rs.getString("dataEOraFine"), DateTimeFMT),
                         rs.getInt("idRicorrenza"),
-                        LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
+                        (rs.getString("dataFineSerie") == null)? null :LocalDate.parse(rs.getString("dataFineSerie"), DateFMT)
                     );
                     result.add(a);
                 }

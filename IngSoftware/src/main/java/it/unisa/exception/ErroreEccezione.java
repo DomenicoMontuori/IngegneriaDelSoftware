@@ -5,7 +5,7 @@ package it.unisa.exception;
  */
 public class ErroreEccezione extends Exception {
     private String message;
-    public ErroreEccezione(String message) {super(message);}
+    public ErroreEccezione(String message) {super(message);this.printStackTrace();}
     
     @Override 
 	public String getMessage() {
