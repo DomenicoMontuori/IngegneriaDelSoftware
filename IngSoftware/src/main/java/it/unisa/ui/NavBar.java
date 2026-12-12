@@ -20,28 +20,28 @@ public class NavBar extends BorderPane {
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Home
 	 */
-	@FXML private Button home;
+	@FXML private Button btnHome;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Aule
 	 */
-	@FXML private Button aule;
+	@FXML private Button btnAule;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Docenti
 	 */
-	@FXML private Button docenti;
+	@FXML private Button btnDocenti;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Prenotazioni
 	 */
-	@FXML private Button prenotazioni;
+	@FXML private Button btnPrenotazioni;
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link ComboBox} di selezione del tema
 	 */
-	@FXML private ComboBox<String> aspetto;
+	@FXML private ComboBox<String> comboTema;
 	
 	/**
 	 * Callback per la navigazione.
 	 */
-	private Consumer<String> onNavigate;
+	private final Consumer<String> onNavigate;
 
 	/**
 	 * Costruttore della barra di navigazione.
@@ -59,17 +59,17 @@ public class NavBar extends BorderPane {
 	 */
     @FXML
 	private void initialize() {
-		home.setOnAction(e -> seleziona("home", home));
-		aule.setOnAction(e -> seleziona("aule", aule));
-		docenti.setOnAction(e -> seleziona("docenti", docenti));
-		prenotazioni.setOnAction(e -> seleziona("prenotazioni", prenotazioni));
+		btnHome.setOnAction(e -> seleziona("home", btnHome));
+		btnAule.setOnAction(e -> seleziona("aule", btnAule));
+		btnDocenti.setOnAction(e -> seleziona("docenti", btnDocenti));
+		btnPrenotazioni.setOnAction(e -> seleziona("prenotazioni", btnPrenotazioni));
 
-		aspetto.getItems().setAll("Chiaro", "Scuro");
-		aspetto.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
-		aspetto.valueProperty().addListener((o, vecchio, nuovo) -> {
+		comboTema.getItems().setAll("Chiaro", "Scuro");
+		comboTema.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
+		comboTema.valueProperty().addListener((o, vecchio, nuovo) -> {
 			if (nuovo == null) return;
 			String selezionato = "Scuro".equals(nuovo) ? "scuro" : "chiaro";
-			aspetto.hide();
+			comboTema.hide();
 			Platform.runLater(() -> {
 				tema = selezionato;
 				applicaTema(getScene());
@@ -80,7 +80,7 @@ public class NavBar extends BorderPane {
 			if (nuovaScena != null) applicaTema(nuovaScena);
 		});
 
-		seleziona("home", home);
+		seleziona("home", btnHome);
 	}
 
 	/**
@@ -91,7 +91,7 @@ public class NavBar extends BorderPane {
 	private void seleziona(String sezione, Button attivo) {
 		if (attivo.getStyleClass().contains("nav-active")) return;
 
-		for (Button button : new Button[] {home, aule, docenti, prenotazioni}) {
+		for (Button button : new Button[] {btnHome, btnAule, btnDocenti, btnPrenotazioni}) {
 			button.getStyleClass().remove("nav-active");
 		}
 		attivo.getStyleClass().add("nav-active");
