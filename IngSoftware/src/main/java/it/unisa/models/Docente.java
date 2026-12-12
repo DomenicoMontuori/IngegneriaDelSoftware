@@ -1,7 +1,5 @@
 package it.unisa.models;
 
-import java.time.LocalDateTime;
-
 /**
 * Rappresenta un docente del dipartimento.
 * <p>
@@ -80,6 +78,23 @@ public class Docente {
      */
     public void setCognome(String cognome) {
         this.cognome = cognome;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Docente");
+
+        sb.append(this.getEmail());
+        sb.append(";");
+
+        sb.append(this.getNome());
+        sb.append(";");
+
+        sb.append(this.getCognome());
+
+        sb.append("}");
+        return sb.toString();
     }
 }
 /**
