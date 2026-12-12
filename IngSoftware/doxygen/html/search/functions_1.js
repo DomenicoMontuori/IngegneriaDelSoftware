@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['docente_0',['Docente',['../classit_1_1unisa_1_1models_1_1Docente.html#ac8ef1bcd0dbe6b388d995ee42205e97b',1,'it::unisa::models::Docente']]],
-  ['docentesezione_1',['DocenteSezione',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#af2dd3552f8f9ff61326c8e1d00766fc8',1,'it::unisa::ui::DocenteSezione']]]
+  ['colonna_0',['colonna',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a4d6e1e00444b899e9c693223d8001e99',1,'it::unisa::ui::NavBar']]],
+  ['conflictseccezione_1',['ConflictsEccezione',['../classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html#adcd36e4fb1e86a657f15479d91c9d51e',1,'it::unisa::exception::ConflictsEccezione']]]
 ];

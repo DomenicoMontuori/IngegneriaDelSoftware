@@ -251,7 +251,7 @@ public class PrenotazioneArchivioTest{
     }
 
     @Test
-    void testRemoveIdNegativo() {
+    void testRemoveIdNegativo() throws ErroreEccezione {
 
         prenotazioneFittizia.setIdPrenotazione(-1);
 

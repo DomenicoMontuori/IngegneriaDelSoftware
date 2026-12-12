@@ -19,42 +19,50 @@ Diagramma di collaborazione per it.\+unisa.\+db.\+Archivio:\nopagebreak
 \item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a0d00de8a38c2aec663cfb69477c157a4}{Archivio}} (String db)  throws SQLException 
 \begin{DoxyCompactList}\small\item\em Costruttore della classe \doxylink{classit_1_1unisa_1_1db_1_1Archivio}{Archivio}, prende in ingresso un parametro {\ttfamily String} che usa per aprire una connessione verso il database. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a8e408375f81c46526b72cc3bcafc2335}{insert\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a50c739caeddde22ced10a09b5e997b7c}{insert\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Inserisce nell\textquotesingle{}archivio una nuova aula passata come parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a53001510fba662ea09ff92f8faa028bc}{insert\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a316427e0204e56110b832bddc4e7932c}{insert\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Inserisce nell\textquotesingle{}archivio un nuovo docente passato come parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ad2d14baae4cdb9e120aa39bb196fc590}{insert\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a77971908f329c8a0a285f365a95175d7}{insert\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}, \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Inserisce nell\textquotesingle{}archivio una nuova prenotazione passata come parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_acf57a6f98df0c0f2e0b09f51ec1106ea}{insert\+Serie}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prima\+\_\+prenotazione)
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a355d94d71a31a524d90455f0c40be748}{insert\+Serie}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prima\+\_\+prenotazione)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}, \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Inserisce tutte le prenotazioni di una serie. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a0e12e916c6e6ab21f49df7f7edc5cc3a}{edit\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+modificata)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a60b5fd2c5cdf39241de8d2da3fd3ed06}{edit\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+modificata)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Modifica un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a440824df2cbb53c76f499ada00e668fa}{edit\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+modificata)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a0a770c22281b6f5d96f19374c155087a}{edit\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+modificata)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Modifica un docente presente nell\textquotesingle{}archivio identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_aceacff6ab53da224d0031d5151670089}{edit\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+modificata)
-\begin{DoxyCompactList}\small\item\em Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a23fd00120833575ad4bfed5ce65296f4}{remove\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+da\+\_\+rimuovere)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a945ccaa58ca62184c7e5a02588112ea0}{edit\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+modificata)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_aba55d3dce3caafd2cbcae4b56a63a819}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a273ff5d7c9fa246e4e36b9f17b6383bb}{remove\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula\+\_\+da\+\_\+rimuovere)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} del parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac3fb75dffcddd8d5cb13a84188300088}{remove\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+da\+\_\+rimuovere)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a1b510ebf38637edd70c8c3ee1f99352d}{remove\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente\+\_\+da\+\_\+rimuovere)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Rimuove un docente presente nell\textquotesingle{}archivio identificandolo con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} del parametro. \end{DoxyCompactList}\item 
-boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ae24cab42e0ae18d2a572eb8cafa1e0e2}{remove\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+da\+\_\+rimuovere)
-\begin{DoxyCompactList}\small\item\em Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ad85d0bc17d635250b1632de9fa772bba}{remove\+Prenotazione}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione\+\_\+da\+\_\+rimuovere)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_aba55d3dce3caafd2cbcae4b56a63a819}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. \end{DoxyCompactList}\item 
 boolean \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_aa2885976483bd6dd4813176eb2ba2b33}{remove\+Serie}} (int id\+Serie, Local\+Date\+Time data\+\_\+di\+\_\+inizio)
 \begin{DoxyCompactList}\small\item\em Rimuove le prenotazioni il cui id della serie combacia con l\textquotesingle{}argomento passato e la cui data di inizio è uguale o successiva a quella indicata. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a283c5c0694a4ec35a8864d69d436d2f4}{get\+Aule}} ()
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a283c5c0694a4ec35a8864d69d436d2f4}{get\+Aule}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le aule presenti in memoria. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a16968353f48baf9689e56caa11f3dcaa}{get\+Docente}} ()
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a1c5a84260338fab50ced803b60d280ba}{get\+Docenti}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Ottiene la lista di tutti i docenti presenti in memoria. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_af3cef756aebc8163c76fe448cba0110b}{get\+Prenotazione}} ()
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ab1749c11e18ddfe4b859b5494ecc923f}{get\+Prenotazioni}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le prenotazioni presenti in memoria. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac63e894b289d5d94eb6c2d0ee2a8dd1a}{get\+Prenotazione}} (Local\+Date\+Time data\+EOra\+Fine)
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a4accd847ee9fc91024af5b7dd31b9529}{get\+Prenotazioni}} (Local\+Date\+Time data\+EOra\+Fine)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le prenotazioni presenti in memoria nell\textquotesingle{}intervallo compreso tra l\textquotesingle{}istante di tempo {\ttfamily now()} e quello passato come parametro. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ad728cf929f6d4a3faac45c6832f3fd4f}{get\+Prenotazione}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ada44ba6a404f8f1a9b6adc0e7f51a6b1}{get\+Prenotazioni}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Ottiene la lista di tutte le prenotazioni presenti in memoria nell\textquotesingle{}intervallo compreso tra gli istanti di tempo passati come parametro. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea}{get\+Aule\+Libere}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a4e21aa66355b123a685cc17b23de12c1}{get\+Prenotazioni\+In\+Corso}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Ottieni la lista delle prenotazioni in corso per l\textquotesingle{}istante di tempo {\ttfamily  now @endiliteral.\newline}\end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a7cdad6df3244b57ce692c7735df6a621}{get\+Prenotazione}} (Integer id)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Ritorna una prenotazione ricercata per il suo id passato come parametro. \end{DoxyCompactList}\item 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea}{get\+Aule\+Libere}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Cerca aule disponibili in un dato intervallo di tempo. \end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f}{get\+Docenti\+Liberi}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)
-\begin{DoxyCompactList}\small\item\em Cerca docenti disponibili in un dato intervallo di tempo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_acf5d8a3a23c5eec1bce8423eefa09b83}{get\+Aule\+Libere}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Cerca aule disponibili per l\textquotesingle{}istante di tempo {\ttfamily  now() @endiliteral.\newline}\end{DoxyCompactList}\item 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f}{get\+Docenti\+Liberi}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Cerca docenti disponibili in un dato intervallo di tempo. \end{DoxyCompactList}\item 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_adee846a53dd4c52a8ccd76ebac467f4f}{get\+Docenti\+Liberi}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
+\begin{DoxyCompactList}\small\item\em Cerca docenti disponibili per l\textquotesingle{}istante di tempo {\ttfamily  now() @endiliteral.\newline}\end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi pubblici statici}
 \begin{DoxyCompactItemize}
 \item 
@@ -116,11 +124,11 @@ Dopo l\textquotesingle{}esecuzione del costruttora le tabella esistono e sono in
 \label{classit_1_1unisa_1_1db_1_1Archivio_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a0e12e916c6e6ab21f49df7f7edc5cc3a}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!editAula@{editAula}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a60b5fd2c5cdf39241de8d2da3fd3ed06}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!editAula@{editAula}}
 \index{editAula@{editAula}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{editAula()}{editAula()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a0e12e916c6e6ab21f49df7f7edc5cc3a} 
-boolean it.\+unisa.\+db.\+Archivio.\+edit\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula\+\_\+modificata}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a60b5fd2c5cdf39241de8d2da3fd3ed06} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} it.\+unisa.\+db.\+Archivio.\+edit\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula\+\_\+modificata}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -135,16 +143,16 @@ Modifica un\textquotesingle{}aula presente nell\textquotesingle{}archivio identi
 {\ttfamily aula\+\_\+modificata != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} l\textquotesingle{}aula nell\textquotesingle{}archivio ha i valori di {\ttfamily aula\+\_\+modificata}, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} l\textquotesingle{}aula nell\textquotesingle{}archivio ha i valori di {\ttfamily aula\+\_\+modificata}, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se l\textquotesingle{}aula è stata modificata, {\ttfamily false} se non esiste un\textquotesingle{}aula con lo stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{Aula\+\#get\+Codice()}} o se la modifica fallisce 
+L\textquotesingle{}\doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula} modificata o {\ttfamily null} 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a440824df2cbb53c76f499ada00e668fa}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!editDocente@{editDocente}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a0a770c22281b6f5d96f19374c155087a}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!editDocente@{editDocente}}
 \index{editDocente@{editDocente}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{editDocente()}{editDocente()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a440824df2cbb53c76f499ada00e668fa} 
-boolean it.\+unisa.\+db.\+Archivio.\+edit\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente\+\_\+modificata}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a0a770c22281b6f5d96f19374c155087a} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} it.\+unisa.\+db.\+Archivio.\+edit\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente\+\_\+modificata}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -159,20 +167,20 @@ Modifica un docente presente nell\textquotesingle{}archivio identificandolo con 
 {\ttfamily docente\+\_\+modificata != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} il docente nell\textquotesingle{}archivio ha i valori di {\ttfamily docente\+\_\+modificata}, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} il docente nell\textquotesingle{}archivio ha i valori di {\ttfamily docente\+\_\+modificata}, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se il docente è stato modificato, {\ttfamily false} se non esiste un docente con la stessa {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente_abf899e2e95cb0256b3d479a5b60817cc}{Docente\+\#get\+Email()}} o se la modifica fallisce 
+Il docente modificato o {\ttfamily null} 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_aceacff6ab53da224d0031d5151670089}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!editPrenotazione@{editPrenotazione}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a945ccaa58ca62184c7e5a02588112ea0}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!editPrenotazione@{editPrenotazione}}
 \index{editPrenotazione@{editPrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{editPrenotazione()}{editPrenotazione()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_aceacff6ab53da224d0031d5151670089} 
-boolean it.\+unisa.\+db.\+Archivio.\+edit\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione\+\_\+modificata}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a945ccaa58ca62184c7e5a02588112ea0} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} it.\+unisa.\+db.\+Archivio.\+edit\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione\+\_\+modificata}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
-Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. 
+Modifica una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_aba55d3dce3caafd2cbcae4b56a63a819}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro e modificando i campi che differiscono. 
 
 
 \begin{DoxyParams}{Parametri}
@@ -183,11 +191,16 @@ Modifica una prenotazione presente nell\textquotesingle{}archivio identificandol
 {\ttfamily prenotazione\+\_\+modificata != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} la prenotazione nell\textquotesingle{}archivio ha i valori di {\ttfamily prenotazione\+\_\+modificata}, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} la prenotazione nell\textquotesingle{}archivio ha i valori di {\ttfamily prenotazione\+\_\+modificata}, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se la prenotazione è stata modificata, {\ttfamily false} se non esiste una prenotazione con lo stesso {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}}, se la modifica la farebbe sovrapporre a un\textquotesingle{}altra prenotazione o se la modifica fallisce 
+La \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione} modificata o {\ttfamily null} 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & \\
+\hline
+\end{DoxyExceptions}
 \begin{DoxySeeAlso}{Si veda anche}
 sovrapposizioneprenotazione 
 \end{DoxySeeAlso}
@@ -195,7 +208,7 @@ sovrapposizioneprenotazione
 \index{getAule@{getAule}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{getAule()}{getAule()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a283c5c0694a4ec35a8864d69d436d2f4} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -207,11 +220,37 @@ Ottenuta la collezione di aule presenti nella tabella
 \begin{DoxyReturn}{Restituisce}
 La lista di tutte le aule presenti in memoria 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle aule \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_acf5d8a3a23c5eec1bce8423eefa09b83}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getAuleLibere@{getAuleLibere}}
+\index{getAuleLibere@{getAuleLibere}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getAuleLibere()}{getAuleLibere()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_acf5d8a3a23c5eec1bce8423eefa09b83} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Aule\+Libere (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
+
+
+
+Cerca aule disponibili per l\textquotesingle{}istante di tempo {\ttfamily  now() @endiliteral.\newline}
+
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione di aule presenti nella tabella che siano libere per l\textquotesingle{}istante di tempo {\ttfamily now()} 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+lista delle aule disponibili per quell\textquotesingle{}intervallo 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle aule o delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getAuleLibere@{getAuleLibere}}
 \index{getAuleLibere@{getAuleLibere}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getAuleLibere()}{getAuleLibere()}}
+\doxysubsubsection{\texorpdfstring{getAuleLibere()}{getAuleLibere()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a6b11a74a8824096ba72623e000fae1ea} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Aule\+Libere (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption})}
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Aule\+Libere (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -233,11 +272,16 @@ Ottenuta la collezione di aule presenti nella tabella che siano libere nell\text
 \begin{DoxyReturn}{Restituisce}
 lista delle aule disponibili per quell\textquotesingle{}intervallo 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a16968353f48baf9689e56caa11f3dcaa}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getDocente@{getDocente}}
-\index{getDocente@{getDocente}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getDocente()}{getDocente()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a16968353f48baf9689e56caa11f3dcaa} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle aule o delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a1c5a84260338fab50ced803b60d280ba}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getDocenti@{getDocenti}}
+\index{getDocenti@{getDocenti}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getDocenti()}{getDocenti()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a1c5a84260338fab50ced803b60d280ba} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docenti (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -249,11 +293,37 @@ Ottenuta la collezione di docenti presenti nella tabella
 \begin{DoxyReturn}{Restituisce}
 La lista di tutti i docenti presenti in memoria 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista dei docenti \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_adee846a53dd4c52a8ccd76ebac467f4f}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getDocentiLiberi@{getDocentiLiberi}}
+\index{getDocentiLiberi@{getDocentiLiberi}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getDocentiLiberi()}{getDocentiLiberi()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_adee846a53dd4c52a8ccd76ebac467f4f} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docenti\+Liberi (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
+
+
+
+Cerca docenti disponibili per l\textquotesingle{}istante di tempo {\ttfamily  now() @endiliteral.\newline}
+
+\begin{DoxyPostcond}{Postcondizione}
+Ottenuta la collezione dei docenti presenti nella tabella che siano libere pre l\textquotesingle{}istante di tempo {\ttfamily now()} 
+\end{DoxyPostcond}
+\begin{DoxyReturn}{Restituisce}
+Lista dei docenti disponibili per quell\textquotesingle{}intervallo 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista dei docenti o delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getDocentiLiberi@{getDocentiLiberi}}
 \index{getDocentiLiberi@{getDocentiLiberi}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getDocentiLiberi()}{getDocentiLiberi()}}
+\doxysubsubsection{\texorpdfstring{getDocentiLiberi()}{getDocentiLiberi()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docenti\+Liberi (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption})}
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docenti\+Liberi (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -263,7 +333,7 @@ Cerca docenti disponibili in un dato intervallo di tempo.
 {\ttfamily data\+EOra\+Inizio!=null \&\& data\+EOra\+Fine!=null} e \{data\+EOra\+Inizio\texorpdfstring{$<$}{<}data\+EOra\+Fine\} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Ottenuta la collezione di aule presenti nella tabella che siano libere nell\textquotesingle{}intervallo dato 
+Ottenuta la collezione di docenti presenti nella tabella che siano libere nell\textquotesingle{}intervallo dato 
 \end{DoxyPostcond}
 
 \begin{DoxyParams}{Parametri}
@@ -275,11 +345,39 @@ Ottenuta la collezione di aule presenti nella tabella che siano libere nell\text
 \begin{DoxyReturn}{Restituisce}
 Lista dei docenti disponibili per quell\textquotesingle{}intervallo 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_af3cef756aebc8163c76fe448cba0110b}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazione@{getPrenotazione}}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista dei docenti o delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a7cdad6df3244b57ce692c7735df6a621}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazione@{getPrenotazione}}
 \index{getPrenotazione@{getPrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getPrenotazione()}{getPrenotazione()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_af3cef756aebc8163c76fe448cba0110b} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazione (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+\doxysubsubsection{\texorpdfstring{getPrenotazione()}{getPrenotazione()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a7cdad6df3244b57ce692c7735df6a621} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} it.\+unisa.\+db.\+Archivio.\+get\+Prenotazione (\begin{DoxyParamCaption}\item[{Integer}]{id}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
+
+
+
+Ritorna una prenotazione ricercata per il suo id passato come parametro. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em id} & L\textquotesingle{}id della prenotazione {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_aba55d3dce3caafd2cbcae4b56a63a819}{Prenotazione\+\#get\+Id\+Prenotazione()}} \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+La prenotazione se salvata in memoria, altrimenti {\ttfamily null} 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Qualora la connessione fosse chiusa o se la query genera un errore \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ab1749c11e18ddfe4b859b5494ecc923f}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazioni@{getPrenotazioni}}
+\index{getPrenotazioni@{getPrenotazioni}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioni()}{getPrenotazioni()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ab1749c11e18ddfe4b859b5494ecc923f} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazioni (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -291,11 +389,16 @@ Ottenuta la collezione di prenotazioni presenti nella tabella
 \begin{DoxyReturn}{Restituisce}
 la lista di tutte le prenotazioni presenti in memoria 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ac63e894b289d5d94eb6c2d0ee2a8dd1a}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazione@{getPrenotazione}}
-\index{getPrenotazione@{getPrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getPrenotazione()}{getPrenotazione()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ac63e894b289d5d94eb6c2d0ee2a8dd1a} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazione (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption})}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a4accd847ee9fc91024af5b7dd31b9529}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazioni@{getPrenotazioni}}
+\index{getPrenotazioni@{getPrenotazioni}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioni()}{getPrenotazioni()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a4accd847ee9fc91024af5b7dd31b9529} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazioni (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -315,11 +418,16 @@ Ottenuta la collezione di prenotazioni presenti nella tabella per l\textquotesin
 \begin{DoxyReturn}{Restituisce}
 la lista di tutte le prenotazioni presenti in memoria 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ad728cf929f6d4a3faac45c6832f3fd4f}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazione@{getPrenotazione}}
-\index{getPrenotazione@{getPrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getPrenotazione()}{getPrenotazione()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ad728cf929f6d4a3faac45c6832f3fd4f} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazione (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption})}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle aule o delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ada44ba6a404f8f1a9b6adc0e7f51a6b1}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazioni@{getPrenotazioni}}
+\index{getPrenotazioni@{getPrenotazioni}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioni()}{getPrenotazioni()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ada44ba6a404f8f1a9b6adc0e7f51a6b1} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazioni (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -341,11 +449,34 @@ Ottenuta la collezione di prenotazioni presenti nella tabella per l\textquotesin
 \begin{DoxyReturn}{Restituisce}
 la lista di tutte le prenotazioni presenti in memoria 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a8e408375f81c46526b72cc3bcafc2335}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertAula@{insertAula}}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a4e21aa66355b123a685cc17b23de12c1}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getPrenotazioniInCorso@{getPrenotazioniInCorso}}
+\index{getPrenotazioniInCorso@{getPrenotazioniInCorso}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
+\doxysubsubsection{\texorpdfstring{getPrenotazioniInCorso()}{getPrenotazioniInCorso()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a4e21aa66355b123a685cc17b23de12c1} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Prenotazioni\+In\+Corso (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
+
+
+
+Ottieni la lista delle prenotazioni in corso per l\textquotesingle{}istante di tempo {\ttfamily  now @endiliteral.\newline}
+
+\begin{DoxyReturn}{Restituisce}
+La lista delle prenotazioni in corso per l\textquotesingle{}istante di tempo {\ttfamily now} 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista delle prenotazioni \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a50c739caeddde22ced10a09b5e997b7c}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertAula@{insertAula}}
 \index{insertAula@{insertAula}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{insertAula()}{insertAula()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a8e408375f81c46526b72cc3bcafc2335} 
-boolean it.\+unisa.\+db.\+Archivio.\+insert\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a50c739caeddde22ced10a09b5e997b7c} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} it.\+unisa.\+db.\+Archivio.\+insert\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -360,16 +491,21 @@ Inserisce nell\textquotesingle{}archivio una nuova aula passata come parametro.
 {\ttfamily aula != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} l\textquotesingle{}aula è presente nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} l\textquotesingle{}aula è presente nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se l\textquotesingle{}aula è stata inserita, {\ttfamily false} se esiste già un\textquotesingle{}aula con lo stesso codice identificativo o se l\textquotesingle{}inserimento fallisce 
+L\textquotesingle{}aula inserita o {\ttfamily null} 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a53001510fba662ea09ff92f8faa028bc}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertDocente@{insertDocente}}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile accedere al database o la query è malformata \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a316427e0204e56110b832bddc4e7932c}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertDocente@{insertDocente}}
 \index{insertDocente@{insertDocente}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{insertDocente()}{insertDocente()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a53001510fba662ea09ff92f8faa028bc} 
-boolean it.\+unisa.\+db.\+Archivio.\+insert\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a316427e0204e56110b832bddc4e7932c} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} it.\+unisa.\+db.\+Archivio.\+insert\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -384,16 +520,21 @@ Inserisce nell\textquotesingle{}archivio un nuovo docente passato come parametro
 {\ttfamily docente != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} il docente è presente nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} il docente è presente nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se il docente è stato inserito, {\ttfamily false} se esiste già un docente con la stessa email istituzionale o se l\textquotesingle{}inserimento fallisce 
+Il docente inserito o {\ttfamily null} 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ad2d14baae4cdb9e120aa39bb196fc590}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertPrenotazione@{insertPrenotazione}}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile accedere al database o la query è malformata \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a77971908f329c8a0a285f365a95175d7}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertPrenotazione@{insertPrenotazione}}
 \index{insertPrenotazione@{insertPrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{insertPrenotazione()}{insertPrenotazione()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ad2d14baae4cdb9e120aa39bb196fc590} 
-boolean it.\+unisa.\+db.\+Archivio.\+insert\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a77971908f329c8a0a285f365a95175d7} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} it.\+unisa.\+db.\+Archivio.\+insert\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}, \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}}}
 
 
 
@@ -408,19 +549,26 @@ Inserisce nell\textquotesingle{}archivio una nuova prenotazione passata come par
 {\ttfamily prenotazione != null}. L\textquotesingle{}aula e il docente indicati nella prenotazione esistono nell\textquotesingle{}archivio 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} la prenotazione è presente nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} la prenotazione è presente nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se la prenotazione è stata inserita, {\ttfamily false} se si sovrappone a un\textquotesingle{}altra prenotazione (vedi \doxysectlink{sovrapposizioneprenotazione}{Sovrapposizione di prenotazioni}{0}) o se l\textquotesingle{}inserimento fallisce 
+La prenotazione inserita 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile accedere al database o la query è malformata \\
+\hline
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}} & Se si verifica una sovrapposizione \\
+\hline
+\end{DoxyExceptions}
 \begin{DoxySeeAlso}{Si veda anche}
 sovrapposizioneprenotazione 
 \end{DoxySeeAlso}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_acf57a6f98df0c0f2e0b09f51ec1106ea}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertSerie@{insertSerie}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a355d94d71a31a524d90455f0c40be748}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!insertSerie@{insertSerie}}
 \index{insertSerie@{insertSerie}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{insertSerie()}{insertSerie()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_acf57a6f98df0c0f2e0b09f51ec1106ea} 
-boolean it.\+unisa.\+db.\+Archivio.\+insert\+Serie (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prima\+\_\+prenotazione}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a355d94d71a31a524d90455f0c40be748} 
+Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ it.\+unisa.\+db.\+Archivio.\+insert\+Serie (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prima\+\_\+prenotazione}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}, \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}}}
 
 
 
@@ -435,19 +583,26 @@ Inserisce tutte le prenotazioni di una serie.
 {\ttfamily prima\+\_\+prenotazione != null} e ha una data di fine della ricorrenza, l\textquotesingle{}aula e il docente indicati esistono nell\textquotesingle{}archivio 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} tutte le occorrenze della serie sono presenti nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è vuoto {\ttfamily !is\+Empty()} tutte le occorrenze della serie sono presenti nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se le prenotazioni sono state inserite, {\ttfamily false} se almeno un\textquotesingle{}occorrenza si sovrappone a un\textquotesingle{}altra prenotazione o se l\textquotesingle{}inserimento fallisce 
+Le prenotazioni inserite 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile accedere al database o la query è malformata \\
+\hline
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}} & Se si verifica una sovrapposizione \\
+\hline
+\end{DoxyExceptions}
 \begin{DoxySeeAlso}{Si veda anche}
 sovrapposizioneprenotazione 
 \end{DoxySeeAlso}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a23fd00120833575ad4bfed5ce65296f4}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeAula@{removeAula}}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a273ff5d7c9fa246e4e36b9f17b6383bb}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeAula@{removeAula}}
 \index{removeAula@{removeAula}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{removeAula()}{removeAula()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a23fd00120833575ad4bfed5ce65296f4} 
-boolean it.\+unisa.\+db.\+Archivio.\+remove\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a273ff5d7c9fa246e4e36b9f17b6383bb} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} it.\+unisa.\+db.\+Archivio.\+remove\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -462,16 +617,21 @@ Rimuove un\textquotesingle{}aula presente nell\textquotesingle{}archivio identif
 {\ttfamily aula\+\_\+da\+\_\+rimuovere != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} l\textquotesingle{}aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} l\textquotesingle{}aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se l\textquotesingle{}aula è stata rimossa, {\ttfamily false} se la rimozione fallisce 
+L\textquotesingle{}aula rimossa o {\ttfamily null} 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ac3fb75dffcddd8d5cb13a84188300088}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeDocente@{removeDocente}}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se si verifica un errore nella query o nella sua esecuzione \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_a1b510ebf38637edd70c8c3ee1f99352d}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeDocente@{removeDocente}}
 \index{removeDocente@{removeDocente}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{removeDocente()}{removeDocente()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ac3fb75dffcddd8d5cb13a84188300088} 
-boolean it.\+unisa.\+db.\+Archivio.\+remove\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_a1b510ebf38637edd70c8c3ee1f99352d} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} it.\+unisa.\+db.\+Archivio.\+remove\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -486,20 +646,25 @@ Rimuove un docente presente nell\textquotesingle{}archivio identificandolo con i
 {\ttfamily docente\+\_\+da\+\_\+rimuovere != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell\textquotesingle{}archivio, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se il docente è stato rimosso, {\ttfamily false} se la rimozione fallisce 
+Il docente rimosso o \{code null\} 
 \end{DoxyReturn}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ae24cab42e0ae18d2a572eb8cafa1e0e2}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removePrenotazione@{removePrenotazione}}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se si verifica un errore nella query o nella sua esecuzione \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ad85d0bc17d635250b1632de9fa772bba}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removePrenotazione@{removePrenotazione}}
 \index{removePrenotazione@{removePrenotazione}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{removePrenotazione()}{removePrenotazione()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ae24cab42e0ae18d2a572eb8cafa1e0e2} 
-boolean it.\+unisa.\+db.\+Archivio.\+remove\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ad85d0bc17d635250b1632de9fa772bba} 
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} it.\+unisa.\+db.\+Archivio.\+remove\+Prenotazione (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione\+\_\+da\+\_\+rimuovere}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
-Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_ae2681914ea765d631c2de9c20d963b6f}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. 
+Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola con il {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Prenotazione_aba55d3dce3caafd2cbcae4b56a63a819}{Prenotazione\+\#get\+Id\+Prenotazione()}} del parametro. 
 
 
 \begin{DoxyParams}{Parametri}
@@ -510,11 +675,16 @@ Rimuove una prenotazione presente nell\textquotesingle{}archivio identificandola
 {\ttfamily prenotazione\+\_\+da\+\_\+rimuovere != null} 
 \end{DoxyPrecond}
 \begin{DoxyPostcond}{Postcondizione}
-Se il risultato è {\ttfamily true} la prenotazione non è più presente nell\textquotesingle{}archivio e le altre occorrenze della sua serie restano, altrimenti l\textquotesingle{}archivio è invariato 
+Se il risultato non è {\ttfamily null} la prenotazione non è più presente nell\textquotesingle{}archivio e le altre occorrenze della sua serie restano, altrimenti l\textquotesingle{}archivio è invariato 
 \end{DoxyPostcond}
 \begin{DoxyReturn}{Restituisce}
-{\ttfamily true} se la prenotazione è stata rimossa, {\ttfamily false} se la rimozione fallisce 
+La prenotazione rimossa o {\ttfamily null} 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se si verifica un errore nella query o nella sua esecuzione \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_aa2885976483bd6dd4813176eb2ba2b33}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!removeSerie@{removeSerie}}
 \index{removeSerie@{removeSerie}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
 \doxysubsubsection{\texorpdfstring{removeSerie()}{removeSerie()}}

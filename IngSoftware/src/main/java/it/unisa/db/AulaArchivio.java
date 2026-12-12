@@ -76,6 +76,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @pre {@code aula != null}
      * @post Se il risultato non è {@code null} l'aula è presente nella tabella; altrimenti la tabella è invariata
      * @return L'aula inserita, {@code null} se esiste già un'aula con lo stesso codice (vedi @ref sovrapposizioneaula) o se l'inserimento fallisce
+     * @throws ErroreEccezione Se non è possibile accedere al database o la query è malformata
      * @see sovrapposizioneaula
      */
     @Override
@@ -97,9 +98,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
                         rs.getInt("capienza")
                     );
                 }
-                rs.close();
             }
-            st.close();
         } catch (SQLException e) {
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
@@ -132,7 +131,7 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @pre {@code aula_modificata != null}
      * @post Se il risultato non è {@code null} la tabella contiene l'aula con i valori di {@code aula_modificata}; altrimenti la tabella è invariata
      * @return L'aula modificata, {@code null} se non esiste un'aula con lo stesso {@link Aula#getCodice()} o se la modifica fallisce
-     * @throws ErroreEccezione 
+     * @throws ErroreEccezione Al verificarsi di un errore nella composizione della query
      */
     @Override 
     public Aula edit(Aula aula_modificata) throws ErroreEccezione {
@@ -185,9 +184,10 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * @pre {@code aula_da_rimuovere != null}
      * @post Se il risultato non è {@code null} l'aula e le sue prenotazioni non sono più presenti nel database; altrimenti il database è invariato
      * @return L'aula rimossa, {@code aula_da_rimuovere} se era già stata rimossa, {@code null} se la rimozione fallisce
+     * @throws ErroreEccezione Se si verifica un errore nella query o nella sua esecuzione
      */
     @Override
-    public Aula remove(Aula aula_da_rimuovere) {
+    public Aula remove(Aula aula_da_rimuovere) throws ErroreEccezione {
         Aula result = null;
         try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Aula WHERE codiceAula = ? RETURNING codiceAula, nome, edificio, piano, capienza")){
             st.setString(1, aula_da_rimuovere.getCodice());
@@ -203,10 +203,9 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
                 } else {
                     result = aula_da_rimuovere;
                 }
-                rs.close();
             }
-            st.close();
         } catch (SQLException e) {
+            throw new ErroreEccezione("Non è possibile rimuove l'aula");
         }
         return result;
     }
@@ -218,21 +217,19 @@ public class AulaArchivio implements ArchivioSingolo<Aula> {
      * Ottiene la lista di tutte le aule presenti nella tabella {@code Aula}.
      * 
      * @post La tabella non è modificata
-     * @return Una copia delle aule presenti nella tabella, vuota se non ce ne sono (mai {@code null})
+     * @return Una copia delle aule presenti nella tabella, vuota se non ce ne sono
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule
      */
     @Override 
-    public Iterable<Aula> getAll() {
+    public Iterable<Aula> getAll() throws ErroreEccezione {
         ArrayList<Aula> result = new ArrayList<Aula>(); // TODO - Valutare la giusta collezione da usare 
-        try (Statement st = this.conn.createStatement()) {
-            ResultSet rs = st.executeQuery("SELECT codiceAula, nome, edificio, piano, capienza FROM Aula");
+        try (Statement st = this.conn.createStatement(); ResultSet rs = st.executeQuery("SELECT codiceAula, nome, edificio, piano, capienza FROM Aula")) {
             while (rs.next()) {
                 Aula a = new Aula(rs.getString("codiceAula"), rs.getString("nome"), rs.getString("edificio"), rs.getInt("piano"), rs.getInt("capienza"));
                 result.add(a);
             }
-            rs.close();
-            st.close();
         } catch (Exception e) {
-            //TODO - Gestire le eccezioni
+            throw new ErroreEccezione("Non è possibile ottenere la lista delle aule");
         }
         return result;
     }

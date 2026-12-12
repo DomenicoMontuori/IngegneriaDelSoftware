@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
@@ -30,7 +31,7 @@ public class Archivio {
      * Instanza unica dell'archivio accessibile da tutta l'applicazione. 
      * @throws ExceptionInInitializerError se la creazione fallisce
      */
-    public static Archivio gestioneArchivio;   
+    public static Archivio gestioneArchivio;
     static {
         try {
             gestioneArchivio = new Archivio("archivio.db");
@@ -38,8 +39,6 @@ public class Archivio {
             throw new ExceptionInInitializerError(e);
         }
     }
-       
-    // };
     /**
      * Connessione aperta verso il database
      * il cui riferimento viene passato alle tre implementazioni di {@link ArchivioSingolo}: {@link AulaArchivio},{@link DocenteArchivio},{@link PrenotazioneArchivio} 
@@ -73,7 +72,6 @@ public class Archivio {
      * @throws SQLException se la connessione o la creazione delle tabelle fallisce. la connessione termina e viene propagata l'eccezione
     */
     public Archivio(String db) throws SQLException {
-        // var url = "jdbc:sqlite:my.db"; new Archivio(url);
         StringBuilder url = new StringBuilder("jdbc:sqlite:");
         try {
             Path location = Paths.get(
@@ -91,7 +89,7 @@ public class Archivio {
             this.aula = new AulaArchivio(conn);
             this.docente = new DocenteArchivio(conn);
             this.prenotazione = new PrenotazioneArchivio(conn);
-        } catch (SQLException | RuntimeException e) {
+        } catch (SQLException e) {
             conn.close();
             throw e;
         }
@@ -104,8 +102,9 @@ public class Archivio {
      * 
      * @param aula L'aula da inserire
      * @pre {@code aula != null}
-     * @post Se il risultato è {@code true} l'aula è presente nell'archivio, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} l'aula è presente nell'archivio, altrimenti l'archivio è invariato
      * @return L'aula inserita o {@code null}
+     * @throws ErroreEccezione Se non è possibile accedere al database o la query è malformata
      */
     public Aula insertAula(Aula aula) throws ErroreEccezione {
         return this.aula.insert(aula);
@@ -115,8 +114,9 @@ public class Archivio {
      * 
      * @param docente Il docente da inserire
      * @pre {@code docente != null}
-     * @post Se il risultato è {@code true} il docente è presente nell'archivio, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} il docente è presente nell'archivio, altrimenti l'archivio è invariato
      * @return Il docente inserito o {@code null}
+     * @throws ErroreEccezione Se non è possibile accedere al database o la query è malformata
      */
     public Docente insertDocente(Docente docente) throws ErroreEccezione {return this.docente.insert(docente);}
     /**
@@ -124,24 +124,26 @@ public class Archivio {
      * 
      * @param prenotazione La prenotazione da inserire
      * @pre {@code prenotazione != null}. L'aula e il docente indicati nella prenotazione esistono nell'archivio
-     * @post Se il risultato è {@code true} la prenotazione è presente nell'archivio, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} la prenotazione è presente nell'archivio, altrimenti l'archivio è invariato
      * @return La prenotazione inserita
-     * @throws ErroreEccezione 
+     * @throws ErroreEccezione Se non è possibile accedere al database o la query è malformata
+     * @throws ConflictsEccezione Se si verifica una sovrapposizione
      * @see sovrapposizioneprenotazione
      */
-    public Prenotazione insertPrenotazione(Prenotazione prenotazione) throws ErroreEccezione {return this.prenotazione.insert(prenotazione);}
+    public Prenotazione insertPrenotazione(Prenotazione prenotazione) throws ErroreEccezione, ConflictsEccezione {return this.prenotazione.insert(prenotazione);}
     
      /**
      * Inserisce tutte le prenotazioni di una serie
      * 
      * @param prima_prenotazione La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l'id della serie
      * @pre {@code prima_prenotazione != null} e ha una data di fine della ricorrenza, l'aula e il docente indicati esistono nell'archivio
-     * @post Se il risultato è {@code true} tutte le occorrenze della serie sono presenti nell'archivio, altrimenti l'archivio è invariato
+     * @post Se il risultato non è vuoto {@code !isEmpty()} tutte le occorrenze della serie sono presenti nell'archivio, altrimenti l'archivio è invariato
      * @return Le prenotazioni inserite
-     * @throws ErroreEccezione 
+     * @throws ErroreEccezione Se non è possibile accedere al database o la query è malformata
+     * @throws ConflictsEccezione Se si verifica una sovrapposizione 
      * @see sovrapposizioneprenotazione
      */
-    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws ErroreEccezione {return this.prenotazione.insertSerie(prima_prenotazione);}
+    public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws ErroreEccezione, ConflictsEccezione {return this.prenotazione.insertSerie(prima_prenotazione);}
 
 
     /********************************************************************************************************************
@@ -154,7 +156,7 @@ public class Archivio {
      * 
      * @param aula_modificata Aula con i valori da modificare
      * @pre {@code aula_modificata != null}
-     * @post Se il risultato è {@code true} l'aula nell'archivio ha i valori di {@code aula_modificata}, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} l'aula nell'archivio ha i valori di {@code aula_modificata}, altrimenti l'archivio è invariato
      * @return L'Aula modificata o {@code null}
      */
     public Aula editAula(Aula aula_modificata) throws ErroreEccezione {return this.aula.edit(aula_modificata);} 
@@ -164,7 +166,7 @@ public class Archivio {
      * 
      * @param docente_modificata Docente con i valori da modificare
      * @pre {@code docente_modificata != null}
-     * @post Se il risultato è {@code true} il docente nell'archivio ha i valori di {@code docente_modificata}, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} il docente nell'archivio ha i valori di {@code docente_modificata}, altrimenti l'archivio è invariato
      * @return Il docente modificato o {@code null}
      */
     public Docente editDocente(Docente docente_modificata) throws ErroreEccezione {return this.docente.edit(docente_modificata);} 
@@ -174,7 +176,7 @@ public class Archivio {
      * 
      * @param prenotazione_modificata Prenotazione con i valori da modificare
      * @pre {@code prenotazione_modificata != null}
-     * @post Se il risultato è {@code true} la prenotazione nell'archivio ha i valori di {@code prenotazione_modificata}, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} la prenotazione nell'archivio ha i valori di {@code prenotazione_modificata}, altrimenti l'archivio è invariato
      * @return La Prenotazione modificata o {@code null}
      * @throws ErroreEccezione 
      * @see sovrapposizioneprenotazione
@@ -190,28 +192,31 @@ public class Archivio {
      * 
      * @param aula_da_rimuovere Aula da rimuovere
      * @pre {@code aula_da_rimuovere != null}
-     * @post Se il risultato è {@code true} l'aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} l'aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato
      * @return L'aula rimossa o {@code null}
+     * @throws ErroreEccezione Se si verifica un errore nella query o nella sua esecuzione
      */
-    public Aula removeAula(Aula aula_da_rimuovere) {return this.aula.remove(aula_da_rimuovere);} 
+    public Aula removeAula(Aula aula_da_rimuovere) throws ErroreEccezione {return this.aula.remove(aula_da_rimuovere);} 
     /**
      * Rimuove un docente presente nell'archivio identificandolo con il {@link Docente#getEmail()} del parametro
      * 
      * @param docente_da_rimuovere Docente da rimuovere
      * @pre {@code docente_da_rimuovere != null}
-     * @post Se il risultato è {@code true} il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato
      * @return Il docente rimosso o {code null}
+     * @throws ErroreEccezione Se si verifica un errore nella query o nella sua esecuzione
      */
-    public Docente removeDocente(Docente docente_da_rimuovere) {return this.docente.remove(docente_da_rimuovere);} 
+    public Docente removeDocente(Docente docente_da_rimuovere) throws ErroreEccezione {return this.docente.remove(docente_da_rimuovere);} 
    /**
      * Rimuove una prenotazione presente nell'archivio identificandola con il {@link Prenotazione#getIdPrenotazione()} del parametro
      * 
      * @param prenotazione_da_rimuovere Prenotazione da rimuovere
      * @pre {@code prenotazione_da_rimuovere != null}
-     * @post Se il risultato è {@code true} la prenotazione non è più presente nell'archivio e le altre occorrenze della sua serie restano, altrimenti l'archivio è invariato
+     * @post Se il risultato non è {@code null} la prenotazione non è più presente nell'archivio e le altre occorrenze della sua serie restano, altrimenti l'archivio è invariato
      * @return La prenotazione rimossa o {@code null}
+     * @throws ErroreEccezione Se si verifica un errore nella query o nella sua esecuzione
      */
-    public Prenotazione removePrenotazione(Prenotazione prenotazione_da_rimuovere) {return this.prenotazione.remove(prenotazione_da_rimuovere);} 
+    public Prenotazione removePrenotazione(Prenotazione prenotazione_da_rimuovere) throws ErroreEccezione {return this.prenotazione.remove(prenotazione_da_rimuovere);} 
 
    /**
      * Rimuove le prenotazioni il cui id della serie combacia con l'argomento passato
@@ -234,21 +239,24 @@ public class Archivio {
      * Ottiene la lista di tutte le aule presenti in memoria
      * @post Ottenuta la collezione di aule presenti nella tabella
      * @return La lista di tutte le aule presenti in memoria
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule
      */
-    public Iterable<Aula> getAule() {return this.aula.getAll();}
+    public Iterable<Aula> getAule() throws ErroreEccezione {return this.aula.getAll();}
     /**
      * Ottiene la lista di tutti i docenti presenti in memoria
      * @post Ottenuta la collezione di docenti presenti nella tabella
      * @return La lista di tutti i docenti presenti in memoria
+     * @throws ErroreEccezione Se non è possibile ottenere la lista dei docenti
      */
-    public Iterable<Docente> getDocenti() {return this.docente.getAll();}
+    public Iterable<Docente> getDocenti() throws ErroreEccezione {return this.docente.getAll();}
 
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella
      * @return la lista di tutte le prenotazioni presenti in memoria
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle prenotazioni
      */
-    public Iterable<Prenotazione> getPrenotazioni() {return this.prenotazione.getAll();}
+    public Iterable<Prenotazione> getPrenotazioni() throws ErroreEccezione {return this.prenotazione.getAll();}
     /**
      * Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra l'istante di tempo {@code now()} e quello passato come parametro 
      * 
@@ -256,8 +264,9 @@ public class Archivio {
      * @pre {@code dataEOraFine != null}
      * @post Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato
      * @return la lista di tutte le prenotazioni presenti in memoria
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule o delle prenotazioni
      */
-    public Iterable<Prenotazione> getPrenotazioni(LocalDateTime dataEOraFine) {
+    public Iterable<Prenotazione> getPrenotazioni(LocalDateTime dataEOraFine) throws ErroreEccezione {
         ArrayList<Prenotazione> a  = (ArrayList<Prenotazione>) this.getPrenotazioni();
         LocalDateTime n = LocalDateTime.now();
         return a.stream().filter(p-> !p.getFine().isAfter(dataEOraFine)).filter(p -> !p.getInizio().isBefore(n)).collect(Collectors.toList());
@@ -271,17 +280,29 @@ public class Archivio {
      * @param dataEOraFine Data di fine dell'intervallo di ricerca
      * 
      * @return la lista di tutte le prenotazioni presenti in memoria
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle prenotazioni
      */
-    public Iterable<Prenotazione> getPrenotazioni(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
+    public Iterable<Prenotazione> getPrenotazioni(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
         ArrayList<Prenotazione> a  = (ArrayList<Prenotazione>) this.getPrenotazioni();
         return a.stream().filter(p-> !p.getFine().isAfter(dataEOraFine)).filter(p -> !p.getInizio().isBefore(dataEOraInizio)).collect(Collectors.toList());
     }
 
-    public Iterable<Prenotazione> getPrenotazioniInCorso() {
+    /**
+     * Ottieni la lista delle prenotazioni in corso per l'istante di tempo {@code now}
+     * @return La lista delle prenotazioni in corso per l'istante di tempo {@code now}
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle prenotazioni
+     */
+    public Iterable<Prenotazione> getPrenotazioniInCorso() throws ErroreEccezione {
         return this.prenotazione.getInCorso();
     }
 
-    public Prenotazione getPrenotazione(Integer id) {
+    /**
+     * Ritorna una prenotazione ricercata per il suo id passato come parametro
+     * @param id L'id della prenotazione {@link Prenotazione#getIdPrenotazione()}
+     * @return La prenotazione se salvata in memoria, altrimenti {@code null}
+     * @throws ErroreEccezione Qualora la connessione fosse chiusa o se la query genera un errore
+     */
+    public Prenotazione getPrenotazione(Integer id) throws ErroreEccezione {
         return this.prenotazione.get(id);
     }
     /********************************************************************************************************************
@@ -294,15 +315,22 @@ public class Archivio {
      * @param dataEOraInizio Data e ora di inizio 
      * @param dataEOraFine Data e ora di fine
      * @return lista delle aule disponibili per quell'intervallo
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule o delle prenotazioni
      */
-    public Iterable<Aula> getAuleLibere(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
+    public Iterable<Aula> getAuleLibere(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
         ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
         Stream<Prenotazione> stream = pren.stream();
         
         return aule.stream().filter(a-> !stream.anyMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
     }
-    public Iterable<Aula> getAuleLibere() {
+    /**
+     * Cerca aule disponibili per l'istante di tempo {@code now()}
+     * @post Ottenuta la collezione di aule presenti nella tabella che siano libere per l'istante di tempo {@code now()}
+     * @return lista delle aule disponibili per quell'intervallo
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule o delle prenotazioni
+     */
+    public Iterable<Aula> getAuleLibere() throws ErroreEccezione {
         ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
         Stream<Prenotazione> stream = pren.stream();
@@ -312,19 +340,26 @@ public class Archivio {
     /**
      * Cerca docenti disponibili in un dato intervallo di tempo
      * @pre {@code dataEOraInizio!=null && dataEOraFine!=null} e {dataEOraInizio<dataEOraFine}
-     * @post Ottenuta la collezione di aule presenti nella tabella che siano libere nell'intervallo dato
+     * @post Ottenuta la collezione di docenti presenti nella tabella che siano libere nell'intervallo dato
      * @param dataEOraInizio Data e ora di inizio 
      * @param dataEOraFine Data e ora di fine
      * @return Lista dei docenti disponibili per quell'intervallo
+     * @throws ErroreEccezione Se non è possibile ottenere la lista dei docenti o delle prenotazioni
      */
-    public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) {
+    public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
         ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
         Stream<Prenotazione> stream = pren.stream();
         
         return docente.stream().filter(a-> !stream.anyMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
     }
-    public Iterable<Docente> getDocentiLiberi() {
+    /**
+     * Cerca docenti disponibili per l'istante di tempo {@code now()}
+     * @post Ottenuta la collezione dei docenti presenti nella tabella che siano libere pre l'istante di tempo {@code now()}
+     * @return Lista dei docenti disponibili per quell'intervallo
+     * @throws ErroreEccezione Se non è possibile ottenere la lista dei docenti o delle prenotazioni
+     */
+    public Iterable<Docente> getDocentiLiberi() throws ErroreEccezione {
         ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
         Stream<Prenotazione> stream = pren.stream();
@@ -333,4 +368,3 @@ public class Archivio {
     }
 
 }
-

@@ -1,5 +1,7 @@
 <map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,62,42"/>
-<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html" title="Classe che implementa un selettore di ora e minuti sottoforma utilizzando due TextField raggruppati." alt="" coords="110,5,316,50"/>
-<area shape="poly" id="edge10_Node000000_Node000001" title=" " alt="" coords="77,25,112,27,107,28,77,30"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,91,42"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX." alt="" coords="139,5,319,50"/>
+<area shape="poly" id="edge10_Node000000_Node000001" title=" " alt="" coords="106,25,141,27,136,28,107,30"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX." alt="" coords="367,5,564,50"/>
+<area shape="poly" id="edge11_Node000001_Node000002" title=" " alt="" coords="335,25,369,28,364,28,335,30"/>
 </map>

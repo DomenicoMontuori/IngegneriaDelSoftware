@@ -8,7 +8,7 @@ Rappresenta l\textquotesingle{}aula del dipartimento.
 \doxysubsubsection*{Membri pubblici}
 \begin{DoxyCompactItemize}
 \item 
-\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_a195804b48391e6ba6257e64b8bfe0d98}{Aula}} (String codice, String nome, String edificio, int piano, int capienza)
+\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_a195804b48391e6ba6257e64b8bfe0d98}{Aula}} (String codice, String nome, String edificio, int piano, int capienza)  throws Illegal\+Argument\+Exception 
 \begin{DoxyCompactList}\small\item\em Inizializza la classe aula. \end{DoxyCompactList}\item 
 String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_a4d242f7e078e22fac3f8bd556aa0135e}{get\+Codice}} ()
 \begin{DoxyCompactList}\small\item\em Restituisce il codice univoco identificativo dell\textquotesingle{}aula. \end{DoxyCompactList}\item 
@@ -27,7 +27,9 @@ void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_a5a16bb0586ddd82c3d
 int \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_ab9ead82f10512040e0e07c599371fcfe}{get\+Piano}} ()
 \begin{DoxyCompactList}\small\item\em Restistuisc il piano su quale si trova l\textquotesingle{}aula. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_ab5249dc08885af9ea52509beceb4d917}{set\+Piano}} (int piano)
-\begin{DoxyCompactList}\small\item\em Imposta il piano su quale si trova l\textquotesingle{}aula. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Imposta il piano su quale si trova l\textquotesingle{}aula. \end{DoxyCompactList}\item 
+String \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula_a2a6899c5fb133193346d9e3b47f49afb}{to\+String}} ()
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
@@ -55,7 +57,7 @@ L\textquotesingle{}aula è identificato in modo univoco dal suo codice univoco.
 \index{Aula@{Aula}!it.unisa.models.Aula@{it.unisa.models.Aula}}
 \doxysubsubsection{\texorpdfstring{Aula()}{Aula()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Aula_a195804b48391e6ba6257e64b8bfe0d98} 
-it.\+unisa.\+models.\+Aula.\+Aula (\begin{DoxyParamCaption}\item[{String}]{codice}{, }\item[{String}]{nome}{, }\item[{String}]{edificio}{, }\item[{int}]{piano}{, }\item[{int}]{capienza}{}\end{DoxyParamCaption})}
+it.\+unisa.\+models.\+Aula.\+Aula (\begin{DoxyParamCaption}\item[{String}]{codice}{, }\item[{String}]{nome}{, }\item[{String}]{edificio}{, }\item[{int}]{piano}{, }\item[{int}]{capienza}{}\end{DoxyParamCaption}) throws Illegal\+Argument\+Exception}
 
 
 
@@ -209,6 +211,12 @@ Imposta il piano su quale si trova l\textquotesingle{}aula.
 {\em piano} & {\ttfamily $>$ 0} per piani rialzati, {\ttfamily = 0} per il piano terra, {\ttfamily $<$ 0} per i piani interrati. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1models_1_1Aula_a2a6899c5fb133193346d9e3b47f49afb}\index{it.unisa.models.Aula@{it.unisa.models.Aula}!toString@{toString}}
+\index{toString@{toString}!it.unisa.models.Aula@{it.unisa.models.Aula}}
+\doxysubsubsection{\texorpdfstring{toString()}{toString()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1models_1_1Aula_a2a6899c5fb133193346d9e3b47f49afb} 
+String it.\+unisa.\+models.\+Aula.\+to\+String (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
 
 
 \label{classit_1_1unisa_1_1models_1_1Aula_doc-variable-members}

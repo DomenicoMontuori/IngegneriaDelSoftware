@@ -146,42 +146,53 @@ Diagramma di collaborazione per it.unisa.db.Archivio:</div>
 Membri pubblici</h2></td></tr>
 <tr class="memitem:a0d00de8a38c2aec663cfb69477c157a4" id="r_a0d00de8a38c2aec663cfb69477c157a4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0d00de8a38c2aec663cfb69477c157a4">Archivio</a> (String db)  throws SQLException </td></tr>
 <tr class="memdesc:a0d00de8a38c2aec663cfb69477c157a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della classe <a class="el" href="classit_1_1unisa_1_1db_1_1Archivio.html" title="Rappresenta il file database nel quale vengono salvati le aule, i docenti e le prenotazioni.">Archivio</a>, prende in ingresso un parametro <code class="JavaDocCode">String</code> che usa per aprire una connessione verso il database.  <br /></td></tr>
-<tr class="memitem:a8e408375f81c46526b72cc3bcafc2335" id="r_a8e408375f81c46526b72cc3bcafc2335"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a8e408375f81c46526b72cc3bcafc2335">insertAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula)</td></tr>
-<tr class="memdesc:a8e408375f81c46526b72cc3bcafc2335"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio una nuova aula passata come parametro.  <br /></td></tr>
-<tr class="memitem:a53001510fba662ea09ff92f8faa028bc" id="r_a53001510fba662ea09ff92f8faa028bc"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a53001510fba662ea09ff92f8faa028bc">insertDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente)</td></tr>
-<tr class="memdesc:a53001510fba662ea09ff92f8faa028bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio un nuovo docente passato come parametro.  <br /></td></tr>
-<tr class="memitem:ad2d14baae4cdb9e120aa39bb196fc590" id="r_ad2d14baae4cdb9e120aa39bb196fc590"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ad2d14baae4cdb9e120aa39bb196fc590">insertPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
-<tr class="memdesc:ad2d14baae4cdb9e120aa39bb196fc590"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio una nuova prenotazione passata come parametro.  <br /></td></tr>
-<tr class="memitem:acf57a6f98df0c0f2e0b09f51ec1106ea" id="r_acf57a6f98df0c0f2e0b09f51ec1106ea"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#acf57a6f98df0c0f2e0b09f51ec1106ea">insertSerie</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prima_prenotazione)</td></tr>
-<tr class="memdesc:acf57a6f98df0c0f2e0b09f51ec1106ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce tutte le prenotazioni di una serie.  <br /></td></tr>
-<tr class="memitem:a0e12e916c6e6ab21f49df7f7edc5cc3a" id="r_a0e12e916c6e6ab21f49df7f7edc5cc3a"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a0e12e916c6e6ab21f49df7f7edc5cc3a">editAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_modificata)</td></tr>
-<tr class="memdesc:a0e12e916c6e6ab21f49df7f7edc5cc3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
-<tr class="memitem:a440824df2cbb53c76f499ada00e668fa" id="r_a440824df2cbb53c76f499ada00e668fa"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a440824df2cbb53c76f499ada00e668fa">editDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_modificata)</td></tr>
-<tr class="memdesc:a440824df2cbb53c76f499ada00e668fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
-<tr class="memitem:aceacff6ab53da224d0031d5151670089" id="r_aceacff6ab53da224d0031d5151670089"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aceacff6ab53da224d0031d5151670089">editPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_modificata)</td></tr>
-<tr class="memdesc:aceacff6ab53da224d0031d5151670089"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
-<tr class="memitem:a23fd00120833575ad4bfed5ce65296f4" id="r_a23fd00120833575ad4bfed5ce65296f4"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a23fd00120833575ad4bfed5ce65296f4">removeAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_da_rimuovere)</td></tr>
-<tr class="memdesc:a23fd00120833575ad4bfed5ce65296f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro.  <br /></td></tr>
-<tr class="memitem:ac3fb75dffcddd8d5cb13a84188300088" id="r_ac3fb75dffcddd8d5cb13a84188300088"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ac3fb75dffcddd8d5cb13a84188300088">removeDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_da_rimuovere)</td></tr>
-<tr class="memdesc:ac3fb75dffcddd8d5cb13a84188300088"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro.  <br /></td></tr>
-<tr class="memitem:ae24cab42e0ae18d2a572eb8cafa1e0e2" id="r_ae24cab42e0ae18d2a572eb8cafa1e0e2"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#ae24cab42e0ae18d2a572eb8cafa1e0e2">removePrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_da_rimuovere)</td></tr>
-<tr class="memdesc:ae24cab42e0ae18d2a572eb8cafa1e0e2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
+<tr class="memitem:a50c739caeddde22ced10a09b5e997b7c" id="r_a50c739caeddde22ced10a09b5e997b7c"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a50c739caeddde22ced10a09b5e997b7c">insertAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a50c739caeddde22ced10a09b5e997b7c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio una nuova aula passata come parametro.  <br /></td></tr>
+<tr class="memitem:a316427e0204e56110b832bddc4e7932c" id="r_a316427e0204e56110b832bddc4e7932c"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a316427e0204e56110b832bddc4e7932c">insertDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a316427e0204e56110b832bddc4e7932c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio un nuovo docente passato come parametro.  <br /></td></tr>
+<tr class="memitem:a77971908f329c8a0a285f365a95175d7" id="r_a77971908f329c8a0a285f365a95175d7"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a77971908f329c8a0a285f365a95175d7">insertPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a>, <a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a> </td></tr>
+<tr class="memdesc:a77971908f329c8a0a285f365a95175d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nell'archivio una nuova prenotazione passata come parametro.  <br /></td></tr>
+<tr class="memitem:a355d94d71a31a524d90455f0c40be748" id="r_a355d94d71a31a524d90455f0c40be748"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a355d94d71a31a524d90455f0c40be748">insertSerie</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prima_prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a>, <a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a> </td></tr>
+<tr class="memdesc:a355d94d71a31a524d90455f0c40be748"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce tutte le prenotazioni di una serie.  <br /></td></tr>
+<tr class="memitem:a60b5fd2c5cdf39241de8d2da3fd3ed06" id="r_a60b5fd2c5cdf39241de8d2da3fd3ed06"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a60b5fd2c5cdf39241de8d2da3fd3ed06">editAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_modificata)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a60b5fd2c5cdf39241de8d2da3fd3ed06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
+<tr class="memitem:a0a770c22281b6f5d96f19374c155087a" id="r_a0a770c22281b6f5d96f19374c155087a"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0a770c22281b6f5d96f19374c155087a">editDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_modificata)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a0a770c22281b6f5d96f19374c155087a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
+<tr class="memitem:a945ccaa58ca62184c7e5a02588112ea0" id="r_a945ccaa58ca62184c7e5a02588112ea0"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a945ccaa58ca62184c7e5a02588112ea0">editPrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_modificata)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a945ccaa58ca62184c7e5a02588112ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
+<tr class="memitem:a273ff5d7c9fa246e4e36b9f17b6383bb" id="r_a273ff5d7c9fa246e4e36b9f17b6383bb"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a>&#160;</td><td class="memItemRight"><a class="el" href="#a273ff5d7c9fa246e4e36b9f17b6383bb">removeAula</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> aula_da_rimuovere)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a273ff5d7c9fa246e4e36b9f17b6383bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un'aula presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> del parametro.  <br /></td></tr>
+<tr class="memitem:a1b510ebf38637edd70c8c3ee1f99352d" id="r_a1b510ebf38637edd70c8c3ee1f99352d"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1b510ebf38637edd70c8c3ee1f99352d">removeDocente</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> docente_da_rimuovere)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a1b510ebf38637edd70c8c3ee1f99352d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove un docente presente nell'archivio identificandolo con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> del parametro.  <br /></td></tr>
+<tr class="memitem:ad85d0bc17d635250b1632de9fa772bba" id="r_ad85d0bc17d635250b1632de9fa772bba"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad85d0bc17d635250b1632de9fa772bba">removePrenotazione</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_da_rimuovere)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:ad85d0bc17d635250b1632de9fa772bba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:aa2885976483bd6dd4813176eb2ba2b33" id="r_aa2885976483bd6dd4813176eb2ba2b33"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#aa2885976483bd6dd4813176eb2ba2b33">removeSerie</a> (int idSerie, LocalDateTime data_di_inizio)</td></tr>
 <tr class="memdesc:aa2885976483bd6dd4813176eb2ba2b33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove le prenotazioni il cui id della serie combacia con l'argomento passato e la cui data di inizio è uguale o successiva a quella indicata.  <br /></td></tr>
-<tr class="memitem:a283c5c0694a4ec35a8864d69d436d2f4" id="r_a283c5c0694a4ec35a8864d69d436d2f4"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a283c5c0694a4ec35a8864d69d436d2f4">getAule</a> ()</td></tr>
+<tr class="memitem:a283c5c0694a4ec35a8864d69d436d2f4" id="r_a283c5c0694a4ec35a8864d69d436d2f4"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a283c5c0694a4ec35a8864d69d436d2f4">getAule</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
 <tr class="memdesc:a283c5c0694a4ec35a8864d69d436d2f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le aule presenti in memoria.  <br /></td></tr>
-<tr class="memitem:a16968353f48baf9689e56caa11f3dcaa" id="r_a16968353f48baf9689e56caa11f3dcaa"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a16968353f48baf9689e56caa11f3dcaa">getDocente</a> ()</td></tr>
-<tr class="memdesc:a16968353f48baf9689e56caa11f3dcaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutti i docenti presenti in memoria.  <br /></td></tr>
-<tr class="memitem:af3cef756aebc8163c76fe448cba0110b" id="r_af3cef756aebc8163c76fe448cba0110b"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af3cef756aebc8163c76fe448cba0110b">getPrenotazione</a> ()</td></tr>
-<tr class="memdesc:af3cef756aebc8163c76fe448cba0110b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti in memoria.  <br /></td></tr>
-<tr class="memitem:ac63e894b289d5d94eb6c2d0ee2a8dd1a" id="r_ac63e894b289d5d94eb6c2d0ee2a8dd1a"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac63e894b289d5d94eb6c2d0ee2a8dd1a">getPrenotazione</a> (LocalDateTime dataEOraFine)</td></tr>
-<tr class="memdesc:ac63e894b289d5d94eb6c2d0ee2a8dd1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra l'istante di tempo <code class="JavaDocCode">now()</code> e quello passato come parametro.  <br /></td></tr>
-<tr class="memitem:ad728cf929f6d4a3faac45c6832f3fd4f" id="r_ad728cf929f6d4a3faac45c6832f3fd4f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ad728cf929f6d4a3faac45c6832f3fd4f">getPrenotazione</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)</td></tr>
-<tr class="memdesc:ad728cf929f6d4a3faac45c6832f3fd4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra gli istanti di tempo passati come parametro.  <br /></td></tr>
-<tr class="memitem:a6b11a74a8824096ba72623e000fae1ea" id="r_a6b11a74a8824096ba72623e000fae1ea"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6b11a74a8824096ba72623e000fae1ea">getAuleLibere</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)</td></tr>
+<tr class="memitem:a1c5a84260338fab50ced803b60d280ba" id="r_a1c5a84260338fab50ced803b60d280ba"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a1c5a84260338fab50ced803b60d280ba">getDocenti</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a1c5a84260338fab50ced803b60d280ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutti i docenti presenti in memoria.  <br /></td></tr>
+<tr class="memitem:ab1749c11e18ddfe4b859b5494ecc923f" id="r_ab1749c11e18ddfe4b859b5494ecc923f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab1749c11e18ddfe4b859b5494ecc923f">getPrenotazioni</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:ab1749c11e18ddfe4b859b5494ecc923f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti in memoria.  <br /></td></tr>
+<tr class="memitem:a4accd847ee9fc91024af5b7dd31b9529" id="r_a4accd847ee9fc91024af5b7dd31b9529"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4accd847ee9fc91024af5b7dd31b9529">getPrenotazioni</a> (LocalDateTime dataEOraFine)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a4accd847ee9fc91024af5b7dd31b9529"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra l'istante di tempo <code class="JavaDocCode">now()</code> e quello passato come parametro.  <br /></td></tr>
+<tr class="memitem:ada44ba6a404f8f1a9b6adc0e7f51a6b1" id="r_ada44ba6a404f8f1a9b6adc0e7f51a6b1"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ada44ba6a404f8f1a9b6adc0e7f51a6b1">getPrenotazioni</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:ada44ba6a404f8f1a9b6adc0e7f51a6b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti in memoria nell'intervallo compreso tra gli istanti di tempo passati come parametro.  <br /></td></tr>
+<tr class="memitem:a4e21aa66355b123a685cc17b23de12c1" id="r_a4e21aa66355b123a685cc17b23de12c1"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4e21aa66355b123a685cc17b23de12c1">getPrenotazioniInCorso</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a4e21aa66355b123a685cc17b23de12c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottieni la lista delle prenotazioni in corso per l'istante di tempo <code class="JavaDocCode"> now @endiliteral.<br/>
+</code> <br /></td></tr>
+<tr class="memitem:a7cdad6df3244b57ce692c7735df6a621" id="r_a7cdad6df3244b57ce692c7735df6a621"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7cdad6df3244b57ce692c7735df6a621">getPrenotazione</a> (Integer id)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a7cdad6df3244b57ce692c7735df6a621"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ritorna una prenotazione ricercata per il suo id passato come parametro.  <br /></td></tr>
+<tr class="memitem:a6b11a74a8824096ba72623e000fae1ea" id="r_a6b11a74a8824096ba72623e000fae1ea"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a6b11a74a8824096ba72623e000fae1ea">getAuleLibere</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
 <tr class="memdesc:a6b11a74a8824096ba72623e000fae1ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca aule disponibili in un dato intervallo di tempo.  <br /></td></tr>
-<tr class="memitem:ac555079d8ea1967fa81deb256b50332f" id="r_ac555079d8ea1967fa81deb256b50332f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac555079d8ea1967fa81deb256b50332f">getDocentiLiberi</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)</td></tr>
+<tr class="memitem:acf5d8a3a23c5eec1bce8423eefa09b83" id="r_acf5d8a3a23c5eec1bce8423eefa09b83"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acf5d8a3a23c5eec1bce8423eefa09b83">getAuleLibere</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:acf5d8a3a23c5eec1bce8423eefa09b83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca aule disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
+</code> <br /></td></tr>
+<tr class="memitem:ac555079d8ea1967fa81deb256b50332f" id="r_ac555079d8ea1967fa81deb256b50332f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac555079d8ea1967fa81deb256b50332f">getDocentiLiberi</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
 <tr class="memdesc:ac555079d8ea1967fa81deb256b50332f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca docenti disponibili in un dato intervallo di tempo.  <br /></td></tr>
+<tr class="memitem:adee846a53dd4c52a8ccd76ebac467f4f" id="r_adee846a53dd4c52a8ccd76ebac467f4f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adee846a53dd4c52a8ccd76ebac467f4f">getDocentiLiberi</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:adee846a53dd4c52a8ccd76ebac467f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca docenti disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
+</code> <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
 Attributi pubblici statici</h2></td></tr>
@@ -239,17 +250,17 @@ Attributi privati</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="a0e12e916c6e6ab21f49df7f7edc5cc3a" name="a0e12e916c6e6ab21f49df7f7edc5cc3a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0e12e916c6e6ab21f49df7f7edc5cc3a">&#9670;&#160;</a></span>editAula()</h2>
+<a id="a60b5fd2c5cdf39241de8d2da3fd3ed06" name="a60b5fd2c5cdf39241de8d2da3fd3ed06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a60b5fd2c5cdf39241de8d2da3fd3ed06">&#9670;&#160;</a></span>editAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.editAula </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> it.unisa.db.Archivio.editAula </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula_modificata</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -262,22 +273,22 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">aula_modificata != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> l'aula nell'archivio ha i valori di <code class="JavaDocCode">aula_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata modificata, <code class="JavaDocCode">false</code> se non esiste un'aula con lo stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e">Aula#getCodice()</a></code> o se la modifica fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> l'aula nell'archivio ha i valori di <code class="JavaDocCode">aula_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>L'<a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html" title="Rappresenta l&#39;aula del dipartimento.">Aula</a> modificata o <code class="JavaDocCode">null</code> </dd></dl>
 
 </div>
 </div>
-<a id="a440824df2cbb53c76f499ada00e668fa" name="a440824df2cbb53c76f499ada00e668fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a440824df2cbb53c76f499ada00e668fa">&#9670;&#160;</a></span>editDocente()</h2>
+<a id="a0a770c22281b6f5d96f19374c155087a" name="a0a770c22281b6f5d96f19374c155087a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a770c22281b6f5d96f19374c155087a">&#9670;&#160;</a></span>editDocente()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.editDocente </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> it.unisa.db.Archivio.editDocente </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente_modificata</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -290,27 +301,27 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">docente_modificata != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> il docente nell'archivio ha i valori di <code class="JavaDocCode">docente_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato modificato, <code class="JavaDocCode">false</code> se non esiste un docente con la stessa <code><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc">Docente#getEmail()</a></code> o se la modifica fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il docente nell'archivio ha i valori di <code class="JavaDocCode">docente_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il docente modificato o <code class="JavaDocCode">null</code> </dd></dl>
 
 </div>
 </div>
-<a id="aceacff6ab53da224d0031d5151670089" name="aceacff6ab53da224d0031d5151670089"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aceacff6ab53da224d0031d5151670089">&#9670;&#160;</a></span>editPrenotazione()</h2>
+<a id="a945ccaa58ca62184c7e5a02588112ea0" name="a945ccaa58ca62184c7e5a02588112ea0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a945ccaa58ca62184c7e5a02588112ea0">&#9670;&#160;</a></span>editPrenotazione()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.editPrenotazione </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.Archivio.editPrenotazione </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione_modificata</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono. </p>
+<p>Modifica una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> con i valori da modificare </td></tr>
@@ -318,8 +329,14 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione_modificata != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> la prenotazione nell'archivio ha i valori di <code class="JavaDocCode">prenotazione_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata modificata, <code class="JavaDocCode">false</code> se non esiste una prenotazione con lo stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code>, se la modifica la farebbe sovrapporre a un'altra prenotazione o se la modifica fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> la prenotazione nell'archivio ha i valori di <code class="JavaDocCode">prenotazione_modificata</code>, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> modificata o <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
@@ -334,7 +351,7 @@ Attributi privati</h2></td></tr>
           <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt; it.unisa.db.Archivio.getAule </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -342,11 +359,45 @@ Attributi privati</h2></td></tr>
 <p>Ottiene la lista di tutte le aule presenti in memoria. </p>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di aule presenti nella tabella </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista di tutte le aule presenti in memoria </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle aule </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="acf5d8a3a23c5eec1bce8423eefa09b83" name="acf5d8a3a23c5eec1bce8423eefa09b83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf5d8a3a23c5eec1bce8423eefa09b83">&#9670;&#160;</a></span>getAuleLibere() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt; it.unisa.db.Archivio.getAuleLibere </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca aule disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
+</code></p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di aule presenti nella tabella che siano libere per l'istante di tempo <code class="JavaDocCode">now()</code> </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>lista delle aule disponibili per quell'intervallo </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle aule o delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a id="a6b11a74a8824096ba72623e000fae1ea" name="a6b11a74a8824096ba72623e000fae1ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6b11a74a8824096ba72623e000fae1ea">&#9670;&#160;</a></span>getAuleLibere()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b11a74a8824096ba72623e000fae1ea">&#9670;&#160;</a></span>getAuleLibere() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -359,7 +410,7 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;)</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -375,20 +426,26 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>lista delle aule disponibili per quell'intervallo </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle aule o delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a16968353f48baf9689e56caa11f3dcaa" name="a16968353f48baf9689e56caa11f3dcaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a16968353f48baf9689e56caa11f3dcaa">&#9670;&#160;</a></span>getDocente()</h2>
+<a id="a1c5a84260338fab50ced803b60d280ba" name="a1c5a84260338fab50ced803b60d280ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c5a84260338fab50ced803b60d280ba">&#9670;&#160;</a></span>getDocenti()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt; it.unisa.db.Archivio.getDocente </td>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt; it.unisa.db.Archivio.getDocenti </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -396,11 +453,45 @@ Attributi privati</h2></td></tr>
 <p>Ottiene la lista di tutti i docenti presenti in memoria. </p>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di docenti presenti nella tabella </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La lista di tutti i docenti presenti in memoria </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista dei docenti </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="adee846a53dd4c52a8ccd76ebac467f4f" name="adee846a53dd4c52a8ccd76ebac467f4f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adee846a53dd4c52a8ccd76ebac467f4f">&#9670;&#160;</a></span>getDocentiLiberi() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt; it.unisa.db.Archivio.getDocentiLiberi </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca docenti disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
+</code></p>
+<dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione dei docenti presenti nella tabella che siano libere pre l'istante di tempo <code class="JavaDocCode">now()</code> </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti disponibili per quell'intervallo </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista dei docenti o delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
 <a id="ac555079d8ea1967fa81deb256b50332f" name="ac555079d8ea1967fa81deb256b50332f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac555079d8ea1967fa81deb256b50332f">&#9670;&#160;</a></span>getDocentiLiberi()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac555079d8ea1967fa81deb256b50332f">&#9670;&#160;</a></span>getDocentiLiberi() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -413,14 +504,14 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;)</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Cerca docenti disponibili in un dato intervallo di tempo. </p>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraInizio!=null &amp;&amp; dataEOraFine!=null</code> e {dataEOraInizio&lt;dataEOraFine} </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di aule presenti nella tabella che siano libere nell'intervallo dato </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di docenti presenti nella tabella che siano libere nell'intervallo dato </dd></dl>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">dataEOraInizio</td><td>Data e ora di inizio </td></tr>
@@ -429,20 +520,58 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti disponibili per quell'intervallo </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista dei docenti o delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="af3cef756aebc8163c76fe448cba0110b" name="af3cef756aebc8163c76fe448cba0110b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af3cef756aebc8163c76fe448cba0110b">&#9670;&#160;</a></span>getPrenotazione() <span class="overload">[1/3]</span></h2>
+<a id="a7cdad6df3244b57ce692c7735df6a621" name="a7cdad6df3244b57ce692c7735df6a621"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cdad6df3244b57ce692c7735df6a621">&#9670;&#160;</a></span>getPrenotazione()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazione </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.Archivio.getPrenotazione </td>
+          <td>(</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ritorna una prenotazione ricercata per il suo id passato come parametro. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>L'id della prenotazione <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La prenotazione se salvata in memoria, altrimenti <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Qualora la connessione fosse chiusa o se la query genera un errore </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ab1749c11e18ddfe4b859b5494ecc923f" name="ab1749c11e18ddfe4b859b5494ecc923f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1749c11e18ddfe4b859b5494ecc923f">&#9670;&#160;</a></span>getPrenotazioni() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazioni </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -450,20 +579,26 @@ Attributi privati</h2></td></tr>
 <p>Ottiene la lista di tutte le prenotazioni presenti in memoria. </p>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di prenotazioni presenti nella tabella </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>la lista di tutte le prenotazioni presenti in memoria </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="ac63e894b289d5d94eb6c2d0ee2a8dd1a" name="ac63e894b289d5d94eb6c2d0ee2a8dd1a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac63e894b289d5d94eb6c2d0ee2a8dd1a">&#9670;&#160;</a></span>getPrenotazione() <span class="overload">[2/3]</span></h2>
+<a id="a4accd847ee9fc91024af5b7dd31b9529" name="a4accd847ee9fc91024af5b7dd31b9529"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4accd847ee9fc91024af5b7dd31b9529">&#9670;&#160;</a></span>getPrenotazioni() <span class="overload">[2/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazione </td>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazioni </td>
           <td>(</td>
           <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -478,24 +613,30 @@ Attributi privati</h2></td></tr>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraFine != null</code> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di prenotazioni presenti nella tabella per l'intervallo dato </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>la lista di tutte le prenotazioni presenti in memoria </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle aule o delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="ad728cf929f6d4a3faac45c6832f3fd4f" name="ad728cf929f6d4a3faac45c6832f3fd4f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad728cf929f6d4a3faac45c6832f3fd4f">&#9670;&#160;</a></span>getPrenotazione() <span class="overload">[3/3]</span></h2>
+<a id="ada44ba6a404f8f1a9b6adc0e7f51a6b1" name="ada44ba6a404f8f1a9b6adc0e7f51a6b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada44ba6a404f8f1a9b6adc0e7f51a6b1">&#9670;&#160;</a></span>getPrenotazioni() <span class="overload">[3/3]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazione </td>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazioni </td>
           <td>(</td>
           <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraInizio</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;)</td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -511,20 +652,53 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>la lista di tutte le prenotazioni presenti in memoria </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a8e408375f81c46526b72cc3bcafc2335" name="a8e408375f81c46526b72cc3bcafc2335"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e408375f81c46526b72cc3bcafc2335">&#9670;&#160;</a></span>insertAula()</h2>
+<a id="a4e21aa66355b123a685cc17b23de12c1" name="a4e21aa66355b123a685cc17b23de12c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e21aa66355b123a685cc17b23de12c1">&#9670;&#160;</a></span>getPrenotazioniInCorso()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.insertAula </td>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.getPrenotazioniInCorso </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ottieni la lista delle prenotazioni in corso per l'istante di tempo <code class="JavaDocCode"> now @endiliteral.<br/>
+</code></p>
+<dl class="section return"><dt>Restituisce</dt><dd>La lista delle prenotazioni in corso per l'istante di tempo <code class="JavaDocCode">now</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista delle prenotazioni </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a50c739caeddde22ced10a09b5e997b7c" name="a50c739caeddde22ced10a09b5e997b7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50c739caeddde22ced10a09b5e997b7c">&#9670;&#160;</a></span>insertAula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> it.unisa.db.Archivio.insertAula </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -537,22 +711,28 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">aula != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> l'aula è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata inserita, <code class="JavaDocCode">false</code> se esiste già un'aula con lo stesso codice identificativo o se l'inserimento fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> l'aula è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>L'aula inserita o <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile accedere al database o la query è malformata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a53001510fba662ea09ff92f8faa028bc" name="a53001510fba662ea09ff92f8faa028bc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53001510fba662ea09ff92f8faa028bc">&#9670;&#160;</a></span>insertDocente()</h2>
+<a id="a316427e0204e56110b832bddc4e7932c" name="a316427e0204e56110b832bddc4e7932c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a316427e0204e56110b832bddc4e7932c">&#9670;&#160;</a></span>insertDocente()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.insertDocente </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> it.unisa.db.Archivio.insertDocente </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -565,22 +745,28 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">docente != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> il docente è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato inserito, <code class="JavaDocCode">false</code> se esiste già un docente con la stessa email istituzionale o se l'inserimento fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il docente è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il docente inserito o <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile accedere al database o la query è malformata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="ad2d14baae4cdb9e120aa39bb196fc590" name="ad2d14baae4cdb9e120aa39bb196fc590"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad2d14baae4cdb9e120aa39bb196fc590">&#9670;&#160;</a></span>insertPrenotazione()</h2>
+<a id="a77971908f329c8a0a285f365a95175d7" name="a77971908f329c8a0a285f365a95175d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a77971908f329c8a0a285f365a95175d7">&#9670;&#160;</a></span>insertPrenotazione()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.insertPrenotazione </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.Archivio.insertPrenotazione </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a>, <a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -593,23 +779,30 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione != null</code>. L'aula e il docente indicati nella prenotazione esistono nell'archivio </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> la prenotazione è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata inserita, <code class="JavaDocCode">false</code> se si sovrappone a un'altra prenotazione (vedi <a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a>) o se l'inserimento fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> la prenotazione è presente nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La prenotazione inserita </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile accedere al database o la query è malformata </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ConflictsEccezione</a></td><td>Se si verifica una sovrapposizione </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
 </div>
-<a id="acf57a6f98df0c0f2e0b09f51ec1106ea" name="acf57a6f98df0c0f2e0b09f51ec1106ea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf57a6f98df0c0f2e0b09f51ec1106ea">&#9670;&#160;</a></span>insertSerie()</h2>
+<a id="a355d94d71a31a524d90455f0c40be748" name="a355d94d71a31a524d90455f0c40be748"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a355d94d71a31a524d90455f0c40be748">&#9670;&#160;</a></span>insertSerie()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.insertSerie </td>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.Archivio.insertSerie </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prima_prenotazione</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a>, <a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -622,23 +815,30 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prima_prenotazione != null</code> e ha una data di fine della ricorrenza, l'aula e il docente indicati esistono nell'archivio </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> tutte le occorrenze della serie sono presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se le prenotazioni sono state inserite, <code class="JavaDocCode">false</code> se almeno un'occorrenza si sovrappone a un'altra prenotazione o se l'inserimento fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è vuoto <code class="JavaDocCode">!isEmpty()</code> tutte le occorrenze della serie sono presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Le prenotazioni inserite </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile accedere al database o la query è malformata </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ConflictsEccezione</a></td><td>Se si verifica una sovrapposizione </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
 </div>
-<a id="a23fd00120833575ad4bfed5ce65296f4" name="a23fd00120833575ad4bfed5ce65296f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23fd00120833575ad4bfed5ce65296f4">&#9670;&#160;</a></span>removeAula()</h2>
+<a id="a273ff5d7c9fa246e4e36b9f17b6383bb" name="a273ff5d7c9fa246e4e36b9f17b6383bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a273ff5d7c9fa246e4e36b9f17b6383bb">&#9670;&#160;</a></span>removeAula()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.removeAula </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> it.unisa.db.Archivio.removeAula </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula_da_rimuovere</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -651,22 +851,28 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">aula_da_rimuovere != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> l'aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se l'aula è stata rimossa, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> l'aula e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>L'aula rimossa o <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se si verifica un errore nella query o nella sua esecuzione </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="ac3fb75dffcddd8d5cb13a84188300088" name="ac3fb75dffcddd8d5cb13a84188300088"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac3fb75dffcddd8d5cb13a84188300088">&#9670;&#160;</a></span>removeDocente()</h2>
+<a id="a1b510ebf38637edd70c8c3ee1f99352d" name="a1b510ebf38637edd70c8c3ee1f99352d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b510ebf38637edd70c8c3ee1f99352d">&#9670;&#160;</a></span>removeDocente()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.removeDocente </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> it.unisa.db.Archivio.removeDocente </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente_da_rimuovere</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -679,27 +885,33 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">docente_da_rimuovere != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se il docente è stato rimosso, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il docente e tutte le prenotazioni associate (eliminazione a cascata) non sono più presenti nell'archivio, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Il docente rimosso o {code null} </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se si verifica un errore nella query o nella sua esecuzione </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="ae24cab42e0ae18d2a572eb8cafa1e0e2" name="ae24cab42e0ae18d2a572eb8cafa1e0e2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae24cab42e0ae18d2a572eb8cafa1e0e2">&#9670;&#160;</a></span>removePrenotazione()</h2>
+<a id="ad85d0bc17d635250b1632de9fa772bba" name="ad85d0bc17d635250b1632de9fa772bba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad85d0bc17d635250b1632de9fa772bba">&#9670;&#160;</a></span>removePrenotazione()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">boolean it.unisa.db.Archivio.removePrenotazione </td>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.Archivio.removePrenotazione </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione_da_rimuovere</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro. </p>
+<p>Rimuove una prenotazione presente nell'archivio identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione_da_rimuovere</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> da rimuovere </td></tr>
@@ -707,8 +919,14 @@ Attributi privati</h2></td></tr>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione_da_rimuovere != null</code> </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato è <code class="JavaDocCode">true</code> la prenotazione non è più presente nell'archivio e le altre occorrenze della sua serie restano, altrimenti l'archivio è invariato </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd><code class="JavaDocCode">true</code> se la prenotazione è stata rimossa, <code class="JavaDocCode">false</code> se la rimozione fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> la prenotazione non è più presente nell'archivio e le altre occorrenze della sua serie restano, altrimenti l'archivio è invariato </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La prenotazione rimossa o <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se si verifica un errore nella query o nella sua esecuzione </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

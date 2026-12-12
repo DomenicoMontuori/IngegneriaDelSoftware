@@ -2,7 +2,8 @@
 \hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione}{}\label{classit_1_1unisa_1_1ui_1_1HomeSezione}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
 
 
-Diagramma delle classi per it.\+unisa.\+ui.\+Home\+Sezione\nopagebreak
+Diagramma delle classi per it.\+unisa.\+ui.\+Home\+Sezione
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -11,7 +12,8 @@ Diagramma delle classi per it.\+unisa.\+ui.\+Home\+Sezione\nopagebreak
 \end{figure}
 
 
-Diagramma di collaborazione per it.\+unisa.\+ui.\+Home\+Sezione:\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+ui.\+Home\+Sezione:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -22,7 +24,9 @@ Diagramma di collaborazione per it.\+unisa.\+ui.\+Home\+Sezione:\nopagebreak
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_a31099bf519c1c9188f2b28e1a89099df}{Home\+Sezione}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Costruttore della sezione home. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_ac86cac2c3a30b6fdefdc2d3e06ec7bf5}{update}} ()
+\begin{DoxyCompactList}\small\item\em Aggiorna i dati della sezione home. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Membri privati}
 \begin{DoxyCompactItemize}
 \item 
@@ -42,7 +46,15 @@ Label \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_a4ff3e3b070cf7c
 Label \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_a2aaf74f94339a1529d627331f40738d6}{docentiprenotati}}
 \begin{DoxyCompactList}\small\item\em \+[Riassunto] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Label}} che mostra il numero di docenti prenotati per l\textquotesingle{}attuale data e ora \end{DoxyCompactList}\item 
 Table\+View$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_aecb88a85c4ae5e162b4579f8fd9dffa1}{table}}
-\begin{DoxyCompactList}\small\item\em \+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Table\+View}} dove sono listate le prenotazioni in corso \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em \+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Table\+View}} dove sono listate le prenotazioni in corso \end{DoxyCompactList}\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_a342b6daff8e5499f2823045b3d558fde}{aula}}
+\begin{DoxyCompactList}\small\item\em \+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle colonne della tabella. \end{DoxyCompactList}\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_aac7cb47c475672b2198cbb03f9dfbddc}{attivita}}
+\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_a8ce889765db3ad4f0f76cd86f95c8343}{docente}}
+\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1HomeSezione_a1bf1620240305d0d2d03118a851f8796}{orario}}
+\end{DoxyCompactItemize}
 
 
 \label{classit_1_1unisa_1_1ui_1_1HomeSezione_doc-constructors}
@@ -56,6 +68,10 @@ it.\+unisa.\+ui.\+Home\+Sezione.\+Home\+Sezione (\begin{DoxyParamCaption}{}{}\en
 
 
 
+Costruttore della sezione home. 
+
+
+
 \label{classit_1_1unisa_1_1ui_1_1HomeSezione_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
@@ -65,11 +81,37 @@ it.\+unisa.\+ui.\+Home\+Sezione.\+Home\+Sezione (\begin{DoxyParamCaption}{}{}\en
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1HomeSezione_a49deb7743b03c3755dcdefd5bdfba918} 
 void it.\+unisa.\+ui.\+Home\+Sezione.\+initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_ac86cac2c3a30b6fdefdc2d3e06ec7bf5}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!update@{update}}
+\index{update@{update}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1HomeSezione_ac86cac2c3a30b6fdefdc2d3e06ec7bf5} 
+void it.\+unisa.\+ui.\+Home\+Sezione.\+update (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Aggiorna i dati della sezione home. 
+
 
 
 \label{classit_1_1unisa_1_1ui_1_1HomeSezione_doc-variable-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_doc-variable-members}
 \doxysubsection{Documentazione dei membri dato}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_aac7cb47c475672b2198cbb03f9dfbddc}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!attivita@{attivita}}
+\index{attivita@{attivita}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
+\doxysubsubsection{\texorpdfstring{attivita}{attivita}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1HomeSezione_aac7cb47c475672b2198cbb03f9dfbddc} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Home\+Sezione.\+attivita\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_a342b6daff8e5499f2823045b3d558fde}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!aula@{aula}}
+\index{aula@{aula}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
+\doxysubsubsection{\texorpdfstring{aula}{aula}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1HomeSezione_a342b6daff8e5499f2823045b3d558fde} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Home\+Sezione.\+aula\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle colonne della tabella. 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_a128567764a39586512c223ff45579fbc}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!aulelibere@{aulelibere}}
 \index{aulelibere@{aulelibere}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
 \doxysubsubsection{\texorpdfstring{aulelibere}{aulelibere}}
@@ -100,6 +142,12 @@ Label it.\+unisa.\+ui.\+Home\+Sezione.\+data\+Ora\hspace{0.3cm}{\ttfamily [priva
 
 \+[Riassunto] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Label}} che mostra la data e l\textquotesingle{}ora attuale 
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_a8ce889765db3ad4f0f76cd86f95c8343}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!docente@{docente}}
+\index{docente@{docente}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
+\doxysubsubsection{\texorpdfstring{docente}{docente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1HomeSezione_a8ce889765db3ad4f0f76cd86f95c8343} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Home\+Sezione.\+docente\hspace{0.3cm}{\ttfamily [private]}}
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_a4ff3e3b070cf7c2f2f7f88fd55f69b97}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!docentiliberi@{docentiliberi}}
 \index{docentiliberi@{docentiliberi}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
 \doxysubsubsection{\texorpdfstring{docentiliberi}{docentiliberi}}
@@ -119,6 +167,12 @@ Label it.\+unisa.\+ui.\+Home\+Sezione.\+docentiprenotati\hspace{0.3cm}{\ttfamily
 
 
 \+[Riassunto] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Label}} che mostra il numero di docenti prenotati per l\textquotesingle{}attuale data e ora 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_a1bf1620240305d0d2d03118a851f8796}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!orario@{orario}}
+\index{orario@{orario}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}
+\doxysubsubsection{\texorpdfstring{orario}{orario}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1HomeSezione_a1bf1620240305d0d2d03118a851f8796} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Home\+Sezione.\+orario\hspace{0.3cm}{\ttfamily [private]}}
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1HomeSezione_aecb88a85c4ae5e162b4579f8fd9dffa1}\index{it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}!table@{table}}
 \index{table@{table}!it.unisa.ui.HomeSezione@{it.unisa.ui.HomeSezione}}

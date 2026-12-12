@@ -1,11 +1,8 @@
 var searchData=
 [
-  ['tabella_0',['tabella',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#af2ffe7327708ba60b2536a6073ee08ea',1,'it.unisa.ui.AulaSezione.tabella'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#ab7cfab2e7155e3a5857568d026c25f30',1,'it.unisa.ui.DocenteSezione.tabella'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a62ec633b0742a6d30a4305989b109714',1,'it.unisa.ui.PrenotazioneSezione.tabella']]],
-  ['table_1',['table',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#aecb88a85c4ae5e162b4579f8fd9dffa1',1,'it::unisa::ui::HomeSezione']]],
-  ['tfminuti_2',['tfMinuti',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#aacf0c3c45d6d05c0d1a7563c2421277f',1,'it::unisa::ui::components::TimePicker']]],
-  ['tfore_3',['tfOre',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#a0bb4e6a075fdbb8ff5d73412125c49c9',1,'it::unisa::ui::components::TimePicker']]],
-  ['timepicker_4',['TimePicker',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html',1,'it::unisa::ui::components']]],
-  ['timepicker_5',['timePicker',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a4139ce2661704e9d7e26e8528220293b',1,'it::unisa::ui::components::DateTimePicker']]],
-  ['timepicker_2ejava_6',['TimePicker.java',['../TimePicker_8java.html',1,'']]],
-  ['tipo_7',['tipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a6972436593554fc25cce2608994992e5',1,'it.unisa.models.Prenotazione.tipo'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#a2d87b5f0f4941a06daa362bcc365137e',1,'it.unisa.ui.dialogs.dialogPrenotazione.tipo']]]
+  ['remove_0',['remove',['../interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a02abbd769dee331c5af27792a872483d',1,'it.unisa.db.ArchivioSingolo.remove()'],['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#af21b10616759713dc6b3af1a81385e62',1,'it.unisa.db.AulaArchivio.remove()'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#a18db04ab8ab50f6ec058505cf77f818b',1,'it.unisa.db.DocenteArchivio.remove()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a21e0006c68a7d8b809527fe180c186db',1,'it.unisa.db.PrenotazioneArchivio.remove()']]],
+  ['removeaula_1',['removeAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a273ff5d7c9fa246e4e36b9f17b6383bb',1,'it::unisa::db::Archivio']]],
+  ['removedocente_2',['removeDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a1b510ebf38637edd70c8c3ee1f99352d',1,'it::unisa::db::Archivio']]],
+  ['removeprenotazione_3',['removePrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#ad85d0bc17d635250b1632de9fa772bba',1,'it::unisa::db::Archivio']]],
+  ['removeserie_4',['removeSerie',['../classit_1_1unisa_1_1db_1_1Archivio.html#aa2885976483bd6dd4813176eb2ba2b33',1,'it.unisa.db.Archivio.removeSerie()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a3c6ec7dfa4fd2b985e8138fd7591b811',1,'it.unisa.db.PrenotazioneArchivio.removeSerie()']]]
 ];

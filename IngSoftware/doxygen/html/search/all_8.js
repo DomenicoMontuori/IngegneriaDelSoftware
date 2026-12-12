@@ -1,7 +1,21 @@
 var searchData=
 [
-  ['main_0',['Main',['../classit_1_1unisa_1_1Main.html',1,'it::unisa']]],
-  ['main_1',['main',['../classit_1_1unisa_1_1Main.html#a914b7316e90a19645d5617efbd18c44b',1,'it::unisa::Main']]],
-  ['main_2ejava_2',['Main.java',['../Main_8java.html',1,'']]],
-  ['message_3',['message',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#a409f8c07743d2891a31a8fdb43935757',1,'it.unisa.exception.ErroreEccezione.message'],['../classit_1_1unisa_1_1exception_1_1NotificaEccezione.html#a3fec60f1dc406ce29386a01bfde3f6f3',1,'it.unisa.exception.NotificaEccezione.message']]]
+  ['idprenotazione_0',['idPrenotazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a50ac8ad97813f466a37c99e356920d31',1,'it::unisa::models::Prenotazione']]],
+  ['idricorrenza_1',['idRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a0d05d82d37b7e755faad71b0070d28f7',1,'it::unisa::models::Prenotazione']]],
+  ['initialize_2',['initialize',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a4dc7b8ed60fcd9f15011c4f52ceb0219',1,'it.unisa.ui.AulaSezione.initialize()'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAula.html#abaefec289573f0e3a13ba64f65911e72',1,'it.unisa.ui.dialogs.DialogAula.initialize()'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html#a60f0adbf50f278189b151abc11c1a9d2',1,'it.unisa.ui.dialogs.DialogAuleDisponibili.initialize()'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#ace0b37ae577081a952a6f23ee0880a3d',1,'it.unisa.ui.dialogs.DialogConfermaEliminazione.initialize()'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html#a7035c3ac7d2e6e910b2fd0bea47892e8',1,'it.unisa.ui.dialogs.DialogConfermaElPrenotazioni.initialize()'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogDocente.html#a4603d3be43ee09387fef30e33e394e5a',1,'it.unisa.ui.dialogs.DialogDocente.initialize()'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd',1,'it.unisa.ui.dialogs.DialogPrenotazione.initialize()'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a3b00a6da87250a6fe882df4ad9be7b32',1,'it.unisa.ui.DocenteSezione.initialize()'],['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a49deb7743b03c3755dcdefd5bdfba918',1,'it.unisa.ui.HomeSezione.initialize()'],['../classit_1_1unisa_1_1ui_1_1NavBar.html#a0a649aedde0205e397e225802fc3c9bf',1,'it.unisa.ui.NavBar.initialize()'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#ae09ab0c934a21d0e20bdf401355bb491',1,'it.unisa.ui.PrenotazioneSezione.initialize()']]],
+  ['inizio_3',['inizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a77cea607dae263d05d0e3fe5ca27bbde',1,'it::unisa::models::Prenotazione']]],
+  ['insert_4',['insert',['../interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582',1,'it.unisa.db.ArchivioSingolo.insert()'],['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#a6d4296de01481e2b6163299841cf2402',1,'it.unisa.db.AulaArchivio.insert()'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#ab12614944d7680a71eb8aff2d2b9acaf',1,'it.unisa.db.DocenteArchivio.insert()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#adfd79bda3339f524ae2a8008843ad2b2',1,'it.unisa.db.PrenotazioneArchivio.insert()']]],
+  ['insertaula_5',['insertAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a50c739caeddde22ced10a09b5e997b7c',1,'it::unisa::db::Archivio']]],
+  ['insertdocente_6',['insertDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a316427e0204e56110b832bddc4e7932c',1,'it::unisa::db::Archivio']]],
+  ['insertprenotazione_7',['insertPrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#a77971908f329c8a0a285f365a95175d7',1,'it::unisa::db::Archivio']]],
+  ['insertserie_8',['insertSerie',['../classit_1_1unisa_1_1db_1_1Archivio.html#a355d94d71a31a524d90455f0c40be748',1,'it.unisa.db.Archivio.insertSerie()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a50932e783e626a27404fd087eddb395f',1,'it.unisa.db.PrenotazioneArchivio.insertSerie()']]],
+  ['isricorrente_9',['isRicorrente',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a9d7a1b47bba9a0f0744bd91ccdd40ce2',1,'it::unisa::ui::dialogs::DialogPrenotazione']]],
+  ['it_3a_3aunisa_10',['unisa',['../namespaceit_1_1unisa.html',1,'it']]],
+  ['it_3a_3aunisa_3a_3adb_11',['db',['../namespaceit_1_1unisa_1_1db.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3aexception_12',['exception',['../namespaceit_1_1unisa_1_1exception.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3amodels_13',['models',['../namespaceit_1_1unisa_1_1models.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3aui_14',['ui',['../namespaceit_1_1unisa_1_1ui.html',1,'it::unisa']]],
+  ['it_3a_3aunisa_3a_3aui_3a_3acomponents_15',['components',['../namespaceit_1_1unisa_1_1ui_1_1components.html',1,'it::unisa::ui']]],
+  ['it_3a_3aunisa_3a_3aui_3a_3adialogs_16',['dialogs',['../namespaceit_1_1unisa_1_1ui_1_1dialogs.html',1,'it::unisa::ui']]],
+  ['it_3a_3aunisa_3a_3autility_17',['utility',['../namespaceit_1_1unisa_1_1utility.html',1,'it::unisa']]]
 ];

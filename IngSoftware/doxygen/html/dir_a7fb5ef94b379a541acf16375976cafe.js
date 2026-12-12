@@ -1,9 +1,9 @@
 var dir_a7fb5ef94b379a541acf16375976cafe =
 [
-    [ "dialogAula.java", "dialogAula_8java.html", "dialogAula_8java" ],
-    [ "dialogAuleDisponibili.java", "dialogAuleDisponibili_8java.html", "dialogAuleDisponibili_8java" ],
-    [ "dialogConfermaEliminazione.java", "dialogConfermaEliminazione_8java.html", "dialogConfermaEliminazione_8java" ],
-    [ "dialogConfermaElPrenotazioni.java", "dialogConfermaElPrenotazioni_8java.html", "dialogConfermaElPrenotazioni_8java" ],
-    [ "dialogDocente.java", "dialogDocente_8java.html", "dialogDocente_8java" ],
-    [ "dialogPrenotazione.java", "dialogPrenotazione_8java.html", "dialogPrenotazione_8java" ]
+    [ "DialogAula.java", "DialogAula_8java.html", "DialogAula_8java" ],
+    [ "DialogAuleDisponibili.java", "DialogAuleDisponibili_8java.html", "DialogAuleDisponibili_8java" ],
+    [ "DialogConfermaEliminazione.java", "DialogConfermaEliminazione_8java.html", "DialogConfermaEliminazione_8java" ],
+    [ "DialogConfermaElPrenotazioni.java", "DialogConfermaElPrenotazioni_8java.html", "DialogConfermaElPrenotazioni_8java" ],
+    [ "DialogDocente.java", "DialogDocente_8java.html", "DialogDocente_8java" ],
+    [ "DialogPrenotazione.java", "DialogPrenotazione_8java.html", "DialogPrenotazione_8java" ]
 ];

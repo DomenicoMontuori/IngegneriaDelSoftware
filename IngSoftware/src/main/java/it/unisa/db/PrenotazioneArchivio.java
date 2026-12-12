@@ -31,7 +31,7 @@ import it.unisa.models.Prenotazione;
  * |------------------------|--------------|------------------------------------------------------|
  * | {@code idPrenotazione}           | INTEGER      | chiave primaria, autoincrementale          |
  * | {@code codiceAulaPrenotata}      | VARCHAR(100) | obbligatoria, chiave esterna verso {@code Aula}, eliminazione a cascata |
- * | {@code emailDocenteResponsabile} | VARCHAR(150) | obbligatoria, chiave esterna verso {@code Docente}, eliminazione a cascata |
+ * | {@code emailDocenteResponsabile} | VARCHAR(254) | obbligatoria, chiave esterna verso {@code Docente}, eliminazione a cascata |
  * | {@code denominazioneAttivita}    | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
  * | {@code tipoAttivita}             | VARCHAR(100) | obbligatoria, non vuota spazi esclusi                               |
  * | {@code dataEOraInizio}           | VARCHAR(16)  | obbligatoria                               |
@@ -93,38 +93,58 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         this.conn = conn;
         try (Statement st = conn.createStatement()) {
             st.execute(this.sql_init);
-        } catch (SQLException | RuntimeException e) {
+        } catch (SQLException e) {
             conn.close();
             throw e;
         }
     }
 
-
+    /**
+     * Genera una lista di occorrenze {@link TuplaIntervallo} settimanali data una prenotazione fino alla sua data di fine {@link Prenotazione#getFineRicorrenza()}
+     * @param p La prenotazione da cui ottenere le informazioni di data e ora di inizio, data el Pr ora di fine, e data di fine ricorrenza
+     * @return La lista delle occorrenze {@link TuplaIntervallo}
+     */
     public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
         List<TuplaIntervallo> occorrenze = new ArrayList<>();
         LocalDate limite = p.getFineRicorrenza();
         LocalDateTime inizio = p.getInizio().plusWeeks(1);
         long dur = Duration.between(p.getInizio(), p.getFine()).toMinutes();
-        // ! Qui errore mio è finchè inizio non è dopo limite -> Aggiunto ! davanti alla condizione
         while (!inizio.toLocalDate().isAfter(limite)) {
             occorrenze.add(new TuplaIntervallo(inizio, inizio.plusMinutes(dur)));
             inizio = inizio.plusWeeks(1);
         }
         return occorrenze;
     }
+    /**
+     * Classe di appoggio per le funzioni, rappresenta la tupla (int id, LocalDateTime inizio)
+     */
     private class TuplaIdInizio {
         final int id;
         final LocalDateTime inizio;
 
+        /**
+         * Costruttore della classe TuplaIdInizio
+         * @param id parametro di tipo {@code int}, generalmente utilizzato per indicare l'id di una prenotazione {@link Prenotazione#getIdPrenotazione()}
+         * @param inizio parametro di tipo {@link LocalDateTime}, generalmente utilizzato per indicare la data e l'ora di inizio di una prenotazione {@link Prenotazione#getInizio()}
+         */
         TuplaIdInizio(int id, LocalDateTime inizio) {
             this.id = id;
             this.inizio = inizio;
         }
     }
+
+    /**
+     * Classe di appoggio per le funzioni, rappresenta la tupla (LocalDateTime inizio, LocalDateTime fine)
+     */
     private class TuplaIntervallo {
         final LocalDateTime inizio;
         final LocalDateTime fine;
 
+        /**
+         * Costruttore della classe TuplaIntervallo
+         * @param id parametro di tipo {@link LocalDateTime}, generalmente utilizzato per indicare la data e l'ora di inizio di una prenotazione {@link Prenotazione#getInizio()}
+         * @param inizio parametro di tipo {@link LocalDateTime}, generalmente utilizzato per indicare la data e l'ora di fine di una prenotazione {@link Prenotazione#getFine()}
+         */
         TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine) {
             this.inizio = inizio;
             this.fine = fine;
@@ -136,19 +156,20 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
     /**
      * Inserisce nella tabella {@code Prenotazione} una nuova prenotazione passata come parametro
      * 
-     * @param prenotazione La prenotazione da inserire
+     * @param prenotazione La prenotazione singola da inserire
      * @pre {@code prenotazione != null}; l'aula e il docente indicati nella prenotazione esistono nel database
      * @post Se il risultato non è {@code null} la prenotazione è presente nella tabella con l'id assegnato dal database; altrimenti la tabella è invariata
      * @return La prenotazione inserita, {@code null} se si sovrappone a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione), se un vincolo della tabella è violato o se l'inserimento fallisce
-     * @throws SQLException 
+     * @throws ErroreEccezione Se i dati sono malformati, se non è possibile eseguire la query o se la connessione risulta chiusa
+     * @throws ConflictsEccezione Se si verifica un conflitto
      * @see sovrapposizioneprenotazione
      */
     @Override
-    public Prenotazione insert(Prenotazione prenotazione)  throws ErroreEccezione{
+    public Prenotazione insert(Prenotazione prenotazione) throws ConflictsEccezione, ErroreEccezione{
         Prenotazione result = null;
         Set<Integer> prenotazioniStessoGiorno = new HashSet<>();
         if (prenotazione == null){
-            throw new ErroreEccezione(("prenotazione vuota")); 
+            throw new ErroreEccezione("prenotazione vuota"); 
         } else if (prenotazione.getFineRicorrenza()!=null&&prenotazione.getFineRicorrenza().isBefore(prenotazione.getInizio().toLocalDate())) {
             throw new ErroreEccezione("Fine ricorrenza invalida"); 
         }
@@ -187,20 +208,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             }
         }
 
-        // ? Non comprendo perchè ricontrolli se sono sovrapposte
         if (!prenotazioniStessoGiorno.isEmpty()) {
             throw new ConflictsEccezione("Sono stati trovati dei conflitti", prenotazioniStessoGiorno);
         }
-        // for(int i = 0;i< prenotazioniStessoGiorno.size(); i++){
-        //     // try{
-        //     //     checkSovrapposizioneIntervalli(prenotazione.getInizio(),prenotazione.getFine(),prenotazioniStessoGiorno.get(i).inizio,prenotazioniStessoGiorno.get(i).fine);
-        //     // }catch(){
-
-        //     // }
-
-        // }
         
-        // ? Se arriviamo qui, non ci sono conflitti, è sicuro inserire.
         try (PreparedStatement st = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata,emailDocenteResponsabile,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,idRicorrenza,dataFineSerie) VALUES (?,?,?,?,?,?,?,?) RETURNING idPrenotazione,codiceAulaPrenotata,emailDocenteResponsabile,idRicorrenza,tipoAttivita,denominazioneAttivita,dataEOraInizio,dataEOraFine,dataFineSerie;")){
             st.setString(1, prenotazione.getAulaCodice());
             st.setString(2, prenotazione.getDocenteEmail());
@@ -210,8 +221,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             st.setString(6, prenotazione.getFine().format(DateTimeFMT));
             st.setNull  (7, Types.INTEGER);
             st.setNull  (8, Types.VARCHAR);
-            //st.setInt   (7, prenotazione.getIdRicorrenza());
-            //st.setString(8, prenotazione.getFineRicorrenza().format(DateFMT));
             try (ResultSet rs = st.executeQuery()) {
                 if (rs.next()) {
                     result = new Prenotazione(
@@ -255,6 +264,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @pre {@code prima_prenotazione != null} e ha una data di fine della ricorrenza; l'aula e il docente indicati esistono nel database
      * @post Se il risultato non è {@code Empty} tutte le occorrenze sono presenti nella tabella e condividono lo stesso {@code idRicorrenza}; altrimenti la tabella è invariata
      * @return Le prenotazioni inserite
+     * @throws ErroreEccezione Se i dati sono malformati, se non è possibile eseguire la query o se la connessione risulta chiusa
+     * @throws ConflictsEccezione Se si verifica un conflitto
      * @see sovrapposizioneprenotazione
      */
     public Iterable<Prenotazione> insertSerie(Prenotazione prima_prenotazione) throws ErroreEccezione{
@@ -387,6 +398,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @pre {@code prenotazione_modificata != null}
      * @post Se il risultato non è {@code null} la tabella contiene la prenotazione con i valori di {@code prenotazione_modificata}; altrimenti la tabella è invariata
      * @return La prenotazione modificata, {@code null} se non esiste una prenotazione con lo stesso {@link Prenotazione#getIdPrenotazione()}, se la modifica la farebbe sovrapporre a un'altra prenotazione (vedi @ref sovrapposizioneprenotazione) o se la modifica fallisce
+     * @throws ErroreEccezione Se i dati sono malformati, se non è possibile eseguire la query o se la connessione risulta chiusa
      * @see sovrapposizioneprenotazione
      */
     @Override 
@@ -543,11 +555,16 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             } catch (SQLException e) {
             }
         }
-        // TODO fine ritorna result, al momento crusha se result e null, bisogna scegliere una delle due, cambiare questo codice o cambiare la documetnazione 
         return result;
     }
 
-    public List<TuplaIdInizio> getSerieShort(Integer idSerie) {
+    /**
+     * Ritorna le prenotazioni di una serie come lista tupla di Id - data e ora di inizio.
+     * @param idSerie Id della serie di cui cercare le occorrenze
+     * @return La lista deglle occorrenze. Propaga l'eventuale errore
+     * @throws SQLException Qualora la connessione fosse chiusa o se la query genera un errore
+     */
+    private List<TuplaIdInizio> getSerieShort(Integer idSerie) throws SQLException {
         List<TuplaIdInizio> r = new ArrayList<>();
         try (PreparedStatement st = this.conn.prepareStatement(
                 "SELECT idPrenotazione, dataEOraInizio FROM Prenotazione WHERE idRicorrenza = ? ORDER BY dataEOraInizio")) {
@@ -560,13 +577,24 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                 }
             }
         } catch (SQLException e) {
-            // TODO
+            throw e;
         }
         return r;
     }
-    public Prenotazione get(Integer id) {
+    /**
+     * Ritorna una prenotazione ricercata per il suo id passato come parametro
+     * @param id L'id della prenotazione {@link Prenotazione#getIdPrenotazione()}
+     * @return La prenotazione se salvata in memoria, altrimenti {@code null}
+     * @throws ErroreEccezione Qualora la connessione fosse chiusa o se la query genera un errore
+     */
+    public Prenotazione get(Integer id) throws ErroreEccezione {
         Prenotazione result = null;
         if (id != null){
+            try {
+                if (this.conn.isClosed()) throw new ErroreEccezione("Connessione chiusa");
+            } catch (SQLException e) {
+                throw new ErroreEccezione("Non è possibile accedere al database");
+            }
             try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione WHERE idPrenotazione = ?")) {
                 st.setInt(1, id);
                 try (ResultSet rs = st.executeQuery()) {
@@ -585,10 +613,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     }
                     rs.close();
                 } catch (SQLException e) {
-                    // TODO
+                    throw new ErroreEccezione("Query malformata");
                 }
             } catch (SQLException e) {
-                // TODO
+                throw new ErroreEccezione("Query malformata");
             }
         }
         return result;
@@ -606,9 +634,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * @pre {@code prenotazione_da_rimuovere != null}
      * @post Se il risultato non è {@code null} la prenotazione non è più presente nella tabella; altrimenti la tabella è invariata
      * @return La prenotazione rimossa, {@code prenotazione_da_rimuovere} se era già stata rimossa, {@code null} se la rimozione fallisce
+     * @throws ErroreEccezione
      */
     @Override 
-    public Prenotazione remove(Prenotazione prenotazione_da_rimuovere) {
+    public Prenotazione remove(Prenotazione prenotazione_da_rimuovere) throws ErroreEccezione {
         Prenotazione result = null;
         try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Prenotazione WHERE idPrenotazione = ? RETURNING idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie")) {
             st.setInt(1, prenotazione_da_rimuovere.getIdPrenotazione());
@@ -630,7 +659,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                 }
             }
         } catch (SQLException e) {
-            // TODO
+            throw new ErroreEccezione("Query malformata");
         }
         return result;
     }
@@ -651,7 +680,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                 while (rs.next()) {
                     if (!LocalDateTime.parse(rs.getString("dataEOraInizio")).isBefore(data_di_inizio)) {
                         del.setString(1, rs.getString("idPrenotazione"));
-                        del.setString(2, rs.getString("idRicorrenza")); // TODO - Forse un controllo inutile, nel caso rimuovere dalla query
+                        del.setString(2, rs.getString("idRicorrenza")); 
                         del.executeUpdate();
                     }
                 }
@@ -659,13 +688,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             } catch (SQLException e) {
                 throw e;
             }
-            rs.close();
-            st.close();
+            return true;
         } catch (SQLException e) {
-            // TODO Auto-generated catch block
-            
+            return false;
         }
-        return false;
     }
 
     /********************************************************************************************************************
@@ -676,9 +702,10 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
      * 
      * @post La tabella non è modificata
      * @return Una copia delle prenotazioni presenti nella tabella, vuota se non ce ne sono (mai {@code null})
+     * @throws ErroreEccezione Se non è possibile connettersi al database
      */
     @Override 
-    public Iterable<Prenotazione> getAll() {
+    public Iterable<Prenotazione> getAll() throws ErroreEccezione {
         ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();
         try (Statement st = this.conn.createStatement()) {
             ResultSet rs = st.executeQuery("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione");
@@ -699,12 +726,17 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             rs.close();
             st.close();
         } catch (Exception e) {
-            //TODO - Gestire le eccezioni
+            throw new ErroreEccezione("Non è possibile ottenere la lista delle prenotazioni");
         }
         return result;
     }
     
-    public Iterable<Prenotazione> getInCorso() {
+    /**
+     * Ottieni la lista delle prenotazioni in corso per l'istante di tempo {@code now}
+     * @return La lista delle prenotazioni in corso per l'istante di tempo {@code now}
+     * @throws ErroreEccezione Qualora non fosse fossibile connettersi al database
+     */
+    public Iterable<Prenotazione> getInCorso() throws ErroreEccezione {
         ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();
         try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione WHERE dataEOraInizio <= ? AND dataEOraFine >= ?")) {
             LocalDateTime now = LocalDateTime.now();
@@ -728,12 +760,12 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             rs.close();
             st.close();
         } catch (Exception e) {
-            //TODO - Gestire le eccezioni
+            throw new ErroreEccezione("Non è possibile ottenere la lista delle prenotazioni");
         }
         return result;
     } 
 
-    public Iterable<Prenotazione> getSerie(Integer idRicorrenza) {
+    public Iterable<Prenotazione> getSerie(Integer idRicorrenza) throws ErroreEccezione {
         ArrayList<Prenotazione> result = new ArrayList<Prenotazione>();
         try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione, codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie FROM Prenotazione WHERE idRicorrenza = ?")) {
             st.setInt(1, idRicorrenza);
@@ -752,18 +784,24 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     );
                     result.add(a);
                 }
-                rs.close();
             } catch (SQLException e) {
-                // TODO
+                throw e;
             }
-            st.close();
         } catch (Exception e) {
-            //TODO - Gestire le eccezioni
+            throw new ErroreEccezione("Non è possibile ottenere la lista delle prenotazi della serie");
         }
         return result;
     }
 
-    public Set<Integer> trovaConflitti(Prenotazione p, List<TuplaIntervallo> occorrenze, Set<Integer> esclusiDaiCheck) {
+    /**
+     * Ottiene un set con gli id delle prenotazioni in conflitto rispetto a quella data. Consente di passare un set di id da escludere e una lista di occorrenze per le quali effetturare la verifica. Qualora si verifichi, propaga l'errore.
+     * @param p Prenotazione
+     * @param occorrenze Occorrenze per le quali effettuare la verifica
+     * @param esclusiDaiCheck Prenotazioni da escludere
+     * @return La lista di prenotazioni in conflitto. Se vuota non ci sono conflitti
+     * @throws SQLException Errore generato da una query malformata o da una connessione chiusa.
+     */
+    public Set<Integer> trovaConflitti(Prenotazione p, List<TuplaIntervallo> occorrenze, Set<Integer> esclusiDaiCheck) throws SQLException {
         Set<Integer> result = new HashSet<>();
         try (PreparedStatement st = this.conn.prepareStatement("SELECT idPrenotazione FROM Prenotazione WHERE (codiceAulaPrenotata = ? OR emailDocenteResponsabile = ?) AND dataEOraInizio < ? AND dataEOraFine > ?")) {
             st.setString(1, p.getAulaCodice());
@@ -779,7 +817,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                 }
             }
         } catch (SQLException e) {
-            // TODO Auto-
+            throw e;
         }
         return result;
     }

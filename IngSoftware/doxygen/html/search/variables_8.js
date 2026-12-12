@@ -1,4 +1,7 @@
 var searchData=
 [
-  ['message_0',['message',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#a409f8c07743d2891a31a8fdb43935757',1,'it.unisa.exception.ErroreEccezione.message'],['../classit_1_1unisa_1_1exception_1_1NotificaEccezione.html#a3fec60f1dc406ce29386a01bfde3f6f3',1,'it.unisa.exception.NotificaEccezione.message']]]
+  ['idprenotazione_0',['idPrenotazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a50ac8ad97813f466a37c99e356920d31',1,'it::unisa::models::Prenotazione']]],
+  ['idricorrenza_1',['idRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a0d05d82d37b7e755faad71b0070d28f7',1,'it::unisa::models::Prenotazione']]],
+  ['inizio_2',['inizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a77cea607dae263d05d0e3fe5ca27bbde',1,'it::unisa::models::Prenotazione']]],
+  ['isricorrente_3',['isRicorrente',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a9d7a1b47bba9a0f0744bd91ccdd40ce2',1,'it::unisa::ui::dialogs::DialogPrenotazione']]]
 ];

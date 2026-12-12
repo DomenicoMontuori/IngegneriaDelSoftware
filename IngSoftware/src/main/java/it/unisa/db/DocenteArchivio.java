@@ -19,7 +19,7 @@ import it.unisa.models.Docente;
  * 
  * | Colonna      | Tipo         | Vincoli         |
  * |--------------|--------------|-----------------|
- * | {@code email}   | VARCHAR(150) | chiave primaria univoca |
+ * | {@code email}   | VARCHAR(254) | chiave primaria univoca |
  * | {@code nome}    | VARCHAR(30)  |                 |
  * | {@code cognome} | VARCHAR(30)  |                 |
  * 
@@ -91,7 +91,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
                 }
             }
             st.close();
-        }catch (SQLException e) {
+        } catch (SQLException e) {
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
                     case SQLITE_CONSTRAINT_PRIMARYKEY:
@@ -121,6 +121,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * @pre {@code docente_modificata != null}
      * @post Se il risultato non è {@code null} la tabella contiene il docente con i valori di {@code docente_modificata}; altrimenti la tabella è invariata
      * @return Il docente modificato, {@code null} se non esiste un docente con la stessa {@link Docente#getEmail()} o se la modifica fallisce
+     * @throws ErroreEccezione Al verificarsi di un errore nella composizione della query
      */
     @Override 
     public Docente edit(Docente docente_modificata) throws ErroreEccezione {
@@ -141,7 +142,6 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
                 }
             }
         } catch(SQLException e) {
-            e.printStackTrace();
             throw new ErroreEccezione("Si è verificato un errore nella modficia del docente con email: " +docente_modificata.getEmail());
         }
         return result;
@@ -159,9 +159,10 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * @pre {@code docente_da_rimuovere != null}
      * @post Se il risultato non è {@code null} il docente e le sue prenotazioni non sono più presenti nel database; altrimenti il database è invariato
      * @return Il docente rimosso, {@code docente_da_rimuovere} se era già stato rimosso, {@code null} se la rimozione fallisce
+     * @throws ErroreEccezione Se si verifica un errore nella query o nella sua esecuzione
      */
     @Override
-    public Docente remove(Docente docente_da_rimuovere) {
+    public Docente remove(Docente docente_da_rimuovere) throws ErroreEccezione {
         Docente result = null;
         try (PreparedStatement st = this.conn.prepareStatement("DELETE FROM Docente WHERE email = ? RETURNING email,nome,cognome;")){
             st.setString(1, docente_da_rimuovere.getEmail());
@@ -179,7 +180,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
             }
             st.close();
         }catch(SQLException e){
-            // pass
+            throw new ErroreEccezione("Non è possibile rimuove il docente");
         }
         return result;
     }
@@ -192,9 +193,10 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
      * 
      * @post La tabella non è modificata
      * @return Una copia dei docenti presenti nella tabella, vuota se non ce ne sono (mai {@code null})
+     * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule
      */
     @Override 
-    public Iterable<Docente> getAll() {
+    public Iterable<Docente> getAll() throws ErroreEccezione {
         ArrayList<Docente> resultDocenti = new ArrayList<Docente>();
         try (Statement st = this.conn.createStatement()){
             ResultSet rs = st.executeQuery("SELECT email,nome,cognome FROM Docente;");
@@ -205,7 +207,7 @@ public class DocenteArchivio  implements ArchivioSingolo<Docente> {
             rs.close();
             st.close();
         }catch(Exception e){
-            // pass
+            throw new ErroreEccezione("Non è possibile ottenere la lista dei docenti");
         }
         return resultDocenti;
     }

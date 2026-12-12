@@ -8,13 +8,13 @@ Rappresentazione di una tabella in un database Fornisce le più generiche funzio
 \doxysubsubsection*{Membri pubblici}
 \begin{DoxyCompactItemize}
 \item 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}{insert}} (T obj)
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}{insert}} (T obj)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}
 \begin{DoxyCompactList}\small\item\em Inserisce il parametro preso nella tabella associata. \end{DoxyCompactList}\item 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229}{edit}} (T obj)
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229}{edit}} (T obj)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}
 \begin{DoxyCompactList}\small\item\em Modifica il parametro cercandolo nella tabella associata. \end{DoxyCompactList}\item 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d}{remove}} (T obj)
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d}{remove}} (T obj)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}
 \begin{DoxyCompactList}\small\item\em Elimina il parametro dalla tabella associata. \end{DoxyCompactList}\item 
-Iterable$<$ T $>$ \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a0f83a492a20f79c154864de1754cd1e9}{get\+All}} ()
+Iterable$<$ T $>$ \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a0f83a492a20f79c154864de1754cd1e9}{get\+All}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}
 \begin{DoxyCompactList}\small\item\em Ritorna la collezione degli elementi salvata nella tabella. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
@@ -35,7 +35,7 @@ Rappresentazione di una tabella in un database Fornisce le più generiche funzio
 \index{edit@{edit}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
 \doxysubsubsection{\texorpdfstring{edit()}{edit()}}
 {\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a6c9df6907c6dd75f50ec7698c43a3229} 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.edit (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})}
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.edit (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -57,11 +57,16 @@ Se il risultato non è {\ttfamily null} il valore è stato correttamente modific
 \begin{DoxyReturn}{Restituisce}
 Il parametro modificato, {\ttfamily null} se la modifica fallisce 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se la connessione è chiusa o se una query è sbagliata \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a0f83a492a20f79c154864de1754cd1e9}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!getAll@{getAll}}
 \index{getAll@{getAll}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
 \doxysubsubsection{\texorpdfstring{getAll()}{getAll()}}
 {\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a0f83a492a20f79c154864de1754cd1e9} 
-Iterable$<$ T $>$ \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.get\+All (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+Iterable$<$ T $>$ \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.get\+All (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -70,11 +75,16 @@ Ritorna la collezione degli elementi salvata nella tabella.
 \begin{DoxyReturn}{Restituisce}
 la collezione degli elementi salvata nella tabella 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se la connessione è chiusa o se una query è sbagliata \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!insert@{insert}}
 \index{insert@{insert}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
 \doxysubsubsection{\texorpdfstring{insert()}{insert()}}
 {\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_afaf4ae76de537aacc095d54cb85ff582} 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.insert (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})}
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.insert (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -96,11 +106,16 @@ Se il risultato non è {\ttfamily null} il valore è stato correttamente inserit
 \begin{DoxyReturn}{Restituisce}
 Il parametro inserito, {\ttfamily null} se l\textquotesingle{}inserimento fallisce 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se la connessione è chiusa, se si verifica un conflitto {\ttfamily \doxylink{classit_1_1unisa_1_1exception_1_1ConflictsEccezione}{Conflicts\+Eccezione}} o se una query è sbagliata \\
+\hline
+\end{DoxyExceptions}
 \Hypertarget{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d}\index{it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}!remove@{remove}}
 \index{remove@{remove}!it.unisa.db.ArchivioSingolo$<$ T $>$@{it.unisa.db.ArchivioSingolo$<$ T $>$}}
 \doxysubsubsection{\texorpdfstring{remove()}{remove()}}
 {\footnotesize\ttfamily \label{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo_a02abbd769dee331c5af27792a872483d} 
-T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.remove (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption})}
+T \doxymbox{\hyperlink{interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo}{it.\+unisa.\+db.\+Archivio\+Singolo}}$<$ T $>$.remove (\begin{DoxyParamCaption}\item[{T}]{obj}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
 
 
@@ -120,6 +135,11 @@ Se il risultato non è {\ttfamily null} il valore è stato correttamente rimosso
 \begin{DoxyReturn}{Restituisce}
 Il parametro rimosso, {\ttfamily obj} se era stato già rimosso, {\ttfamily null} se la rimozione fallisce 
 \end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se la connessione è chiusa o se una query è sbagliata \\
+\hline
+\end{DoxyExceptions}
 
 
 La documentazione per questa interfaccia è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}

@@ -2,7 +2,8 @@
 \hypertarget{classit_1_1unisa_1_1ui_1_1NavBar}{}\label{classit_1_1unisa_1_1ui_1_1NavBar}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
 
 
-Diagramma delle classi per it.\+unisa.\+ui.\+Nav\+Bar\nopagebreak
+Diagramma delle classi per it.\+unisa.\+ui.\+Nav\+Bar
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -11,7 +12,8 @@ Diagramma delle classi per it.\+unisa.\+ui.\+Nav\+Bar\nopagebreak
 \end{figure}
 
 
-Diagramma di collaborazione per it.\+unisa.\+ui.\+Nav\+Bar:\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+ui.\+Nav\+Bar:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -22,12 +24,31 @@ Diagramma di collaborazione per it.\+unisa.\+ui.\+Nav\+Bar:\nopagebreak
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a9c6bd479e206428141feee91fcc6ef68}{Nav\+Bar}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Costruttore della barra di navigazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static Parent \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_af68a82f71b98b1df9e26fcb8747d59c2}{load}} (Object controller, String nome)
+\begin{DoxyCompactList}\small\item\em Carica uno degli FXML esistenti collegando il relativo controller. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a4d6e1e00444b899e9c693223d8001e99}{colonna}} (Table\+Column$<$ T, String $>$ column, Function$<$ T, String $>$ valore)
+\begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una stringa. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static final Date\+Time\+Formatter \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a5d1976f2ea61fd6007fdf93c39c01b8b}{DATA}} = Date\+Time\+Formatter.\+of\+Pattern("{}dd/MM/uuuu HH:\+mm"{})
+\begin{DoxyCompactList}\small\item\em Formato della data da usare nei vari controller. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Membri privati}
 \begin{DoxyCompactItemize}
 \item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a0a649aedde0205e397e225802fc3c9bf}{initialize}} ()
-\end{DoxyCompactItemize}
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a169724b44e30ffabfb9905b0321fb3d7}{show}} (Parent contenuto, Button attivo)
+\begin{DoxyCompactList}\small\item\em Mostra il contenuto della pagina e imposta il pulsante attivo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri privati statici}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_aabe36564d434139115610fe2136b0d35}{applica\+Tema}} (Scene scene)
+\begin{DoxyCompactList}\small\item\em Applica il tema alla scena. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
@@ -40,7 +61,16 @@ Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a6a9fec6b36212aed82
 Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a99c25ac1224e68a1dfbce85fd8584d61}{prenotazioni}}
 \begin{DoxyCompactList}\small\item\em \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} di navigazione Prenotazioni \end{DoxyCompactList}\item 
 Choice\+Box$<$ String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a69da9daa1aa24ecd795f41a413856543}{aspetto}}
-\begin{DoxyCompactList}\small\item\em \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Choice\+Box}} di selezione del tema \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Choice\+Box}} di selezione del tema \end{DoxyCompactList}\item 
+Stack\+Pane \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_afeb07a4d06ec41cb1de28f81bedfc045}{contenuto}}
+\begin{DoxyCompactList}\small\item\em \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Stack\+Pane}} contenente il contenuto delle pagine \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi privati statici}
+\begin{DoxyCompactItemize}
+\item 
+static String \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_a668e50a4e8d564e5312e36477322d2f5}{tema}} = "{}chiaro"{}
+\begin{DoxyCompactList}\small\item\em Tema attualmente selezionato. \end{DoxyCompactList}\item 
+static Stack\+Pane \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1NavBar_acfd5aee1b5ae8b7fb0c50a2ea911ab40}{livelli}}
+\begin{DoxyCompactList}\small\item\em Stack\+Pane contenente i livelli di navigazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \label{classit_1_1unisa_1_1ui_1_1NavBar_doc-constructors}
@@ -54,15 +84,90 @@ it.\+unisa.\+ui.\+Nav\+Bar.\+Nav\+Bar (\begin{DoxyParamCaption}{}{}\end{DoxyPara
 
 
 
+Costruttore della barra di navigazione. 
+
+
+
 \label{classit_1_1unisa_1_1ui_1_1NavBar_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_aabe36564d434139115610fe2136b0d35}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!applicaTema@{applicaTema}}
+\index{applicaTema@{applicaTema}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{applicaTema()}{applicaTema()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_aabe36564d434139115610fe2136b0d35} 
+void it.\+unisa.\+ui.\+Nav\+Bar.\+applica\+Tema (\begin{DoxyParamCaption}\item[{Scene}]{scene}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Applica il tema alla scena. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em scene} & La scena a cui applicare il tema. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a4d6e1e00444b899e9c693223d8001e99}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!colonna@{colonna}}
+\index{colonna@{colonna}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{colonna()}{colonna()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_a4d6e1e00444b899e9c693223d8001e99} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Nav\+Bar.\+colonna (\begin{DoxyParamCaption}\item[{Table\+Column$<$ T, String $>$}]{column}{, }\item[{Function$<$ T, String $>$}]{valore}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una stringa. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em column} & La colonna da configurare. \\
+\hline
+{\em valore} & La funzione che restituisce la stringa da mostrare. \\
+\hline
+{\em $<$\+T$>$} & Il tipo di oggetto nella tabella. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a0a649aedde0205e397e225802fc3c9bf}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!initialize@{initialize}}
 \index{initialize@{initialize}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
 \doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_a0a649aedde0205e397e225802fc3c9bf} 
 void it.\+unisa.\+ui.\+Nav\+Bar.\+initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_af68a82f71b98b1df9e26fcb8747d59c2}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!load@{load}}
+\index{load@{load}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_af68a82f71b98b1df9e26fcb8747d59c2} 
+Parent it.\+unisa.\+ui.\+Nav\+Bar.\+load (\begin{DoxyParamCaption}\item[{Object}]{controller}{, }\item[{String}]{nome}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Carica uno degli FXML esistenti collegando il relativo controller. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em controller} & Il controller da collegare all\textquotesingle{}FXML. \\
+\hline
+{\em nome} & Il nome del file FXML da caricare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Il nodo radice del FXML caricato. 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a169724b44e30ffabfb9905b0321fb3d7}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!show@{show}}
+\index{show@{show}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{show()}{show()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_a169724b44e30ffabfb9905b0321fb3d7} 
+void it.\+unisa.\+ui.\+Nav\+Bar.\+show (\begin{DoxyParamCaption}\item[{Parent}]{contenuto}{, }\item[{Button}]{attivo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Mostra il contenuto della pagina e imposta il pulsante attivo. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em contenuto} & Il contenuto della pagina. \\
+\hline
+{\em attivo} & Il pulsante attivo. \\
+\hline
+\end{DoxyParams}
 
 
 \label{classit_1_1unisa_1_1ui_1_1NavBar_doc-variable-members}
@@ -88,6 +193,26 @@ Button it.\+unisa.\+ui.\+Nav\+Bar.\+aule\hspace{0.3cm}{\ttfamily [private]}}
 
 \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} di navigazione Aule 
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_afeb07a4d06ec41cb1de28f81bedfc045}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!contenuto@{contenuto}}
+\index{contenuto@{contenuto}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{contenuto}{contenuto}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_afeb07a4d06ec41cb1de28f81bedfc045} 
+Stack\+Pane it.\+unisa.\+ui.\+Nav\+Bar.\+contenuto\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Stack\+Pane}} contenente il contenuto delle pagine 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a5d1976f2ea61fd6007fdf93c39c01b8b}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!DATA@{DATA}}
+\index{DATA@{DATA}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{DATA}{DATA}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_a5d1976f2ea61fd6007fdf93c39c01b8b} 
+final Date\+Time\+Formatter it.\+unisa.\+ui.\+Nav\+Bar.\+DATA = Date\+Time\+Formatter.\+of\+Pattern("{}dd/MM/uuuu HH:\+mm"{})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Formato della data da usare nei vari controller. 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a6a9fec6b36212aed828ba53c0e42eda1}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!docenti@{docenti}}
 \index{docenti@{docenti}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
 \doxysubsubsection{\texorpdfstring{docenti}{docenti}}
@@ -108,6 +233,16 @@ Button it.\+unisa.\+ui.\+Nav\+Bar.\+home\hspace{0.3cm}{\ttfamily [private]}}
 
 \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} di navigazione Home 
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_acfd5aee1b5ae8b7fb0c50a2ea911ab40}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!livelli@{livelli}}
+\index{livelli@{livelli}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{livelli}{livelli}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_acfd5aee1b5ae8b7fb0c50a2ea911ab40} 
+Stack\+Pane it.\+unisa.\+ui.\+Nav\+Bar.\+livelli\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Stack\+Pane contenente i livelli di navigazione. 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a99c25ac1224e68a1dfbce85fd8584d61}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!prenotazioni@{prenotazioni}}
 \index{prenotazioni@{prenotazioni}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
 \doxysubsubsection{\texorpdfstring{prenotazioni}{prenotazioni}}
@@ -117,6 +252,16 @@ Button it.\+unisa.\+ui.\+Nav\+Bar.\+prenotazioni\hspace{0.3cm}{\ttfamily [privat
 
 
 \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} di navigazione Prenotazioni 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1NavBar_a668e50a4e8d564e5312e36477322d2f5}\index{it.unisa.ui.NavBar@{it.unisa.ui.NavBar}!tema@{tema}}
+\index{tema@{tema}!it.unisa.ui.NavBar@{it.unisa.ui.NavBar}}
+\doxysubsubsection{\texorpdfstring{tema}{tema}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1NavBar_a668e50a4e8d564e5312e36477322d2f5} 
+String it.\+unisa.\+ui.\+Nav\+Bar.\+tema = "{}chiaro"{}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Tema attualmente selezionato. 
 
 
 
