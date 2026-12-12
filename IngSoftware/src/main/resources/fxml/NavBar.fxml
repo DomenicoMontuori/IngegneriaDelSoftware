@@ -8,10 +8,9 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="800.0" prefWidth="1300.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefHeight="800.0" styleClass="app-shell" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
     <left>
         <VBox minWidth="210.0" prefWidth="230.0" spacing="12.0" styleClass="navbar">
             <padding>
@@ -32,10 +31,10 @@
                 </VBox.margin>
             </Label>
 
-            <Button fx:id="home" accessibleText="Vai alla home" maxWidth="Infinity" styleClass="nav-button" text="Home" />
-            <Button fx:id="aule" accessibleText="Vai alle aule" maxWidth="Infinity" styleClass="nav-button" text="Aule" />
-            <Button fx:id="docenti" accessibleText="Vai ai docenti" maxWidth="Infinity" styleClass="nav-button" text="Docenti" />
-            <Button fx:id="prenotazioni" accessibleText="Vai alle prenotazioni" maxWidth="Infinity" styleClass="nav-button" text="Prenotazioni" />
+            <Button fx:id="btnHome" accessibleText="Vai alla home" maxWidth="Infinity" styleClass="nav-button" text="Home" />
+            <Button fx:id="btnAule" accessibleText="Vai alle aule" maxWidth="Infinity" styleClass="nav-button" text="Aule" />
+            <Button fx:id="btnDocenti" accessibleText="Vai ai docenti" maxWidth="Infinity" styleClass="nav-button" text="Docenti" />
+            <Button fx:id="btnPrenotazioni" accessibleText="Vai alle prenotazioni" maxWidth="Infinity" styleClass="nav-button" text="Prenotazioni" />
 
             <Region VBox.vgrow="ALWAYS" />
 
@@ -47,12 +46,8 @@
                 </VBox.margin>
             </Label>
 
-            <ComboBox fx:id="aspetto" accessibleText="Seleziona il tema chiaro o scuro" maxWidth="Infinity" promptText="Seleziona tema" />
+            <ComboBox fx:id="comboTema" accessibleText="Seleziona il tema chiaro o scuro" maxWidth="Infinity" promptText="Seleziona tema" />
             <Label styleClass="navbar-footer" text="Archivio locale" />
         </VBox>
     </left>
-
-    <center>
-        <StackPane fx:id="contenuto" styleClass="content-area" />
-    </center>
 </BorderPane>
