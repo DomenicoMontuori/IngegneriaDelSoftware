@@ -1,11 +1,13 @@
 package it.unisa.ui;
 
 import java.io.IOException;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
 import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
@@ -65,6 +67,23 @@ public class UiUtility {
 	public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
 		column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
 	}
+
+    /**
+     * Crea una colonna per una {@link TableView} che mostra una data.
+     * @param column La colonna da configurare.
+     * @param valore La funzione che restituisce la data da mostrare.
+     * @param <T> Il tipo di oggetto nella tabella.
+     */
+    public static <T> void colonnaData(TableColumn<T, LocalDateTime> column, Function<T, LocalDateTime> valore) {
+        column.setCellValueFactory(c -> new ReadOnlyObjectWrapper<LocalDateTime>(valore.apply(c.getValue())));
+        column.setCellFactory(c -> new TableCell<T, LocalDateTime>() {
+            @Override
+            protected void updateItem(LocalDateTime item, boolean empty) {
+                super.updateItem(item, empty);
+                setText(empty || item == null ? null : DATA.format(item));
+            }
+        });
+    }
 
     /**
      * Crea una colonna per una {@link TableView} che mostra un menu di azioni.
