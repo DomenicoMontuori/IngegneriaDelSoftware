@@ -19,31 +19,31 @@ public class HomeSezione extends BorderPane {
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra la data e l'ora attuale
 	 */
-	@FXML private Label dataOra; 
+	@FXML private Label lblDataOra; 
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di aule libere per l'attuale data e ora
 	 */
-	@FXML private Label aulelibere;
+	@FXML private Label lblAuleLibere;
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di aule prenotate per l'attuale data e ora
 	 */
-	@FXML private Label auleprenotate;
+	@FXML private Label lblAulePrenotate;
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di docenti libero per l'attuale data e ora
 	 */
-	@FXML private Label docentiliberi;
+	@FXML private Label lblDocentiLiberi;
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra il numero di docenti prenotati per l'attuale data e ora
 	 */
-	@FXML private Label docentiprenotati;
+	@FXML private Label lblDocentiOccupati;
 	/**
 	 * [Tabella] Bind {@link FXML} al {@link TableView} dove sono listate le prenotazioni in corso
 	 */
-	@FXML private TableView<Prenotazione> table; 
+	@FXML private TableView<Prenotazione> tabellaInCorso; 
 	/**
 	 * [Colonne Tabella] Bind {@link FXML} alle colonne della tabella.
 	 */
-	@FXML private TableColumn<Prenotazione, String> aula, attivita, docente, orario;
+	@FXML private TableColumn<Prenotazione, String> colAula, colAttivita, colDocente, colOrario;
 
 	/**
 	 * Costruttore della sezione home.
@@ -57,11 +57,11 @@ public class HomeSezione extends BorderPane {
 	 */
 	@FXML
 	private void initialize() {
-		UiUtility.colonna(aula, Prenotazione::getAulaCodice);
-		UiUtility.colonna(attivita, Prenotazione::getDenominazione);
-		UiUtility.colonna(docente, Prenotazione::getDocenteEmail);
+		UiUtility.colonna(colAula, Prenotazione::getAulaCodice);
+		UiUtility.colonna(colAttivita, Prenotazione::getDenominazione);
+		UiUtility.colonna(colDocente, Prenotazione::getDocenteEmail);
 		UiUtility.colonna(
-			orario,
+			colOrario,
 			p -> UiUtility.DATA.format(p.getInizio()) + " - " + UiUtility.DATA.format(p.getFine()));
 		update();
 	}
@@ -70,15 +70,15 @@ public class HomeSezione extends BorderPane {
 	 * Aggiorna i dati della sezione home.
 	 */
 	public void update() {
-        dataOra.setText(UiUtility.DATA.format(LocalDateTime.now()));
+        lblDataOra.setText(UiUtility.DATA.format(LocalDateTime.now()));
 
         Archivio db = Archivio.gestioneArchivio;
         if (db == null) {
-            aulelibere.setText("0");
-            auleprenotate.setText("0");
-            docentiliberi.setText("0");
-            docentiprenotati.setText("0");
-            table.getItems().clear();
+            lblAuleLibere.setText("0");
+            lblAulePrenotate.setText("0");
+            lblDocentiLiberi.setText("0");
+            lblDocentiOccupati.setText("0");
+            tabellaInCorso.getItems().clear();
             return;
         }
 
@@ -87,10 +87,10 @@ public class HomeSezione extends BorderPane {
         int numDocentiLiberi = conta(db.getDocentiLiberi());
         int numDocentiTotali = conta(db.getDocente());
 
-        aulelibere.setText(String.valueOf(numAuleLibere));
-        auleprenotate.setText(String.valueOf(Math.max(0, numAuleTotali - numAuleLibere)));
-        docentiliberi.setText(String.valueOf(numDocentiLiberi));
-        docentiprenotati.setText(String.valueOf(Math.max(0, numDocentiTotali - numDocentiLiberi)));
+        lblAuleLibere.setText(String.valueOf(numAuleLibere));
+        lblAulePrenotate.setText(String.valueOf(Math.max(0, numAuleTotali - numAuleLibere)));
+        lblDocentiLiberi.setText(String.valueOf(numDocentiLiberi));
+        lblDocentiOccupati.setText(String.valueOf(Math.max(0, numDocentiTotali - numDocentiLiberi)));
 
         List<Prenotazione> attive = new ArrayList<>();
         Iterable<Prenotazione> inCorso = db.getPrenotazioniInCorso();
@@ -102,7 +102,7 @@ public class HomeSezione extends BorderPane {
         attive.sort(Comparator.comparing(Prenotazione::getFine)
                 .thenComparing(Prenotazione::getAulaCodice, String.CASE_INSENSITIVE_ORDER));
 
-        table.getItems().setAll(attive);
+        tabellaInCorso.getItems().setAll(attive);
     }
 
 	/**
