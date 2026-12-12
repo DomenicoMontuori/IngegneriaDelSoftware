@@ -1,11 +1,10 @@
 package it.unisa;
 
-import it.unisa.ui.NavBar;
 import it.unisa.ui.AulaSezione;
 import it.unisa.ui.DocenteSezione;
 import it.unisa.ui.HomeSezione;
+import it.unisa.ui.NavBar;
 import it.unisa.ui.PrenotazioneSezione;
-
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;

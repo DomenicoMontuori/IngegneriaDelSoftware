@@ -1,19 +1,18 @@
 package it.unisa.ui;
 
-import it.unisa.db.Archivio;
-import it.unisa.models.Prenotazione;
-import it.unisa.exception.ErroreEccezione;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 
+import it.unisa.db.Archivio;
+import it.unisa.exception.ErroreEccezione;
+import it.unisa.models.Prenotazione;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
 
 public class HomeSezione extends BorderPane {
