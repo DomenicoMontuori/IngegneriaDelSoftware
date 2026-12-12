@@ -1,20 +1,21 @@
 package it.unisa.ui;
 
+import java.net.URL;
 import java.util.function.Consumer;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.layout.StackPane;
+import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 
 public class NavBar extends BorderPane {
 	/**
 	 * Tema corrente (scuro o chiaro).
 	 */
-	private String tema = "scuro";
+	private String tema = "chiaro";
 
 	/**
 	 * [Navigazione] Bind {@link FXML} al {@link Button} di navigazione Home
@@ -33,14 +34,9 @@ public class NavBar extends BorderPane {
 	 */
 	@FXML private Button prenotazioni;
 	/**
-	 * [Navigazione] Bind {@link FXML} al {@link ChoiceBox} di selezione del tema
+	 * [Navigazione] Bind {@link FXML} al {@link ComboBox} di selezione del tema
 	 */
-	@FXML private ChoiceBox<String> aspetto;
-
-	/**
-	 * [Navigazione] Bind {@link FXML} al {@link StackPane} contenente il contenuto delle pagine
-	 */
-	@FXML private StackPane contenuto;
+	@FXML private ComboBox<String> aspetto;
 	
 	/**
 	 * Callback per la navigazione.
@@ -52,7 +48,10 @@ public class NavBar extends BorderPane {
 	 */
 	public NavBar(Consumer<String> onNavigate) {
 		this.onNavigate = onNavigate;
-		getChildren().setAll(UiUtility.load(this, "NavBar.fxml"));
+		BorderPane layout = (BorderPane) UiUtility.load(this, "NavBar.fxml");
+		Node menu = layout.getLeft();
+		layout.setLeft(null);
+		setCenter(menu);
 	}
 	
 	/**
@@ -66,21 +65,22 @@ public class NavBar extends BorderPane {
 		prenotazioni.setOnAction(e -> seleziona("prenotazioni", prenotazioni));
 
 		aspetto.getItems().setAll("Chiaro", "Scuro");
-        aspetto.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
-        aspetto.valueProperty().addListener((o, a, b) -> {
-            String selezionato = "Scuro".equals(b) ? "scuro" : "chiaro";
-            aspetto.hide();
-            Platform.runLater(() -> {
-                tema = selezionato;
-                applicaTema(getScene());
-            });
-        });
+		aspetto.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
+		aspetto.valueProperty().addListener((o, vecchio, nuovo) -> {
+			if (nuovo == null) return;
+			String selezionato = "Scuro".equals(nuovo) ? "scuro" : "chiaro";
+			aspetto.hide();
+			Platform.runLater(() -> {
+				tema = selezionato;
+				applicaTema(getScene());
+			});
+		});
 
-        sceneProperty().addListener((o, a, b) -> {
-            if (b != null) applicaTema(b);
-        });
+		sceneProperty().addListener((o, vecchio, nuovaScena) -> {
+			if (nuovaScena != null) applicaTema(nuovaScena);
+		});
 
-        seleziona("home", home);
+		seleziona("home", home);
 	}
 
 	/**
@@ -89,10 +89,12 @@ public class NavBar extends BorderPane {
 	 * @param attivo Il pulsante da rendere attivo.
 	 */
 	private void seleziona(String sezione, Button attivo) {
+		if (attivo.getStyleClass().contains("nav-active")) return;
+
 		for (Button button : new Button[] {home, aule, docenti, prenotazioni}) {
 			button.getStyleClass().remove("nav-active");
-			if (button == attivo) button.getStyleClass().add("nav-active");
 		}
+		attivo.getStyleClass().add("nav-active");
 		if (onNavigate != null) {
 			onNavigate.accept(sezione);
 		}
@@ -103,9 +105,13 @@ public class NavBar extends BorderPane {
 	 * @param scene La scena a cui applicare il tema.
 	 */
 	private void applicaTema(Scene scene) {
-		if (scene != null)
-		scene.getStylesheets().setAll(
-			NavBar.class.getResource("/css/base.css").toExternalForm(),
-			NavBar.class.getResource("/css/" + tema + ".css").toExternalForm());
-	}
+        if (scene == null) return;
+
+        URL base = NavBar.class.getResource("/css/base.css");
+        URL fileTema = NavBar.class.getResource("/css/" + tema + ".css");
+        if (base == null || fileTema == null) {
+            throw new IllegalStateException("Fogli di stile del tema non trovati: " + tema);
+        }
+        scene.getStylesheets().setAll(base.toExternalForm(), fileTema.toExternalForm());
+    }
 }
