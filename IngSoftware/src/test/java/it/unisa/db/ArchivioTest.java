@@ -17,10 +17,8 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 
-import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
 import it.unisa.utility.TestUtility;
@@ -173,7 +171,7 @@ public class ArchivioTest {
         // PRE
         this.insertValues();
         // BODY
-        ArrayList<Aula> read_aule = (ArrayList<Aula>) this.a.getAule();
+        ArrayList<Aula> read_aule = (ArrayList<Aula>) assertDoesNotThrow(()->this.a.getAule());
         for (int b = 0; b < read_aule.size(); b++) {
             System.out.println(read_aule.get(b).toString());
             String startmsg = "{"+aule.get(b).getCodice()+"} - {"+read_aule.get(b).getCodice()+"}";
@@ -190,7 +188,7 @@ public class ArchivioTest {
         // PRE
         this.insertValues();
         // BODY
-        ArrayList<Docente> read_doc = (ArrayList<Docente>) this.a.getDocenti();
+        ArrayList<Docente> read_doc = (ArrayList<Docente>) assertDoesNotThrow(()->this.a.getDocenti());
         for (int b = 0; b < read_doc.size(); b++) {
             String startmsg = "{"+docenti.get(b).getEmail()+"} - {"+read_doc.get(b).getEmail()+"}";
             assertEquals(docenti.get(b).getEmail(),read_doc.get(b).getEmail(), startmsg + "email non combiacia");

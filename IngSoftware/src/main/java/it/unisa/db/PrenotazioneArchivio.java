@@ -101,7 +101,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
 
     /**
      * Genera una lista di occorrenze {@link TuplaIntervallo} settimanali data una prenotazione fino alla sua data di fine {@link Prenotazione#getFineRicorrenza()}
-     * @param p La prenotazione da cui ottenere le informazioni di data e ora di inizio, data el Pr ora di fine, e data di fine ricorrenza
+     * @param p La prenotazione da cui ottenere le informazioni di data e ora di inizio, data e l'ora di fine, e data di fine ricorrenza
      * @return La lista delle occorrenze {@link TuplaIntervallo}
      */
     public List<TuplaIntervallo> generaOccorrenze(Prenotazione p) {
