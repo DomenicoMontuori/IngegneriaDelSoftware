@@ -1,14 +1,16 @@
 package it.unisa.ui.dialogs;
 
+import it.unisa.db.Archivio;
+import it.unisa.exception.ErroreEccezione;
+import it.unisa.models.Aula;
+import it.unisa.ui.UiUtility;
+import it.unisa.ui.components.DateTimePicker;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import it.unisa.db.Archivio;
-import it.unisa.models.Aula;
-import it.unisa.ui.UiUtility;
-import it.unisa.ui.components.DateTimePicker;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -123,13 +125,19 @@ public class DialogAuleDisponibili extends VBox {
         if (Archivio.gestioneArchivio == null) return;
 
         List<Aula> trovate = new ArrayList<>();
-        Iterable<Aula> libere = Archivio.gestioneArchivio.getAuleLibere(inizio, fine);
-        if (libere != null) {
-            for (Aula aula : libere) {
-                if (capienzaMin == null || aula.getCapienza() >= capienzaMin) {
-                    trovate.add(aula);
+        try {
+            Iterable<Aula> libere = Archivio.gestioneArchivio.getAuleLibere(inizio, fine);
+            if (libere != null) {
+                for (Aula aula : libere) {
+                    if (capienzaMin == null || aula.getCapienza() >= capienzaMin) {
+                        trovate.add(aula);
+                    }
                 }
             }
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore ricerca",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile cercare le aule disponibili.");
+            return;
         }
 
         trovate.sort(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));

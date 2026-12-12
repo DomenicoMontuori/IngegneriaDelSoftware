@@ -1,17 +1,19 @@
 package it.unisa.ui.dialogs;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-
 import it.unisa.db.Archivio;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
 import it.unisa.models.Prenotazione;
 import it.unisa.ui.UiUtility;
 import it.unisa.ui.components.DateTimePicker;
+import it.unisa.exception.ErroreEccezione;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -135,22 +137,27 @@ public class DialogPrenotazione extends VBox {
     private void carica() {
         if (Archivio.gestioneArchivio == null) return;
 
-        List<Aula> aule = new ArrayList<>();
-        Iterable<Aula> auleArchivio = Archivio.gestioneArchivio.getAule();
-        if (auleArchivio != null) {
-            for (Aula a : auleArchivio) aule.add(a);
-        }
-        aule.sort(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));
-        sceltaAula.getItems().setAll(aule);
+        try {
+            List<Aula> aule = new ArrayList<>();
+            Iterable<Aula> auleArchivio = Archivio.gestioneArchivio.getAule();
+            if (auleArchivio != null) {
+                for (Aula a : auleArchivio) aule.add(a);
+            }
+            aule.sort(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));
+            sceltaAula.getItems().setAll(aule);
 
-        List<Docente> docenti = new ArrayList<>();
-        Iterable<Docente> docentiArchivio = Archivio.gestioneArchivio.getDocente();
-        if (docentiArchivio != null) {
-            for (Docente d : docentiArchivio) docenti.add(d);
+            List<Docente> docenti = new ArrayList<>();
+            Iterable<Docente> docentiArchivio = Archivio.gestioneArchivio.getDocenti();
+            if (docentiArchivio != null) {
+                for (Docente d : docentiArchivio) docenti.add(d);
+            }
+            docenti.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
+                    .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
+            sceltaDocente.getItems().setAll(docenti);
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore caricamento",
+                    ex.getMessage() != null ? ex.getMessage() : "Impossibile caricare aule e docenti.");
         }
-        docenti.sort(Comparator.comparing(Docente::getCognome, String.CASE_INSENSITIVE_ORDER)
-                .thenComparing(Docente::getNome, String.CASE_INSENSITIVE_ORDER));
-        sceltaDocente.getItems().setAll(docenti);
     }
 
 	/**
