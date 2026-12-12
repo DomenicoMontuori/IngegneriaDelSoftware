@@ -156,9 +156,18 @@ public class UiUtility {
      * @param <T>         tipo del risultato
      */
     public static <T> void mostraDialog(Node chiamante, Parent contenuto, Consumer<T> onClose) {
-        if (chiamante.getScene() == null || !(chiamante.getScene().getRoot() instanceof StackPane)) {
+        if (chiamante.getScene() == null) {
+            Platform.runLater(() -> {
+                if (chiamante.getScene() != null) {
+                    mostraDialog(chiamante, contenuto, onClose);
+                }
+            });
+            return;
+        }
+        if (!(chiamante.getScene().getRoot() instanceof StackPane)) {
             throw new IllegalStateException("La finestra deve avere uno StackPane come radice");
         }
+        
         Scene scena = chiamante.getScene();
         StackPane livelli = (StackPane) scena.getRoot();
         Node precedente = livelli.getChildren().get(livelli.getChildren().size() - 1);
