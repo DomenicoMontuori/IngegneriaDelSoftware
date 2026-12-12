@@ -1,0 +1,395 @@
+@startuml
+'Start Claude style
+skinparam classAttributeIconSize 10
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 80
+skinparam ArrowThickness 1
+skinparam linetype ortho
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #34495E
+  HeaderBackgroundColor #D6E4F0
+  FontStyle bold
+  BackgroundColor<<ExternalLibraries>> #F2F2F2
+  HeaderBackgroundColor<<ExternalLibraries>> #E0E0E0
+  BorderColor<<ExternalLibraries>> #999999
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #7F8C8D
+  FontStyle bold
+}
+hide empty members
+hide <<ExternalLibraries>> stereotype
+'End Claude style
+
+class "Application" as Application <<ExternalLibraries>> {}
+class "Exception" as JavaException <<ExternalLibraries>> {}
+class "javafx.scene.layout.Pane" as JavaFxPane <<ExternalLibraries>> {}
+class "javafx.scene.layout.BorderPane" as JavaFxBorderPane <<ExternalLibraries>> {}
+class "javafx.scene.layout.HBox" as JavaFxHBox <<ExternalLibraries>> {}
+class "javafx.scene.control.Dialog<Boolean>" as JavaFxDialog <<ExternalLibraries>> {}
+
+    class Main {
+      +start(stage : stage) : void
+      {static} +main(args : String) : void
+    }
+    package "models" {
+        class "Prenotazione" as Prenotazione {
+            +Prenotazione(String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine, LocalDate fineRicorrenza)
+            +Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, LocalDate fineRicorrenza)
+            +Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine)
+            -idPrenotazione : Integer
+            -aulaCodice : String
+            -docenteEmail : String
+            -denominazione : String
+            -tipo : String
+            -inizio : LocalDateTime
+            -fine : LocalDateTime
+            -fineRicorrenza : LocalDate
+            -idRicorrenza : Integer
+            +getIdPrenotazione() : Integer
+            +getAulaCodice() : String
+            +setAulaCodice(String aulaCodice) : void
+            +getDocenteEmail() : String
+            +setDocenteEmail(String docenteEmail) : void
+            +getDenominazione() : String
+            +setDenominazione(String denominazione) : void
+            +getTipo() : String
+            +setTipo(String tipo) : void
+            +getInizio() : LocalDateTime
+            +setInizio(LocalDateTime inizio) : void
+            +getFine() : LocalDateTime
+            +setFine(LocalDateTime fine) : void
+            +getFineRicorrenza() : LocalDate
+            +setFineRicorrenza(LocalDate fineRicorrenza) : void
+            +setIdRicorrenza(Integer id) : void
+            +getIdRicorrenza() : Integer
+            +setIdRicorrenza(Integer id) : void
+            +toString() : String
+        }
+        class "Docente" as Docente {
+            -email : String {readOnly}
+            -nome : String
+            -cognome : String
+            +Docente(String email, String nome, String cognome)
+            +getEmail() : String
+            +getNome() : String
+            +setNome(String nome) : void
+            +getCognome() : String
+            +setCognome(String cognome) : void
+            +toString() : String
+        }
+        class "Aula" as Aula {
+            -codice : String {readOnly}
+            -nome : String
+            -piano : int
+            -edificio : String
+            -capienza : int
+            +Aula(String codice, String nome, String edificio, int piano, int capienza)
+            +getCodice() : String
+            +getNome() : String
+            +setNome(String nome) : void
+            +getEdificio() : String
+            +setEdificio(String edificio) : void
+            +getCapienza() : int
+            +setCapienza(int capienza) : void
+            +getPiano() : int
+            +setPiano(int piano) : void
+            +toString() : String
+        }
+    }
+    
+    package "exception" {
+        class "ConflictsEccezione" as ConflictsEccezione {
+            -message : String
+            -conflitti : Set<Integer>
+            +ConflictsEccezione(String message, Set<Integer> conflitti)
+            +getMessage() : String
+            +getConflitti() : Set<Integer>
+        }
+        class "ErroreEccezione" as ErroreEccezione {
+            -message : String
+            +ErroreEccezione(String message)
+            +getMessage() : String
+        }
+    }
+    package "db" {
+        class "Archivio" as Archivio {
+            {static} +gestioneArchivio : Archivio
+            -conn : Connection {readOnly}
+            -aula : AulaArchivio
+            -docente : DocenteArchivio
+            -prenotazione : PrenotazioneArchivio
+            +Archivio(String db)
+            +insertAula(Aula aula) : Aula
+            +insertDocente(Docente docente) : Docente
+            +insertPrenotazione(Prenotazione prenotazione) : Prenotazione
+            +insertSerie(Prenotazione prima_prenotazione) : Iterable<Prenotazione>
+            +editAula(Aula aula_modificata) : Aula
+            +editDocente(Docente docente_modificata) : Docente
+            +editPrenotazione(Prenotazione prenotazione_modificata) : Prenotazione
+            +removeAula(Aula aula_da_rimuovere) : Aula
+            +removeDocente(Docente docente_da_rimuovere) : Docente
+            +removePrenotazione(Prenotazione prenotazione_da_rimuovere) : Prenotazione
+            +removeSerie(int idSerie, LocalDateTime data_di_inizio) : boolean
+            +getAule() : Iterable<Aula>
+            +getDocenti() : Iterable<Docente>
+            +getPrenotazioni() : Iterable<Prenotazione>
+            +getPrenotazioni(LocalDateTime dataEOraFine) : Iterable<Prenotazione>
+            +getPrenotazioni(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable<Prenotazione>
+            +getPrenotazioniInCorso() : Iterable<Prenotazione>
+            +getPrenotazione(Integer id) : Prenotazione
+            +getAuleLibere(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable< Aula >
+            +getAuleLibere() : Iterable<Aula>
+            +getDocentiLiberi(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable<Docente>
+            +getDocentiLiberi() : Iterable<Docente>
+        }
+
+        interface "ArchivioSingolo<T>" as ArchivioSingolo {
+            +insert(T obj) : T
+            +edit(T obj) : T
+            +remove(T obj) : T
+            +getAll() : Iterable<T>
+        }
+        class "DocenteArchivio" as DocenteArchivio {
+            -conn : Connection {readOnly}
+            -sql_init : String {readOnly}
+            ~DocenteArchivio(Connection conn)
+            +insert(Docente docente) : Docente
+            +edit(Docente docente_modificata) : Docente
+            +remove(Docente docente_da_rimuovere) : Docente
+            +getAll() : Iterable<Docente>
+        }
+        class "AulaArchivio" as AulaArchivio {
+            -conn : Connection {readOnly}
+            -sql_init : String {readOnly}
+            ~AulaArchivio(Connection conn)
+            +insert(Aula aula) : Aula
+            +edit(Aula aula_modificata) : Aula
+            +remove(Aula aula_da_rimuovere) : Aula
+            +getAll() : Iterable<Aula>
+        }
+        class "PrenotazioneArchivio" as PrenotazioneArchivio {
+            -conn : Connection {readOnly}
+            -sql_init : String {readOnly}
+            -DateTimeFMT : DateTimeFormatter
+            -Date_FMT : DateTimeFormatter
+            ~PrenotazioneArchivio(Connection conn)
+            +insert(Prenotazione prenotazione) : Prenotazione
+            +insertSerie(Prenotazione prima_prenotazione) : Iterable<Prenotazione>
+            +edit(Prenotazione prenotazione_modificata) : Prenotazione
+            +remove(Prenotazione penotazione_da_rimuovere) : Prenotazione
+            +removeSerie(int idSerie, LocalDateTime data_di_inizio) : boolean
+            +getAll() : Iterable<Prenotazione>
+            +generaOccorrenze(Prenotazione p) : List<TuplaIntervallo>
+            -getSerieShort(Integer idSerie) : List<TuplaIdInizio>
+            +get(Integer Id) : Prenotazione
+            +getInCorso() : Iterable<Prenotazione>
+            +getSerie(Integer idSerie) : Iterable<Prenotazione>
+            +trovaConflitti(Prenotazione p, List<TuplaIntervallo> occorrenze, Set<Integer> esclusiDaiCheck) : Set<Integer>
+        }
+        class "TuplaIdInizio" as TuplaIdInizio {
+            ~id : int {readOnly}
+            ~inizio : LocalDateTime {readOnly}
+            ~TuplaIdInizio(int id, LocalDateTime inizio)
+        }
+        class "TuplaIntervallo" as TuplaIntervallo {
+            ~inizio : LocalDateTime {readOnly}
+            ~fine : LocalDateTime {readOnly}
+            ~TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine)
+        }
+    }
+
+    package "ui" as PkUi {
+        class "PrenotazioneSezione" as PrenotazioneSezione {
+            -aula : ComboBox<Aula>
+            -docenti : ComboBox<Docente>
+            -attivita : TextField
+            -cerca : Button
+            -azzera : Button
+            -tabella : TableView<Prenotazione>
+        }
+        class "NavBar" as NavBar {
+            -home : Button
+            -aule : Button
+            -docenti : Button
+            -prenotazioni : Button
+            -aspetto : ChoiceBox<String>
+        }
+        class "HomeSezione" as HomeSezione {
+            -dataOra : Label
+            -auleLibere : Label
+            -auleprenotate : Label
+            -docentiliberi : Label
+            -docentiprenotati : Label
+            -table : TableView<Prenotazione>
+            +Attribute1
+        }
+        class "DocenteSezione" as DocenteSezione {
+            -email : TextField
+            -nome : TextField
+            -cognome : TextField
+            -cerca : Button
+            -azzera : Button
+            -nuova : Button
+            -tabella : TableView<Docente>
+        }
+        class "AulaSezione" as AulaSezione {
+            -codice : TextField
+            -nome : TextField
+            -capienza : TextField
+            -edificio : TextField
+            -piano : TextField
+            -cerca : Button
+            -azzera : Button
+            -nuova : Button
+            -tabella : TableView<Aula>
+        }
+        package "dialogs" {
+            class "DialogPrenotazione" as DialogPrenotazione {
+                -tipo : TextField
+                -denominazione : TextField
+                -dataOraInizio : DateTimePicker
+                -dataOraFine : DateTimePicker
+                -aula : ChoiceBox<Aula>
+                -docente : ChoiceBox<Docente>
+                -isRicorrente : CheckBox
+                -dataFineRicorrenza : DatePicker
+                -salva : Button
+                -annulla : Button
+            }
+            class "DialogAula" {
+                -codice : TextField
+                -nome : TextField
+                -capienza : TextField
+                -edificio : TextField
+                -piano : TextField
+                -salva : Button
+                -annulla : Button
+            }
+            class "DialogAuleDisponibili" as DialogAuleDisponibili {
+                -dataOraInizio : DateTimePicker
+                -dataOraFine : DateTimePicker
+                -capienza : TextField
+                -auleLibere : ListView<Aula>
+                -cerca : Button
+            }
+            class "DialogConfermaEliminazione" as DialogConfermaEliminazione {
+                -prenotazioniDaEliminare : ListView<Prenotazione>
+                -conferma : Button
+                -annulla : Button
+            }
+            class "DialogConfermaElPrenotazioni" as DialogConfermaElPrenotazioni {
+                -singolaORicorrenza : RadioButton
+                -prenotazioniDaEliminare : ListView<Prenotazione>
+                -conferma : Button
+                -annulla : Button
+            }
+            class "DialogDocente" as DialogDocente {
+                -email : TextField
+                -nome : TextField
+                -cognome : TextField
+                -salva : Button
+                -annulla : Button
+            }
+        }
+        package "components" {
+            class "TimePicker" {
+                -ora : ObjectProperty<LocalTime> {readOnly}
+                -tfOre : TextField
+                -tfMinuti : TextField
+                +getOra() : ObjectProperty<LocalTime>
+            }
+            class "DateTimePicker" {
+                -data : ObjectPropery<LocalTime>
+                -datePicker : DatePicker
+                -timePicker : TimePicker
+                +getData() : ObjectPropery<LocalTime>
+            }
+        }
+    }
+
+' Ereditarietà
+Application <|-- Main
+JavaException <|-- ErroreEccezione
+ErroreEccezione <|-- ConflictsEccezione
+
+JavaFxBorderPane <|-- NavBar
+JavaFxBorderPane <|-- HomeSezione
+JavaFxPane <|-- AulaSezione
+JavaFxPane <|-- DocenteSezione
+JavaFxPane <|-- PrenotazioneSezione
+JavaFxHBox <|-- TimePicker
+
+JavaFxDialog <|-- DialogAula
+JavaFxDialog <|-- DialogDocente
+JavaFxDialog <|-- DialogPrenotazione
+JavaFxDialog <|-- DialogAuleDisponibili
+JavaFxDialog <|-- DialogConfermaEliminazione
+JavaFxDialog <|-- DialogConfermaElPrenotazioni
+
+' Archivio
+ArchivioSingolo <|.. AulaArchivio
+ArchivioSingolo <|.. DocenteArchivio
+ArchivioSingolo <|.. PrenotazioneArchivio
+
+' Composizione
+Archivio *-- AulaArchivio
+Archivio *-- DocenteArchivio
+Archivio *-- PrenotazioneArchivio
+DateTimePicker *-- TimePicker
+DialogPrenotazione *-- "2" DateTimePicker
+DialogAuleDisponibili *-- "1" DateTimePicker
+
+' Dipendenze ui
+Main ..> NavBar
+NavBar ..> HomeSezione
+NavBar ..> AulaSezione
+NavBar ..> DocenteSezione
+NavBar ..> PrenotazioneSezione
+HomeSezione ..> NavBar
+
+' Dipendenze UI -> db e models
+HomeSezione ..> Archivio
+HomeSezione ..> Aula
+HomeSezione ..> Docente
+HomeSezione ..> Prenotazione
+AulaSezione ..> Aula
+DocenteSezione ..> Docente
+PrenotazioneSezione ..> Aula
+PrenotazioneSezione ..> Docente
+PrenotazioneSezione ..> Prenotazione
+DialogPrenotazione ..> Aula
+DialogPrenotazione ..> Docente
+DialogAuleDisponibili ..> Aula
+DialogConfermaEliminazione ..> Prenotazione
+DialogConfermaElPrenotazioni ..> Prenotazione
+
+' Dipendenze tra db e models
+Archivio ..> Aula
+Archivio ..> Docente
+Archivio ..> Prenotazione
+AulaArchivio ..> Aula
+DocenteArchivio ..> Docente
+PrenotazioneArchivio ..> Prenotazione
+
+' Dipendenze eccezioni
+ArchivioSingolo ..> ErroreEccezione
+Archivio ..> ErroreEccezione
+Archivio ..> ConflictsEccezione
+AulaArchivio ..> ErroreEccezione
+DocenteArchivio ..> ErroreEccezione
+PrenotazioneArchivio ..> ErroreEccezione
+PrenotazioneArchivio ..> ConflictsEccezione
+
+' Classi di supporto
+PrenotazioneArchivio +-- TuplaIdInizio
+PrenotazioneArchivio +-- TuplaIntervallo
+@enduml
