@@ -1,28 +1,8 @@
 var searchData=
 [
-  ['getall_0',['getAll',['../interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a0f83a492a20f79c154864de1754cd1e9',1,'it.unisa.db.ArchivioSingolo.getAll()'],['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#a537094e20db90ab94277b013d5f86987',1,'it.unisa.db.AulaArchivio.getAll()'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#a4797e2e896504c3086a9b6e1bf8abf59',1,'it.unisa.db.DocenteArchivio.getAll()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#ac181eb3905e59e4aabb0fefed5e124ce',1,'it.unisa.db.PrenotazioneArchivio.getAll()']]],
-  ['getaulacodice_1',['getAulaCodice',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#adefc72f15c0ab67e0e0c0fb1e892ae8a',1,'it::unisa::models::Prenotazione']]],
-  ['getaule_2',['getAule',['../classit_1_1unisa_1_1db_1_1Archivio.html#a283c5c0694a4ec35a8864d69d436d2f4',1,'it::unisa::db::Archivio']]],
-  ['getaulelibere_3',['getAuleLibere',['../classit_1_1unisa_1_1db_1_1Archivio.html#a6b11a74a8824096ba72623e000fae1ea',1,'it::unisa::db::Archivio']]],
-  ['getcapienza_4',['getCapienza',['../classit_1_1unisa_1_1models_1_1Aula.html#a7aebe4ea544386605787124f4c342e1c',1,'it::unisa::models::Aula']]],
-  ['getcodice_5',['getCodice',['../classit_1_1unisa_1_1models_1_1Aula.html#a4d242f7e078e22fac3f8bd556aa0135e',1,'it::unisa::models::Aula']]],
-  ['getcognome_6',['getCognome',['../classit_1_1unisa_1_1models_1_1Docente.html#a0bf44e96d329e3f418e65e0cadc1598e',1,'it::unisa::models::Docente']]],
-  ['getdata_7',['getData',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a4e6a56573f39670bc020d82c2ed785d4',1,'it::unisa::ui::components::DateTimePicker']]],
-  ['getdenominazione_8',['getDenominazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a3cc3fdd6b84d23a432f42018d8808739',1,'it::unisa::models::Prenotazione']]],
-  ['getdocente_9',['getDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a16968353f48baf9689e56caa11f3dcaa',1,'it::unisa::db::Archivio']]],
-  ['getdocenteemail_10',['getDocenteEmail',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a2fb5e17028d06c9b6333aaa5983cdb69',1,'it::unisa::models::Prenotazione']]],
-  ['getdocentiliberi_11',['getDocentiLiberi',['../classit_1_1unisa_1_1db_1_1Archivio.html#ac555079d8ea1967fa81deb256b50332f',1,'it::unisa::db::Archivio']]],
-  ['getedificio_12',['getEdificio',['../classit_1_1unisa_1_1models_1_1Aula.html#a6ae6d6b31edc4b1dfe4e67c65e437a60',1,'it::unisa::models::Aula']]],
-  ['getemail_13',['getEmail',['../classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc',1,'it::unisa::models::Docente']]],
-  ['getfine_14',['getFine',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ad90b5bf3a4b8986589cb2d6f73fa53eb',1,'it::unisa::models::Prenotazione']]],
-  ['getfinericorrenza_15',['getFineRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a8b607037185df669c422e664df94a219',1,'it::unisa::models::Prenotazione']]],
-  ['getidprenotazione_16',['getIdPrenotazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f',1,'it.unisa.models.Prenotazione.getIdPrenotazione()'],['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aa4958c7241d8675f60811a93f77f32f7',1,'it.unisa.models.Prenotazione.getIdPrenotazione(int id)']]],
-  ['getidricorrenza_17',['getIdRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac108ff701ee8aea2286359e53e5ef4a3',1,'it::unisa::models::Prenotazione']]],
-  ['getinizio_18',['getInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ae8c0e8a04af09a38fe8d10355fbd1474',1,'it::unisa::models::Prenotazione']]],
-  ['getmessage_19',['getMessage',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#a4b1eaa75e3f26a3d5108e13d39f42d9c',1,'it.unisa.exception.ErroreEccezione.getMessage()'],['../classit_1_1unisa_1_1exception_1_1NotificaEccezione.html#a993f72e0a378e4a06b656e8e21712760',1,'it.unisa.exception.NotificaEccezione.getMessage()']]],
-  ['getnome_20',['getNome',['../classit_1_1unisa_1_1models_1_1Aula.html#afe410325e506840df2be76460d7a33d8',1,'it.unisa.models.Aula.getNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#adf06b9f677871d44bd5bff2caa5622f2',1,'it.unisa.models.Docente.getNome()']]],
-  ['getora_21',['getOra',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#a364d8c129a37f62ddbca64725d3ae56d',1,'it::unisa::ui::components::TimePicker']]],
-  ['getpiano_22',['getPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab9ead82f10512040e0e07c599371fcfe',1,'it::unisa::models::Aula']]],
-  ['getprenotazione_23',['getPrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#af3cef756aebc8163c76fe448cba0110b',1,'it.unisa.db.Archivio.getPrenotazione()'],['../classit_1_1unisa_1_1db_1_1Archivio.html#ac63e894b289d5d94eb6c2d0ee2a8dd1a',1,'it.unisa.db.Archivio.getPrenotazione(LocalDateTime dataEOraFine)'],['../classit_1_1unisa_1_1db_1_1Archivio.html#ad728cf929f6d4a3faac45c6832f3fd4f',1,'it.unisa.db.Archivio.getPrenotazione(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)']]],
-  ['gettipo_24',['getTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a027ee7c10c271d186a4899191d62b496',1,'it::unisa::models::Prenotazione']]]
+  ['edit_0',['edit',['../interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a6c9df6907c6dd75f50ec7698c43a3229',1,'it.unisa.db.ArchivioSingolo.edit()'],['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#ad4f9198436b7eb360aba4da9e68c9919',1,'it.unisa.db.AulaArchivio.edit()'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#a93cfca7652f53ac1f2fae750e185bd87',1,'it.unisa.db.DocenteArchivio.edit()'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a8d5390febbf04e358c48bc358bcedc13',1,'it.unisa.db.PrenotazioneArchivio.edit()']]],
+  ['editaula_1',['editAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a60b5fd2c5cdf39241de8d2da3fd3ed06',1,'it::unisa::db::Archivio']]],
+  ['editdocente_2',['editDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a0a770c22281b6f5d96f19374c155087a',1,'it::unisa::db::Archivio']]],
+  ['editprenotazione_3',['editPrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#a945ccaa58ca62184c7e5a02588112ea0',1,'it::unisa::db::Archivio']]],
+  ['erroreeccezione_4',['ErroreEccezione',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#aa267b10a2a25ba2b5ebb10c25b1e826a',1,'it::unisa::exception::ErroreEccezione']]]
 ];

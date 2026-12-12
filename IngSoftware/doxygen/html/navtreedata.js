@@ -36,7 +36,7 @@ var NAVTREE =
       [ "Indice dei tipi composti", "classes.html", null ],
       [ "Gerarchia delle classi", "hierarchy.html", "hierarchy" ],
       [ "Membri dei composti", "functions.html", [
-        [ "Tutto", "functions.html", null ],
+        [ "Tutto", "functions.html", "functions_dup" ],
         [ "Funzioni", "functions_func.html", null ],
         [ "Variabili", "functions_vars.html", null ]
       ] ]
@@ -50,8 +50,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ArchivioSingolo_8java.html",
-"classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f",
-"interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582"
+"classit_1_1unisa_1_1models_1_1Docente.html#adf06b9f677871d44bd5bff2caa5622f2",
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#ace0b37ae577081a952a6f23ee0880a3d"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

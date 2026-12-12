@@ -1,12 +1,25 @@
 \doxysection{Riferimenti per il file src/\+main/\+java/\+it/\+unisa/\+db/\+\+Prenotazione\+Archivio.java}
 \hypertarget{PrenotazioneArchivio_8java}{}\label{PrenotazioneArchivio_8java}\index{src/main/java/it/unisa/db/PrenotazioneArchivio.java@{src/main/java/it/unisa/db/PrenotazioneArchivio.java}}
 {\ttfamily import java.\+sql.\+Connection;}\newline
+{\ttfamily import java.\+sql.\+Prepared\+Statement;}\newline
+{\ttfamily import java.\+sql.\+Result\+Set;}\newline
 {\ttfamily import java.\+sql.\+SQLException;}\newline
 {\ttfamily import java.\+sql.\+Statement;}\newline
+{\ttfamily import java.\+sql.\+Types;}\newline
+{\ttfamily import java.\+time.\+Duration;}\newline
+{\ttfamily import java.\+time.\+Local\+Date;}\newline
 {\ttfamily import java.\+time.\+Local\+Date\+Time;}\newline
+{\ttfamily import java.\+time.\+format.\+Date\+Time\+Formatter;}\newline
 {\ttfamily import java.\+util.\+Array\+List;}\newline
+{\ttfamily import java.\+util.\+Hash\+Set;}\newline
+{\ttfamily import java.\+util.\+List;}\newline
+{\ttfamily import java.\+util.\+Set;}\newline
+{\ttfamily import org.\+sqlite.\+SQLite\+Exception;}\newline
+{\ttfamily import it.\+unisa.\+exception.\+Conflicts\+Eccezione;}\newline
+{\ttfamily import it.\+unisa.\+exception.\+Errore\+Eccezione;}\newline
 {\ttfamily import it.\+unisa.\+models.\+Prenotazione;}\newline
-Grafo delle dipendenze di inclusione per Prenotazione\+Archivio.\+java:\nopagebreak
+Grafo delle dipendenze di inclusione per Prenotazione\+Archivio.\+java:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -17,7 +30,11 @@ Grafo delle dipendenze di inclusione per Prenotazione\+Archivio.\+java:\nopagebr
 \begin{DoxyCompactItemize}
 \item 
 class \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio}{it.\+unisa.\+db.\+Prenotazione\+Archivio}}
-\begin{DoxyCompactList}\small\item\em L\textquotesingle{}archivio che si occupa di gestire le prenotazioni salvate nella tabella {\ttfamily Prenotazione} del database. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em L\textquotesingle{}archivio che si occupa di gestire le prenotazioni salvate nella tabella {\ttfamily Prenotazione} del database. \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIdInizio}{it.\+unisa.\+db.\+Prenotazione\+Archivio.\+Tupla\+Id\+Inizio}}
+\begin{DoxyCompactList}\small\item\em Classe di appoggio per le funzioni, rappresenta la tupla (int id, Local\+Date\+Time inizio). \end{DoxyCompactList}\item 
+class \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo}{it.\+unisa.\+db.\+Prenotazione\+Archivio.\+Tupla\+Intervallo}}
+\begin{DoxyCompactList}\small\item\em Classe di appoggio per le funzioni, rappresenta la tupla (Local\+Date\+Time inizio, Local\+Date\+Time fine). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Package}
 \begin{DoxyCompactItemize}
 \item 

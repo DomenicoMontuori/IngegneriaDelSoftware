@@ -136,26 +136,48 @@ Diagramma di collaborazione per it.unisa.db.PrenotazioneArchivio:</div>
 </map>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legenda</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Composti</h2></td></tr>
+<tr class="memitem:TuplaIdInizio" id="r_TuplaIdInizio"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIdInizio.html">TuplaIdInizio</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe di appoggio per le funzioni, rappresenta la tupla (int id, LocalDateTime inizio).  <a href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIdInizio.html#details">Continua...</a><br /></td></tr>
+<tr class="memitem:TuplaIntervallo" id="r_TuplaIntervallo"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Classe di appoggio per le funzioni, rappresenta la tupla (LocalDateTime inizio, LocalDateTime fine).  <a href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html#details">Continua...</a><br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:adfd79bda3339f524ae2a8008843ad2b2" id="r_adfd79bda3339f524ae2a8008843ad2b2"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#adfd79bda3339f524ae2a8008843ad2b2">insert</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione)</td></tr>
+<tr class="memitem:a508c0fb52466d0c3252d7ddf0fb0a76f" id="r_a508c0fb52466d0c3252d7ddf0fb0a76f"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a508c0fb52466d0c3252d7ddf0fb0a76f">generaOccorrenze</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> p)</td></tr>
+<tr class="memdesc:a508c0fb52466d0c3252d7ddf0fb0a76f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Genera una lista di occorrenze <code><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a></code> settimanali data una prenotazione fino alla sua data di fine <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#a8b607037185df669c422e664df94a219">Prenotazione#getFineRicorrenza()</a></code>.  <br /></td></tr>
+<tr class="memitem:adfd79bda3339f524ae2a8008843ad2b2" id="r_adfd79bda3339f524ae2a8008843ad2b2"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#adfd79bda3339f524ae2a8008843ad2b2">insert</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a>, <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:adfd79bda3339f524ae2a8008843ad2b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce nella tabella <code class="JavaDocCode">Prenotazione</code> una nuova prenotazione passata come parametro.  <br /></td></tr>
-<tr class="memitem:a50932e783e626a27404fd087eddb395f" id="r_a50932e783e626a27404fd087eddb395f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a50932e783e626a27404fd087eddb395f">insertSerie</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prima_prenotazione)</td></tr>
+<tr class="memitem:a50932e783e626a27404fd087eddb395f" id="r_a50932e783e626a27404fd087eddb395f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a50932e783e626a27404fd087eddb395f">insertSerie</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prima_prenotazione)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:a50932e783e626a27404fd087eddb395f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce tutte le prenotazioni di una serie.  <br /></td></tr>
-<tr class="memitem:a8d5390febbf04e358c48bc358bcedc13" id="r_a8d5390febbf04e358c48bc358bcedc13"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8d5390febbf04e358c48bc358bcedc13">edit</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_modificata)</td></tr>
-<tr class="memdesc:a8d5390febbf04e358c48bc358bcedc13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica una prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
-<tr class="memitem:a21e0006c68a7d8b809527fe180c186db" id="r_a21e0006c68a7d8b809527fe180c186db"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a21e0006c68a7d8b809527fe180c186db">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_da_rimuovere)</td></tr>
-<tr class="memdesc:a21e0006c68a7d8b809527fe180c186db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
+<tr class="memitem:a8d5390febbf04e358c48bc358bcedc13" id="r_a8d5390febbf04e358c48bc358bcedc13"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8d5390febbf04e358c48bc358bcedc13">edit</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_modificata)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a8d5390febbf04e358c48bc358bcedc13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica la prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono.  <br /></td></tr>
+<tr class="memitem:a3683efd3a261a62a22af7504eae83de7" id="r_a3683efd3a261a62a22af7504eae83de7"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3683efd3a261a62a22af7504eae83de7">get</a> (Integer id)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a3683efd3a261a62a22af7504eae83de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ritorna una prenotazione ricercata per il suo id passato come parametro.  <br /></td></tr>
+<tr class="memitem:a21e0006c68a7d8b809527fe180c186db" id="r_a21e0006c68a7d8b809527fe180c186db"><td class="memItemLeft"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a>&#160;</td><td class="memItemRight"><a class="el" href="#a21e0006c68a7d8b809527fe180c186db">remove</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> prenotazione_da_rimuovere)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a21e0006c68a7d8b809527fe180c186db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove una prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro.  <br /></td></tr>
 <tr class="memitem:a3c6ec7dfa4fd2b985e8138fd7591b811" id="r_a3c6ec7dfa4fd2b985e8138fd7591b811"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a3c6ec7dfa4fd2b985e8138fd7591b811">removeSerie</a> (int idSerie, LocalDateTime data_di_inizio)</td></tr>
 <tr class="memdesc:a3c6ec7dfa4fd2b985e8138fd7591b811"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rimuove tutte le prenotazioni il cui id della serie combacia con l'argomento passato.  <br /></td></tr>
-<tr class="memitem:ac181eb3905e59e4aabb0fefed5e124ce" id="r_ac181eb3905e59e4aabb0fefed5e124ce"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac181eb3905e59e4aabb0fefed5e124ce">getAll</a> ()</td></tr>
+<tr class="memitem:ac181eb3905e59e4aabb0fefed5e124ce" id="r_ac181eb3905e59e4aabb0fefed5e124ce"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac181eb3905e59e4aabb0fefed5e124ce">getAll</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
 <tr class="memdesc:ac181eb3905e59e4aabb0fefed5e124ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene la lista di tutte le prenotazioni presenti nella tabella <code class="JavaDocCode">Prenotazione</code>.  <br /></td></tr>
-<tr class="memitem:afaf4ae76de537aacc095d54cb85ff582" id="r_afaf4ae76de537aacc095d54cb85ff582"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582">insert</a> (T obj)</td></tr>
+<tr class="memitem:a4aaf7e4f7becac4b7038d0352299bf17" id="r_a4aaf7e4f7becac4b7038d0352299bf17"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4aaf7e4f7becac4b7038d0352299bf17">getInCorso</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memdesc:a4aaf7e4f7becac4b7038d0352299bf17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottieni la lista delle prenotazioni in corso per l'istante di tempo <code class="JavaDocCode"> now @endiliteral.<br/>
+</code> <br /></td></tr>
+<tr class="memitem:ac3522269742950767280c3ce9dc37ab7" id="r_ac3522269742950767280c3ce9dc37ab7"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac3522269742950767280c3ce9dc37ab7">getSerie</a> (Integer idRicorrenza)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
+<tr class="memitem:a7452a8bf8cd9260f7cc7cf8e03418f89" id="r_a7452a8bf8cd9260f7cc7cf8e03418f89"><td class="memItemLeft">Set&lt; Integer &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a7452a8bf8cd9260f7cc7cf8e03418f89">trovaConflitti</a> (<a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> p, List&lt; <a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a> &gt; occorrenze, Set&lt; Integer &gt; esclusiDaiCheck)  throws SQLException </td></tr>
+<tr class="memdesc:a7452a8bf8cd9260f7cc7cf8e03418f89"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ottiene un set con gli id delle prenotazioni in conflitto rispetto a quella data.  <br /></td></tr>
+<tr class="memitem:afaf4ae76de537aacc095d54cb85ff582" id="r_afaf4ae76de537aacc095d54cb85ff582"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#afaf4ae76de537aacc095d54cb85ff582">insert</a> (T obj)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:afaf4ae76de537aacc095d54cb85ff582"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce il parametro preso nella tabella associata.  <br /></td></tr>
-<tr class="memitem:a6c9df6907c6dd75f50ec7698c43a3229" id="r_a6c9df6907c6dd75f50ec7698c43a3229"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a6c9df6907c6dd75f50ec7698c43a3229">edit</a> (T obj)</td></tr>
+<tr class="memitem:a6c9df6907c6dd75f50ec7698c43a3229" id="r_a6c9df6907c6dd75f50ec7698c43a3229"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a6c9df6907c6dd75f50ec7698c43a3229">edit</a> (T obj)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:a6c9df6907c6dd75f50ec7698c43a3229"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica il parametro cercandolo nella tabella associata.  <br /></td></tr>
-<tr class="memitem:a02abbd769dee331c5af27792a872483d" id="r_a02abbd769dee331c5af27792a872483d"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a02abbd769dee331c5af27792a872483d">remove</a> (T obj)</td></tr>
+<tr class="memitem:a02abbd769dee331c5af27792a872483d" id="r_a02abbd769dee331c5af27792a872483d"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html#a02abbd769dee331c5af27792a872483d">remove</a> (T obj)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:a02abbd769dee331c5af27792a872483d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina il parametro dalla tabella associata.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Membri privati</h2></td></tr>
+<tr class="memitem:aef566ecd51c4dfc6dc68ac102f7267f3" id="r_aef566ecd51c4dfc6dc68ac102f7267f3"><td class="memItemLeft">List&lt; <a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIdInizio.html">TuplaIdInizio</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aef566ecd51c4dfc6dc68ac102f7267f3">getSerieShort</a> (Integer idSerie)  throws SQLException </td></tr>
+<tr class="memdesc:aef566ecd51c4dfc6dc68ac102f7267f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ritorna le prenotazioni di una serie come lista tupla di Id - data e ora di inizio.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
@@ -163,10 +185,15 @@ Attributi privati</h2></td></tr>
 <tr class="memdesc:a129509d5d34d16f752093e82fbb526cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Connessione aperta verso il database, passata da <code><a class="el" href="classit_1_1unisa_1_1db_1_1Archivio.html">Archivio</a></code> che ne è il proprietario e la condivide con le altre tabelle.  <br /></td></tr>
 <tr class="memitem:ac8b69462799d9a2706c9d20b4628cdd8" id="r_ac8b69462799d9a2706c9d20b4628cdd8"><td class="memItemLeft">final String&#160;</td><td class="memItemRight"><a class="el" href="#ac8b69462799d9a2706c9d20b4628cdd8">sql_init</a></td></tr>
 <tr class="memdesc:ac8b69462799d9a2706c9d20b4628cdd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Istruzione SQL che crea la tabella <code class="JavaDocCode">Prenotazione</code> se non esiste già.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Attributi privati statici</h2></td></tr>
+<tr class="memitem:a3b711c33a7bba6d674838fd08195d0e5" id="r_a3b711c33a7bba6d674838fd08195d0e5"><td class="memItemLeft">static final DateTimeFormatter&#160;</td><td class="memItemRight"><a class="el" href="#a3b711c33a7bba6d674838fd08195d0e5">DateFMT</a> = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;)</td></tr>
+<tr class="memitem:a111c16dfb1a1dc72a5b65940a41512c6" id="r_a111c16dfb1a1dc72a5b65940a41512c6"><td class="memItemLeft">static final DateTimeFormatter&#160;</td><td class="memItemRight"><a class="el" href="#a111c16dfb1a1dc72a5b65940a41512c6">DateTimeFMT</a> = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd HH:mm&quot;)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>L'archivio che si occupa di gestire le prenotazioni salvate nella tabella <code class="JavaDocCode">Prenotazione</code> del database. </p>
-<p>Ogni prenotazione è identificata da <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code>, assegnato dal database all'inserimento. Le prenotazioni di una serie ricorrente condividono lo stesso <code class="JavaDocCode">idRicorrenza</code>. La tabella ha le seguenti colonne:</p>
+<p>Ogni prenotazione è identificata da <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code>, assegnato dal database all'inserimento. Le prenotazioni di una serie ricorrente condividono lo stesso <code class="JavaDocCode">idRicorrenza</code>. La tabella ha le seguenti colonne:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Colonna  </th><th class="markdownTableHeadNone">Tipo  </th><th class="markdownTableHeadNone">Vincoli  </th></tr>
@@ -175,19 +202,19 @@ Attributi privati</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code class="JavaDocCode">codiceAulaPrenotata</code> </td><td class="markdownTableBodyNone">VARCHAR(100)  </td><td class="markdownTableBodyNone">obbligatoria, chiave esterna verso <code class="JavaDocCode">Aula</code>, eliminazione a cascata  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code class="JavaDocCode">emailDocenteResponsabile</code> </td><td class="markdownTableBodyNone">VARCHAR(150)  </td><td class="markdownTableBodyNone">obbligatoria, chiave esterna verso <code class="JavaDocCode">Docente</code>, eliminazione a cascata  </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code class="JavaDocCode">idRicorrenza</code> </td><td class="markdownTableBodyNone">INTEGER  </td><td class="markdownTableBodyNone">identificativo della serie, assente per le prenotazioni singole  </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code class="JavaDocCode">tipoAttivita</code> </td><td class="markdownTableBodyNone">VARCHAR(100)  </td><td class="markdownTableBodyNone">obbligatoria, non vuota spazi esclusi  </td></tr>
+<td class="markdownTableBodyNone"><code class="JavaDocCode">emailDocenteResponsabile</code> </td><td class="markdownTableBodyNone">VARCHAR(254)  </td><td class="markdownTableBodyNone">obbligatoria, chiave esterna verso <code class="JavaDocCode">Docente</code>, eliminazione a cascata  </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code class="JavaDocCode">denominazioneAttivita</code> </td><td class="markdownTableBodyNone">VARCHAR(100)  </td><td class="markdownTableBodyNone">obbligatoria, non vuota spazi esclusi  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code class="JavaDocCode">dataEOraInizio</code> </td><td class="markdownTableBodyNone">DATETIME  </td><td class="markdownTableBodyNone">obbligatoria  </td></tr>
+<td class="markdownTableBodyNone"><code class="JavaDocCode">tipoAttivita</code> </td><td class="markdownTableBodyNone">VARCHAR(100)  </td><td class="markdownTableBodyNone">obbligatoria, non vuota spazi esclusi  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code class="JavaDocCode">dataEOraFine</code> </td><td class="markdownTableBodyNone">DATETIME  </td><td class="markdownTableBodyNone">obbligatoria, successiva a <code class="JavaDocCode">dataEOraInizio</code> </td></tr>
+<td class="markdownTableBodyNone"><code class="JavaDocCode">dataEOraInizio</code> </td><td class="markdownTableBodyNone">VARCHAR(16)  </td><td class="markdownTableBodyNone">obbligatoria  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code class="JavaDocCode">dataFineSerie</code> </td><td class="markdownTableBodyNone">DATE  </td><td class="markdownTableBodyNone">data (inclusa) di fine della serie, assente per le prenotazioni singole  </td></tr>
+<td class="markdownTableBodyNone"><code class="JavaDocCode">dataEOraFine</code> </td><td class="markdownTableBodyNone">VARCHAR(16)  </td><td class="markdownTableBodyNone">obbligatoria, successiva a <code class="JavaDocCode">dataEOraInizio</code> </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code class="JavaDocCode">idRicorrenza</code> </td><td class="markdownTableBodyNone">INTEGER  </td><td class="markdownTableBodyNone">identificativo della serie, assente per le prenotazioni singole  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code class="JavaDocCode">dataFineSerie</code> </td><td class="markdownTableBodyNone">VARCHAR(10)  </td><td class="markdownTableBodyNone">data (inclusa) di fine della serie, assente per le prenotazioni singole  </td></tr>
 </table>
 <p>La colonna <code class="JavaDocCode">idRicorrenza</code> non è una chiave esterna. Eliminare una singola occorrenza, anche nel caso sia la prima, non deve coinvolgere le altre occorrenze della serie.</p>
 <dl class="section invariant"><dt>Invariante</dt><dd>Dopo la costruzione la tabella <code class="JavaDocCode">Prenotazione</code> esiste nel database. </dd>
@@ -208,7 +235,7 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.<a class="el" href="#a8d5390febbf04e358c48bc358bcedc13">edit</a> </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
   </td>
@@ -229,6 +256,12 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro modificato, <code class="JavaDocCode">null</code> se la modifica fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -242,12 +275,12 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.PrenotazioneArchivio.edit </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione_modificata</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Modifica una prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono. </p>
+<p>Modifica la prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro e modificando i campi che differiscono. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prenotazione_modificata</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> con i valori da modificare </td></tr>
@@ -256,8 +289,72 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione_modificata != null</code> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> la tabella contiene la prenotazione con i valori di <code class="JavaDocCode">prenotazione_modificata</code>; altrimenti la tabella è invariata </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>La prenotazione modificata, <code class="JavaDocCode">null</code> se non esiste una prenotazione con lo stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code>, se la modifica la farebbe sovrapporre a un'altra prenotazione (vedi <a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a>) o se la modifica fallisce </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La prenotazione modificata, <code class="JavaDocCode">null</code> se non esiste una prenotazione con lo stesso <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code>, se la modifica la farebbe sovrapporre a un'altra prenotazione (vedi <a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a>) o se la modifica fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se i dati sono malformati, se non è possibile eseguire la query o se la connessione risulta chiusa </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
+
+</div>
+</div>
+<a id="a508c0fb52466d0c3252d7ddf0fb0a76f" name="a508c0fb52466d0c3252d7ddf0fb0a76f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a508c0fb52466d0c3252d7ddf0fb0a76f">&#9670;&#160;</a></span>generaOccorrenze()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a> &gt; it.unisa.db.PrenotazioneArchivio.generaOccorrenze </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Genera una lista di occorrenze <code><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a></code> settimanali data una prenotazione fino alla sua data di fine <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#a8b607037185df669c422e664df94a219">Prenotazione#getFineRicorrenza()</a></code>. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>La prenotazione da cui ottenere le informazioni di data e ora di inizio, data el Pr ora di fine, e data di fine ricorrenza </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La lista delle occorrenze <code><a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a></code> </dd></dl>
+
+</div>
+</div>
+<a id="a3683efd3a261a62a22af7504eae83de7" name="a3683efd3a261a62a22af7504eae83de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3683efd3a261a62a22af7504eae83de7">&#9670;&#160;</a></span>get()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.PrenotazioneArchivio.get </td>
+          <td>(</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ritorna una prenotazione ricercata per il suo id passato come parametro. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>L'id della prenotazione <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La prenotazione se salvata in memoria, altrimenti <code class="JavaDocCode">null</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Qualora la connessione fosse chiusa o se la query genera un errore </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -271,7 +368,7 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.PrenotazioneArchivio.getAll </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -279,6 +376,96 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 <p>Ottiene la lista di tutte le prenotazioni presenti nella tabella <code class="JavaDocCode">Prenotazione</code>. </p>
 <dl class="section post"><dt>Postcondizione</dt><dd>La tabella non è modificata </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Una copia delle prenotazioni presenti nella tabella, vuota se non ce ne sono (mai <code class="JavaDocCode">null</code>) </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile connettersi al database </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4aaf7e4f7becac4b7038d0352299bf17" name="a4aaf7e4f7becac4b7038d0352299bf17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4aaf7e4f7becac4b7038d0352299bf17">&#9670;&#160;</a></span>getInCorso()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.PrenotazioneArchivio.getInCorso </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ottieni la lista delle prenotazioni in corso per l'istante di tempo <code class="JavaDocCode"> now @endiliteral.<br/>
+</code></p>
+<dl class="section return"><dt>Restituisce</dt><dd>La lista delle prenotazioni in corso per l'istante di tempo <code class="JavaDocCode">now</code> </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Qualora non fosse fossibile connettersi al database </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac3522269742950767280c3ce9dc37ab7" name="ac3522269742950767280c3ce9dc37ab7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3522269742950767280c3ce9dc37ab7">&#9670;&#160;</a></span>getSerie()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.PrenotazioneArchivio.getSerie </td>
+          <td>(</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>idRicorrenza</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aef566ecd51c4dfc6dc68ac102f7267f3" name="aef566ecd51c4dfc6dc68ac102f7267f3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef566ecd51c4dfc6dc68ac102f7267f3">&#9670;&#160;</a></span>getSerieShort()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIdInizio.html">TuplaIdInizio</a> &gt; it.unisa.db.PrenotazioneArchivio.getSerieShort </td>
+          <td>(</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>idSerie</em></span></td><td>)</td>
+          <td> throws SQLException</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Ritorna le prenotazioni di una serie come lista tupla di Id - data e ora di inizio. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">idSerie</td><td>Id della serie di cui cercare le occorrenze </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La lista deglle occorrenze. Propaga l'eventuale errore </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">SQLException</td><td>Qualora la connessione fosse chiusa o se la query genera un errore </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -295,7 +482,7 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.<a class="el" href="#adfd79bda3339f524ae2a8008843ad2b2">insert</a> </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
   </td>
@@ -316,6 +503,12 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">obj != null</code> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il valore è stato correttamente inserito nella tabella, altrimenti è invariata. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro inserito, <code class="JavaDocCode">null</code> se l'inserimento fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa, se si verifica un conflitto <code><a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a></code> o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -329,7 +522,7 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.PrenotazioneArchivio.insert </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a>, <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -337,13 +530,20 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 <p>Inserisce nella tabella <code class="JavaDocCode">Prenotazione</code> una nuova prenotazione passata come parametro. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">prenotazione</td><td>La prenotazione da inserire </td></tr>
+    <tr><td class="paramname">prenotazione</td><td>La prenotazione singola da inserire </td></tr>
   </table>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione != null</code>; l'aula e il docente indicati nella prenotazione esistono nel database </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> la prenotazione è presente nella tabella con l'id assegnato dal database; altrimenti la tabella è invariata </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La prenotazione inserita, <code class="JavaDocCode">null</code> se si sovrappone a un'altra prenotazione (vedi <a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a>), se un vincolo della tabella è violato o se l'inserimento fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se i dati sono malformati, se non è possibile eseguire la query o se la connessione risulta chiusa </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ConflictsEccezione</a></td><td>Se si verifica un conflitto </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
@@ -358,13 +558,13 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> &gt; it.unisa.db.PrenotazioneArchivio.insertSerie </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prima_prenotazione</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Inserisce tutte le prenotazioni di una serie. </p>
-<p>L'operazione è atomica: o vengono inserite tutte le occorrenze, o nessuna.</p>
+<p>L'operazione fallisce se non è possibile una delle prenotazioni.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">prima_prenotazione</td><td>La prima prenotazione da cui generare la serie, al suo inserimento si ottiene l'id della serie </td></tr>
@@ -372,8 +572,15 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
   </dd>
 </dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prima_prenotazione != null</code> e ha una data di fine della ricorrenza; l'aula e il docente indicati esistono nel database </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> tutte le occorrenze sono presenti nella tabella e condividono lo stesso <code class="JavaDocCode">idRicorrenza</code>; altrimenti la tabella è invariata </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Le prenotazioni inserite, <code class="JavaDocCode">null</code> se almeno un'occorrenza si sovrappone a un'altra prenotazione (vedi <a class="el" href="sovrapposizioneprenotazione.html" title="Sovrapposizione di prenotazioni">Sovrapposizione di prenotazioni</a>) o se l'inserimento fallisce </dd></dl>
+<dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">Empty</code> tutte le occorrenze sono presenti nella tabella e condividono lo stesso <code class="JavaDocCode">idRicorrenza</code>; altrimenti la tabella è invariata </dd></dl>
+<dl class="section return"><dt>Restituisce</dt><dd>Le prenotazioni inserite </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se i dati sono malformati, se non è possibile eseguire la query o se la connessione risulta chiusa </td></tr>
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ConflictsEccezione</a></td><td>Se si verifica un conflitto </td></tr>
+  </table>
+  </dd>
+</dl>
 <dl class="section see"><dt>Si veda anche</dt><dd>sovrapposizioneprenotazione </dd></dl>
 
 </div>
@@ -391,7 +598,7 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.<a class="el" href="#a21e0006c68a7d8b809527fe180c186db">remove</a> </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
   </td>
@@ -411,6 +618,12 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro rimosso, <code class="JavaDocCode">obj</code> se era stato già rimosso, <code class="JavaDocCode">null</code> se la rimozione fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -424,12 +637,12 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
           <td class="memname"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a> it.unisa.db.PrenotazioneArchivio.remove </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>prenotazione_da_rimuovere</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Rimuove una prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#ae2681914ea765d631c2de9c20d963b6f">Prenotazione#getIdPrenotazione()</a></code> del parametro. </p>
+<p>Rimuove una prenotazione presente nella tabella <code class="JavaDocCode">Prenotazione</code> identificandola con il <code><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html#aba55d3dce3caafd2cbcae4b56a63a819">Prenotazione#getIdPrenotazione()</a></code> del parametro. </p>
 <p>Le altre occorrenze della stessa serie restano.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
@@ -440,6 +653,12 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">prenotazione_da_rimuovere != null</code> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> la prenotazione non è più presente nella tabella; altrimenti la tabella è invariata </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>La prenotazione rimossa, <code class="JavaDocCode">prenotazione_da_rimuovere</code> se era già stata rimossa, <code class="JavaDocCode">null</code> se la rimozione fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td></td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -475,6 +694,49 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 
 </div>
 </div>
+<a id="a7452a8bf8cd9260f7cc7cf8e03418f89" name="a7452a8bf8cd9260f7cc7cf8e03418f89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7452a8bf8cd9260f7cc7cf8e03418f89">&#9670;&#160;</a></span>trovaConflitti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Set&lt; Integer &gt; it.unisa.db.PrenotazioneArchivio.trovaConflitti </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html">Prenotazione</a></td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">List&lt; <a class="el" href="classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html">TuplaIntervallo</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>occorrenze</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Set&lt; Integer &gt;</td>          <td class="paramname"><span class="paramname"><em>esclusiDaiCheck</em></span>&#160;) throws SQLException</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Ottiene un set con gli id delle prenotazioni in conflitto rispetto a quella data. </p>
+<p>Consente di passare un set di id da escludere e una lista di occorrenze per le quali effetturare la verifica. Qualora si verifichi, propaga l'errore. </p><dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td><a class="el" href="classit_1_1unisa_1_1models_1_1Prenotazione.html" title="Rappresenta la prenotazione di un&#39;aula per un docente.">Prenotazione</a> </td></tr>
+    <tr><td class="paramname">occorrenze</td><td>Occorrenze per le quali effettuare la verifica </td></tr>
+    <tr><td class="paramname">esclusiDaiCheck</td><td>Prenotazioni da escludere </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Restituisce</dt><dd>La lista di prenotazioni in conflitto. Se vuota non ci sono conflitti </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">SQLException</td><td>Errore generato da una query malformata o da una connessione chiusa. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentazione dei membri dato</h2>
 <a id="a129509d5d34d16f752093e82fbb526cf" name="a129509d5d34d16f752093e82fbb526cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a129509d5d34d16f752093e82fbb526cf">&#9670;&#160;</a></span>conn</h2>
@@ -497,6 +759,50 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 </div><div class="memdoc">
 
 <p>Connessione aperta verso il database, passata da <code><a class="el" href="classit_1_1unisa_1_1db_1_1Archivio.html">Archivio</a></code> che ne è il proprietario e la condivide con le altre tabelle. </p>
+
+</div>
+</div>
+<a id="a3b711c33a7bba6d674838fd08195d0e5" name="a3b711c33a7bba6d674838fd08195d0e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3b711c33a7bba6d674838fd08195d0e5">&#9670;&#160;</a></span>DateFMT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final DateTimeFormatter it.unisa.db.PrenotazioneArchivio.DateFMT = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a111c16dfb1a1dc72a5b65940a41512c6" name="a111c16dfb1a1dc72a5b65940a41512c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a111c16dfb1a1dc72a5b65940a41512c6">&#9670;&#160;</a></span>DateTimeFMT</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final DateTimeFormatter it.unisa.db.PrenotazioneArchivio.DateTimeFMT = DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd HH:mm&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -525,10 +831,10 @@ Non esistono due prenotazioni che si sovrappongono. </dd></dl>
 <div class="line">+ <span class="stringliteral">&quot; emailDocenteResponsabile      VARCHAR(254) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; tipoAttivita                  VARCHAR(100) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; denominazioneAttivita         VARCHAR(256) NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; dataEOraInizio                DATETIME NOT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; dataEOraFine                  DATETIME NOT NULL,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; dataEOraInizio                VARCHAR(16) NOT NULL,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; dataEOraFine                  VARCHAR(16) NOT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; idRicorrenza                  INTEGER DEFAULT NULL,&quot;</span></div>
-<div class="line">+ <span class="stringliteral">&quot; dataFineSerie                 DATE DEFAULT NULL,&quot;</span></div>
+<div class="line">+ <span class="stringliteral">&quot; dataFineSerie                 VARCHAR(10) DEFAULT NULL,&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; CONSTRAINT ck_prenotazione_date&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot;   CHECK (dataEOraFine &gt; dataEOraInizio),&quot;</span></div>
 <div class="line">+ <span class="stringliteral">&quot; CONSTRAINT fk_prenotazione_aula&quot;</span></div>

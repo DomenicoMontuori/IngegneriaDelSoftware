@@ -1,13 +1,8 @@
 package it.unisa.models;
 
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.Set;
 
-import it.unisa.utility.Utility;
 
 
 /**
@@ -263,19 +258,38 @@ public class Prenotazione {
         this.idRicorrenza = id;
     }
 
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Prenotazione{");
 
-    // TODO
-    // public Iterable<Prenotazione> filterSovrapposizioni(Iterable<Prenotazione> others) {
-    //     ArrayList<Prenotazione> arr = new ArrayList<>();
-    //     for (Prenotazione other : others) {
-    //         if (other.getAulaCodice()==this.getAulaCodice() || other.getDocenteEmail()==this.getDocenteEmail()) {
-    //             if ( this.getInizio().isBefore(other.getFine()) && other.getInizio().isBefore(this.getFine())) {
-    //                 arr.add(other);
-    //             }
-    //         }
-    //     }
-    //     return arr;
-    // }
+        sb.append(this.getIdPrenotazione());
+        sb.append(";");
+
+        sb.append(this.getAulaCodice());
+        sb.append(";");
+
+        sb.append(this.getDocenteEmail());
+        sb.append(";");
+
+        sb.append(this.getDenominazione());
+        sb.append(";");
+
+        sb.append(this.getInizio().toString());
+        sb.append(";");
+
+        sb.append(this.getFine().toString());
+        
+        if (this.getIdRicorrenza()!=null) {
+            sb.append(";");
+            sb.append(this.getIdRicorrenza());
+            sb.append(";");
+            sb.append(this.getFineRicorrenza().toString());
+        }
+
+        sb.append("}");
+        return sb.toString();
+    }
 }
 
 /**
