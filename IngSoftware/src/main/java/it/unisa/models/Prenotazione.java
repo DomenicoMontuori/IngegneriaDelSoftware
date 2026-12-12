@@ -283,10 +283,11 @@ public class Prenotazione {
         if (this.getIdRicorrenza()!=null) {
             sb.append(";");
             sb.append(this.getIdRicorrenza());
+        }
+        if (this.getFineRicorrenza()!=null) {
             sb.append(";");
             sb.append(this.getFineRicorrenza().toString());
         }
-
         sb.append("}");
         return sb.toString();
     }

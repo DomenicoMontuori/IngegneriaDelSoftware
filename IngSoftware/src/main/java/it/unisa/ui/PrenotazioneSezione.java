@@ -1,5 +1,10 @@
 package it.unisa.ui;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+
 import it.unisa.db.Archivio;
 import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
@@ -9,12 +14,6 @@ import it.unisa.models.Prenotazione;
 import it.unisa.ui.dialogs.DialogAuleDisponibili;
 import it.unisa.ui.dialogs.DialogConfermaElPrenotazioni;
 import it.unisa.ui.dialogs.DialogPrenotazione;
-
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Locale;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -259,12 +258,14 @@ public class PrenotazioneSezione extends BorderPane {
                     if (serie == null) return;
 
                     try {
+                        System.out.println(p.toString());
                         boolean eliminato;
                         if (serie && p.getIdRicorrenza() != null) {
                             eliminato = Archivio.gestioneArchivio.removeSerie(p.getIdRicorrenza(), p.getInizio());
                         } else {
                             eliminato = Archivio.gestioneArchivio.removePrenotazione(p) != null;
                         }
+                        System.out.println(eliminato);
 
                         aggiorna();
                         if (!eliminato) {
