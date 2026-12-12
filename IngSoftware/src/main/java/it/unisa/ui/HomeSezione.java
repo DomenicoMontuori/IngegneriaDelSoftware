@@ -102,7 +102,8 @@ public class HomeSezione extends BorderPane {
 
             tabellaInCorso.getItems().setAll(attive);
         } catch (ErroreEccezione ex) {
-            azzera();
+			azzera();
+            UiUtility.mostraMessaggio(this, "Errore", ex.getMessage());
         }
     }
 
