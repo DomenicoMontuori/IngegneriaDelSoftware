@@ -1,6 +1,5 @@
 package it.unisa.ui.dialogs;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -66,9 +65,9 @@ public class DialogAuleDisponibili extends VBox {
         pickerInizio = new DateTimePicker(dataInizio, oreInizio, minutiInizio);
         pickerFine = new DateTimePicker(dataFine, oreFine, minutiFine);
 
-        LocalDate oggi = LocalDate.now();
-        pickerInizio.setData(oggi.atTime(9, 0));
-        pickerFine.setData(oggi.atTime(10, 0));
+        LocalDateTime oraCorrente = LocalDateTime.now();
+        pickerInizio.setData(oraCorrente.withMinute(0));
+        pickerFine.setData(oraCorrente.plusHours(1).withMinute(0));
 
         capienzaMinima.setTextFormatter(new TextFormatter<String>(
                 change -> change.getControlNewText().matches("\\d*") ? change : null));
