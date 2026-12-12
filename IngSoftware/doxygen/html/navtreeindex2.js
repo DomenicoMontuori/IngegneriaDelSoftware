@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#ab299af92d22bfe9c3fbc79d0344ca9af":[4,0,0,0,3,1,2,2],
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#ace0b37ae577081a952a6f23ee0880a3d":[3,0,0,0,3,1,2,0],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#ace0b37ae577081a952a6f23ee0880a3d":[4,0,0,0,3,1,2,0],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#adb40a827c976c38b1213641e42875501":[3,0,0,0,3,1,2,1],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#adb40a827c976c38b1213641e42875501":[4,0,0,0,3,1,2,1],
