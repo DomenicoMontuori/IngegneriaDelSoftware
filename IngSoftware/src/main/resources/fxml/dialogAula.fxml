@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="18.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="18.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="28.0" left="30.0" right="30.0" top="28.0" />
     </padding>
@@ -41,7 +41,7 @@
        </VBox>
         <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Piano" />
-            <TextField fx:id="campoPiano" maxWidth="Infinity" promptText="Terra" />
+            <TextField fx:id="campoPiano" maxWidth="Infinity" promptText="Piano" />
         </VBox>
         <VBox maxWidth="80.0" spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Capienza" />
