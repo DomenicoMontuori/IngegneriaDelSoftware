@@ -11,6 +11,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -178,24 +179,8 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
         }
 
 
-        try(PreparedStatement stSel = this.conn.prepareStatement("SELECT idPrenotazione FROM Prenotazione WHERE dataEOraInizio < ? AND dataEOraFine > ?;")){ 
-            // ? 1. Questi erano da scambiare, inizio_sql <= fine_p && fine_sql >= inizio_p;
-            // ? 2. Perchè con hour, minute e second a 0? deve controllare anche quelli e se li controlla non serve verificare se sono sovrapposti, otterresti ovviamente vero a tutti
-            // ? abbiamo già verificato sono conflitti
-            // ? controlla solo se l'array è vuoto o meno
-            stSel.setString(1,prenotazione.getFine().format(DateTimeFMT));
-            stSel.setString(2,prenotazione.getInizio().format(DateTimeFMT));
-                try (ResultSet rsSel = stSel.executeQuery()) {
-                    if (rsSel.next()) {
-                        // TuplaIntervallo ti = new TuplaIntervallo(
-                        //     (rsSel.getString("dataEOraInizio") == null)? null : LocalDateTime.parse(rsSel.getString("dataEOraInizio"), DateTimeFMT),
-                        //     (rsSel.getString("dataEOraFine") == null)? null :LocalDateTime.parse(rsSel.getString("dataEOraFine"), DateTimeFMT)
-                        // );
-                        prenotazioniStessoGiorno.add(rsSel.getInt("idPrenotazione"));
-                    }
-                    rsSel.close();
-                }
-                stSel.close();
+        try { 
+            prenotazioniStessoGiorno=trovaConflitti(prenotazione, Collections.singletonList(new TuplaIntervallo(prenotazione.getInizio(), prenotazione.getFine())),Collections.<Integer>emptySet());
         } catch(SQLException e){
             if (e instanceof SQLiteException) {
                 switch (((SQLiteException) e).getResultCode()) {
