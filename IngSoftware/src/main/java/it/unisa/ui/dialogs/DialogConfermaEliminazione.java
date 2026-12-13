@@ -14,16 +14,44 @@ import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 
+/**
+ * Dialog per la conferma dell'eliminazione di un elemento
+ */
 public class DialogConfermaEliminazione extends VBox {
-
+    /**
+     * [Titolo] Bind {@link FXML} al {@link Label} che contiene il titolo del dialog
+     */
     @FXML private Label titoloConferma;
+    /**
+     * [Testo] Bind {@link FXML} al {@link Label} che contiene il testo del dialog
+     */
     @FXML private Label testoConferma;
+    /**
+     * [Titolo Lista] Bind {@link FXML} al {@link Label} che contiene il titolo della lista degli elementi
+     */
     @FXML private Label titoloElementi;
+    /**
+     * [Lista] Bind {@link FXML} alla {@link ListView} che contiene la lista degli elementi
+     */
     @FXML private ListView<Prenotazione> listaElementi;
+    /**
+     * [Avviso] Bind {@link FXML} al {@link Label} che contiene l'avviso di conferma
+     */
     @FXML private Label avvisoConferma;
+    /**
+     * [Annulla Eliminazione] Bind {@link FXML} al {@link Button} che annulla l'eliminazione
+     */
     @FXML private Button btnAnnulla;
+    /**
+     * [Conferma Eliminazione] Bind {@link FXML} al {@link Button} che conferma l'eliminazione
+     */
     @FXML private Button btnConferma;
 
+    /**
+     * Costruttore per eliminazione aula
+     * @param aula L'aula da eliminare
+     * @param prenotazioni Le prenotazioni associate all'aula
+     */
     public DialogConfermaEliminazione(Aula aula, List<Prenotazione> prenotazioni) {
         this.getChildren().add(UiUtility.load(this, "dialogConfermaEliminazione.fxml"));
         titoloConferma.setText("Conferma eliminazione aula");
@@ -33,6 +61,11 @@ public class DialogConfermaEliminazione extends VBox {
         inizializzaLista(prenotazioni);
     }
 
+    /**
+     * Costruttore per eliminazione docente
+     * @param docente Il docente da eliminare
+     * @param prenotazioni Le prenotazioni associate al docente
+     */
     public DialogConfermaEliminazione(Docente docente, List<Prenotazione> prenotazioni) {
         this.getChildren().add(UiUtility.load(this, "dialogConfermaEliminazione.fxml"));
         titoloConferma.setText("Conferma eliminazione docente");
@@ -42,7 +75,10 @@ public class DialogConfermaEliminazione extends VBox {
         inizializzaLista(prenotazioni);
     }
 
-    /** Conferma la rimozione della ricorrenza durante la modifica. */
+    /**
+     * Conferma la rimozione della ricorrenza durante la modifica.
+     * @param successive Le prenotazioni successive da eliminare
+     */
     public DialogConfermaEliminazione(List<Prenotazione> successive) {
         this.getChildren().add(UiUtility.load(this, "dialogConfermaEliminazione.fxml"));
         titoloConferma.setText("Conferma rimozione ricorrenza");
@@ -56,6 +92,9 @@ public class DialogConfermaEliminazione extends VBox {
         btnConferma.setText("Conferma modifica");
     }
 
+    /**
+     * Inizializza il dialog
+     */
     @FXML
     private void initialize() {
         avvisoConferma.setText("L'operazione non può essere annullata.");
@@ -63,6 +102,10 @@ public class DialogConfermaEliminazione extends VBox {
         btnConferma.setOnAction(e -> UiUtility.chiudiDialog(btnConferma, true));
     }
 
+    /**
+     * Inizializza la lista delle prenotazioni
+     * @param prenotazioni Le prenotazioni da mostrare
+     */
     private void inizializzaLista(List<Prenotazione> prenotazioni) {
         boolean ciSono = (prenotazioni != null && !prenotazioni.isEmpty());
         titoloElementi.setVisible(ciSono);

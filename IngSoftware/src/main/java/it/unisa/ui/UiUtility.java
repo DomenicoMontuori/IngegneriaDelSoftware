@@ -36,6 +36,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.util.StringConverter;
 
+/**
+ * Classe di utility per l'interfaccia utente
+ */
 public class UiUtility {
     /**
      * Formattatore per le date e ore

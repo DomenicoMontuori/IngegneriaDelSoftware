@@ -26,6 +26,9 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Sezione per la gestione delle prenotazioni
+ */
 public class PrenotazioneSezione extends BorderPane {
     /**
      * [Filtraggio] Bind {@link FXML} al {@link ComboBox} per filtrare le prenotazioni per aula

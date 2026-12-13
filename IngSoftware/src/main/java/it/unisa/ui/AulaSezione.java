@@ -20,33 +20,86 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Sezione per la gestione delle aule
+ */
 public class AulaSezione extends BorderPane {
-
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del codice dell'aula
+     */
     @FXML private TextField txtCodiceAula;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del nome dell'aula
+     */
     @FXML private TextField txtNomeAula;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} della capienza minima dell'aula
+     */
     @FXML private TextField txtCapienzaMinima;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} dell'edificio dell'aula
+     */
     @FXML private TextField txtEdificio;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del piano dell'aula
+     */
     @FXML private TextField txtPiano;
-
+    /**
+     * [Cerca Aule] Bind {@link FXML} al {@link Button} che cerca le aule
+     */
     @FXML private Button btnCercaAule;
+    /**
+     * [Tutte le Aule] Bind {@link FXML} al {@link Button} che mostra tutte le aule
+     */
     @FXML private Button btnTutteAule;
+    /**
+     * [Nuova Aula] Bind {@link FXML} al {@link Button} che apre il dialog per inserire una nuova aula
+     */
     @FXML private Button btnNuovaAula;
-
+    /**
+     * [Tabella] Bind {@link FXML} alla {@link TableView} che mostra le aule
+     */
     @FXML private TableView<Aula> tabellaAule;
-
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il codice dell'aula
+     */
     @FXML private TableColumn<Aula, String> colCodiceAula;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il nome dell'aula
+     */
     @FXML private TableColumn<Aula, String> colNomeAula;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra l'edificio dell'aula
+     */
     @FXML private TableColumn<Aula, String> colEdificioAula;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il piano dell'aula
+     */
     @FXML private TableColumn<Aula, String> colPianoAula;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra la capienza dell'aula
+     */
     @FXML private TableColumn<Aula, String> colCapienzaAula;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra le azioni sull'aula
+     */
     @FXML private TableColumn<Aula, Void> colAzioniAula;
 
+    /**
+     * [Lista] Observable list delle aule
+     */
     private final ObservableList<Aula> listaAule = FXCollections.observableArrayList();
 
+    /**
+     * Inizializza la sezione delle aule
+     */
     public AulaSezione() {
         setCenter(UiUtility.load(this, "AulaSezione.fxml"));
     }
 
+    /**
+     * Inizializza la sezione delle aule
+     */
     @FXML
     private void initialize() {
         UiUtility.colonna(colCodiceAula, Aula::getCodice);
@@ -69,6 +122,9 @@ public class AulaSezione extends BorderPane {
         btnNuovaAula.setOnAction(e -> nuovaAula());
     }
 
+    /**
+     * Carica le aule dall'archivio
+     */
     private void caricaAule() {
         listaAule.clear();
         if (Archivio.gestioneArchivio == null) return;
@@ -86,6 +142,9 @@ public class AulaSezione extends BorderPane {
         }
     }
 
+    /**
+     * Cerca le aule in base ai criteri di ricerca
+     */
     private void cercaAule() {
         String codice = txtCodiceAula.getText().trim().toLowerCase();
         String nome = txtNomeAula.getText().trim().toLowerCase();
@@ -141,6 +200,9 @@ public class AulaSezione extends BorderPane {
         }
     }
 
+    /**
+     * Azzera i criteri di ricerca e ricarica tutte le aule
+     */
     private void azzeraRicerca() {
         txtCodiceAula.clear();
         txtNomeAula.clear();
@@ -150,6 +212,9 @@ public class AulaSezione extends BorderPane {
         caricaAule();
     }
 
+    /**
+     * Crea una nuova aula
+     */
     private void nuovaAula() {
         UiUtility.<Aula>mostraDialog(this, new DialogAula(), nuova -> {
             if (nuova != null) {
@@ -167,6 +232,10 @@ public class AulaSezione extends BorderPane {
         });
     }
 
+    /**
+     * Modifica un'aula esistente
+     * @param aula L'aula da modificare
+     */
     private void modificaAula(Aula aula) {
         UiUtility.<Aula>mostraDialog(this, new DialogAula(aula), aulaModificata -> {
             if (aulaModificata != null) {
@@ -184,6 +253,10 @@ public class AulaSezione extends BorderPane {
         });
     }
 
+    /**
+     * Elimina un'aula e le prenotazioni associate
+     * @param aula L'aula da eliminare
+     */
     private void eliminaAula(Aula aula) {
         if (Archivio.gestioneArchivio == null) return;
 

@@ -25,38 +25,103 @@ import javafx.scene.control.Tooltip;
 import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
 
+/**
+ * Dialog per la ricerca di aule disponibili
+ */
 public class DialogAuleDisponibili extends VBox {
-
+    /**
+     * [Chiusura] Bind {@link FXML} al {@link Button} che chiude il dialog
+     */
     @FXML private Button btnChiudi;
-
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link DatePicker} che contiene la data di inizio
+     */
     @FXML private DatePicker dataInizio;
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link TextField} che contiene le ore di inizio
+     */
     @FXML private TextField oreInizio;
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link TextField} che contiene i minuti di inizio
+     */
     @FXML private TextField minutiInizio;
 
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link DatePicker} che contiene la data di fine
+     */
     @FXML private DatePicker dataFine;
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link TextField} che contiene le ore di fine
+     */
     @FXML private TextField oreFine;
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link TextField} che contiene i minuti di fine
+     */
     @FXML private TextField minutiFine;
 
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link TextField} che contiene la capienza minima
+     */
     @FXML private TextField capienzaMinima;
+    /**
+     * [Form di Ricerca] Bind {@link FXML} al {@link Button} che avvia la ricerca
+     */
     @FXML private Button btnCerca;
-
+    /**
+     * [Tabella] Bind {@link FXML} alla {@link TableView} che mostra le aule disponibili
+     */
     @FXML private TableView<Aula> tabellaDisponibili;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il codice dell'aula
+     */
     @FXML private TableColumn<Aula, String> colCodice;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il nome dell'aula
+     */
     @FXML private TableColumn<Aula, String> colNome;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra l'edificio dell'aula
+     */
     @FXML private TableColumn<Aula, String> colEdificio;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra la capienza dell'aula
+     */
     @FXML private TableColumn<Aula, String> colCapienza;
 
+    /**
+     * [Helper] Bind {@link FXML} al {@link DateTimePicker} che contiene la data e l'ora di inizio
+     */
     private DateTimePicker pickerInizio;
+    /**
+     * [Helper] Bind {@link FXML} al {@link DateTimePicker} che contiene la data e l'ora di fine
+     */
     private DateTimePicker pickerFine;
+    /**
+     * [Helper] Bind {@link FXML} al {@link LocalDateTime} che contiene la data e l'ora di inizio
+     */
     private LocalDateTime inizioRicerca;
+    /**
+     * [Helper] Bind {@link FXML} al {@link LocalDateTime} che contiene la data e l'ora di fine
+     */
     private LocalDateTime fineRicerca;
 
+    /**
+     * [Lista] Bind {@link FXML} alla {@link ObservableList} che contiene le aule disponibili
+     */
     private final ObservableList<Aula> listaAuleDisponibili = FXCollections.observableArrayList();
 
+    /**
+     * Costruttore di default
+     */
     public DialogAuleDisponibili() {
         getChildren().setAll(UiUtility.load(this, "dialogAuleDisponibili.fxml"));
     }
 
+    /**
+     * Costruttore con parametri
+     * @param inizio La data e l'ora di inizio
+     * @param fine La data e l'ora di fine
+     */
     public DialogAuleDisponibili(LocalDateTime inizio, LocalDateTime fine) {
         this();
         if (inizio != null) pickerInizio.setData(inizio);
@@ -66,6 +131,9 @@ public class DialogAuleDisponibili extends VBox {
         }
     }
 
+    /**
+     * Inizializza il dialog
+     */
     @FXML
     private void initialize() {
         pickerInizio = new DateTimePicker(dataInizio, oreInizio, minutiInizio);
@@ -99,16 +167,25 @@ public class DialogAuleDisponibili extends VBox {
         btnCerca.setOnAction(e -> cercaAuleDisponibili());
     }
 
-    /** Restituisce l'inizio dell'ultima ricerca completata. */
+    /**
+     * Restituisce l'inizio dell'ultima ricerca completata.
+     * @return L'inizio dell'ultima ricerca completata
+     */
     public LocalDateTime getInizioRicerca() {
         return inizioRicerca;
     }
 
-    /** Restituisce la fine dell'ultima ricerca completata. */
+    /**
+     * Restituisce la fine dell'ultima ricerca completata.
+     * @return La fine dell'ultima ricerca completata
+     */
     public LocalDateTime getFineRicerca() {
         return fineRicerca;
     }
 
+    /**
+     * Cerca le aule disponibili nell'intervallo di tempo specificato.
+     */
     private void cercaAuleDisponibili() {
         listaAuleDisponibili.clear();
 

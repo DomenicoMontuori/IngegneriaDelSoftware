@@ -19,29 +19,71 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Sezione per la gestione dei docenti
+ */
 public class DocenteSezione extends BorderPane {
 
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del cognome del docente
+     */
     @FXML private TextField txtCognomeDocente;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} del nome del docente
+     */
     @FXML private TextField txtNomeDocente;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} dell'email del docente
+     */
     @FXML private TextField txtEmailDocente;
-
+    /**
+     * [Cerca Docenti] Bind {@link FXML} al {@link Button} che cerca i docenti
+     */
     @FXML private Button btnCercaDocenti;
+    /**
+     * [Cerca Docenti] Bind {@link FXML} al {@link Button} che mostra tutti i docenti
+     */
     @FXML private Button btnTuttiDocenti;
+    /**
+     * [Cerca Docenti] Bind {@link FXML} al {@link Button} che apre la finestra per inserire un nuovo docente
+     */
     @FXML private Button btnNuovoDocente;
-
+    /**
+     * [Tabella] Bind {@link FXML} alla {@link TableView} che mostra i docenti
+     */
     @FXML private TableView<Docente> tabellaDocenti;
-
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il cognome del docente
+     */
     @FXML private TableColumn<Docente, String> colCognomeDocente;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra il nome del docente
+     */
     @FXML private TableColumn<Docente, String> colNomeDocente;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra l'email del docente
+     */
     @FXML private TableColumn<Docente, String> colEmailDocente;
+    /**
+     * [Tabella Colonna] Bind {@link FXML} alla {@link TableColumn} che mostra le azioni sui docenti
+     */
     @FXML private TableColumn<Docente, Void> colAzioniDocente;
 
+    /**
+     * [Tabella] Lista dei docenti
+     */
     private final ObservableList<Docente> listaDocenti = FXCollections.observableArrayList();
 
+    /**
+     * Crea una nuova sezione per la gestione dei docenti
+     */
     public DocenteSezione() {
         setCenter(UiUtility.load(this, "DocenteSezione.fxml"));
     }
 
+    /**
+     * Inizializza la sezione per la gestione dei docenti
+     */
     @FXML
     private void initialize() {
         UiUtility.colonna(colCognomeDocente, Docente::getCognome);
@@ -57,6 +99,9 @@ public class DocenteSezione extends BorderPane {
         UiUtility.azioni(colAzioniDocente, this::modificaDocente, this::eliminaDocente);
     }
 
+    /**
+     * Carica i docenti dall'archivio
+     */
     private void caricaDocenti() {
         listaDocenti.clear();
         if (Archivio.gestioneArchivio == null) return;
@@ -74,6 +119,9 @@ public class DocenteSezione extends BorderPane {
         }
     }
 
+    /**
+     * Cerca i docenti in base ai criteri di ricerca
+     */
     private void cercaDocenti() {
         String cognome = txtCognomeDocente.getText().trim().toLowerCase();
         String nome = txtNomeDocente.getText().trim().toLowerCase();
@@ -106,6 +154,9 @@ public class DocenteSezione extends BorderPane {
         }
     }
 
+    /**
+     * Azzera i criteri di ricerca e ricarica tutti i docenti
+     */
     private void azzeraRicerca() {
         txtCognomeDocente.clear();
         txtNomeDocente.clear();
@@ -113,6 +164,9 @@ public class DocenteSezione extends BorderPane {
         caricaDocenti();
     }
 
+    /**
+     * Apre il dialog per l'inserimento di un nuovo docente
+     */
     private void nuovoDocente() {
         UiUtility.<Docente>mostraDialog(this, new DialogDocente(), nuovo -> {
             if (nuovo != null) {
@@ -130,6 +184,10 @@ public class DocenteSezione extends BorderPane {
         });
     }
 
+    /**
+     * Apre il dialog per la modifica di un docente
+     * @param docente Il docente da modificare
+     */
     private void modificaDocente(Docente docente) {
         UiUtility.<Docente>mostraDialog(this, new DialogDocente(docente), docenteModificato -> {
             if (docenteModificato != null) {
@@ -147,6 +205,10 @@ public class DocenteSezione extends BorderPane {
         });
     }
 
+    /**
+     * Elimina un docente e gestisce le prenotazioni associate
+     * @param docente Il docente da eliminare
+     */
     private void eliminaDocente(Docente docente) {
         if (Archivio.gestioneArchivio == null) return;
 

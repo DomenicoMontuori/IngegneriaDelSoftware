@@ -13,6 +13,9 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.layout.VBox;
 
+/**
+ * Dialog per la conferma dell'eliminazione di una o più prenotazioni
+ */
 public class DialogConfermaElPrenotazioni extends VBox {
 	/**
 	 * [Form di Scelta] Bind {@link FXML} al {@link RadioButton} per la scelta tra l'eliminazione della occorrenza singola o ricorrente
@@ -28,11 +31,11 @@ public class DialogConfermaElPrenotazioni extends VBox {
     @FXML private Button btnConferma, btnAnnulla;
 
 	/**
-	 * Rappresenta la prenotazione selezionata per l'eliminazione
+	 * [Prenotazione Selezionata] Rappresenta la prenotazione selezionata per l'eliminazione
 	 */
     private final Prenotazione selezionata;
 	/**
-	 * Rappresenta le prenotazioni successive a quella selezionata
+	 * [Lista Successive] Rappresenta le prenotazioni successive a quella selezionata
 	 */
     private final List<Prenotazione> successive = new ArrayList<>();
 
@@ -77,7 +80,6 @@ public class DialogConfermaElPrenotazioni extends VBox {
 
         radioSerie.selectedProperty().addListener((o, vecchio, nuovo) -> aggiornaLista());
         btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(btnAnnulla, null));
-        // false = singola; true = serie futura; null = annullamento
         btnConferma.setOnAction(e -> UiUtility.chiudiDialog(btnConferma, radioSerie.isSelected()));
     }
 

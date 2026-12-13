@@ -11,6 +11,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Barra di navigazione per l'applicazione
+ */
 public class NavBar extends BorderPane {
 	/**
 	 * Tema corrente (scuro o chiaro).

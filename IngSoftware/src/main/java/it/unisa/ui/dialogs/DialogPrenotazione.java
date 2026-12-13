@@ -24,7 +24,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
 /**
- * {@link Dialog} di inserimento di una nuova Prenotazione
+ * Dialog per l'inserimento di una nuova Prenotazione
  */
 public class DialogPrenotazione extends VBox {
     /**
