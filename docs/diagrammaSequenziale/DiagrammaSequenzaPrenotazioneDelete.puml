@@ -1,0 +1,51 @@
+@startuml "DiagrammaSequenzaPrenotazioneDelete"
+skinparam style strictuml
+actor ":Operatore" as Op
+participant ":PrenotazioneSezione" as S
+participant ":DialogConfermaElPrenotazioni" as D
+participant "p:Prenotazione" as M
+participant "gestioneArchivio:Archivio" as A
+participant "prenotazione:PrenotazioneArchivio" as R
+Op -> S ++ : "•••" sulla riga, "Elimina"
+S -> A ++ : getPrenotazioni()
+A -> R ++ : getAll()
+R --> A -- : lista
+A --> S -- : tutte
+create D
+S -> D ++ : new DialogConfermaElPrenotazioni(p, tutte)
+D -> M : getIdRicorrenza(), getInizio()
+M --> D : idRicorrenza, inizio
+D --> Op : mostra la scelta singola/serie\ne la lista delle occorrenze
+deactivate D
+alt Operatore annulla
+    Op -> D ++ : click su "Annulla"
+    D --> S -- : null
+else Operatore conferma
+    Op -> D ++ : click su "Conferma eliminazione"
+    D --> S -- : serie : Boolean
+    alt serie && p.getIdRicorrenza() != null
+        S -> M : getIdRicorrenza(), getInizio()
+        M --> S : idSerie, dataInizio
+        S -> A ++ : removeSerie(idSerie, dataInizio)
+        A -> R ++ : removeSerie(idSerie, dataInizio)
+        R -> R : elimina le occorrenze\nda dataInizio in poi
+        R --> A -- : eliminato : boolean
+        A --> S -- : eliminato
+    else singola prenotazione
+        S -> A ++ : removePrenotazione(p)
+        A -> R ++ : remove(p)
+        R --> A -- : prenotazione
+        A --> S -- : prenotazione
+    end
+    S -> S ++ : aggiorna()
+    S -> A ++ : getPrenotazioni()
+    A -> R ++ : getAll()
+    R --> A -- : lista
+    A --> S -- : lista
+    deactivate S
+    S --> Op : mostra lista prenotazioni aggiornata
+    opt eliminazione fallita
+        S --> Op : messaggio "Errore eliminazione"
+    end
+end
+@enduml

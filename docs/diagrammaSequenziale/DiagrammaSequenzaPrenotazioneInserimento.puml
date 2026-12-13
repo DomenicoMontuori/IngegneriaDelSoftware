@@ -1,0 +1,88 @@
+@startuml "DiagrammaSequenzaPrenotazioneInserimento"
+skinparam style strictuml
+actor ":Operatore" as Op
+participant ":PrenotazioneSezione" as S
+participant ":DialogPrenotazione" as D
+participant ":DialogAuleDisponibili" as DA
+participant "p:Prenotazione" as M
+participant "gestioneArchivio:Archivio" as A
+participant "prenotazione:PrenotazioneArchivio" as R
+Op -> S ++ : click su "+  Nuova prenotazione"
+create D
+S -> D ++ : new DialogPrenotazione()
+D -> A ++ : getAule()
+A --> D -- : listaAule
+D -> A ++ : getDocenti()
+A --> D -- : listaDocenti
+D --> Op : mostra il form di inserimento
+deactivate D
+opt ricerca aule disponibili
+    Op -> D ++ : click su "Cerca aule disponibili"
+    alt intervallo non valido
+        D --> Op : messaggio "Intervallo non valido"
+    else intervallo valido
+        create DA
+        D -> DA ++ : new DialogAuleDisponibili(inizio, fine)
+        DA -> A ++ : getAuleLibere(inizio, fine)
+        A --> DA -- : listaAuleLibere
+        DA --> Op : mostra i risultati
+        Op -> DA : doppio clic sull'aula
+        DA --> D -- : aula
+        D -> D : selezionaAula(aula.getCodice())
+    end
+    deactivate D
+end
+Op -> D ++ : compila il form e click su "Salva prenotazione"
+alt dati non validi (intervallo, campi obbligatori, ricorrenza)
+    D --> Op : mostra messaggio di errore
+    deactivate D
+else dati validi
+    create M
+    D -> M : new Prenotazione(aulaCodice, docenteEmail,\ndenominazione, tipo, inizio, fine, termine)
+    note right of M : termine = null\nse non ricorrente
+    D --> S : p
+    deactivate D
+    alt p.getFineRicorrenza() == null
+        S -> A ++ : insertPrenotazione(p)
+        A -> R ++ : insert(p)
+        R -> R : controlla le sovrapposizioni
+        alt nessun conflitto
+            R --> A -- : prenotazione
+            A --> S -- : prenotazione
+            S -> S ++ : aggiorna()
+            S -> A ++ : getPrenotazioni()
+            A -> R ++ : getAll()
+            R --> A -- : lista
+            A --> S -- : lista
+            deactivate S
+            S --> Op : mostra lista prenotazioni aggiornata
+        else conflitto
+            R -->> A -- : ConflictsEccezione
+            A -->> S -- : ConflictsEccezione
+            S --> Op : messaggio "Conflitto di orario"
+        end
+    else ricorrente
+        S -> A ++ : insertSerie(p)
+        A -> R ++ : insertSerie(p)
+        R -> R : generaOccorrenze(p)
+        R -> R : insert(p) e trovaConflitti(...)\n(in un'unica transazione)
+        alt nessun conflitto
+            R -> R : inserisce le occorrenze, commit
+            R --> A -- : listaPrenotazioni
+            A --> S -- : listaPrenotazioni
+            S -> S ++ : aggiorna()
+            S -> A ++ : getPrenotazioni()
+            A -> R ++ : getAll()
+            R --> A -- : lista
+            A --> S -- : lista
+            deactivate S
+            S --> Op : mostra lista prenotazioni aggiornata
+        else conflitto
+            R -> R : rollback
+            R -->> A -- : ConflictsEccezione
+            A -->> S -- : ConflictsEccezione
+            S --> Op : messaggio "Conflitto di orario"
+        end
+    end
+end
+@enduml

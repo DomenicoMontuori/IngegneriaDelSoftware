@@ -1,0 +1,55 @@
+@startuml "DiagrammaSequenzaDocenteInserimento"
+skinparam style strictuml
+actor ":Operatore" as Op
+participant ":DocenteSezione" as S
+participant ":DialogDocente" as D
+participant ":Docente" as M
+participant "gestioneArchivio:Archivio" as A
+participant "docente:DocenteArchivio" as R
+Op -> S ++ : click su "+  Nuovo docente"
+create D
+S -> D ++ : new DialogDocente()
+D --> Op : mostra form (nome, cognome, email)
+deactivate D
+Op -> D : compila i campi
+alt Operatore annulla
+    Op -> D ++ : click su "Annulla"
+    D --> S -- : null
+else Operatore conferma
+    Op -> D ++ : click su "Salva docente"
+    D -> A ++ : getDocenti()
+    A -> R ++ : getAll()
+    R --> A -- : lista
+    A --> D -- : lista
+    alt dati non validi (campi obbligatori, formato email, email non già presente)
+        D --> Op : mostra messaggio di errore\n(il dialog resta aperto)
+    else dati validi
+        create M
+        D -> M : new Docente(email, nome, cognome)
+        D --> S : docente : Docente
+        deactivate D
+        S -> A ++ : insertDocente(docente)
+        A -> R ++ : insert(docente)
+        R -> M : getEmail()
+        M --> R : email
+        note right of R : INSERT; email è chiave primaria
+        alt operazione riuscita
+            R --> A -- : docente : Docente
+            A --> S -- : docente : Docente
+            S -> S ++ : caricaDocenti()
+            S -> A ++ : getDocenti()
+            A -> R ++ : getAll()
+            R --> A -- : lista
+            A --> S -- : lista
+            deactivate S
+            S --> Op : mostra lista docenti aggiornata
+        else ErroreEccezione
+            R -->> A : ErroreEccezione
+            deactivate R
+            A -->> S : ErroreEccezione
+            deactivate A
+            S --> Op : messaggio "Errore inserimento"
+        end
+    end
+end
+@enduml

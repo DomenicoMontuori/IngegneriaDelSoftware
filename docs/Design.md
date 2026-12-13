@@ -6,13 +6,14 @@ L'applicazione si compone in un'archittettura a due livelli: ui+controller e dat
 
 ![DiagrammaClassiUML](UMLclassi/diagrammaClassiUML/diagrammaClassiUML.png)
 
-Il diagramma delle classi è stato realizza in UML usando l'applicazione StarUML. Essa fornisce una vista generale su l'intera applicazione, raggruppando le classi per i loro rispettivi package.
+Il diagramma delle classi è stato realizza in UML usando in un primo momento l'applicazione StarUML, poi convertendolo in puml. Essa fornisce una vista generale sull'intera applicazione, raggruppando le classi per i loro rispettivi package.
 
 ### it.unisa.db
 
-Questo sub-package raggruppa le classi da implementare per interfacciarsi con le tabelle del database. Si struttrua in una classe `Archivio` che inizializza staticamente e rende a tutti accessibile globalmente una sua inizializzazione `gestioneArchivio`. L'inizializzazione della classe `Archivio` ha il compito di inizializzare le tre tabelle `aula`, `docente`, `prenotazione` chiamando le rispettive classi `AulaArchivio`, `DocenteArchivio` e `PrenotazioneArchivio`.
+Questo sub-package raggruppa le classi da implementare per interfacciarsi con le tabelle del database. Si struttrua in una classe `Archivio` che inizializza staticamente e rende a tutti accessibile globalmente una sua inizializzazione `gestioneArchivio`. L'inizializzazione della classe `Archivio` ha il compito di inizializzare le tre tabelle `Aula`, `Docente`, `Prenotazione` chiamando le rispettive classi `AulaArchivio`, `DocenteArchivio` e `PrenotazioneArchivio`.
 
-`Archivio` fa da maschera alle tre interfacce delle tabelle gestendo la logica applicativa legata al database. I metodi di questa classe si riassumono in due categorie: azioni e ottenimento. Le azioni ritornano un oggetto di tipo `boolean`: `true` per un azione eseguita con successo e ritorna `false` o lancia un eccezione al verificarsi di un errore che comporta una non modifica dei dati, nel primo caso trascurabile, nel secondo da gestire. I metodi di ottenimento ritornano invece una collezione di ciò per cui si fa richiesta.
+`Archivio` fa da maschera alle tre interfacce delle tabelle gestendo la logica applicativa legata al database.
+I metodi ritornano un oggetto, rispettivamente di tipo `Aula`,`Docente` e `Prenotazione`, per gli inserimenti, le modifiche, e gli ottenimenti ritornano il corrispettivo oggetto così come è salvato in memoria dopo l'esecuzione del metodo e invece per l'eliminazione ritorna l'oggetto com'era salvato in memoria prima dell'esecuzione del metodo. Ogni metodo lancia un eccezione al verificarsi di un errore che comporta una non modifica dei dati, eventualmente trascurabile o da gestire. Alcuni metodi di ottenimento ritornano una collezione degli elementi su cui si è fatta richiesta di operare.
 
 `AulaArchivio`, `DocenteArchivio` e `PrenotazioneArchivio` implementano l'interfaccia `ArchivioSingolo` che fornisce uno scheletro generico dei metodi della classe.
 `PrenotazioneArchivio` implementa anche i metodi per la gestione delle ricorrenze.
@@ -24,15 +25,19 @@ Questo sub-package raggruppa le classi descrittive degli oggetti usati dall'appl
 
 `Docente` si costituisce di una email univoca di tipo `String` usata come `PRIMARY KEY` nella corrispettiva table del database. Possiede una campo `nome` (`String`) e `cognome` (`String`). I campi `String` di `Docente` devono essere non vuoti spazi esclusi.
 
-`Prenotazione` si costituisce di un id di tipo `int` usato come `AUTOINCREMENT PRIMARY KEY` nella corrispettiva table del database. Possiede un campo `aulaCodice` (`String`) associato al campo codice di un `Aula` presente in archivio e `docenteEmail` (`String`) associato al campo email di `Docente` presente in archivio. Possiede un campo `denominazione` (`String`) e tipo (`String`). Possiede una specifica sull'intervallo di tempo coperto dalla prenotazione racchiuso dagli estremi `inizio` (`LocalDateTime`) e `fine` (`LocalDateTime`). Eventualmente si tratti di una prenotazione ricorrente possiede anche i campi `fineRicorrenza` (`LocalDateTime`) e `idRicorrenza` (`int`). I campi di tipo `String` devono essere non vuoti spazi esclusi. I campi `LocalDateTime` sono sempre considerati date incluse. Qualora la prenotazione non fosse ricorrente, i campi `fineRicorrenza` e `idRicorrenza` sono impostati a `null`.
+`Prenotazione` si costituisce di un id di tipo `Integer` usato come `AUTOINCREMENT PRIMARY KEY` nella corrispettiva table del database. Possiede un campo `aulaCodice` (`String`) associato al campo codice di un `Aula` presente in archivio e `docenteEmail` (`String`) associato al campo email di `Docente` presente in archivio. Possiede un campo `denominazione` (`String`) e tipo (`String`). Possiede una specifica sull'intervallo di tempo coperto dalla prenotazione racchiuso dagli estremi `inizio` (`LocalDateTime`) e `fine` (`LocalDateTime`). Eventualmente si tratti di una prenotazione ricorrente possiede anche i campi `fineRicorrenza` (`LocalDateTime`) e `idRicorrenza` (`Integer`). I campi di tipo `String` devono essere non vuoti spazi esclusi. I campi `LocalDateTime` sono sempre considerati date incluse. Qualora la prenotazione non fosse ricorrente, i campi `fineRicorrenza` e `idRicorrenza` sono impostati a `null`.
+
+La scelta di usare `Integer` e non `int` per `Prenotazione` è data dal fatto che è necessario per una `Prenotazione` non ancora inserita nell'archivio possedere `idPrenotazione` `null` e per una `Prenotazione` singola (dunque non ricorrente), possedere `idRicorrenza` `null`.
 
 ### it.unisa.exception
 
-Questo sub-package si occupa di gestire la definizione delle eccezioni che l'applicazione dovrà lanciare in caso di errore. `NotificaEccezione` è la classe più generale dalla quale viene esteso `ErroreEccezione`.
+Questo sub-package si occupa di gestire la definizione delle eccezioni che l'applicazione dovrà lanciare in caso di errore. `ErroreEccezione` è la classe più generale dalla quale viene estesa `ConflictsEccezione` che possiede un campo per passare un eventuale `Set<Integer>` come parametro, usata come lista dei conflitti avvenuti.
 
 ### it.unisa.ui
 
-Questo sub-package si occupa dell'implementazione delle classi di JavaFx in particolare si articola nelle View principali (`HomeSezione`, `NavBar`, `AulaSezione`, `DocenteSezione`,`PrenotazioneSezione`), nel sub-package it.unisa.ui.dialogs (`dialogAula`,`dialogAuleDisponibili`,`dialogConfermaEliminazione`, `dialogConfermaElPrenotazioni`, `dialogDocente`,`dialogPrenotazione`) e nel sub-package it.unisa.ui.components (`TimePicker`,`DateTimePicker`)
+Questo sub-package si occupa dell'implementazione delle classi di JavaFx in particolare si articola nelle View principali (`NavBar`, `HomeSezione`, `AulaSezione`, `DocenteSezione`,`PrenotazioneSezione`), nel sub-package it.unisa.ui.dialogs (`dialogAula`,`dialogAuleDisponibili`,`dialogConfermaEliminazione`, `dialogConfermaElPrenotazioni`, `dialogDocente`,`dialogPrenotazione`) e nel sub-package it.unisa.ui.components (`TimePicker`,`DateTimePicker`)
+
+L'ui utilizza un ulteriore classe denominata `UiUtility` che fornisce i metodi di supporto alle sue varie classi.
 
 #### NavBar
 
@@ -111,7 +116,7 @@ I diagrammi Sequenziali sono stati realizzati utilizzando l'applicazione web Pla
 
 #### Archivio
 
-![DiagrammaSequenzaInizializzaArchivio](../design/Diagrammi/DiagrammaSequenzaInizializzaArchivio.png)
+![DiagrammaSequenzaInizializzaArchivio](../diagrammaSequenziale/DiagrammaSequenzaInizializzaArchivio.png)
 
 Il diagramma descrive il processo per l'inizializzazione della classe Archivio e dunque delle tabelle del database. All'avvio dell'applicazione questa inizializza un'istanza statica globale per consertire l'accesso a tutti i metodi dell'applicazione. Il database SqlLite è inizializzato nella cartella della jar se esistente o altrimenti in `target/classes` se eseguito con un `IDE`. In caso di fallimento nel cercare di ottenere un determinato percorso, l'applicazione ripiega sull'opzione di default `WORKING_DIRECTORY`.
 
@@ -120,43 +125,43 @@ Si procede con l'aprire una connessione che verrà passata alle tre istanze sing
 
 ### Inserimento
 
-![Diagramma di Sequenza: Inserimento Aula](../design/Diagrammi/DiagrammaSequenzaAulaInserimento.png)
+![Diagramma di Sequenza: Inserimento Aula](../diagrammaSequenziale/DiagrammaSequenzaAulaInserimento.png)
 
 Il diagramma descrive il processo per l'inserimento di una nuova aula. L'applicazione mostra un form nel quale l'operatore deve inserire i campi richiesti, dunque può confermare o annullare l'inserimento. In caso di conferma si procede con l'aggiunta dell'aula corrispondente in archivio. L'inserimento può fallire in caso si verifichi una sovrapposizione.
 
-![Diagramma di Sequenza: Inserimento Docente](../design/Diagrammi/DiagrammaSequenzaDocenteInserimento.png)
+![Diagramma di Sequenza: Inserimento Docente](../diagrammaSequenziale/DiagrammaSequenzaDocenteInserimento.png)
 
 Il diagramma descrive il processo per l'inserimento di un nuovo docente. L'applicazione mostra un form nel quale l'operatore deve inserire i campi richiesti, dunque può confermare o annullare l'inserimento. In caso di conferma si procede con l'aggiunta del docente corrispondente in archivio. L'inserimento può fallire in caso si verifichi una sovrapposizione.
 
-![Diagramma di Sequenza: Inserimento Prenotazione](../design/Diagrammi/DiagrammaSequenzaPrenotazioneInserimento.png)
+![Diagramma di Sequenza: Inserimento Prenotazione](../diagrammaSequenziale/DiagrammaSequenzaPrenotazioneInserimento.png)
 
 Il diagramma descrive il processo per l'inserimento di una nuova prenotazione. L'applicazione mostra un form nel quale l'operatore deve inserire i campi richiesti, dunque può confermare o annullare l'inserimento. In caso di conferma si procede con l'aggiunta della prenotazione corrispondente in archivio. L'inserimento può fallire in caso si verifichi una sovrapposizione.
 
 ### Modifica
 
-![Diagramma di Sequenza: Modifica Aula](../design/Diagrammi/DiagrammaSequenzaAulaModifica.png)
+![Diagramma di Sequenza: Modifica Aula](../diagrammaSequenziale/DiagrammaSequenzaAulaModifica.png)
 
 Il diagramma descrive il processo per la modifica di una aula memorizzata nella rispettiva tabella del database. L'applicazione mostra un form precompilato dai dati attuali del database i quali possono essere modificati dall'operatore. Dunque l'operatore può confermare o annullare l'inserimento. In caso di conferma si procede con la validazione e modifica dei dati.
 
-![Diagramma di Sequenza: Modifica Docente](../design/Diagrammi/DiagrammaSequenzaDocenteModifica.png)
+![Diagramma di Sequenza: Modifica Docente](../diagrammaSequenziale/DiagrammaSequenzaDocenteModifica.png)
 
 Il diagramma descrive il processo per la modifica di un docente memorizzata nella rispettiva tabella del database. L'applicazione mostra un form precompilato dai dati attuali del database i quali possono essere modificati dall'operatore. Dunque l'operatore può confermare o annullare l'inserimento. In caso di conferma si procede con la validazione e modifica dei dati.
 
-![Diagramma di Sequenza: Modifica Prenotazione](../design/Diagrammi/DiagrammaSequenzaPrenotazioneModifica.png)
+![Diagramma di Sequenza: Modifica Prenotazione](../diagrammaSequenziale/DiagrammaSequenzaPrenotazioneModifica.png)
 
 Il diagramma descrive il processo per la modifica di una prenotazione memorizzata nella rispettiva tabella del database. L'applicazione mostra un form precompilato dai dati attuali del database i quali possono essere modificati dall'operatore. Dunque l'operatore può confermare o annullare l'inserimento. In caso di conferma si procede con la validazione e modifica dei dati.
 
 ### Eliminazione
 
-![Diagramma di Sequenza: Eliminazione Aula](../design/Diagrammi/DiagrammaSequenzaAulaDelete.png)
+![Diagramma di Sequenza: Eliminazione Aula](../diagrammaSequenziale/DiagrammaSequenzaAulaDelete.png)
 
 Il diagramma descrive il processo per l'eliminazione di una aula memorizzata nella rispettiva tabella del database. L'applicazione mostra un messaggio di conferma che avvisa l'operatore di eventuali prenotazioni associate. In caso di conferma sono eliminate anche quest'ultime.
 
-![Diagramma di Sequenza: Eliminazione Docente](../design/Diagrammi/DiagrammaSequenzaDocenteDelete.png)
+![Diagramma di Sequenza: Eliminazione Docente](../diagrammaSequenziale/DiagrammaSequenzaDocenteDelete.png)
 
 Il diagramma descrive il processo per l'eliminazione di un docente memorizzata nella rispettiva tabella del database. L'applicazione mostra un messaggio di conferma che avvisa l'operatore di eventuali prenotazioni associate. In caso di conferma sono eliminate anche quest'ultime.
 
-![Diagramma di Sequenza: Eliminazione Prenotazione](../design/Diagrammi/DiagrammaSequenzaPrenotazioneDelete.png)
+![Diagramma di Sequenza: Eliminazione Prenotazione](../diagrammaSequenziale/DiagrammaSequenzaPrenotazioneDelete.png)
 
 Il diagramma descrive il processo per l'eliminazione di una prenotazione memorizzata nella rispettiva tabella del database. L'applicazione mostra quali sono le prenotazioni da eliminare e se eventualmente eliminare tutte le occorrenze o la singola prenotazione.
 
