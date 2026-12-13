@@ -243,6 +243,41 @@ public class DialogPrenotazione extends VBox {
             p.setIdPrenotazione(originale.getIdPrenotazione());
             p.setIdRicorrenza(originale.getIdRicorrenza());
         }
-        UiUtility.chiudiDialog(this, p);
+        if (originale != null && originale.getIdRicorrenza() != null
+                && originale.getIdRicorrenza() > 0 && termine == null) {
+            confermaRimozioneRicorrenza(p);
+        } else {
+            UiUtility.chiudiDialog(this, p);
+        }
+    }
+
+    /** Mostra le occorrenze che saranno eliminate prima di confermare la modifica.
+     * @param modificata Prenotazione modificata
+    */
+    private void confermaRimozioneRicorrenza(Prenotazione modificata) {
+        if (Archivio.gestioneArchivio == null) {
+            UiUtility.mostraMessaggio(this, "Errore", "Archivio non disponibile: impossibile verificare la ricorrenza.");
+            return;
+        }
+
+        List<Prenotazione> successive = new ArrayList<>();
+        try {
+            for (Prenotazione p : Archivio.gestioneArchivio.getPrenotazioni()) {
+                if (originale.getIdRicorrenza().equals(p.getIdRicorrenza())
+                        && !originale.getIdPrenotazione().equals(p.getIdPrenotazione())
+                        && !p.getInizio().isBefore(originale.getInizio())) {
+                    successive.add(p);
+                }
+            }
+        } catch (ErroreEccezione ex) {
+            UiUtility.mostraMessaggio(this, "Errore caricamento", "Impossibile verificare le occorrenze della ricorrenza.");
+            return;
+        }
+        successive.sort(Comparator.comparing(Prenotazione::getInizio));
+        UiUtility.<Boolean>mostraDialog(this, new DialogConfermaEliminazione(successive), confermato -> {
+            if (Boolean.TRUE.equals(confermato)) {
+                UiUtility.chiudiDialog(this, modificata);
+            }
+        });
     }
 }

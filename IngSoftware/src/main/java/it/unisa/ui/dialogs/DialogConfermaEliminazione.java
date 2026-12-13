@@ -42,6 +42,20 @@ public class DialogConfermaEliminazione extends VBox {
         inizializzaLista(prenotazioni);
     }
 
+    /** Conferma la rimozione della ricorrenza durante la modifica. */
+    public DialogConfermaEliminazione(List<Prenotazione> successive) {
+        this.getChildren().add(UiUtility.load(this, "dialogConfermaEliminazione.fxml"));
+        titoloConferma.setText("Conferma rimozione ricorrenza");
+        testoConferma.setText(successive.isEmpty()
+            ? "La prenotazione diventerà singola. Non ci sono occorrenze successive da eliminare."
+            : "La prenotazione diventerà singola e le seguenti occorrenze successive verranno eliminate:");
+        inizializzaLista(successive);
+        if (!successive.isEmpty()) {
+            titoloElementi.setText("Occorrenze successive (" + successive.size() + ")");
+        }
+        btnConferma.setText("Conferma modifica");
+    }
+
     @FXML
     private void initialize() {
         avvisoConferma.setText("L'operazione non può essere annullata.");
