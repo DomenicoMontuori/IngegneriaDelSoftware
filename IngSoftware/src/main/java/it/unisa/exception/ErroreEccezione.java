@@ -6,6 +6,12 @@ package it.unisa.exception;
 public class ErroreEccezione extends Exception {
     private String message;
     public ErroreEccezione(String message) {super(message);this.printStackTrace();}
+    /**
+     * Costruttore utile al debug, esegue il print dell'eccezione passata. 
+     * @param message
+     * @param e
+     */
+    public ErroreEccezione(String message, Throwable e) {super(message);this.printStackTrace();e.printStackTrace();}
     
     @Override 
 	public String getMessage() {
