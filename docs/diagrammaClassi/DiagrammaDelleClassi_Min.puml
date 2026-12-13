@@ -147,7 +147,6 @@ package "db" {
         +getPrenotazione(Integer id) : Prenotazione
         +getAuleLibere(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable< Aula >
         +getAuleLibere() : Iterable<Aula>
-        +getDocentiLiberi(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable<Docente>
         +getDocentiLiberi() : Iterable<Docente>
     }
 

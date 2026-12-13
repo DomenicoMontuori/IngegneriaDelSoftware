@@ -10,6 +10,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 import it.unisa.exception.ConflictsEccezione;
@@ -317,8 +318,11 @@ public class Archivio {
      * @throws ErroreEccezione Se non è possibile ottenere la lista delle aule o delle prenotazioni
      */
     public Iterable<Aula> getAuleLibere(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
+        ArrayList<Prenotazione> tutte = (ArrayList<Prenotazione>) this.getPrenotazioni();
+        List<Prenotazione> pren = tutte.stream()
+        .filter(p -> p.getInizio().isBefore(dataEOraFine) && p.getFine().isAfter(dataEOraInizio))
+        .collect(Collectors.toList());
         ArrayList<Aula> aule = (ArrayList<Aula>) this.getAule();
-        ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
         
         return aule.stream().filter(a-> pren.stream().noneMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
     }
@@ -333,21 +337,6 @@ public class Archivio {
         ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioniInCorso();
         
         return aule.stream().filter(a-> pren.stream().noneMatch(p->p.getAulaCodice().equals(a.getCodice()) )).collect(Collectors.toList());
-    }
-    /**
-     * Cerca docenti disponibili in un dato intervallo di tempo
-     * @pre {@code dataEOraInizio!=null && dataEOraFine!=null} e {dataEOraInizio<dataEOraFine}
-     * @post Ottenuta la collezione di docenti presenti nella tabella che siano libere nell'intervallo dato
-     * @param dataEOraInizio Data e ora di inizio 
-     * @param dataEOraFine Data e ora di fine
-     * @return Lista dei docenti disponibili per quell'intervallo
-     * @throws ErroreEccezione Se non è possibile ottenere la lista dei docenti o delle prenotazioni
-     */
-    public Iterable<Docente> getDocentiLiberi(LocalDateTime dataEOraInizio,LocalDateTime dataEOraFine) throws ErroreEccezione {
-        ArrayList<Docente> docente = (ArrayList<Docente>) this.getDocenti();
-        ArrayList<Prenotazione> pren = (ArrayList<Prenotazione>) this.getPrenotazioni(dataEOraInizio, dataEOraFine);
-        
-        return docente.stream().filter(a-> pren.stream().noneMatch(p->p.getDocenteEmail().equals(a.getEmail()) )).collect(Collectors.toList());   
     }
     /**
      * Cerca docenti disponibili per l'istante di tempo {@code now()}
