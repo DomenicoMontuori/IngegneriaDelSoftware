@@ -1,12 +1,14 @@
 package it.unisa;
 
-import java.sql.SQLException;
-
-import it.unisa.db.Archivio;
+import it.unisa.ui.AulaSezione;
+import it.unisa.ui.DocenteSezione;
+import it.unisa.ui.HomeSezione;
+import it.unisa.ui.NavBar;
+import it.unisa.ui.PrenotazioneSezione;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 /**
@@ -26,13 +28,36 @@ public class Main extends Application {
     }
 
     @Override
-    public void start(Stage stage) throws Exception {
-        Pane pane = new Pane();
-        Scene scene = new Scene(pane);
-        stage.setScene(scene);
+    public void start(Stage stage) {
+        BorderPane root = new BorderPane();
+        StackPane areaContenuto = new StackPane();
+
+        NavBar navBar = new NavBar(destinazione -> {
+            switch (destinazione) {
+                case "home":
+                    areaContenuto.getChildren().setAll(new HomeSezione());
+                    break;
+                case "aule":
+                    areaContenuto.getChildren().setAll(new AulaSezione());
+                    break;
+                case "docenti":
+                    areaContenuto.getChildren().setAll(new DocenteSezione());
+                    break;
+                case "prenotazioni":
+                    areaContenuto.getChildren().setAll(new PrenotazioneSezione());
+                    break;
+                default:
+                    throw new IllegalArgumentException("Sezione non riconosciuta: " + destinazione);
+            }
+        });
+
+        root.setLeft(navBar);
+        root.setCenter(areaContenuto);
+
         stage.setTitle("Gestore prenotazioni aule");
+        stage.setScene(new Scene(new StackPane(root), 1300, 680));
+        stage.setMinWidth(1050);
+        stage.setMinHeight(680);
         stage.show();
-        //
-        pane.getChildren().add(new Label("Ciao"));
     }
 }

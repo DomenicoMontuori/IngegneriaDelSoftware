@@ -1,0 +1,620 @@
+{
+	"_type": "UMLPackage",
+	"_id": "AAAAAAGiQCf+76lVFPk=",
+	"_parent": {
+		"$ref": "AAAAAAFF+qBWK6M3Z8Y="
+	},
+	"name": "it.unisa.ui",
+	"ownedElements": [
+		{
+			"_type": "UMLClass",
+			"_id": "AAAAAAGiQCivvalriJM=",
+			"_parent": {
+				"$ref": "AAAAAAGiQCf+76lVFPk="
+			},
+			"name": "PrenotazioneSezione",
+			"ownedElements": [
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQDBEcKpFR+A=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQEPHQK1HdvM=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQFF4gr2212I=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				}
+			],
+			"attributes": [
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQDfoGqs0qZc=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "aula",
+					"visibility": "private",
+					"type": "ComboBox<Aula>"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQC2Nlqm7R7s=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "docenti",
+					"visibility": "private",
+					"type": "ComboBox<Docente>"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQC4UCKnLFBc=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "attivita",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQC5MhqnVNI4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "cerca",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQC6SqqndQJw=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "azzera",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQC7W7Knldy4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "tabella",
+					"visibility": "private",
+					"type": "TableView<Prenotazione>"
+				}
+			],
+			"operations": [
+				{
+					"_type": "UMLOperation",
+					"_id": "AAAAAAGiQC8VF6nt3TM=",
+					"_parent": {
+						"$ref": "AAAAAAGiQCivvalriJM="
+					},
+					"name": "initialize",
+					"visibility": "private"
+				}
+			]
+		},
+		{
+			"_type": "UMLClass",
+			"_id": "AAAAAAGiQDYFGarKt3o=",
+			"_parent": {
+				"$ref": "AAAAAAGiQCf+76lVFPk="
+			},
+			"name": "NavBar",
+			"ownedElements": [
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQD0ES6v0YP4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQJlsPcCQv6s=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				}
+			],
+			"attributes": [
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQDYqRKrwI4A=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"name": "home",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQDZDuar41Js=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"name": "aule",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQDabKKsEDKY=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"name": "docenti",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQDbJuKsMCGk=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"name": "prenotazioni",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQDbjVqsUxz8=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"name": "aspetto",
+					"visibility": "private",
+					"type": "ChoiceBox<String>"
+				}
+			],
+			"operations": [
+				{
+					"_type": "UMLOperation",
+					"_id": "AAAAAAGiQDcZeqscjx4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQDYFGarKt3o="
+					},
+					"name": "initialize",
+					"visibility": "private"
+				}
+			]
+		},
+		{
+			"_type": "UMLClass",
+			"_id": "AAAAAAGiQD2uFqwMpBY=",
+			"_parent": {
+				"$ref": "AAAAAAGiQCf+76lVFPk="
+			},
+			"name": "HomeSezione",
+			"ownedElements": [
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQEPzsq1n5fM=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQE/0071WyOo=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQFEyyr2GEdE=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				}
+			],
+			"attributes": [
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD3Rw6wyCso=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "dataOra",
+					"visibility": "private",
+					"type": "Label"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD5Gc6w6zMo=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "auleLibere",
+					"visibility": "private",
+					"type": "Label"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD6CmqxCL1o=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "auleprenotate",
+					"visibility": "private",
+					"type": "Label"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD7GW6xKems=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "docentiliberi",
+					"visibility": "private",
+					"type": "Label"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD8/JqxSx6c=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "docentiprenotati",
+					"visibility": "private",
+					"type": "Label"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD9ifKxanl4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "table",
+					"visibility": "private",
+					"type": "TableView<Prenotazione>"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQD/TKKxiCOI=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "Attribute1",
+					"type": ""
+				}
+			],
+			"operations": [
+				{
+					"_type": "UMLOperation",
+					"_id": "AAAAAAGiQD/zH6xq9QM=",
+					"_parent": {
+						"$ref": "AAAAAAGiQD2uFqwMpBY="
+					},
+					"name": "initialize",
+					"visibility": "private"
+				}
+			]
+		},
+		{
+			"_type": "UMLClass",
+			"_id": "AAAAAAGiQEFegayfuww=",
+			"_parent": {
+				"$ref": "AAAAAAGiQCf+76lVFPk="
+			},
+			"name": "DocenteSezione",
+			"ownedElements": [
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQEPapK1XWC0=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQFFmKL2mnf4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				}
+			],
+			"attributes": [
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEGCxqzFF4c=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "email",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEG8V6zNwMo=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "nome",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEICBqzVxJ0=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "cognome",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEIpsazdZpU=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "cerca",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEJOP6zlVO4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "azzera",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEJwDaztIjc=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "nuova",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEKgYqz1Il0=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "tabella",
+					"visibility": "private",
+					"type": "TableView<Docente>"
+				}
+			],
+			"operations": [
+				{
+					"_type": "UMLOperation",
+					"_id": "AAAAAAGiQEL7sqz9+cM=",
+					"_parent": {
+						"$ref": "AAAAAAGiQEFegayfuww="
+					},
+					"name": "initialize",
+					"visibility": "private"
+				}
+			]
+		},
+		{
+			"_type": "UMLClass",
+			"_id": "AAAAAAGiQESaha2HMZQ=",
+			"_parent": {
+				"$ref": "AAAAAAGiQCf+76lVFPk="
+			},
+			"name": "AulaSezione",
+			"ownedElements": [
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQEsaj64f6tE=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				},
+				{
+					"_type": "UMLGeneralization",
+					"_id": "AAAAAAGiQFFRP72WiF8=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"source": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"target": {
+						"$ref": "AAAAAAGiQDBEbqorNWU="
+					}
+				}
+			],
+			"attributes": [
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEUA362tAQs=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "codice",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEUmt621ap4=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "nome",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEVJZa29hiU=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "capienza",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEVm/q3Fjmo=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "edificio",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEWK2a3NFuo=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "piano",
+					"visibility": "private",
+					"type": "TextField"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEW1HK3V5ko=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "cerca",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEXdxq3daCo=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "azzera",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEYlZa3nLvA=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "nuova",
+					"visibility": "private",
+					"type": "Button"
+				},
+				{
+					"_type": "UMLAttribute",
+					"_id": "AAAAAAGiQEbC2q35V2o=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "tabella",
+					"visibility": "private",
+					"type": "TableView<Aula>"
+				}
+			],
+			"operations": [
+				{
+					"_type": "UMLOperation",
+					"_id": "AAAAAAGiQEY/Ba3v1bc=",
+					"_parent": {
+						"$ref": "AAAAAAGiQESaha2HMZQ="
+					},
+					"name": "initialize",
+					"visibility": "private"
+				}
+			]
+		}
+	]
+}

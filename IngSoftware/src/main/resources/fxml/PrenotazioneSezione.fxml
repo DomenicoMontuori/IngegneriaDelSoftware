@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="20.0" styleClass="page" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="20.0" styleClass="page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="32.0" left="38.0" right="38.0" top="36.0" />
     </padding>

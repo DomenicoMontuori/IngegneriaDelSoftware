@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.0" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+	<xmi:Documentation exporter="StarUML" exporterVersion="2.0"/>
+	<uml:Model xmi:id="AAAAAAGiQJ7ei8FuJAE=" xmi:type="uml:Model" name="RootModel">
+		<packagedElement xmi:id="AAAAAAFF+qBWK6M3Z8Y=" name="Model" visibility="public" xmi:type="uml:Model">
+			<packagedElement xmi:id="AAAAAAGiQCf+76lVFPk=" name="it.unisa.ui" visibility="public" xmi:type="uml:Package">
+				<packagedElement xmi:id="AAAAAAGiQCivvalriJM=" name="PrenotazioneSezione" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQDfoGqs0qZc=" name="aula" visibility="private" isStatic="false" isLeaf="false" type="ComboBox%3CAula%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQC2Nlqm7R7s=" name="docenti" visibility="private" isStatic="false" isLeaf="false" type="ComboBox%3CDocente%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQC4UCKnLFBc=" name="attivita" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQC5MhqnVNI4=" name="cerca" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQC6SqqndQJw=" name="azzera" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQC7W7Knldy4=" name="tabella" visibility="private" isStatic="false" isLeaf="false" type="TableView%3CPrenotazione%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQC8VF6nt3TM=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+					<generalization xmi:id="AAAAAAGiQDBEcKpFR+A=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQCivvalriJM=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQEPHQK1HdvM=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQCivvalriJM=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQFF4gr2212I=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQCivvalriJM=" general="AAAAAAGiQDBEbqorNWU="/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQDYFGarKt3o=" name="NavBar" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQDYqRKrwI4A=" name="home" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQDZDuar41Js=" name="aule" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQDabKKsEDKY=" name="docenti" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQDbJuKsMCGk=" name="prenotazioni" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQDbjVqsUxz8=" name="aspetto" visibility="private" isStatic="false" isLeaf="false" type="ChoiceBox%3CString%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQDcZeqscjx4=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+					<generalization xmi:id="AAAAAAGiQD0ES6v0YP4=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQDYFGarKt3o=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQJlsPcCQv6s=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQDYFGarKt3o=" general="AAAAAAGiQDBEbqorNWU="/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQD2uFqwMpBY=" name="HomeSezione" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQD3Rw6wyCso=" name="dataOra" visibility="private" isStatic="false" isLeaf="false" type="Label_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQD5Gc6w6zMo=" name="auleLibere" visibility="private" isStatic="false" isLeaf="false" type="Label_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQD6CmqxCL1o=" name="auleprenotate" visibility="private" isStatic="false" isLeaf="false" type="Label_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQD7GW6xKems=" name="docentiliberi" visibility="private" isStatic="false" isLeaf="false" type="Label_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQD8/JqxSx6c=" name="docentiprenotati" visibility="private" isStatic="false" isLeaf="false" type="Label_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQD9ifKxanl4=" name="table" visibility="private" isStatic="false" isLeaf="false" type="TableView%3CPrenotazione%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQD/TKKxiCOI=" name="Attribute1" visibility="public" isStatic="false" isLeaf="false" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQD/zH6xq9QM=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+					<generalization xmi:id="AAAAAAGiQEPzsq1n5fM=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQD2uFqwMpBY=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQE/0071WyOo=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQD2uFqwMpBY=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQFEyyr2GEdE=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQD2uFqwMpBY=" general="AAAAAAGiQDBEbqorNWU="/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQEFegayfuww=" name="DocenteSezione" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQEGCxqzFF4c=" name="email" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEG8V6zNwMo=" name="nome" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEICBqzVxJ0=" name="cognome" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEIpsazdZpU=" name="cerca" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEJOP6zlVO4=" name="azzera" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEJwDaztIjc=" name="nuova" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEKgYqz1Il0=" name="tabella" visibility="private" isStatic="false" isLeaf="false" type="TableView%3CDocente%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQEL7sqz9+cM=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+					<generalization xmi:id="AAAAAAGiQEPapK1XWC0=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQEFegayfuww=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQFFmKL2mnf4=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQEFegayfuww=" general="AAAAAAGiQDBEbqorNWU="/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQESaha2HMZQ=" name="AulaSezione" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQEUA362tAQs=" name="codice" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEUmt621ap4=" name="nome" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEVJZa29hiU=" name="capienza" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEVm/q3Fjmo=" name="edificio" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEWK2a3NFuo=" name="piano" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEW1HK3V5ko=" name="cerca" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEXdxq3daCo=" name="azzera" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEYlZa3nLvA=" name="nuova" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQEbC2q35V2o=" name="tabella" visibility="private" isStatic="false" isLeaf="false" type="TableView%3CAula%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQEY/Ba3v1bc=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+					<generalization xmi:id="AAAAAAGiQEsaj64f6tE=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQESaha2HMZQ=" general="AAAAAAGiQDBEbqorNWU="/>
+					<generalization xmi:id="AAAAAAGiQFFRP72WiF8=" visibility="public" xmi:type="uml:Generalization" specific="AAAAAAGiQESaha2HMZQ=" general="AAAAAAGiQDBEbqorNWU="/>
+				</packagedElement>
+			</packagedElement>
+			<packagedElement xmi:id="AAAAAAGiQDBEbqorNWU=" name="javafx.scene.layout.Pane" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false"/>
+			<packagedElement xmi:id="AAAAAAGiQEpDfK4DWi0=" name="dialogs" visibility="public" xmi:type="uml:Package">
+				<packagedElement xmi:id="AAAAAAGiQJHhiL+qBQ8=" name="dialogPrenotazione" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQJJ8j7/cipE=" name="tipo" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJLB97/mY7I=" name="denominazione" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJT1Rr/wm+Q=" name="dataOraInizio" visibility="private" isStatic="false" isLeaf="false" type="DateTimePicker_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJUswL/4lVU=" name="dataOraFine" visibility="private" isStatic="false" isLeaf="false" type="DateTimePicker_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJVwSMAAg9A=" name="aula" visibility="private" isStatic="false" isLeaf="false" type="ChoiceBox%3CAula%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJWci8AItFU=" name="docente" visibility="private" isStatic="false" isLeaf="false" type="ChoiceBox%3CDocente%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJX4psASlXU=" name="isRicorrente" visibility="private" isStatic="false" isLeaf="false" type="CheckBox_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJYiBcAaJqE=" name="dataFineRicorrenza" visibility="private" isStatic="false" isLeaf="false" type="DatePicker_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJfOmMBYsys=" name="salva" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJfcgsBeXfk=" name="annulla" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQJeU7sBQPig=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQFM94b3MlGo=" name="dialogAula" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQFRr7L4SZac=" name="codice" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQFR3vb4YtKo=" name="nome" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQFSDLr4eKl4=" name="capienza" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQFSLyL4kYH0=" name="edificio" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQFSSZ74q71o=" name="piano" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQFp/2742Qas=" name="salva" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQFqcTL4+oDs=" name="annulla" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQFSeZL4wEHQ=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQH3dy75GSzE=" name="dialogAuleDisponibili" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQH4H175sy/Q=" name="dataOraInizio" visibility="private" isStatic="false" isLeaf="false" type="DateTimePicker_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQH47dL52vcQ=" name="dataOraFine" visibility="private" isStatic="false" isLeaf="false" type="DateTimePicker_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQIBKJb6Cia8=" name="capienza" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQIBxKr6KrZg=" name="auleLibere" visibility="private" isStatic="false" isLeaf="false" type="ListView%3CAula%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQICb4r6SZ9k=" name="cerca" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQIDcs76arTc=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQILVnb6kk24=" name="dialogConfermaEliminazione" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQItJO77KJL0=" name="prenotazioniDaEliminare" visibility="private" isStatic="false" isLeaf="false" type="ListView%3CPrenotazione%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQIuanr7Uelg=" name="conferma" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQIujpL7al+I=" name="annulla" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQIvn+r7iPQU=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQIw0Eb7sYFU=" name="dialogConfermaElPrenotazioni" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQIxZrL8SSUc=" name="singolaORicorrenza" visibility="private" isStatic="false" isLeaf="false" type="RadioButton_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQI6w3L8a9V0=" name="prenotazioniDaEliminare" visibility="private" isStatic="false" isLeaf="false" type="ListView%3CPrenotazione%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQI7TTr8k+sE=" name="conferma" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQI8CZ78sZgk=" name="annulla" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQI8pSb8ypOU=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				</packagedElement>
+				<packagedElement xmi:id="AAAAAAGiQJCA8r84Spg=" name="dialogDocente" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+					<ownedAttribute xmi:id="AAAAAAGiQJEXqL9eFDc=" name="email" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJEma79kdqg=" name="nome" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJEvzr9q3Jc=" name="cognome" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJE46b9wbRo=" name="salva" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedAttribute xmi:id="AAAAAAGiQJFDl792x3A=" name="annulla" visibility="private" isStatic="false" isLeaf="false" type="Button_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+					<ownedOperation xmi:id="AAAAAAGiQJd5IcBKxcE=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				</packagedElement>
+			</packagedElement>
+			<packagedElement xmi:id="AAAAAAGiQJnK5cCq5wg=" name="components" visibility="public" xmi:type="uml:Package"/>
+			<packagedElement xmi:id="AAAAAAGiQJoJycDATOc=" name="TimePicker" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+				<ownedAttribute xmi:id="AAAAAAGiQJoukcDmDGo=" name="ora" visibility="private" isStatic="false" isLeaf="false" type="ObjectProperty%3CLocalTime%3E_id" isReadOnly="true" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+				<ownedAttribute xmi:id="AAAAAAGiQJtVf8ECG5c=" name="tfOre" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+				<ownedAttribute xmi:id="AAAAAAGiQJv0pcEK2Kc=" name="tfMinuti" visibility="private" isStatic="false" isLeaf="false" type="TextField_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+				<ownedOperation xmi:id="AAAAAAGiQJwjtMESBBg=" name="initialize" visibility="private" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation"/>
+				<ownedOperation xmi:id="AAAAAAGiQJxYmMEcjyY=" name="getOra" visibility="public" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation">
+					<ownedParameter xmi:id="AAAAAAGiQJyqbsEjMWA=" visibility="public" isStatic="false" isLeaf="false" type="ObjectProperty%3CLocalTime%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" direction="return" xmi:type="uml:Parameter"/>
+				</ownedOperation>
+			</packagedElement>
+			<packagedElement xmi:id="AAAAAAGiQJzSDsEln2c=" name="DateTimePicker" visibility="public" isAbstract="false" isFinalSpecialization="false" isLeaf="false" xmi:type="uml:Class" isActive="false">
+				<ownedAttribute xmi:id="AAAAAAGiQJzxM8FL5+c=" name="data" visibility="private" isStatic="false" isLeaf="false" type="ObjectPropery%3CLocalTime%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+				<ownedAttribute xmi:id="AAAAAAGiQJ4qUcFcR0o=" name="datePicker" visibility="private" isStatic="false" isLeaf="false" type="DatePicker_id" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+				<ownedAttribute xmi:id="AAAAAAGiQJ5bccFkzKw=" name="timePicker" visibility="private" isStatic="false" isLeaf="false" type="AAAAAAGiQJoJycDATOc=" isReadOnly="false" isOrdered="false" isUnique="false" xmi:type="uml:Property" aggregation="none" isDerived="false" isID="false"/>
+				<ownedOperation xmi:id="AAAAAAGiQJ3I98FTSk4=" name="getData" visibility="public" isStatic="false" isLeaf="false" concurrency="sequential" isQuery="false" isAbstract="false" xmi:type="uml:Operation">
+					<ownedParameter xmi:id="AAAAAAGiQJ3mCcFa7UM=" visibility="public" isStatic="false" isLeaf="false" type="ObjectPropery%3CLocalTime%3E_id" isReadOnly="false" isOrdered="false" isUnique="false" direction="return" xmi:type="uml:Parameter"/>
+				</ownedOperation>
+			</packagedElement>
+		</packagedElement>
+		<packagedElement xmi:id="ComboBox%3CAula%3E_id" xmi:type="uml:DataType" name="ComboBox%3CAula%3E"/>
+		<packagedElement xmi:id="ComboBox%3CDocente%3E_id" xmi:type="uml:DataType" name="ComboBox%3CDocente%3E"/>
+		<packagedElement xmi:id="TextField_id" xmi:type="uml:DataType" name="TextField"/>
+		<packagedElement xmi:id="Button_id" xmi:type="uml:DataType" name="Button"/>
+		<packagedElement xmi:id="TableView%3CPrenotazione%3E_id" xmi:type="uml:DataType" name="TableView%3CPrenotazione%3E"/>
+		<packagedElement xmi:id="ChoiceBox%3CString%3E_id" xmi:type="uml:DataType" name="ChoiceBox%3CString%3E"/>
+		<packagedElement xmi:id="Label_id" xmi:type="uml:DataType" name="Label"/>
+		<packagedElement xmi:id="TableView%3CDocente%3E_id" xmi:type="uml:DataType" name="TableView%3CDocente%3E"/>
+		<packagedElement xmi:id="TableView%3CAula%3E_id" xmi:type="uml:DataType" name="TableView%3CAula%3E"/>
+		<packagedElement xmi:id="DateTimePicker_id" xmi:type="uml:DataType" name="DateTimePicker"/>
+		<packagedElement xmi:id="ChoiceBox%3CAula%3E_id" xmi:type="uml:DataType" name="ChoiceBox%3CAula%3E"/>
+		<packagedElement xmi:id="ChoiceBox%3CDocente%3E_id" xmi:type="uml:DataType" name="ChoiceBox%3CDocente%3E"/>
+		<packagedElement xmi:id="CheckBox_id" xmi:type="uml:DataType" name="CheckBox"/>
+		<packagedElement xmi:id="DatePicker_id" xmi:type="uml:DataType" name="DatePicker"/>
+		<packagedElement xmi:id="ListView%3CAula%3E_id" xmi:type="uml:DataType" name="ListView%3CAula%3E"/>
+		<packagedElement xmi:id="ListView%3CPrenotazione%3E_id" xmi:type="uml:DataType" name="ListView%3CPrenotazione%3E"/>
+		<packagedElement xmi:id="RadioButton_id" xmi:type="uml:DataType" name="RadioButton"/>
+		<packagedElement xmi:id="ObjectProperty%3CLocalTime%3E_id" xmi:type="uml:DataType" name="ObjectProperty%3CLocalTime%3E"/>
+		<packagedElement xmi:id="ObjectPropery%3CLocalTime%3E_id" xmi:type="uml:DataType" name="ObjectPropery%3CLocalTime%3E"/>
+	</uml:Model>
+</xmi:XMI>

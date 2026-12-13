@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 
+
 /**
  * Rappresenta la prenotazione di un'aula per un docente.
  * <p>
@@ -18,7 +19,7 @@ public class Prenotazione {
      * {@code -1} o {@code null} se non ancora definito
      * {@code >=0} id assegnato
      */
-    private int idPrenotazione;
+    private Integer idPrenotazione;
 
     /**
      * Codice dell'aula prenotata 
@@ -60,20 +61,53 @@ public class Prenotazione {
     /**
      * Identificativo della ricorrenza a cui appartiene la prenotazione
      */
-    private int idRicorrenza;
+    private Integer idRicorrenza;
 
+    public Prenotazione(Integer idPrenotazione,String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, Integer idRiccorenza, LocalDate fineRicorrenza) {
+        this.idPrenotazione = idPrenotazione;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = fineRicorrenza;
+        this.idRicorrenza = idRiccorenza;
+    }
+    public Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine) {
+        this.idPrenotazione = null;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = null;
+        this.idRicorrenza = null;
+    }
+    public Prenotazione(String aulaCodice,String docenteEmail,String denominazione,String tipo,LocalDateTime inizio,LocalDateTime fine, LocalDate fineRicorrenza) {
+        this.idPrenotazione = null;
+        this.aulaCodice = aulaCodice;
+        this.docenteEmail = docenteEmail;
+        this.denominazione = denominazione;
+        this.tipo = tipo;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.fineRicorrenza = fineRicorrenza;
+        this.idRicorrenza = null;
+    }
     /**
      * Restituisce l'identificativo della prenotazione
      * @return l'identificativo della prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public int getIdPrenotazione() {
+    public Integer getIdPrenotazione() {
         return idPrenotazione;
     }
     /**
      * Imposta l'identificativo della prenotazione
      * @param id Iidentificativo della prenotazione {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public void getIdPrenotazione(int id) {
+    public void setIdPrenotazione(Integer id) {
         this.idPrenotazione = id;
     }
 
@@ -211,7 +245,7 @@ public class Prenotazione {
      *
      * @return l'identificativo della ricorrenza a cui appartiene la prenotazione
      */
-    public int getIdRicorrenza() {
+    public Integer getIdRicorrenza() {
         return idRicorrenza;
     }
     
@@ -220,8 +254,42 @@ public class Prenotazione {
      *
      * @param id l'identificativo della ricorrenza a cui appartiene la prenotazione. {@code -1} o {@code null} se non ancora definito. {@code >=0} id assegnato
      */
-    public void setIdRicorrenza(int id) {
+    public void setIdRicorrenza(Integer id) {
         this.idRicorrenza = id;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Prenotazione{");
+
+        sb.append(this.getIdPrenotazione());
+        sb.append(";");
+
+        sb.append(this.getAulaCodice());
+        sb.append(";");
+
+        sb.append(this.getDocenteEmail());
+        sb.append(";");
+
+        sb.append(this.getDenominazione());
+        sb.append(";");
+
+        sb.append(this.getInizio().toString());
+        sb.append(";");
+
+        sb.append(this.getFine().toString());
+
+        if (this.getIdRicorrenza()!=null) {
+            sb.append(";");
+            sb.append(this.getIdRicorrenza());
+        }
+        if (this.getFineRicorrenza()!=null) {
+            sb.append(";");
+            sb.append(this.getFineRicorrenza().toString());
+        }
+        sb.append("}");
+        return sb.toString();
     }
 }
 
