@@ -4,7 +4,8 @@ L'applicazione si compone in un'archittettura a due livelli: ui+controller e dat
 
 ## Diagrammi delle classi
 
-![DiagrammaClassiUML](UMLclassi/diagrammaClassiUML/diagrammaClassiUML.png)
+![DiagrammaClassiUML](diagrammaClassi/DiagrammaDelleClassi_Full.png)
+![DiagrammaClassiUML](diagrammaClassi/DiagrammaDelleClassi_Min.png)
 
 Il diagramma delle classi è stato realizza in UML usando in un primo momento l'applicazione StarUML, poi convertendolo in puml. Essa fornisce una vista generale sull'intera applicazione, raggruppando le classi per i loro rispettivi package.
 
@@ -41,68 +42,68 @@ L'ui utilizza un ulteriore classe denominata `UiUtility` che fornisce i metodi d
 
 #### NavBar
 
-![NavBar ~ Tema chiaro](../design/screen/light/NavBar.png)
-![NavBar ~ Tema scuro](../design/screen/dark/NavBar.png)
+![NavBar ~ Tema chiaro](./design/screen/light/NavBar.png)
+![NavBar ~ Tema scuro](./design/screen/dark/NavBar.png)
 
 La view NavBar è rappresentante del menù rapido di navigazione posto sul lato sinistro dell'interfaccia. Sarà affiancato dalle altre 4 sezioni e permetterà di muoversi tra di loro attraverso i suoi pulsanti, inoltre permette di cambiare aspetto all'applicazione.
 
 #### Home
 
-![Home ~ Tema chiaro](../design/screen/light/HomeSezione.png)
-![Home ~ Tema scuro](../design/screen/dark/HomeSezione.png)
+![Home ~ Tema chiaro](./design/screen/light/HomeSezione.png)
+![Home ~ Tema scuro](./design/screen/dark/HomeSezione.png)
 
 La view HomeSezione è una view riassuntiva dello stato attuale delle prenotazioni, mostra il numero di aule libere e prenotate, il numero di docenti liberi e con prenotazioni e un sommario delle prenotazioni in corso.
 
 #### Aula
 
-![Aula ~ Tema chiaro](../design/screen/light/AulaSezione.png)
-![Aula ~ Tema scuro](../design/screen/dark/AulaSezione.png)
+![Aula ~ Tema chiaro](./design/screen/light/AulaSezione.png)
+![Aula ~ Tema scuro](./design/screen/dark/AulaSezione.png)
 
 La view AulaSezione mostra la lista delle aule presenti nel database e permette l'inserimento di una nuova o la modifica o l'eliminazione di una esistente.
 
 L'inserimento e la modifica sono gestiti tramite il dialog `dialogAula`.
 
-![dialogAula ~ Tema chiaro](../design/screen/light/dialogAula.png)
-![dialogAula ~ Tema scuro](../design/screen/dark/dialogAula.png)
+![dialogAula ~ Tema chiaro](./design/screen/light/DialogAula.png)
+![dialogAula ~ Tema scuro](./design/screen/dark/DialogAula.png)
 
 L'eliminazione tramite un `dialogConfermaEliminazione` che ha il compito, qualora presenti, di segnalare eventuali prenotazioni associate all'aula da eliminare.
 
-![dialog Conferma Eliminazione ~ Tema chiaro](../design/screen/light/dialogConfermaEliminazione.png)
-![dialog Conferma Eliminazione ~ Tema scuro](../design/screen/dark/dialogConfermaEliminazione.png)
+![dialog Conferma Eliminazione ~ Tema chiaro](./design/screen/light/DialogConfermaEliminazione.png)
+![dialog Conferma Eliminazione ~ Tema scuro](./design/screen/dark/DialogConfermaEliminazione.png)
 
 ### Docente
 
-![Docente ~ Tema chiaro](../design/screen/light/DocenteSezione.png)
-![Docente ~ Tema scuro](../design/screen/dark/DocenteSezione.png)
+![Docente ~ Tema chiaro](./design/screen/light/DocenteSezione.png)
+![Docente ~ Tema scuro](./design/screen/dark/DocenteSezione.png)
 
 La view DocenteSezione mostra la lista dei docenti presenti nel database e permette l'inserimento di un nuovo o la modifica o l'eliminazione di uno esistente.
 
 L'inserimento e la modifica sono gestiti tramite il dialog `dialogDocente`. L'eliminazione tramite un `dialogConfermaEliminazione` che ha il compito, qualora presenti, di segnalare eventuali prenotazioni associate al docente da eliminare.
 
-![dialogDocente ~ Tema chiaro](../design/screen/light/dialogDocente.png)
-![dialogDocente ~ Tema scuro](../design/screen/dark/dialogDocente.png)
+![dialogDocente ~ Tema chiaro](./design/screen/light/DialogDocente.png)
+![dialogDocente ~ Tema scuro](./design/screen/dark/DialogDocente.png)
 
 ### Prenotazione
 
-![Prenotazione ~ Tema chiaro](../design/screen/light/PrenotazioneSezione.png)
-![Prenotazione ~ Tema scuro](../design/screen/dark/PrenotazioneSezione.png)
+![Prenotazione ~ Tema chiaro](./design/screen/light/PrenotazioneSezione.png)
+![Prenotazione ~ Tema scuro](./design/screen/dark/PrenotazioneSezione.png)
 
 La view PrenotazioneSezione mostra la lista delle aule presenti nel database e permette l'inserimento di una nuova o la modifica o l'eliminazione di una esistente.
 
 L'inserimento e la modifica avvengono tramite un `dialogPrenotazione`.
 
-![dialog Prenotazione ~ Tema chiaro](../design/screen/light/dialogPrenotazione.png)
-![dialog Prenotazione ~ Tema scuro](../design/screen/dark/dialogPrenotazione.png)
+![dialog Prenotazione ~ Tema chiaro](./design/screen/light/DialogPrenotazione.png)
+![dialog Prenotazione ~ Tema scuro](./design/screen/dark/DialogPrenotazione.png)
 
 Questa sezione fa uso anche del `dialogAuleDisponibili` che permette di cercare aule disponibili.
 
-![dialog Aule Disponibili ~ Tema chiaro](../design/screen/light/dialogAuleDisponibili.png)
-![dialog Aule Disponibili ~ Tema scuro](../design/screen/dark/dialogAuleDisponibili.png)
+![dialog Aule Disponibili ~ Tema chiaro](./design/screen/light/DialogAuleDisponibili.png)
+![dialog Aule Disponibili ~ Tema scuro](./design/screen/dark/DialogAuleDisponibili.png)
 
 L'eliminazione tramite un `dialogConfermaElPrenotazioni` che ha il compito di far scegliere all'operatore se eliminare una singola occorrenza o l'intera serie mostrando chiaramente quali occorrenze saranno eliminate.
 
-![dialog Conferma Elimina Prenotazione ~ Tema chiaro](../design/screen/light/dialogConfermaElPrenotazioni.png)
-![dialog Conferma Elimina Prenotazione ~ Tema scuro](../design/screen/dark/dialogConfermaElPrenotazioni.png)
+![dialog Conferma Elimina Prenotazione ~ Tema chiaro](./design/screen/light/DialogConfermaElPrenotazioni.png)
+![dialog Conferma Elimina Prenotazione ~ Tema scuro](./design/screen/dark/DialogConfermaElPrenotazioni.png)
 
 #### it.unisa.ui.components
 
@@ -116,7 +117,7 @@ I diagrammi Sequenziali sono stati realizzati utilizzando l'applicazione web Pla
 
 #### Archivio
 
-![DiagrammaSequenzaInizializzaArchivio](../diagrammaSequenziale/DiagrammaSequenzaInizializzaArchivio.png)
+![DiagrammaSequenzaInizializzaArchivio](./diagrammaSequenziale/DiagrammaSequenzaInizializzaArchivio.png)
 
 Il diagramma descrive il processo per l'inizializzazione della classe Archivio e dunque delle tabelle del database. All'avvio dell'applicazione questa inizializza un'istanza statica globale per consertire l'accesso a tutti i metodi dell'applicazione. Il database SqlLite è inizializzato nella cartella della jar se esistente o altrimenti in `target/classes` se eseguito con un `IDE`. In caso di fallimento nel cercare di ottenere un determinato percorso, l'applicazione ripiega sull'opzione di default `WORKING_DIRECTORY`.
 
@@ -125,43 +126,43 @@ Si procede con l'aprire una connessione che verrà passata alle tre istanze sing
 
 ### Inserimento
 
-![Diagramma di Sequenza: Inserimento Aula](../diagrammaSequenziale/DiagrammaSequenzaAulaInserimento.png)
+![Diagramma di Sequenza: Inserimento Aula](./diagrammaSequenziale/DiagrammaSequenzaAulaInserimento.png)
 
 Il diagramma descrive il processo per l'inserimento di una nuova aula. L'applicazione mostra un form nel quale l'operatore deve inserire i campi richiesti, dunque può confermare o annullare l'inserimento. In caso di conferma si procede con l'aggiunta dell'aula corrispondente in archivio. L'inserimento può fallire in caso si verifichi una sovrapposizione.
 
-![Diagramma di Sequenza: Inserimento Docente](../diagrammaSequenziale/DiagrammaSequenzaDocenteInserimento.png)
+![Diagramma di Sequenza: Inserimento Docente](./diagrammaSequenziale/DiagrammaSequenzaDocenteInserimento.png)
 
 Il diagramma descrive il processo per l'inserimento di un nuovo docente. L'applicazione mostra un form nel quale l'operatore deve inserire i campi richiesti, dunque può confermare o annullare l'inserimento. In caso di conferma si procede con l'aggiunta del docente corrispondente in archivio. L'inserimento può fallire in caso si verifichi una sovrapposizione.
 
-![Diagramma di Sequenza: Inserimento Prenotazione](../diagrammaSequenziale/DiagrammaSequenzaPrenotazioneInserimento.png)
+![Diagramma di Sequenza: Inserimento Prenotazione](./diagrammaSequenziale/DiagrammaSequenzaPrenotazioneInserimento.png)
 
 Il diagramma descrive il processo per l'inserimento di una nuova prenotazione. L'applicazione mostra un form nel quale l'operatore deve inserire i campi richiesti, dunque può confermare o annullare l'inserimento. In caso di conferma si procede con l'aggiunta della prenotazione corrispondente in archivio. L'inserimento può fallire in caso si verifichi una sovrapposizione.
 
 ### Modifica
 
-![Diagramma di Sequenza: Modifica Aula](../diagrammaSequenziale/DiagrammaSequenzaAulaModifica.png)
+![Diagramma di Sequenza: Modifica Aula](./diagrammaSequenziale/DiagrammaSequenzaAulaModifica.png)
 
 Il diagramma descrive il processo per la modifica di una aula memorizzata nella rispettiva tabella del database. L'applicazione mostra un form precompilato dai dati attuali del database i quali possono essere modificati dall'operatore. Dunque l'operatore può confermare o annullare l'inserimento. In caso di conferma si procede con la validazione e modifica dei dati.
 
-![Diagramma di Sequenza: Modifica Docente](../diagrammaSequenziale/DiagrammaSequenzaDocenteModifica.png)
+![Diagramma di Sequenza: Modifica Docente](./diagrammaSequenziale/DiagrammaSequenzaDocenteModifica.png)
 
 Il diagramma descrive il processo per la modifica di un docente memorizzata nella rispettiva tabella del database. L'applicazione mostra un form precompilato dai dati attuali del database i quali possono essere modificati dall'operatore. Dunque l'operatore può confermare o annullare l'inserimento. In caso di conferma si procede con la validazione e modifica dei dati.
 
-![Diagramma di Sequenza: Modifica Prenotazione](../diagrammaSequenziale/DiagrammaSequenzaPrenotazioneModifica.png)
+![Diagramma di Sequenza: Modifica Prenotazione](./diagrammaSequenziale/DiagrammaSequenzaPrenotazioneModifica.png)
 
 Il diagramma descrive il processo per la modifica di una prenotazione memorizzata nella rispettiva tabella del database. L'applicazione mostra un form precompilato dai dati attuali del database i quali possono essere modificati dall'operatore. Dunque l'operatore può confermare o annullare l'inserimento. In caso di conferma si procede con la validazione e modifica dei dati.
 
 ### Eliminazione
 
-![Diagramma di Sequenza: Eliminazione Aula](../diagrammaSequenziale/DiagrammaSequenzaAulaDelete.png)
+![Diagramma di Sequenza: Eliminazione Aula](./diagrammaSequenziale/DiagrammaSequenzaAulaDelete.png)
 
 Il diagramma descrive il processo per l'eliminazione di una aula memorizzata nella rispettiva tabella del database. L'applicazione mostra un messaggio di conferma che avvisa l'operatore di eventuali prenotazioni associate. In caso di conferma sono eliminate anche quest'ultime.
 
-![Diagramma di Sequenza: Eliminazione Docente](../diagrammaSequenziale/DiagrammaSequenzaDocenteDelete.png)
+![Diagramma di Sequenza: Eliminazione Docente](./diagrammaSequenziale/DiagrammaSequenzaDocenteDelete.png)
 
 Il diagramma descrive il processo per l'eliminazione di un docente memorizzata nella rispettiva tabella del database. L'applicazione mostra un messaggio di conferma che avvisa l'operatore di eventuali prenotazioni associate. In caso di conferma sono eliminate anche quest'ultime.
 
-![Diagramma di Sequenza: Eliminazione Prenotazione](../diagrammaSequenziale/DiagrammaSequenzaPrenotazioneDelete.png)
+![Diagramma di Sequenza: Eliminazione Prenotazione](./diagrammaSequenziale/DiagrammaSequenzaPrenotazioneDelete.png)
 
 Il diagramma descrive il processo per l'eliminazione di una prenotazione memorizzata nella rispettiva tabella del database. L'applicazione mostra quali sono le prenotazioni da eliminare e se eventualmente eliminare tutte le occorrenze o la singola prenotazione.
 
