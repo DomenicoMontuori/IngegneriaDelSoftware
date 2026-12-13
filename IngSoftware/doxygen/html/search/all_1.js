@@ -1,4 +1,24 @@
 var searchData=
 [
-  ['blue_0',['BLUE',['../classit_1_1unisa_1_1utility_1_1TestUtility.html#afe642b2ec99942798c727fe25be08d19',1,'it::unisa::utility::TestUtility']]]
+  ['blue_0',['BLUE',['../classit_1_1unisa_1_1utility_1_1TestUtility.html#afe642b2ec99942798c727fe25be08d19',1,'it::unisa::utility::TestUtility']]],
+  ['btnannulla_1',['btnAnnulla',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAula.html#acf113d33231fe88d83b3025f8e874a16',1,'it.unisa.ui.dialogs.DialogAula.btnAnnulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#a6fd7d1bc83c37316a641eb8aa9ca95b1',1,'it.unisa.ui.dialogs.DialogConfermaEliminazione.btnAnnulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html#a34a3bd796d6a3c9b943c04f35c2bbd67',1,'it.unisa.ui.dialogs.DialogConfermaElPrenotazioni.btnAnnulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogDocente.html#a4f30713c961d0c58ba7c9ee9e7d51d1c',1,'it.unisa.ui.dialogs.DialogDocente.btnAnnulla'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a2b1674c6d0f9c5a39c639d13063e30e6',1,'it.unisa.ui.dialogs.DialogPrenotazione.btnAnnulla']]],
+  ['btnaule_2',['btnAule',['../classit_1_1unisa_1_1ui_1_1NavBar.html#ac62ac99e6d5f42353148c54011ddadf6',1,'it::unisa::ui::NavBar']]],
+  ['btnazzerafiltri_3',['btnAzzeraFiltri',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#ab045786169f27b07f34b46426543603d',1,'it::unisa::ui::PrenotazioneSezione']]],
+  ['btncerca_4',['btnCerca',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html#aeb275b0195c8dad02b4b9d76d9aff8c9',1,'it::unisa::ui::dialogs::DialogAuleDisponibili']]],
+  ['btncercaaule_5',['btnCercaAule',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#aeb1fbae87f67bd7729072e33940f5326',1,'it::unisa::ui::AulaSezione']]],
+  ['btncercadisponibili_6',['btnCercaDisponibili',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#acf5bd0d5aca2b93ebcdc3319eac78047',1,'it::unisa::ui::dialogs::DialogPrenotazione']]],
+  ['btncercadocenti_7',['btnCercaDocenti',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a105ea5edd1675d616630a58ad55fd341',1,'it::unisa::ui::DocenteSezione']]],
+  ['btnchiudi_8',['btnChiudi',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html#a0d090fb11c76624e87e6b9695dd0f5a1',1,'it::unisa::ui::dialogs::DialogAuleDisponibili']]],
+  ['btnconferma_9',['btnConferma',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#a40c31a43df7cc9cbcb69c086eb07234e',1,'it.unisa.ui.dialogs.DialogConfermaEliminazione.btnConferma'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html#a0c6037d747d13892e75d5c739773f11c',1,'it.unisa.ui.dialogs.DialogConfermaElPrenotazioni.btnConferma']]],
+  ['btndisponibilita_10',['btnDisponibilita',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a97ad483b6bf60d12ca76860c1098c62b',1,'it::unisa::ui::PrenotazioneSezione']]],
+  ['btndocenti_11',['btnDocenti',['../classit_1_1unisa_1_1ui_1_1NavBar.html#accfd589d76491afc215a3a958d1b0a03',1,'it::unisa::ui::NavBar']]],
+  ['btnfiltraprenotazioni_12',['btnFiltraPrenotazioni',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a6d2d494fdf20d033ee1fb783ef3eabca',1,'it::unisa::ui::PrenotazioneSezione']]],
+  ['btnhome_13',['btnHome',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a771a5278e84782be185115c5514d9c84',1,'it::unisa::ui::NavBar']]],
+  ['btnnuovaaula_14',['btnNuovaAula',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a69b0c6315df9454e8b31c0531f4fe28d',1,'it::unisa::ui::AulaSezione']]],
+  ['btnnuovaprenotazione_15',['btnNuovaPrenotazione',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a53df46de161106e2d461383e9aef03da',1,'it::unisa::ui::PrenotazioneSezione']]],
+  ['btnnuovodocente_16',['btnNuovoDocente',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a69f8b267d97f757725170969f9852f29',1,'it::unisa::ui::DocenteSezione']]],
+  ['btnprenotazioni_17',['btnPrenotazioni',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a32312408ff383988e4409798ee703f31',1,'it::unisa::ui::NavBar']]],
+  ['btnsalva_18',['btnSalva',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAula.html#ae24e9504452fb25a1e4c358e02db9ecd',1,'it.unisa.ui.dialogs.DialogAula.btnSalva'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogDocente.html#a57cd7dc6c908372f9a3e517fffc1a29f',1,'it.unisa.ui.dialogs.DialogDocente.btnSalva'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7bd4c59d29df68b54280a3bef28efc6c',1,'it.unisa.ui.dialogs.DialogPrenotazione.btnSalva']]],
+  ['btntutteaule_19',['btnTutteAule',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a867bb35c3af4bad13bc817dbf31e1ba2',1,'it::unisa::ui::AulaSezione']]],
+  ['btntuttidocenti_20',['btnTuttiDocenti',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#aafbe1012a82cd510ed3d7cdf48f092ba',1,'it::unisa::ui::DocenteSezione']]]
 ];

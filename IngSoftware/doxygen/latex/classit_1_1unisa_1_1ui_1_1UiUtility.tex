@@ -1,0 +1,192 @@
+\doxysection{Riferimenti per la classe it.\+unisa.\+ui.\+Ui\+Utility}
+\hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility}{}\label{classit_1_1unisa_1_1ui_1_1UiUtility}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection*{Membri pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static Parent \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_aa97f5a0823ac72451bb275a593106680}{load}} (Object controller, String nome)
+\begin{DoxyCompactList}\small\item\em Carica uno degli FXML esistenti collegando il relativo controller. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a295277fa55b9df54fa231003cae02064}{colonna}} (Table\+Column$<$ T, String $>$ column, Function$<$ T, String $>$ valore)
+\begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una stringa. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a1ecc251d45018661144d073b0aee288e}{azioni}} (Table\+Column$<$ T, Void $>$ column, Consumer$<$ T $>$ modifica, Consumer$<$ T $>$ elimina)
+\begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra un menu di azioni. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a8f8e9bb507186e77c445f77bdd1c82ce}{scelta}} (Combo\+Box$<$ T $>$ combo, Function$<$ T, String $>$ etichetta)
+\begin{DoxyCompactList}\small\item\em Configura come una {\ttfamily \doxylink{}{Combo\+Box}} visualizza i propri elementi. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a76fd82ff6f210ab5c4e1e750628f8fb3}{mostra\+Dialog}} (Node chiamante, Parent contenuto, Consumer$<$ T $>$ on\+Close)
+\begin{DoxyCompactList}\small\item\em Mostra un pannello modale sovrapposto alla finestra principale. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_afcb09417f2e8327baa40fe781ecd6995}{chiudi\+Dialog}} (Node pulsante, T risultato)
+\begin{DoxyCompactList}\small\item\em Chiude l\textquotesingle{}overlay corrente restituendo un risultato (oppure null se annullato). \end{DoxyCompactList}\item 
+static void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a8236ecdebe343a252509712b26a94393}{mostra\+Messaggio}} (Node chiamante, String titolo, String messaggio)
+\begin{DoxyCompactList}\small\item\em Mostra un messaggio modale in una finestra di dialogo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Attributi pubblici statici}
+\begin{DoxyCompactItemize}
+\item 
+static final Date\+Time\+Formatter \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a13162cf94ee9813088aa8723b1882543}{DATA}} = Date\+Time\+Formatter.\+of\+Pattern("{}dd/MM/uuuu HH:\+mm"{})
+\begin{DoxyCompactList}\small\item\em Formattatore per le date e ore. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{classit_1_1unisa_1_1ui_1_1UiUtility_doc-func-members}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_doc-func-members}
+\doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a1ecc251d45018661144d073b0aee288e}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!azioni@{azioni}}
+\index{azioni@{azioni}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{azioni()}{azioni()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a1ecc251d45018661144d073b0aee288e} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+azioni (\begin{DoxyParamCaption}\item[{Table\+Column$<$ T, Void $>$}]{column}{, }\item[{Consumer$<$ T $>$}]{modifica}{, }\item[{Consumer$<$ T $>$}]{elimina}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra un menu di azioni. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em column} & La colonna da configurare. \\
+\hline
+{\em modifica} & La funzione da eseguire quando viene selezionata l\textquotesingle{}opzione "{}\+Modifica"{}. \\
+\hline
+{\em elimina} & La funzione da eseguire quando viene selezionata l\textquotesingle{}opzione "{}\+Elimina"{}. \\
+\hline
+{\em $<$\+T$>$} & Il tipo di oggetto nella tabella. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_afcb09417f2e8327baa40fe781ecd6995}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!chiudiDialog@{chiudiDialog}}
+\index{chiudiDialog@{chiudiDialog}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{chiudiDialog()}{chiudiDialog()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_afcb09417f2e8327baa40fe781ecd6995} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+chiudi\+Dialog (\begin{DoxyParamCaption}\item[{Node}]{pulsante}{, }\item[{T}]{risultato}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Chiude l\textquotesingle{}overlay corrente restituendo un risultato (oppure null se annullato). 
+
+
+\begin{DoxyParams}{Parametri}
+{\em pulsante} & il nodo che ha triggerato la chiusura \\
+\hline
+{\em risultato} & il risultato da restituire al callback \\
+\hline
+{\em $<$\+T$>$} & tipo del risultato \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a295277fa55b9df54fa231003cae02064}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!colonna@{colonna}}
+\index{colonna@{colonna}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{colonna()}{colonna()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a295277fa55b9df54fa231003cae02064} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+colonna (\begin{DoxyParamCaption}\item[{Table\+Column$<$ T, String $>$}]{column}{, }\item[{Function$<$ T, String $>$}]{valore}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una stringa. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em column} & La colonna da configurare. \\
+\hline
+{\em valore} & La funzione che restituisce la stringa da mostrare. \\
+\hline
+{\em $<$\+T$>$} & Il tipo di oggetto nella tabella. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_aa97f5a0823ac72451bb275a593106680}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!load@{load}}
+\index{load@{load}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_aa97f5a0823ac72451bb275a593106680} 
+Parent it.\+unisa.\+ui.\+Ui\+Utility.\+load (\begin{DoxyParamCaption}\item[{Object}]{controller}{, }\item[{String}]{nome}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Carica uno degli FXML esistenti collegando il relativo controller. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em controller} & Il controller da collegare all\textquotesingle{}FXML. \\
+\hline
+{\em nome} & Il nome del file FXML da caricare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Restituisce}
+Il nodo radice del FXML caricato. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Eccezioni}
+{\em Illegal\+State\+Exception} & se si verifica un errore durante il caricamento \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a76fd82ff6f210ab5c4e1e750628f8fb3}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!mostraDialog@{mostraDialog}}
+\index{mostraDialog@{mostraDialog}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{mostraDialog()}{mostraDialog()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a76fd82ff6f210ab5c4e1e750628f8fb3} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+mostra\+Dialog (\begin{DoxyParamCaption}\item[{Node}]{chiamante}{, }\item[{Parent}]{contenuto}{, }\item[{Consumer$<$ T $>$}]{on\+Close}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mostra un pannello modale sovrapposto alla finestra principale. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em chiamante} & il nodo che richiede l\textquotesingle{}apertura del dialog \\
+\hline
+{\em contenuto} & il contenuto del dialog \\
+\hline
+{\em on\+Close} & callback chiamata quando il dialog viene chiuso \\
+\hline
+{\em $<$\+T$>$} & tipo del risultato \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a8236ecdebe343a252509712b26a94393}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!mostraMessaggio@{mostraMessaggio}}
+\index{mostraMessaggio@{mostraMessaggio}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{mostraMessaggio()}{mostraMessaggio()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a8236ecdebe343a252509712b26a94393} 
+void it.\+unisa.\+ui.\+Ui\+Utility.\+mostra\+Messaggio (\begin{DoxyParamCaption}\item[{Node}]{chiamante}{, }\item[{String}]{titolo}{, }\item[{String}]{messaggio}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mostra un messaggio modale in una finestra di dialogo. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em chiamante} & il nodo che richiede l\textquotesingle{}apertura del dialog \\
+\hline
+{\em titolo} & il titolo del messaggio \\
+\hline
+{\em messaggio} & il testo del messaggio \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a8f8e9bb507186e77c445f77bdd1c82ce}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!scelta@{scelta}}
+\index{scelta@{scelta}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{scelta()}{scelta()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a8f8e9bb507186e77c445f77bdd1c82ce} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+scelta (\begin{DoxyParamCaption}\item[{Combo\+Box$<$ T $>$}]{combo}{, }\item[{Function$<$ T, String $>$}]{etichetta}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Configura come una {\ttfamily \doxylink{}{Combo\+Box}} visualizza i propri elementi. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em combo} & La Combo\+Box da configurare. \\
+\hline
+{\em etichetta} & La funzione che converte ogni elemento nella stringa da mostrare. \\
+\hline
+{\em $<$\+T$>$} & Il tipo degli elementi nella Combo\+Box. \\
+\hline
+\end{DoxyParams}
+
+
+\label{classit_1_1unisa_1_1ui_1_1UiUtility_doc-variable-members}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_doc-variable-members}
+\doxysubsection{Documentazione dei membri dato}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a13162cf94ee9813088aa8723b1882543}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!DATA@{DATA}}
+\index{DATA@{DATA}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{DATA}{DATA}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a13162cf94ee9813088aa8723b1882543} 
+final Date\+Time\+Formatter it.\+unisa.\+ui.\+Ui\+Utility.\+DATA = Date\+Time\+Formatter.\+of\+Pattern("{}dd/MM/uuuu HH:\+mm"{})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Formattatore per le date e ore. 
+
+
+
+La documentazione per questa classe è stata generata a partire dal seguente file:\begin{DoxyCompactItemize}
+\item 
+src/\+main/\+java/\+it/\+unisa/\+ui/\doxymbox{\hyperlink{UiUtility_8java}{Ui\+Utility.\+java}}\end{DoxyCompactItemize}

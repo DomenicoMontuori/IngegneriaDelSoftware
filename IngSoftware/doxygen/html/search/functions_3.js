@@ -4,5 +4,8 @@ var searchData=
   ['editaula_1',['editAula',['../classit_1_1unisa_1_1db_1_1Archivio.html#a60b5fd2c5cdf39241de8d2da3fd3ed06',1,'it::unisa::db::Archivio']]],
   ['editdocente_2',['editDocente',['../classit_1_1unisa_1_1db_1_1Archivio.html#a0a770c22281b6f5d96f19374c155087a',1,'it::unisa::db::Archivio']]],
   ['editprenotazione_3',['editPrenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#a945ccaa58ca62184c7e5a02588112ea0',1,'it::unisa::db::Archivio']]],
-  ['erroreeccezione_4',['ErroreEccezione',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#aa267b10a2a25ba2b5ebb10c25b1e826a',1,'it::unisa::exception::ErroreEccezione']]]
+  ['elimina_4',['elimina',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb',1,'it::unisa::ui::PrenotazioneSezione']]],
+  ['eliminaaula_5',['eliminaAula',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a58c1377f35963594582bde82aae94652',1,'it::unisa::ui::AulaSezione']]],
+  ['eliminadocente_6',['eliminaDocente',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a33e45cd20bd9fa994c366fca248aaa4e',1,'it::unisa::ui::DocenteSezione']]],
+  ['erroreeccezione_7',['ErroreEccezione',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#aa267b10a2a25ba2b5ebb10c25b1e826a',1,'it.unisa.exception.ErroreEccezione.ErroreEccezione(String message)'],['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#ae72b694f697c6cfe054f5998fbf44394',1,'it.unisa.exception.ErroreEccezione.ErroreEccezione(String message, Throwable e)']]]
 ];

@@ -2,7 +2,8 @@
 \hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione}{}\label{classit_1_1unisa_1_1ui_1_1DocenteSezione}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
 
 
-Diagramma delle classi per it.\+unisa.\+ui.\+Docente\+Sezione\nopagebreak
+Diagramma delle classi per it.\+unisa.\+ui.\+Docente\+Sezione
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -11,7 +12,8 @@ Diagramma delle classi per it.\+unisa.\+ui.\+Docente\+Sezione\nopagebreak
 \end{figure}
 
 
-Diagramma di collaborazione per it.\+unisa.\+ui.\+Docente\+Sezione:\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+ui.\+Docente\+Sezione:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -27,24 +29,46 @@ Diagramma di collaborazione per it.\+unisa.\+ui.\+Docente\+Sezione:\nopagebreak
 \begin{DoxyCompactItemize}
 \item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a3b00a6da87250a6fe882df4ad9be7b32}{initialize}} ()
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a028541fb8f2e38845f9cdd2011b7e03c}{carica\+Docenti}} ()
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a606fc6c83867772eb6bc5c82b47bf6ff}{cerca\+Docenti}} ()
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_ae4834d14150247f58ebfa0cd0f1d85a6}{azzera\+Ricerca}} ()
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_acf89fc883b6700f6530bbc28db6f6022}{nuovo\+Docente}} ()
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_ade2179f40a4129d804b2a5eaec89b2fa}{modifica\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente)
+\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a33e45cd20bd9fa994c366fca248aaa4e}{elimina\+Docente}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} docente)
 \end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
-Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a49bc3e48155f77080549d56f637380d3}{email}}
-\begin{DoxyCompactList}\small\item\em \+[Form di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} dell\textquotesingle{}email del docente \end{DoxyCompactList}\item 
-Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a9ec1f61cd5dc643dd121a04e55478ba0}{nome}}
-\begin{DoxyCompactList}\small\item\em \+[Form di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del nome del docente \end{DoxyCompactList}\item 
-Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_acf9691e52b72bdd5bf0f10dee5ad456c}{cognome}}
-\begin{DoxyCompactList}\small\item\em \+[Form di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del cognome del docente \end{DoxyCompactList}\item 
-Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a0f4d9523676c21059a95f32be14f85bd}{cerca}}
-\begin{DoxyCompactList}\small\item\em \+[Bottoni di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per effettuare la ricerca \end{DoxyCompactList}\item 
-Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a65d911665a12c523192c9db17794a86d}{azzera}}
-\begin{DoxyCompactList}\small\item\em \+[Bottoni di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per azzerare i criteri di ricerca \end{DoxyCompactList}\item 
-Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_aadf3f52f6cbcd7c4ec7fd7de0ec8963e}{nuova}}
-\begin{DoxyCompactList}\small\item\em \+[Nuova \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula}] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per creare un nuovo docente {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} \end{DoxyCompactList}\item 
-Table\+View$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_ab7cfab2e7155e3a5857568d026c25f30}{tabella}}
-\begin{DoxyCompactList}\small\item\em \+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Table\+View}} dove sono listati i docenti \end{DoxyCompactList}\end{DoxyCompactItemize}
+Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a2e6a0f1f9fda2726b2a23fe18accbeea}{txt\+Cognome\+Docente}}
+\item 
+Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_ad60615fdb8d84720c4c49020295fc88e}{txt\+Nome\+Docente}}
+\item 
+Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_aaf597e8dd345f198733be73a0ddd97b8}{txt\+Email\+Docente}}
+\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a105ea5edd1675d616630a58ad55fd341}{btn\+Cerca\+Docenti}}
+\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_aafbe1012a82cd510ed3d7cdf48f092ba}{btn\+Tutti\+Docenti}}
+\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a69f8b267d97f757725170969f9852f29}{btn\+Nuovo\+Docente}}
+\item 
+Table\+View$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a3cec9e0dd6d7ba1ea11ce0249b9bf286}{tabella\+Docenti}}
+\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_af935d20c6b7641747f0d91a60c8a52ea}{col\+Cognome\+Docente}}
+\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_ad04df5f57c18c93767bb598d4cb9b951}{col\+Nome\+Docente}}
+\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a87fb87c51db17005c5171cbfce3e1a73}{col\+Email\+Docente}}
+\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, Void $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a8f5f7b48b642b4939c33f574d1268406}{col\+Azioni\+Docente}}
+\item 
+final Observable\+List$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1DocenteSezione_a83f40408809d70d9b5b71719cabd425c}{lista\+Docenti}} = FXCollections.\+observable\+Array\+List()
+\end{DoxyCompactItemize}
 
 
 \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_doc-constructors}
@@ -61,86 +85,124 @@ it.\+unisa.\+ui.\+Docente\+Sezione.\+Docente\+Sezione (\begin{DoxyParamCaption}{
 \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_ae4834d14150247f58ebfa0cd0f1d85a6}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!azzeraRicerca@{azzeraRicerca}}
+\index{azzeraRicerca@{azzeraRicerca}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{azzeraRicerca()}{azzeraRicerca()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_ae4834d14150247f58ebfa0cd0f1d85a6} 
+void it.\+unisa.\+ui.\+Docente\+Sezione.\+azzera\+Ricerca (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a028541fb8f2e38845f9cdd2011b7e03c}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!caricaDocenti@{caricaDocenti}}
+\index{caricaDocenti@{caricaDocenti}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{caricaDocenti()}{caricaDocenti()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a028541fb8f2e38845f9cdd2011b7e03c} 
+void it.\+unisa.\+ui.\+Docente\+Sezione.\+carica\+Docenti (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a606fc6c83867772eb6bc5c82b47bf6ff}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!cercaDocenti@{cercaDocenti}}
+\index{cercaDocenti@{cercaDocenti}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{cercaDocenti()}{cercaDocenti()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a606fc6c83867772eb6bc5c82b47bf6ff} 
+void it.\+unisa.\+ui.\+Docente\+Sezione.\+cerca\+Docenti (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a33e45cd20bd9fa994c366fca248aaa4e}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!eliminaDocente@{eliminaDocente}}
+\index{eliminaDocente@{eliminaDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{eliminaDocente()}{eliminaDocente()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a33e45cd20bd9fa994c366fca248aaa4e} 
+void it.\+unisa.\+ui.\+Docente\+Sezione.\+elimina\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a3b00a6da87250a6fe882df4ad9be7b32}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!initialize@{initialize}}
 \index{initialize@{initialize}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
 \doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a3b00a6da87250a6fe882df4ad9be7b32} 
 void it.\+unisa.\+ui.\+Docente\+Sezione.\+initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_ade2179f40a4129d804b2a5eaec89b2fa}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!modificaDocente@{modificaDocente}}
+\index{modificaDocente@{modificaDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{modificaDocente()}{modificaDocente()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_ade2179f40a4129d804b2a5eaec89b2fa} 
+void it.\+unisa.\+ui.\+Docente\+Sezione.\+modifica\+Docente (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}}]{docente}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_acf89fc883b6700f6530bbc28db6f6022}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!nuovoDocente@{nuovoDocente}}
+\index{nuovoDocente@{nuovoDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{nuovoDocente()}{nuovoDocente()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_acf89fc883b6700f6530bbc28db6f6022} 
+void it.\+unisa.\+ui.\+Docente\+Sezione.\+nuovo\+Docente (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
 
 
 \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_doc-variable-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_doc-variable-members}
 \doxysubsection{Documentazione dei membri dato}
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a65d911665a12c523192c9db17794a86d}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!azzera@{azzera}}
-\index{azzera@{azzera}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{azzera}{azzera}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a65d911665a12c523192c9db17794a86d} 
-Button it.\+unisa.\+ui.\+Docente\+Sezione.\+azzera\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a105ea5edd1675d616630a58ad55fd341}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!btnCercaDocenti@{btnCercaDocenti}}
+\index{btnCercaDocenti@{btnCercaDocenti}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{btnCercaDocenti}{btnCercaDocenti}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a105ea5edd1675d616630a58ad55fd341} 
+Button it.\+unisa.\+ui.\+Docente\+Sezione.\+btn\+Cerca\+Docenti\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a69f8b267d97f757725170969f9852f29}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!btnNuovoDocente@{btnNuovoDocente}}
+\index{btnNuovoDocente@{btnNuovoDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{btnNuovoDocente}{btnNuovoDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a69f8b267d97f757725170969f9852f29} 
+Button it.\+unisa.\+ui.\+Docente\+Sezione.\+btn\+Nuovo\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_aafbe1012a82cd510ed3d7cdf48f092ba}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!btnTuttiDocenti@{btnTuttiDocenti}}
+\index{btnTuttiDocenti@{btnTuttiDocenti}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{btnTuttiDocenti}{btnTuttiDocenti}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_aafbe1012a82cd510ed3d7cdf48f092ba} 
+Button it.\+unisa.\+ui.\+Docente\+Sezione.\+btn\+Tutti\+Docenti\hspace{0.3cm}{\ttfamily [private]}}
 
-\+[Bottoni di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per azzerare i criteri di ricerca 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a8f5f7b48b642b4939c33f574d1268406}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!colAzioniDocente@{colAzioniDocente}}
+\index{colAzioniDocente@{colAzioniDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{colAzioniDocente}{colAzioniDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a8f5f7b48b642b4939c33f574d1268406} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, Void$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+col\+Azioni\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a0f4d9523676c21059a95f32be14f85bd}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!cerca@{cerca}}
-\index{cerca@{cerca}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{cerca}{cerca}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a0f4d9523676c21059a95f32be14f85bd} 
-Button it.\+unisa.\+ui.\+Docente\+Sezione.\+cerca\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_af935d20c6b7641747f0d91a60c8a52ea}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!colCognomeDocente@{colCognomeDocente}}
+\index{colCognomeDocente@{colCognomeDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{colCognomeDocente}{colCognomeDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_af935d20c6b7641747f0d91a60c8a52ea} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, String$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+col\+Cognome\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a87fb87c51db17005c5171cbfce3e1a73}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!colEmailDocente@{colEmailDocente}}
+\index{colEmailDocente@{colEmailDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{colEmailDocente}{colEmailDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a87fb87c51db17005c5171cbfce3e1a73} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, String$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+col\+Email\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_ad04df5f57c18c93767bb598d4cb9b951}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!colNomeDocente@{colNomeDocente}}
+\index{colNomeDocente@{colNomeDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{colNomeDocente}{colNomeDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_ad04df5f57c18c93767bb598d4cb9b951} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}, String$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+col\+Nome\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
-\+[Bottoni di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per effettuare la ricerca 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a83f40408809d70d9b5b71719cabd425c}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!listaDocenti@{listaDocenti}}
+\index{listaDocenti@{listaDocenti}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{listaDocenti}{listaDocenti}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a83f40408809d70d9b5b71719cabd425c} 
+final Observable\+List$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+lista\+Docenti = FXCollections.\+observable\+Array\+List()\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_acf9691e52b72bdd5bf0f10dee5ad456c}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!cognome@{cognome}}
-\index{cognome@{cognome}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{cognome}{cognome}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_acf9691e52b72bdd5bf0f10dee5ad456c} 
-Text\+Field it.\+unisa.\+ui.\+Docente\+Sezione.\+cognome\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a3cec9e0dd6d7ba1ea11ce0249b9bf286}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!tabellaDocenti@{tabellaDocenti}}
+\index{tabellaDocenti@{tabellaDocenti}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{tabellaDocenti}{tabellaDocenti}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a3cec9e0dd6d7ba1ea11ce0249b9bf286} 
+Table\+View$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+tabella\+Docenti\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a2e6a0f1f9fda2726b2a23fe18accbeea}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!txtCognomeDocente@{txtCognomeDocente}}
+\index{txtCognomeDocente@{txtCognomeDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{txtCognomeDocente}{txtCognomeDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a2e6a0f1f9fda2726b2a23fe18accbeea} 
+Text\+Field it.\+unisa.\+ui.\+Docente\+Sezione.\+txt\+Cognome\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_aaf597e8dd345f198733be73a0ddd97b8}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!txtEmailDocente@{txtEmailDocente}}
+\index{txtEmailDocente@{txtEmailDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{txtEmailDocente}{txtEmailDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_aaf597e8dd345f198733be73a0ddd97b8} 
+Text\+Field it.\+unisa.\+ui.\+Docente\+Sezione.\+txt\+Email\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
-\+[Form di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del cognome del docente 
-
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a49bc3e48155f77080549d56f637380d3}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!email@{email}}
-\index{email@{email}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{email}{email}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a49bc3e48155f77080549d56f637380d3} 
-Text\+Field it.\+unisa.\+ui.\+Docente\+Sezione.\+email\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-\+[Form di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} dell\textquotesingle{}email del docente 
-
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_a9ec1f61cd5dc643dd121a04e55478ba0}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!nome@{nome}}
-\index{nome@{nome}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{nome}{nome}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_a9ec1f61cd5dc643dd121a04e55478ba0} 
-Text\+Field it.\+unisa.\+ui.\+Docente\+Sezione.\+nome\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-\+[Form di Ricerca] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del nome del docente 
-
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_aadf3f52f6cbcd7c4ec7fd7de0ec8963e}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!nuova@{nuova}}
-\index{nuova@{nuova}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{nuova}{nuova}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_aadf3f52f6cbcd7c4ec7fd7de0ec8963e} 
-Button it.\+unisa.\+ui.\+Docente\+Sezione.\+nuova\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-\+[Nuova \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula}] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per creare un nuovo docente {\ttfamily \doxylink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} 
-
-\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_ab7cfab2e7155e3a5857568d026c25f30}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!tabella@{tabella}}
-\index{tabella@{tabella}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
-\doxysubsubsection{\texorpdfstring{tabella}{tabella}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_ab7cfab2e7155e3a5857568d026c25f30} 
-Table\+View$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}$>$ it.\+unisa.\+ui.\+Docente\+Sezione.\+tabella\hspace{0.3cm}{\ttfamily [private]}}
-
-
-
-\+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Table\+View}} dove sono listati i docenti 
+\Hypertarget{classit_1_1unisa_1_1ui_1_1DocenteSezione_ad60615fdb8d84720c4c49020295fc88e}\index{it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}!txtNomeDocente@{txtNomeDocente}}
+\index{txtNomeDocente@{txtNomeDocente}!it.unisa.ui.DocenteSezione@{it.unisa.ui.DocenteSezione}}
+\doxysubsubsection{\texorpdfstring{txtNomeDocente}{txtNomeDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1DocenteSezione_ad60615fdb8d84720c4c49020295fc88e} 
+Text\+Field it.\+unisa.\+ui.\+Docente\+Sezione.\+txt\+Nome\+Docente\hspace{0.3cm}{\ttfamily [private]}}
 
 
 

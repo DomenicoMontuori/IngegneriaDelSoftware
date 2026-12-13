@@ -5,82 +5,165 @@
 Classe che implementa un selettore di ora e minuti sottoforma utilizzando due Text\+Field raggruppati.  
 
 
-
-
-Diagramma delle classi per it.\+unisa.\+ui.\+components.\+Time\+Picker\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=235pt]{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker__inherit__graph}
-\end{center}
-\end{figure}
-
-
-Diagramma di collaborazione per it.\+unisa.\+ui.\+components.\+Time\+Picker:\nopagebreak
-\begin{figure}[H]
-\begin{center}
-\leavevmode
-\includegraphics[width=235pt]{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker__coll__graph}
-\end{center}
-\end{figure}
 \doxysubsubsection*{Membri pubblici}
 \begin{DoxyCompactItemize}
 \item 
-Object\+Property$<$ Local\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a364d8c129a37f62ddbca64725d3ae56d}{get\+Ora}} ()
-\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a5d7c1eb624c61860bc6242b2f1b9dd3a}{Time\+Picker}} (Text\+Field tf\+Ore, Text\+Field tf\+Minuti)
+\begin{DoxyCompactList}\small\item\em Costruisce un \doxylink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}. \end{DoxyCompactList}\item 
+Local\+Time \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a70e83d7543563f4480ef903e8cdbbdd6}{get\+Ora}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il valore del picker. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a104a1f012ec881ddbf8b20919365f9ac}{set\+Ora}} (Local\+Time valore)
+\begin{DoxyCompactList}\small\item\em Imposta il valore del picker. \end{DoxyCompactList}\item 
+Object\+Binding$<$ Local\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a61f6cce94142a1f8e10a4fbc14774cab}{ora\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la binding che contiene il valore del picker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri privati}
+\begin{DoxyCompactItemize}
+\item 
+Local\+Time \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_ac3569eb68500fd6e1dc26a8cfc58d903}{leggi\+Ora}} ()
+\begin{DoxyCompactList}\small\item\em Legge il valore del picker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri privati statici}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_ae7d9d15dd2d6fd834b38573e8ded285e}{solo\+Cifre}} (Text\+Field campo)
+\begin{DoxyCompactList}\small\item\em Imposta il formatter per il campo di testo. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
-final Object\+Property$<$ Local\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a8f55b5257f8c7757ac318ecac00ba9b7}{ora}} = new Simple\+Object\+Property$<$Local\+Time$>$()
+final Object\+Binding$<$ Local\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_abd56b44010aa528d55a3807704acaff6}{ora}}
 \begin{DoxyCompactList}\small\item\em Valore del picker. \end{DoxyCompactList}\item 
-Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a0bb4e6a075fdbb8ff5d73412125c49c9}{tf\+Ore}}
+final Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_adc15a23fc8a91172a8df8f34365c4409}{tf\+Ore}}
 \begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del campo di testo dell\textquotesingle{}ora; \end{DoxyCompactList}\item 
-Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_aacf0c3c45d6d05c0d1a7563c2421277f}{tf\+Minuti}}
+final Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_adcc74fcd4bb1b4cfcccb7c37fe3ed17a}{tf\+Minuti}}
 \begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del campo di testo dei minuti; \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrizione dettagliata}
 Classe che implementa un selettore di ora e minuti sottoforma utilizzando due Text\+Field raggruppati. 
 
+\label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_doc-constructors}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a5d7c1eb624c61860bc6242b2f1b9dd3a}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!TimePicker@{TimePicker}}
+\index{TimePicker@{TimePicker}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
+\doxysubsubsection{\texorpdfstring{TimePicker()}{TimePicker()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a5d7c1eb624c61860bc6242b2f1b9dd3a} 
+it.\+unisa.\+ui.\+components.\+Time\+Picker.\+Time\+Picker (\begin{DoxyParamCaption}\item[{Text\+Field}]{tf\+Ore}{, }\item[{Text\+Field}]{tf\+Minuti}{}\end{DoxyParamCaption})}
+
+
+
+Costruisce un \doxylink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em tf\+Ore} & il Text\+Field per le ore \\
+\hline
+{\em tf\+Minuti} & il Text\+Field per i minuti \\
+\hline
+\end{DoxyParams}
+
+
 \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a364d8c129a37f62ddbca64725d3ae56d}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!getOra@{getOra}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a70e83d7543563f4480ef903e8cdbbdd6}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!getOra@{getOra}}
 \index{getOra@{getOra}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
 \doxysubsubsection{\texorpdfstring{getOra()}{getOra()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a364d8c129a37f62ddbca64725d3ae56d} 
-Object\+Property$<$ Local\+Time $>$ it.\+unisa.\+ui.\+components.\+Time\+Picker.\+get\+Ora (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a70e83d7543563f4480ef903e8cdbbdd6} 
+Local\+Time it.\+unisa.\+ui.\+components.\+Time\+Picker.\+get\+Ora (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
+
+
+Restituisce il valore del picker. 
+
+\begin{DoxyReturn}{Restituisce}
+il valore del picker 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_ac3569eb68500fd6e1dc26a8cfc58d903}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!leggiOra@{leggiOra}}
+\index{leggiOra@{leggiOra}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
+\doxysubsubsection{\texorpdfstring{leggiOra()}{leggiOra()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_ac3569eb68500fd6e1dc26a8cfc58d903} 
+Local\+Time it.\+unisa.\+ui.\+components.\+Time\+Picker.\+leggi\+Ora (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Legge il valore del picker. 
+
+\begin{DoxyReturn}{Restituisce}
+il valore del picker 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a61f6cce94142a1f8e10a4fbc14774cab}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!oraProperty@{oraProperty}}
+\index{oraProperty@{oraProperty}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
+\doxysubsubsection{\texorpdfstring{oraProperty()}{oraProperty()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a61f6cce94142a1f8e10a4fbc14774cab} 
+Object\+Binding$<$ Local\+Time $>$ it.\+unisa.\+ui.\+components.\+Time\+Picker.\+ora\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la binding che contiene il valore del picker. 
+
+\begin{DoxyReturn}{Restituisce}
+la binding che contiene il valore del picker 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a104a1f012ec881ddbf8b20919365f9ac}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!setOra@{setOra}}
+\index{setOra@{setOra}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
+\doxysubsubsection{\texorpdfstring{setOra()}{setOra()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a104a1f012ec881ddbf8b20919365f9ac} 
+void it.\+unisa.\+ui.\+components.\+Time\+Picker.\+set\+Ora (\begin{DoxyParamCaption}\item[{Local\+Time}]{valore}{}\end{DoxyParamCaption})}
+
+
+
+Imposta il valore del picker. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em valore} & il valore del picker \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_ae7d9d15dd2d6fd834b38573e8ded285e}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!soloCifre@{soloCifre}}
+\index{soloCifre@{soloCifre}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
+\doxysubsubsection{\texorpdfstring{soloCifre()}{soloCifre()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_ae7d9d15dd2d6fd834b38573e8ded285e} 
+void it.\+unisa.\+ui.\+components.\+Time\+Picker.\+solo\+Cifre (\begin{DoxyParamCaption}\item[{Text\+Field}]{campo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Imposta il formatter per il campo di testo. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em campo} & il campo di testo \\
+\hline
+\end{DoxyParams}
 
 
 \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_doc-variable-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_doc-variable-members}
 \doxysubsection{Documentazione dei membri dato}
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a8f55b5257f8c7757ac318ecac00ba9b7}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!ora@{ora}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_abd56b44010aa528d55a3807704acaff6}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!ora@{ora}}
 \index{ora@{ora}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
 \doxysubsubsection{\texorpdfstring{ora}{ora}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a8f55b5257f8c7757ac318ecac00ba9b7} 
-final Object\+Property$<$Local\+Time$>$ it.\+unisa.\+ui.\+components.\+Time\+Picker.\+ora = new Simple\+Object\+Property$<$Local\+Time$>$()\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_abd56b44010aa528d55a3807704acaff6} 
+final Object\+Binding$<$Local\+Time$>$ it.\+unisa.\+ui.\+components.\+Time\+Picker.\+ora\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
 Valore del picker. 
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_aacf0c3c45d6d05c0d1a7563c2421277f}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!tfMinuti@{tfMinuti}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_adcc74fcd4bb1b4cfcccb7c37fe3ed17a}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!tfMinuti@{tfMinuti}}
 \index{tfMinuti@{tfMinuti}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
 \doxysubsubsection{\texorpdfstring{tfMinuti}{tfMinuti}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_aacf0c3c45d6d05c0d1a7563c2421277f} 
-Text\+Field it.\+unisa.\+ui.\+components.\+Time\+Picker.\+tf\+Minuti\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_adcc74fcd4bb1b4cfcccb7c37fe3ed17a} 
+final Text\+Field it.\+unisa.\+ui.\+components.\+Time\+Picker.\+tf\+Minuti\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
 \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del campo di testo dei minuti; 
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a0bb4e6a075fdbb8ff5d73412125c49c9}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!tfOre@{tfOre}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_adc15a23fc8a91172a8df8f34365c4409}\index{it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}!tfOre@{tfOre}}
 \index{tfOre@{tfOre}!it.unisa.ui.components.TimePicker@{it.unisa.ui.components.TimePicker}}
 \doxysubsubsection{\texorpdfstring{tfOre}{tfOre}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_a0bb4e6a075fdbb8ff5d73412125c49c9} 
-Text\+Field it.\+unisa.\+ui.\+components.\+Time\+Picker.\+tf\+Ore\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker_adc15a23fc8a91172a8df8f34365c4409} 
+final Text\+Field it.\+unisa.\+ui.\+components.\+Time\+Picker.\+tf\+Ore\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
