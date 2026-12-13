@@ -24,12 +24,12 @@
 
     <HBox spacing="14.0">
         <VBox spacing="6.0" HBox.hgrow="ALWAYS">
-            <Label styleClass="field-label" text="Nome" />
-            <TextField fx:id="campoNome" maxWidth="Infinity" promptText="Nome" />
-        </VBox>
-        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
             <Label styleClass="field-label" text="Cognome" />
             <TextField fx:id="campoCognome" maxWidth="Infinity" promptText="Cognome" />
+        </VBox>
+        <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="Nome" />
+            <TextField fx:id="campoNome" maxWidth="Infinity" promptText="Nome" />
         </VBox>
     </HBox>
 
