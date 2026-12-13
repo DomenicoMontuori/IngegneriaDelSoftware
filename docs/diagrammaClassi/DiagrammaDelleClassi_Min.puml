@@ -1,0 +1,571 @@
+@startuml DiagrammaDelleClassi_Min
+'Start Claude style
+skinparam classAttributeIconSize 10
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 12
+skinparam packageStyle rectangle
+skinparam nodesep 40
+skinparam ranksep 80
+skinparam ArrowThickness 1
+skinparam linetype ortho
+
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #34495E
+  HeaderBackgroundColor #D6E4F0
+  FontStyle bold
+  BackgroundColor<<ExternalLibraries>> #F2F2F2
+  HeaderBackgroundColor<<ExternalLibraries>> #E0E0E0
+  BorderColor<<ExternalLibraries>> #999999
+}
+skinparam package {
+  BackgroundColor #FAFAFA
+  BorderColor #7F8C8D
+  FontStyle bold
+}
+hide empty members
+hide <<ExternalLibraries>> stereotype
+'End Claude style
+
+class "Application" as Application <<ExternalLibraries>> {}
+class "Exception" as JavaException <<ExternalLibraries>> {}
+class "javafx.scene.layout.BorderPane" as JavaFxBorderPane <<ExternalLibraries>> {}
+class "javafx.scene.layout.VBox" as JavaFxVBox <<ExternalLibraries>> {}
+
+class Main {
+    +start(Stage stage) : void
+    {static} +main(String[] args) : void
+}
+package "models" {
+    class "Prenotazione" as Prenotazione {
+        +Prenotazione(Integer idPrenotazione, String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine, Integer idRicorrenza, LocalDate fineRicorrenza)
+        +Prenotazione(String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine)
+        +Prenotazione(String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine, LocalDate fineRicorrenza)
+        -idPrenotazione : Integer
+        -aulaCodice : String
+        -docenteEmail : String
+        -denominazione : String
+        -tipo : String
+        -inizio : LocalDateTime
+        -fine : LocalDateTime
+        -fineRicorrenza : LocalDate
+        -idRicorrenza : Integer
+        +getIdPrenotazione() : Integer
+        +setIdPrenotazione(Integer id) : void
+        +getAulaCodice() : String
+        +setAulaCodice(String aulaCodice) : void
+        +getDocenteEmail() : String
+        +setDocenteEmail(String docenteEmail) : void
+        +getDenominazione() : String
+        +setDenominazione(String denominazione) : void
+        +getTipo() : String
+        +setTipo(String tipo) : void
+        +getInizio() : LocalDateTime
+        +setInizio(LocalDateTime inizio) : void
+        +getFine() : LocalDateTime
+        +setFine(LocalDateTime fine) : void
+        +getFineRicorrenza() : LocalDate
+        +setFineRicorrenza(LocalDate fineRicorrenza) : void
+        +getIdRicorrenza() : Integer
+        +setIdRicorrenza(Integer id) : void
+        +toString() : String
+    }
+    class "Docente" as Docente {
+        -email : String {readOnly}
+        -nome : String
+        -cognome : String
+        +Docente(String email, String nome, String cognome)
+        +getEmail() : String
+        +getNome() : String
+        +setNome(String nome) : void
+        +getCognome() : String
+        +setCognome(String cognome) : void
+        +toString() : String
+    }
+    class "Aula" as Aula {
+        -codice : String {readOnly}
+        -nome : String
+        -edificio : String
+        -piano : int
+        -capienza : int
+        +Aula(String codice, String nome, String edificio, int piano, int capienza)
+        +getCodice() : String
+        +getNome() : String
+        +setNome(String nome) : void
+        +getEdificio() : String
+        +setEdificio(String edificio) : void
+        +getCapienza() : int
+        +setCapienza(int capienza) : void
+        +getPiano() : int
+        +setPiano(int piano) : void
+        +toString() : String
+    }
+}
+
+package "exception" {
+    class "ConflictsEccezione" as ConflictsEccezione {
+        -message : String
+        -conflitti : Set<Integer>
+        +ConflictsEccezione(String message, Set<Integer> conflitti)
+        +getMessage() : String
+        +getConflitti() : Set<Integer>
+    }
+    class "ErroreEccezione" as ErroreEccezione {
+        -message : String
+        +ErroreEccezione(String message)
+        +ErroreEccezione(String message, Throwable e)
+        +getMessage() : String
+    }
+}
+package "db" {
+    class "Archivio" as Archivio {
+        {static} +gestioneArchivio : Archivio
+        -conn : Connection {readOnly}
+        -aula : AulaArchivio
+        -docente : DocenteArchivio
+        -prenotazione : PrenotazioneArchivio
+        +Archivio(String db)
+        +insertAula(Aula aula) : Aula
+        +insertDocente(Docente docente) : Docente
+        +insertPrenotazione(Prenotazione prenotazione) : Prenotazione
+        +insertSerie(Prenotazione prima_prenotazione) : Iterable<Prenotazione>
+        +editAula(Aula aula_modificata) : Aula
+        +editDocente(Docente docente_modificata) : Docente
+        +editPrenotazione(Prenotazione prenotazione_modificata) : Prenotazione
+        +removeAula(Aula aula_da_rimuovere) : Aula
+        +removeDocente(Docente docente_da_rimuovere) : Docente
+        +removePrenotazione(Prenotazione prenotazione_da_rimuovere) : Prenotazione
+        +removeSerie(int idSerie, LocalDateTime data_di_inizio) : boolean
+        +getAule() : Iterable<Aula>
+        +getDocenti() : Iterable<Docente>
+        +getPrenotazioni() : Iterable<Prenotazione>
+        +getPrenotazioni(LocalDateTime dataEOraFine) : Iterable<Prenotazione>
+        +getPrenotazioni(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable<Prenotazione>
+        +getPrenotazioniInCorso() : Iterable<Prenotazione>
+        +getPrenotazione(Integer id) : Prenotazione
+        +getAuleLibere(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable< Aula >
+        +getAuleLibere() : Iterable<Aula>
+        +getDocentiLiberi(LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine) : Iterable<Docente>
+        +getDocentiLiberi() : Iterable<Docente>
+    }
+
+    interface "ArchivioSingolo<T>" as ArchivioSingolo {
+        +insert(T obj) : T
+        +edit(T obj) : T
+        +remove(T obj) : T
+        +getAll() : Iterable<T>
+    }
+    class "DocenteArchivio" as DocenteArchivio {
+        -conn : Connection {readOnly}
+        -sql_init : String {readOnly}
+        ~DocenteArchivio(Connection conn)
+        +insert(Docente docente) : Docente
+        +edit(Docente docente_modificata) : Docente
+        +remove(Docente docente_da_rimuovere) : Docente
+        +getAll() : Iterable<Docente>
+    }
+    class "AulaArchivio" as AulaArchivio {
+        -conn : Connection {readOnly}
+        -sql_init : String {readOnly}
+        ~AulaArchivio(Connection conn)
+        +insert(Aula aula) : Aula
+        +edit(Aula aula_modificata) : Aula
+        +remove(Aula aula_da_rimuovere) : Aula
+        +getAll() : Iterable<Aula>
+    }
+    class "PrenotazioneArchivio" as PrenotazioneArchivio {
+        -conn : Connection {readOnly}
+        -sql_init : String {readOnly}
+        {static} -DateTimeFMT : DateTimeFormatter {readOnly}
+        {static} -DateFMT : DateTimeFormatter {readOnly}
+        ~PrenotazioneArchivio(Connection conn)
+        +insert(Prenotazione prenotazione) : Prenotazione
+        +insertSerie(Prenotazione prima_prenotazione) : Iterable<Prenotazione>
+        +edit(Prenotazione prenotazione_modificata) : Prenotazione
+        +remove(Prenotazione prenotazione_da_rimuovere) : Prenotazione
+        +removeSerie(int idSerie, LocalDateTime data_di_inizio) : boolean
+        +getAll() : Iterable<Prenotazione>
+        +generaOccorrenze(Prenotazione p) : List<TuplaIntervallo>
+        -getSerieShort(Integer idSerie) : List<TuplaIdInizio>
+        +get(Integer Id) : Prenotazione
+        +getInCorso() : Iterable<Prenotazione>
+        +getSerie(Integer idRicorrenza) : Iterable<Prenotazione>
+        +trovaConflitti(Prenotazione p, List<TuplaIntervallo> occorrenze, Set<Integer> esclusiDaiCheck) : Set<Integer>
+    }
+    class "TuplaIdInizio" as TuplaIdInizio {
+        ~id : int {readOnly}
+        ~inizio : LocalDateTime {readOnly}
+        ~TuplaIdInizio(int id, LocalDateTime inizio)
+    }
+    class "TuplaIntervallo" as TuplaIntervallo {
+        ~inizio : LocalDateTime {readOnly}
+        ~fine : LocalDateTime {readOnly}
+        ~TuplaIntervallo(LocalDateTime inizio, LocalDateTime fine)
+    }
+}
+
+package "ui" as PkUi {
+    class "NavBar" as NavBar {
+        -tema : String
+        -btnHome : Button
+        -btnAule : Button
+        -btnDocenti : Button
+        -btnPrenotazioni : Button
+        -comboTema : ComboBox<String>
+        -onNavigate : Consumer<String> {readOnly}
+        +NavBar(Consumer<String> onNavigate)
+        -initialize() : void
+        -seleziona(String sezione, Button attivo) : void
+        -applicaTema(Scene scene) : void
+    }
+    class "HomeSezione" as HomeSezione {
+        -lblDataOra : Label
+        -lblAuleLibere : Label
+        -lblAulePrenotate : Label
+        -lblDocentiLiberi : Label
+        -lblDocentiOccupati : Label
+        -tabellaInCorso : TableView<Prenotazione>
+        -colAula : TableColumn<Prenotazione,String>
+        -colAttivita : TableColumn<Prenotazione,String>
+        -colDocente : TableColumn<Prenotazione,String>
+        -colOrario : TableColumn<Prenotazione,String>
+        +HomeSezione()
+        -initialize() : void
+        +update() : void
+        -azzera() : void
+        {static} -conta(Iterable<?> elementi) : int
+    }
+    class "AulaSezione" as AulaSezione {
+        -txtCodiceAula : TextField
+        -txtNomeAula : TextField
+        -txtCapienzaMinima : TextField
+        -txtEdificio : TextField
+        -txtPiano : TextField
+        -btnCercaAule : Button
+        -btnTutteAule : Button
+        -btnNuovaAula : Button
+        -tabellaAule : TableView<Aula>
+        -colCodiceAula : TableColumn<Aula,String>
+        -colNomeAula : TableColumn<Aula,String>
+        -colEdificioAula : TableColumn<Aula,String>
+        -colPianoAula : TableColumn<Aula,String>
+        -colCapienzaAula : TableColumn<Aula,String>
+        -colAzioniAula : TableColumn<Aula,Void>
+        -listaAule : ObservableList<Aula> {readOnly}
+        +AulaSezione()
+        -initialize() : void
+        -caricaAule() : void
+        -cercaAule() : void
+        -azzeraRicerca() : void
+        -nuovaAula() : void
+        -modificaAula(Aula aula) : void
+        -eliminaAula(Aula aula) : void
+    }
+    
+    class "DocenteSezione" as DocenteSezione {
+        -txtCognomeDocente : TextField
+        -txtNomeDocente : TextField
+        -txtEmailDocente : TextField
+        -btnCercaDocenti : Button
+        -btnTuttiDocenti : Button
+        -btnNuovoDocente : Button
+        -tabellaDocenti : TableView<Docente>
+        -colCognomeDocente : TableColumn<Docente,String>
+        -colNomeDocente : TableColumn<Docente,String>
+        -colEmailDocente : TableColumn<Docente,String>
+        -colAzioniDocente : TableColumn<Docente,Void>
+        -listaDocenti : ObservableList<Docente> {readOnly}
+        +DocenteSezione()
+        -initialize() : void
+        -caricaDocenti() : void
+        -cercaDocenti() : void
+        -azzeraRicerca() : void
+        -nuovoDocente() : void
+        -modificaDocente(Docente docente) : void
+        -eliminaDocente(Docente docente) : void
+    }
+    class "PrenotazioneSezione" as PrenotazioneSezione {
+        -filtroAula : ComboBox<Aula>
+        -filtroDocente : ComboBox<Docente>
+        -txtAttivita : TextField
+        -btnDisponibilita : Button
+        -btnNuovaPrenotazione : Button
+        -btnFiltraPrenotazioni : Button
+        -btnAzzeraFiltri : Button
+        -tabellaPrenotazioni : TableView<Prenotazione>
+        -colInizio : TableColumn<Prenotazione,String>
+        -colFine : TableColumn<Prenotazione,String>
+        -colAulaPrenotazione : TableColumn<Prenotazione,String>
+        -colDocentePrenotazione : TableColumn<Prenotazione,String>
+        -colTipoAttivita : TableColumn<Prenotazione,String>
+        -colDenominazione : TableColumn<Prenotazione,String>
+        -colRicorrenza : TableColumn<Prenotazione,String>
+        -colAzioniPrenotazione : TableColumn<Prenotazione,Void>
+        -lista : ObservableList<Prenotazione> {readOnly}
+        +PrenotazioneSezione()
+        -initialize() : void
+        -caricaFiltri() : void
+        -azzeraFiltri() : void
+        -aggiorna() : void
+        -apri(Prenotazione prenotazione) : void
+        -elimina(Prenotazione p) : void
+    }
+    class "UiUtility" as UiUtility {
+        {static} +DATA : DateTimeFormatter {readOnly}
+        {static} +load(Object controller, String nome) : Parent
+        {static} +colonna(TableColumn<T,String> column, Function<T,String> valore) : void
+        {static} +azioni(TableColumn<T,Void> column, Consumer<T> modifica, Consumer<T> elimina) : void
+        {static} +scelta(ComboBox<T> combo, Function<T,String> etichetta) : void
+        {static} +mostraDialog(Node chiamante, Parent contenuto, Consumer<T> onClose) : void
+        {static} +chiudiDialog(Node pulsante, T risultato) : void
+        {static} +mostraMessaggio(Node chiamante, String titolo, String messaggio) : void
+    }
+    package "dialogs" {
+        class "DialogPrenotazione" as DialogPrenotazione {
+            -titoloDialogPrenotazione : Label
+            -dataInizio : DatePicker
+            -dataFine : DatePicker
+            -termineRicorrenza : DatePicker
+            -oreInizio : TextField
+            -minutiInizio : TextField
+            -oreFine : TextField
+            -minutiFine : TextField
+            -tipoAttivita : TextField
+            -denominazione : TextField
+            -sceltaAula : ComboBox<Aula>
+            -sceltaDocente : ComboBox<Docente>
+            -checkRicorrente : CheckBox
+            -btnAnnulla : Button
+            -btnSalva : Button
+            -btnCercaDisponibili : Button
+            -pickerInizio : DateTimePicker
+            -pickerFine : DateTimePicker
+            -originale : Prenotazione
+            +DialogPrenotazione()
+            +DialogPrenotazione(Prenotazione prenotazione)
+            -initialize() : void
+            -carica() : void
+            -selezionaAula(String codice) : void
+            -cercaDisponibili() : void
+            -salva() : void
+        }
+
+        class "DialogAula" as DialogAula {
+            -titoloDialogAula : Label
+            -campoCodice : TextField
+            -campoNome : TextField
+            -campoEdificio : TextField
+            -campoPiano : TextField
+            -campoCapienza : TextField
+            -messaggioAula : Label
+            -btnAnnulla : Button
+            -btnSalva : Button
+            +DialogAula()
+            +DialogAula(Aula aula)
+            -initialize() : void
+            -annulla() : void
+            -mostraErrore(String testo) : void
+            -salvaAula() : void
+        }
+        class "DialogDocente" as DialogDocente {
+            -titoloDialogDocente : Label
+            -campoNome : TextField
+            -campoCognome : TextField
+            -campoEmail : TextField
+            -messaggioDocente : Label
+            -btnAnnulla : Button
+            -btnSalva : Button
+            +DialogDocente()
+            +DialogDocente(Docente docente)
+            -initialize() : void
+            -annulla() : void
+            -mostraErrore(String testo) : void
+            -salvaDocente() : void
+        }
+
+        class "DialogAuleDisponibili" as DialogAuleDisponibili {
+            -btnChiudi : Button
+            -dataInizio : DatePicker
+            -dataFine : DatePicker
+            -oreInizio : TextField
+            -minutiInizio : TextField
+            -oreFine : TextField
+            -minutiFine : TextField
+            -capienzaMinima : TextField
+            -btnCerca : Button
+            -tabellaDisponibili : TableView<Aula>
+            -colCodice : TableColumn<Aula,String>
+            -colNome : TableColumn<Aula,String>
+            -colEdificio : TableColumn<Aula,String>
+            -colCapienza : TableColumn<Aula,String>
+            -pickerInizio : DateTimePicker
+            -pickerFine : DateTimePicker
+            -listaAuleDisponibili : ObservableList<Aula> {readOnly}
+            +DialogAuleDisponibili()
+            +DialogAuleDisponibili(LocalDateTime inizio, LocalDateTime fine)
+            -initialize() : void
+            -cercaAuleDisponibili() : void
+        }
+        class "DialogConfermaEliminazione" as DialogConfermaEliminazione {
+            -titoloConferma : Label
+            -testoConferma : Label
+            -titoloElementi : Label
+            -listaElementi : ListView<Prenotazione>
+            -avvisoConferma : Label
+            -btnAnnulla : Button
+            -btnConferma : Button
+            +DialogConfermaEliminazione(Aula aula, List<Prenotazione> prenotazioni)
+            +DialogConfermaEliminazione(Docente docente, List<Prenotazione> prenotazioni)
+            -initialize() : void
+            -inizializzaLista(List<Prenotazione> prenotazioni) : void
+        }
+        class "DialogConfermaElPrenotazioni" as DialogConfermaElPrenotazioni {
+            -radioSingola : RadioButton
+            -radioSerie : RadioButton
+            -listaOccorrenze : ListView<Prenotazione>
+            -btnConferma : Button
+            -btnAnnulla : Button
+            -selezionata : Prenotazione {readOnly}
+            -successive : List<Prenotazione> {readOnly}
+            +DialogConfermaElPrenotazioni(Prenotazione selezionata, Iterable<Prenotazione> prenotazioni)
+            -initialize() : void
+            -aggiornaLista() : void
+        }
+    }
+    package "components" {
+        class "TimePicker" as TimePicker {
+            -ora : ObjectBinding<LocalTime> {readOnly}
+            -tfOre : TextField {readOnly}
+            -tfMinuti : TextField {readOnly}
+            +TimePicker(TextField tfOre, TextField tfMinuti)
+            +getOra() : LocalTime
+            +setOra(LocalTime valore) : void
+            +oraProperty() : ObjectBinding<LocalTime>
+            -leggiOra() : LocalTime
+            {static} -soloCifre(TextField campo) : void
+        }
+        class "DateTimePicker" as DateTimePicker {
+            -data : ObjectBinding<LocalDateTime> {readOnly}
+            -datePicker : DatePicker {readOnly}
+            -timePicker : TimePicker {readOnly}
+            +DateTimePicker(DatePicker datePicker, TextField tfOre, TextField tfMinuti)
+            +getData() : LocalDateTime
+            +setData(LocalDateTime valore) : void
+            +dataProperty() : ObjectBinding<LocalDateTime>
+            -leggiData() : LocalDateTime
+        }
+    }
+}
+
+'Applicazione ed eccezioni
+Application <|-- Main
+JavaException <|-- ErroreEccezione
+ErroreEccezione <|-- ConflictsEccezione
+
+' Sezioni UI
+JavaFxBorderPane <|-- NavBar
+JavaFxBorderPane <|-- HomeSezione
+JavaFxBorderPane <|-- AulaSezione
+JavaFxBorderPane <|-- DocenteSezione
+JavaFxBorderPane <|-- PrenotazioneSezione
+
+' Dialog
+JavaFxVBox <|-- DialogAula
+JavaFxVBox <|-- DialogDocente
+JavaFxVBox <|-- DialogPrenotazione
+JavaFxVBox <|-- DialogAuleDisponibili
+JavaFxVBox <|-- DialogConfermaEliminazione
+JavaFxVBox <|-- DialogConfermaElPrenotazioni
+
+'Realizzazione
+ArchivioSingolo <|.. AulaArchivio
+ArchivioSingolo <|.. DocenteArchivio
+ArchivioSingolo <|.. PrenotazioneArchivio
+
+'Composizione
+Archivio *-- "1" AulaArchivio
+Archivio *-- "1" DocenteArchivio
+Archivio *-- "1" PrenotazioneArchivio
+DateTimePicker *-- "1" TimePicker
+DialogPrenotazione *-- "2" DateTimePicker
+DialogAuleDisponibili *-- "2" DateTimePicker
+
+'Associazioni
+DialogPrenotazione --> "0..1" Prenotazione : originale
+DialogConfermaElPrenotazioni --> "1" Prenotazione : selezionata
+DialogConfermaElPrenotazioni --> "*" Prenotazione : successive
+
+'Classi interne
+PrenotazioneArchivio +-- TuplaIdInizio
+PrenotazioneArchivio +-- TuplaIntervallo
+
+'Dipendenze Main -> ui
+Main ..> NavBar
+Main ..> HomeSezione
+Main ..> AulaSezione
+Main ..> DocenteSezione
+Main ..> PrenotazioneSezione
+
+'Dipendenze ui -> dialogs
+AulaSezione ..> DialogAula
+AulaSezione ..> DialogConfermaEliminazione
+DocenteSezione ..> DialogDocente
+DocenteSezione ..> DialogConfermaEliminazione
+PrenotazioneSezione ..> DialogPrenotazione
+PrenotazioneSezione ..> DialogAuleDisponibili
+PrenotazioneSezione ..> DialogConfermaElPrenotazioni
+DialogPrenotazione ..> DialogAuleDisponibili
+
+'Dipendenze ui -> Archivio
+HomeSezione ..> Archivio
+AulaSezione ..> Archivio
+DocenteSezione ..> Archivio
+PrenotazioneSezione ..> Archivio
+DialogAula ..> Archivio
+DialogDocente ..> Archivio
+DialogPrenotazione ..> Archivio
+DialogAuleDisponibili ..> Archivio
+
+'Dipendenze ui -> models
+HomeSezione ..> Prenotazione
+AulaSezione ..> Aula
+AulaSezione ..> Prenotazione
+DocenteSezione ..> Docente
+DocenteSezione ..> Prenotazione
+PrenotazioneSezione ..> Aula
+PrenotazioneSezione ..> Docente
+PrenotazioneSezione ..> Prenotazione
+DialogAula ..> Aula
+DialogDocente ..> Docente
+DialogPrenotazione ..> Aula
+DialogPrenotazione ..> Docente
+DialogAuleDisponibili ..> Aula
+DialogConfermaEliminazione ..> Aula
+DialogConfermaEliminazione ..> Docente
+DialogConfermaEliminazione ..> Prenotazione
+
+'Dipendenze ui -> eccezioni
+PrenotazioneSezione ..> ConflictsEccezione
+
+'Dipendenze db -> models
+Archivio ..> Aula
+Archivio ..> Docente
+Archivio ..> Prenotazione
+AulaArchivio ..> Aula
+DocenteArchivio ..> Docente
+PrenotazioneArchivio ..> Prenotazione
+
+'Dipendenze db -> eccezioni
+ArchivioSingolo ..> ErroreEccezione
+Archivio ..> ErroreEccezione
+Archivio ..> ConflictsEccezione
+AulaArchivio ..> ErroreEccezione
+DocenteArchivio ..> ErroreEccezione
+PrenotazioneArchivio ..> ErroreEccezione
+PrenotazioneArchivio ..> ConflictsEccezione
+
+note "UiUtility è usata da NavBar, sezioni e dialog." as N
+N .. UiUtility
+@enduml
