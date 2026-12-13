@@ -279,7 +279,7 @@ public class Prenotazione {
         sb.append(";");
 
         sb.append(this.getFine().toString());
-        
+
         if (this.getIdRicorrenza()!=null) {
             sb.append(";");
             sb.append(this.getIdRicorrenza());
