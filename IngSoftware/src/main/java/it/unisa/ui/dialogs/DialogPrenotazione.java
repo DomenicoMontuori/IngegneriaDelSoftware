@@ -1,12 +1,12 @@
 package it.unisa.ui.dialogs;
 
 import it.unisa.db.Archivio;
+import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
 import it.unisa.models.Prenotazione;
 import it.unisa.ui.UiUtility;
 import it.unisa.ui.components.DateTimePicker;
-import it.unisa.exception.ErroreEccezione;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -19,7 +19,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.Dialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
@@ -74,9 +73,9 @@ public class DialogPrenotazione extends VBox {
 	 */
     private Prenotazione originale;
 
-	/**
-	 * Costruttore di default.
-	 */
+    /**
+     * Costruttore di default.
+     */
     public DialogPrenotazione() {
         getChildren().setAll(UiUtility.load(this, "dialogPrenotazione.fxml"));
     }
@@ -85,7 +84,7 @@ public class DialogPrenotazione extends VBox {
      * @param aula Aula da precompilare
      * @param inizio Inizio dell'intervallo da precompilare
      * @param fine Fine dell'intervallo da precompilare
-    */
+     */
     public DialogPrenotazione(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
         this();
         if (aula != null) selezionaAula(aula.getCodice());
@@ -94,8 +93,9 @@ public class DialogPrenotazione extends VBox {
     }
 
     /**
-	 * Precompila i dati, mantenendo l'identificativo dell'eventuale prenotazione esistente.
-	 */
+     * Precompila i dati, mantenendo l'identificativo dell'eventuale prenotazione esistente.
+     * @param prenotazione La prenotazione da modificare
+     */
     public DialogPrenotazione(Prenotazione prenotazione) {
         this();
         if (prenotazione == null) return;
@@ -120,9 +120,9 @@ public class DialogPrenotazione extends VBox {
         termineRicorrenza.setValue(prenotazione.getFineRicorrenza());
     }
 
-	/**
-	 * Inizializza il dialog.
-	 */
+    /**
+     * Inizializza il dialog.
+     */
     @FXML
     private void initialize() {
         pickerInizio = new DateTimePicker(dataInizio, oreInizio, minutiInizio);
@@ -138,14 +138,14 @@ public class DialogPrenotazione extends VBox {
 
         carica();
 
-        btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(this, null));
+        btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(btnAnnulla, null));
         btnSalva.setOnAction(e -> salva());
         btnCercaDisponibili.setOnAction(e -> cercaDisponibili());
     }
 
-	/**
-	 * Carica i dati dall'archivio.
-	 */
+    /**
+     * Carica i dati dall'archivio.
+     */
     private void carica() {
         if (Archivio.gestioneArchivio == null) return;
 
@@ -172,9 +172,9 @@ public class DialogPrenotazione extends VBox {
         }
     }
 
-	/**
-	 * Seleziona l'aula corrispondente al codice fornito.
-	 */
+    /**
+     * Seleziona l'aula corrispondente al codice fornito.
+     */
     private void selezionaAula(String codice) {
         if (codice == null) return;
         for (Aula a : sceltaAula.getItems()) {
@@ -185,9 +185,9 @@ public class DialogPrenotazione extends VBox {
         }
     }
 
-	/**
-	 * Cerca le aule disponibili nell'intervallo di tempo specificato.
-	 */
+    /**
+     * Cerca le aule disponibili nell'intervallo di tempo specificato.
+     */
     private void cercaDisponibili() {
         LocalDateTime inizio = pickerInizio.getData();
         LocalDateTime fine = pickerFine.getData();
@@ -205,9 +205,9 @@ public class DialogPrenotazione extends VBox {
         });
     }
 
-	/**
-	 * Salva la prenotazione.
-	 */
+    /**
+     * Salva la prenotazione.
+     */
     private void salva() {
         LocalDateTime inizio = pickerInizio.getData();
         LocalDateTime fine = pickerFine.getData();
@@ -247,13 +247,14 @@ public class DialogPrenotazione extends VBox {
                 && originale.getIdRicorrenza() > 0 && termine == null) {
             confermaRimozioneRicorrenza(p);
         } else {
-            UiUtility.chiudiDialog(this, p);
+            UiUtility.chiudiDialog(btnSalva, p);
         }
     }
 
-    /** Mostra le occorrenze che saranno eliminate prima di confermare la modifica.
+    /**
+     * Mostra le occorrenze che saranno eliminate prima di confermare la modifica.
      * @param modificata Prenotazione modificata
-    */
+     */
     private void confermaRimozioneRicorrenza(Prenotazione modificata) {
         if (Archivio.gestioneArchivio == null) {
             UiUtility.mostraMessaggio(this, "Errore", "Archivio non disponibile: impossibile verificare la ricorrenza.");
@@ -276,7 +277,7 @@ public class DialogPrenotazione extends VBox {
         successive.sort(Comparator.comparing(Prenotazione::getInizio));
         UiUtility.<Boolean>mostraDialog(this, new DialogConfermaEliminazione(successive), confermato -> {
             if (Boolean.TRUE.equals(confermato)) {
-                UiUtility.chiudiDialog(this, modificata);
+                UiUtility.chiudiDialog(btnSalva, modificata);
             }
         });
     }

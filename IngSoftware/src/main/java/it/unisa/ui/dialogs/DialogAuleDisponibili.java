@@ -17,12 +17,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TableRow;
-import javafx.scene.input.MouseButton;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Tooltip;
+import javafx.scene.input.MouseButton;
 import javafx.scene.layout.VBox;
 
 public class DialogAuleDisponibili extends VBox {
@@ -76,7 +76,7 @@ public class DialogAuleDisponibili extends VBox {
         pickerFine.setData(oraCorrente.plusHours(1).withMinute(0));
 
         capienzaMinima.setTextFormatter(new TextFormatter<String>(
-                change -> change.getControlNewText().matches("\\d*") ? change : null));
+                change -> change.getControlNewText().matches("[0-9]*") ? change : null));
 
         UiUtility.colonna(colCodice, Aula::getCodice);
         UiUtility.colonna(colNome, Aula::getNome);
@@ -89,13 +89,13 @@ public class DialogAuleDisponibili extends VBox {
             TableRow<Aula> riga = new TableRow<>();
             riga.setOnMouseClicked(e -> {
                 if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 2 && !riga.isEmpty()) {
-                    UiUtility.chiudiDialog(this, riga.getItem());
+                    UiUtility.chiudiDialog(riga, riga.getItem());
                 }
             });
             return riga;
         });
 
-        btnChiudi.setOnAction(e -> UiUtility.chiudiDialog(this, null));
+        btnChiudi.setOnAction(e -> UiUtility.chiudiDialog(btnChiudi, null));
         btnCerca.setOnAction(e -> cercaAuleDisponibili());
     }
 

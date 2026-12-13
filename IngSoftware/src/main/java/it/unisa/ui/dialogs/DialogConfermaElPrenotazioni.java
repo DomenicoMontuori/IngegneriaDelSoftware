@@ -36,17 +36,18 @@ public class DialogConfermaElPrenotazioni extends VBox {
 	 */
     private final List<Prenotazione> successive = new ArrayList<>();
 
-	/**
+    /**
 	 * Costruttore della classe
-	 * @param selezionata La prenotazione selezionata per l'eliminazione
+     * @param selezionata La prenotazione selezionata per l'eliminazione
 	 * @param prenotazioni Le prenotazioni successive a quella selezionata
-	 */
+     */
     public DialogConfermaElPrenotazioni(Prenotazione selezionata, Iterable<Prenotazione> prenotazioni) {
         getChildren().setAll(UiUtility.load(this, "dialogConfermaElPrenotazione.fxml"));
         this.selezionata = selezionata;
         if (selezionata == null) return;
 
         boolean ricorrente = selezionata.getIdRicorrenza() != null && selezionata.getIdRicorrenza() > 0;
+        radioSingola.setSelected(true);
         radioSerie.setDisable(!ricorrente);
 
         if (ricorrente && prenotazioni != null) {
@@ -61,9 +62,9 @@ public class DialogConfermaElPrenotazioni extends VBox {
         aggiornaLista();
     }
 
-	/**
+    /**
 	 * Inizializza il dialog
-	 */
+     */
     @FXML
     private void initialize() {
         listaOccorrenze.setCellFactory(v -> new ListCell<Prenotazione>() {
@@ -75,14 +76,14 @@ public class DialogConfermaElPrenotazioni extends VBox {
         });
 
         radioSerie.selectedProperty().addListener((o, vecchio, nuovo) -> aggiornaLista());
-        btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(this, null));
+        btnAnnulla.setOnAction(e -> UiUtility.chiudiDialog(btnAnnulla, null));
         // false = singola; true = serie futura; null = annullamento
-        btnConferma.setOnAction(e -> UiUtility.chiudiDialog(this, radioSerie.isSelected()));
+        btnConferma.setOnAction(e -> UiUtility.chiudiDialog(btnConferma, radioSerie.isSelected()));
     }
 
-	/**
+    /**
 	 * Aggiorna la lista delle prenotazioni
-	 */
+     */
     private void aggiornaLista() {
         if (selezionata == null) return;
         if (radioSerie.isSelected()) {
