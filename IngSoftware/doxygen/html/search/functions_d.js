@@ -1,5 +1,27 @@
 var searchData=
 [
-  ['tostring_0',['toString',['../classit_1_1unisa_1_1models_1_1Aula.html#a2a6899c5fb133193346d9e3b47f49afb',1,'it.unisa.models.Aula.toString()'],['../classit_1_1unisa_1_1models_1_1Docente.html#aaded7d88d42e214538e00caff256c1f0',1,'it.unisa.models.Docente.toString()'],['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a3c3fe3fae322864735dac1302ebbcdcd',1,'it.unisa.models.Prenotazione.toString()']]],
-  ['trovaconflitti_1',['trovaConflitti',['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#a7452a8bf8cd9260f7cc7cf8e03418f89',1,'it::unisa::db::PrenotazioneArchivio']]]
+  ['salva_0',['salva',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a4e91ef859093c4ab2d6988daf6767ae8',1,'it::unisa::ui::dialogs::DialogPrenotazione']]],
+  ['salvaaula_1',['salvaAula',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAula.html#aff5bb7dd0a8837acc26aec161bee5c43',1,'it::unisa::ui::dialogs::DialogAula']]],
+  ['salvadocente_2',['salvaDocente',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogDocente.html#aab3cb58f9e9f720216f7c23c10115ac9',1,'it::unisa::ui::dialogs::DialogDocente']]],
+  ['scelta_3',['scelta',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#a8f8e9bb507186e77c445f77bdd1c82ce',1,'it::unisa::ui::UiUtility']]],
+  ['seleziona_4',['seleziona',['../classit_1_1unisa_1_1ui_1_1NavBar.html#a0f76f3d7742e92a79fdc17e35c79e29e',1,'it::unisa::ui::NavBar']]],
+  ['selezionaaula_5',['selezionaAula',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a46eb3d4ff493d97f57dd5e33cbf19d4b',1,'it::unisa::ui::dialogs::DialogPrenotazione']]],
+  ['setaulacodice_6',['setAulaCodice',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a92721206ed6d368bb5382481c0769b2c',1,'it::unisa::models::Prenotazione']]],
+  ['setcapienza_7',['setCapienza',['../classit_1_1unisa_1_1models_1_1Aula.html#a5a16bb0586ddd82c3d62fc545bedd861',1,'it::unisa::models::Aula']]],
+  ['setcognome_8',['setCognome',['../classit_1_1unisa_1_1models_1_1Docente.html#acabdb434ce0a614c7ef72f6b7bfe76fe',1,'it::unisa::models::Docente']]],
+  ['setdata_9',['setData',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#acda8c7a42bf90140ca42af60c6459a8e',1,'it::unisa::ui::components::DateTimePicker']]],
+  ['setdenominazione_10',['setDenominazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a1828360e6eb74bf4a953177b513be06b',1,'it::unisa::models::Prenotazione']]],
+  ['setdocenteemail_11',['setDocenteEmail',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a6d0df35125b388d3c09deb97a46f490e',1,'it::unisa::models::Prenotazione']]],
+  ['setedificio_12',['setEdificio',['../classit_1_1unisa_1_1models_1_1Aula.html#a9a39a785a553bfe217d0a375324ed38b',1,'it::unisa::models::Aula']]],
+  ['setfine_13',['setFine',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aca9c7c579b71d733fff4243530a31c4a',1,'it::unisa::models::Prenotazione']]],
+  ['setfinericorrenza_14',['setFineRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#a0c2bb95fd6977cc5eaea6f8105ad06bd',1,'it::unisa::models::Prenotazione']]],
+  ['setidprenotazione_15',['setIdPrenotazione',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ae4d0ef002eeeb1c6def3ea1d2cb50d8d',1,'it::unisa::models::Prenotazione']]],
+  ['setidricorrenza_16',['setIdRicorrenza',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#afa51a1b9839062a24b44e4022bdcaab5',1,'it::unisa::models::Prenotazione']]],
+  ['setinizio_17',['setInizio',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#aaf0517ab23648d287b5deb1dec41a5ba',1,'it::unisa::models::Prenotazione']]],
+  ['setnome_18',['setNome',['../classit_1_1unisa_1_1models_1_1Aula.html#ad5709d44dda689edeb5c0239b5422efe',1,'it.unisa.models.Aula.setNome()'],['../classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3',1,'it.unisa.models.Docente.setNome()']]],
+  ['setora_19',['setOra',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#a104a1f012ec881ddbf8b20919365f9ac',1,'it::unisa::ui::components::TimePicker']]],
+  ['setpiano_20',['setPiano',['../classit_1_1unisa_1_1models_1_1Aula.html#ab5249dc08885af9ea52509beceb4d917',1,'it::unisa::models::Aula']]],
+  ['settipo_21',['setTipo',['../classit_1_1unisa_1_1models_1_1Prenotazione.html#ac42991e949561618a41b5b9d159c9f1e',1,'it::unisa::models::Prenotazione']]],
+  ['solocifre_22',['soloCifre',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#ae7d9d15dd2d6fd834b38573e8ded285e',1,'it::unisa::ui::components::TimePicker']]],
+  ['start_23',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]]
 ];

@@ -135,57 +135,38 @@ Diagramma di collaborazione per it.unisa.ui.NavBar:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:a9c6bd479e206428141feee91fcc6ef68" id="r_a9c6bd479e206428141feee91fcc6ef68"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9c6bd479e206428141feee91fcc6ef68">NavBar</a> ()</td></tr>
-<tr class="memdesc:a9c6bd479e206428141feee91fcc6ef68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della barra di navigazione.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
-Membri pubblici statici</h2></td></tr>
-<tr class="memitem:af68a82f71b98b1df9e26fcb8747d59c2" id="r_af68a82f71b98b1df9e26fcb8747d59c2"><td class="memItemLeft">static Parent&#160;</td><td class="memItemRight"><a class="el" href="#af68a82f71b98b1df9e26fcb8747d59c2">load</a> (Object controller, String nome)</td></tr>
-<tr class="memdesc:af68a82f71b98b1df9e26fcb8747d59c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica uno degli FXML esistenti collegando il relativo controller.  <br /></td></tr>
-<tr class="memitem:a4d6e1e00444b899e9c693223d8001e99" id="r_a4d6e1e00444b899e9c693223d8001e99"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a4d6e1e00444b899e9c693223d8001e99">colonna</a> (TableColumn&lt; T, String &gt; column, Function&lt; T, String &gt; valore)</td></tr>
-<tr class="memdesc:a4d6e1e00444b899e9c693223d8001e99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una stringa.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
-Attributi pubblici statici</h2></td></tr>
-<tr class="memitem:a5d1976f2ea61fd6007fdf93c39c01b8b" id="r_a5d1976f2ea61fd6007fdf93c39c01b8b"><td class="memItemLeft">static final DateTimeFormatter&#160;</td><td class="memItemRight"><a class="el" href="#a5d1976f2ea61fd6007fdf93c39c01b8b">DATA</a> = DateTimeFormatter.ofPattern(&quot;dd/MM/uuuu HH:mm&quot;)</td></tr>
-<tr class="memdesc:a5d1976f2ea61fd6007fdf93c39c01b8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formato della data da usare nei vari controller.  <br /></td></tr>
+<tr class="memitem:af8ae6915f2e454edb4fdd6eb2115887d" id="r_af8ae6915f2e454edb4fdd6eb2115887d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af8ae6915f2e454edb4fdd6eb2115887d">NavBar</a> (Consumer&lt; String &gt; onNavigate)</td></tr>
+<tr class="memdesc:af8ae6915f2e454edb4fdd6eb2115887d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruttore della barra di navigazione.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Membri privati</h2></td></tr>
 <tr class="memitem:a0a649aedde0205e397e225802fc3c9bf" id="r_a0a649aedde0205e397e225802fc3c9bf"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0a649aedde0205e397e225802fc3c9bf">initialize</a> ()</td></tr>
-<tr class="memitem:a169724b44e30ffabfb9905b0321fb3d7" id="r_a169724b44e30ffabfb9905b0321fb3d7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a169724b44e30ffabfb9905b0321fb3d7">show</a> (Parent contenuto, Button attivo)</td></tr>
-<tr class="memdesc:a169724b44e30ffabfb9905b0321fb3d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra il contenuto della pagina e imposta il pulsante attivo.  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
-Membri privati statici</h2></td></tr>
-<tr class="memitem:aabe36564d434139115610fe2136b0d35" id="r_aabe36564d434139115610fe2136b0d35"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aabe36564d434139115610fe2136b0d35">applicaTema</a> (Scene scene)</td></tr>
-<tr class="memdesc:aabe36564d434139115610fe2136b0d35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applica il tema alla scena.  <br /></td></tr>
+<tr class="memdesc:a0a649aedde0205e397e225802fc3c9bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza la barra di navigazione.  <br /></td></tr>
+<tr class="memitem:a0f76f3d7742e92a79fdc17e35c79e29e" id="r_a0f76f3d7742e92a79fdc17e35c79e29e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0f76f3d7742e92a79fdc17e35c79e29e">seleziona</a> (String sezione, Button attivo)</td></tr>
+<tr class="memdesc:a0f76f3d7742e92a79fdc17e35c79e29e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seleziona una sezione e aggiorna l'UI.  <br /></td></tr>
+<tr class="memitem:ae2d574c8f58a370b8d11a4f0c2bb2897" id="r_ae2d574c8f58a370b8d11a4f0c2bb2897"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae2d574c8f58a370b8d11a4f0c2bb2897">applicaTema</a> (Scene scene)</td></tr>
+<tr class="memdesc:ae2d574c8f58a370b8d11a4f0c2bb2897"><td class="mdescLeft">&#160;</td><td class="mdescRight">Applica il tema alla scena.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
-<tr class="memitem:a43d17472876cbfd4bab8bbb7c6428b0d" id="r_a43d17472876cbfd4bab8bbb7c6428b0d"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a43d17472876cbfd4bab8bbb7c6428b0d">home</a></td></tr>
-<tr class="memdesc:a43d17472876cbfd4bab8bbb7c6428b0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Home  <br /></td></tr>
-<tr class="memitem:a9a4a046bae27db443bf894ff78115264" id="r_a9a4a046bae27db443bf894ff78115264"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a9a4a046bae27db443bf894ff78115264">aule</a></td></tr>
-<tr class="memdesc:a9a4a046bae27db443bf894ff78115264"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Aule  <br /></td></tr>
-<tr class="memitem:a6a9fec6b36212aed828ba53c0e42eda1" id="r_a6a9fec6b36212aed828ba53c0e42eda1"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a6a9fec6b36212aed828ba53c0e42eda1">docenti</a></td></tr>
-<tr class="memdesc:a6a9fec6b36212aed828ba53c0e42eda1"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Docenti  <br /></td></tr>
-<tr class="memitem:a99c25ac1224e68a1dfbce85fd8584d61" id="r_a99c25ac1224e68a1dfbce85fd8584d61"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a99c25ac1224e68a1dfbce85fd8584d61">prenotazioni</a></td></tr>
-<tr class="memdesc:a99c25ac1224e68a1dfbce85fd8584d61"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Prenotazioni  <br /></td></tr>
-<tr class="memitem:a69da9daa1aa24ecd795f41a413856543" id="r_a69da9daa1aa24ecd795f41a413856543"><td class="memItemLeft">ChoiceBox&lt; String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a69da9daa1aa24ecd795f41a413856543">aspetto</a></td></tr>
-<tr class="memdesc:a69da9daa1aa24ecd795f41a413856543"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">ChoiceBox</a></code> di selezione del tema  <br /></td></tr>
-<tr class="memitem:afeb07a4d06ec41cb1de28f81bedfc045" id="r_afeb07a4d06ec41cb1de28f81bedfc045"><td class="memItemLeft">StackPane&#160;</td><td class="memItemRight"><a class="el" href="#afeb07a4d06ec41cb1de28f81bedfc045">contenuto</a></td></tr>
-<tr class="memdesc:afeb07a4d06ec41cb1de28f81bedfc045"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">StackPane</a></code> contenente il contenuto delle pagine  <br /></td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
-Attributi privati statici</h2></td></tr>
-<tr class="memitem:a668e50a4e8d564e5312e36477322d2f5" id="r_a668e50a4e8d564e5312e36477322d2f5"><td class="memItemLeft">static String&#160;</td><td class="memItemRight"><a class="el" href="#a668e50a4e8d564e5312e36477322d2f5">tema</a> = &quot;chiaro&quot;</td></tr>
-<tr class="memdesc:a668e50a4e8d564e5312e36477322d2f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tema attualmente selezionato.  <br /></td></tr>
-<tr class="memitem:acfd5aee1b5ae8b7fb0c50a2ea911ab40" id="r_acfd5aee1b5ae8b7fb0c50a2ea911ab40"><td class="memItemLeft">static StackPane&#160;</td><td class="memItemRight"><a class="el" href="#acfd5aee1b5ae8b7fb0c50a2ea911ab40">livelli</a></td></tr>
-<tr class="memdesc:acfd5aee1b5ae8b7fb0c50a2ea911ab40"><td class="mdescLeft">&#160;</td><td class="mdescRight">StackPane contenente i livelli di navigazione.  <br /></td></tr>
+<tr class="memitem:a668e50a4e8d564e5312e36477322d2f5" id="r_a668e50a4e8d564e5312e36477322d2f5"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a668e50a4e8d564e5312e36477322d2f5">tema</a> = &quot;chiaro&quot;</td></tr>
+<tr class="memdesc:a668e50a4e8d564e5312e36477322d2f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tema corrente (scuro o chiaro).  <br /></td></tr>
+<tr class="memitem:a771a5278e84782be185115c5514d9c84" id="r_a771a5278e84782be185115c5514d9c84"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a771a5278e84782be185115c5514d9c84">btnHome</a></td></tr>
+<tr class="memdesc:a771a5278e84782be185115c5514d9c84"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Home  <br /></td></tr>
+<tr class="memitem:ac62ac99e6d5f42353148c54011ddadf6" id="r_ac62ac99e6d5f42353148c54011ddadf6"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#ac62ac99e6d5f42353148c54011ddadf6">btnAule</a></td></tr>
+<tr class="memdesc:ac62ac99e6d5f42353148c54011ddadf6"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Aule  <br /></td></tr>
+<tr class="memitem:accfd589d76491afc215a3a958d1b0a03" id="r_accfd589d76491afc215a3a958d1b0a03"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#accfd589d76491afc215a3a958d1b0a03">btnDocenti</a></td></tr>
+<tr class="memdesc:accfd589d76491afc215a3a958d1b0a03"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Docenti  <br /></td></tr>
+<tr class="memitem:a32312408ff383988e4409798ee703f31" id="r_a32312408ff383988e4409798ee703f31"><td class="memItemLeft">Button&#160;</td><td class="memItemRight"><a class="el" href="#a32312408ff383988e4409798ee703f31">btnPrenotazioni</a></td></tr>
+<tr class="memdesc:a32312408ff383988e4409798ee703f31"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Prenotazioni  <br /></td></tr>
+<tr class="memitem:af1d8ffc06460b74a9e698aec9d32202a" id="r_af1d8ffc06460b74a9e698aec9d32202a"><td class="memItemLeft">ComboBox&lt; String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#af1d8ffc06460b74a9e698aec9d32202a">comboTema</a></td></tr>
+<tr class="memdesc:af1d8ffc06460b74a9e698aec9d32202a"><td class="mdescLeft">&#160;</td><td class="mdescRight">[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">ComboBox</a></code> di selezione del tema  <br /></td></tr>
+<tr class="memitem:a0ef65295f72d7c48bbc5b11866b18738" id="r_a0ef65295f72d7c48bbc5b11866b18738"><td class="memItemLeft">final Consumer&lt; String &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0ef65295f72d7c48bbc5b11866b18738">onNavigate</a></td></tr>
+<tr class="memdesc:a0ef65295f72d7c48bbc5b11866b18738"><td class="mdescLeft">&#160;</td><td class="mdescRight">Callback per la navigazione.  <br /></td></tr>
 </table>
 <a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
-<a id="a9c6bd479e206428141feee91fcc6ef68" name="a9c6bd479e206428141feee91fcc6ef68"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c6bd479e206428141feee91fcc6ef68">&#9670;&#160;</a></span>NavBar()</h2>
+<a id="af8ae6915f2e454edb4fdd6eb2115887d" name="af8ae6915f2e454edb4fdd6eb2115887d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8ae6915f2e454edb4fdd6eb2115887d">&#9670;&#160;</a></span>NavBar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -193,7 +174,7 @@ Attributi privati statici</h2></td></tr>
         <tr>
           <td class="memname">it.unisa.ui.NavBar.NavBar </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype">Consumer&lt; String &gt;</td>          <td class="paramname"><span class="paramname"><em>onNavigate</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -204,8 +185,8 @@ Attributi privati statici</h2></td></tr>
 </div>
 </div>
 <a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
-<a id="aabe36564d434139115610fe2136b0d35" name="aabe36564d434139115610fe2136b0d35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabe36564d434139115610fe2136b0d35">&#9670;&#160;</a></span>applicaTema()</h2>
+<a id="ae2d574c8f58a370b8d11a4f0c2bb2897" name="ae2d574c8f58a370b8d11a4f0c2bb2897"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2d574c8f58a370b8d11a4f0c2bb2897">&#9670;&#160;</a></span>applicaTema()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -222,7 +203,7 @@ Attributi privati statici</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -231,45 +212,6 @@ Attributi privati statici</h2></td></tr>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">scene</td><td>La scena a cui applicare il tema. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="a4d6e1e00444b899e9c693223d8001e99" name="a4d6e1e00444b899e9c693223d8001e99"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4d6e1e00444b899e9c693223d8001e99">&#9670;&#160;</a></span>colonna()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static&lt; T &gt; void it.unisa.ui.NavBar.colonna </td>
-          <td>(</td>
-          <td class="paramtype">TableColumn&lt; T, String &gt;</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Function&lt; T, String &gt;</td>          <td class="paramname"><span class="paramname"><em>valore</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una stringa. </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">column</td><td>La colonna da configurare. </td></tr>
-    <tr><td class="paramname">valore</td><td>La funzione che restituisce la stringa da mostrare. </td></tr>
-    <tr><td class="paramname">&lt;T&gt;</td><td>Il tipo di oggetto nella tabella. </td></tr>
   </table>
   </dd>
 </dl>
@@ -299,10 +241,12 @@ Attributi privati statici</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Inizializza la barra di navigazione. </p>
+
 </div>
 </div>
-<a id="af68a82f71b98b1df9e26fcb8747d59c2" name="af68a82f71b98b1df9e26fcb8747d59c2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af68a82f71b98b1df9e26fcb8747d59c2">&#9670;&#160;</a></span>load()</h2>
+<a id="a0f76f3d7742e92a79fdc17e35c79e29e" name="a0f76f3d7742e92a79fdc17e35c79e29e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f76f3d7742e92a79fdc17e35c79e29e">&#9670;&#160;</a></span>seleziona()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -311,48 +255,9 @@ Attributi privati statici</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Parent it.unisa.ui.NavBar.load </td>
+          <td class="memname">void it.unisa.ui.NavBar.seleziona </td>
           <td>(</td>
-          <td class="paramtype">Object</td>          <td class="paramname"><span class="paramname"><em>controller</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Carica uno degli FXML esistenti collegando il relativo controller. </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">controller</td><td>Il controller da collegare all'FXML. </td></tr>
-    <tr><td class="paramname">nome</td><td>Il nome del file FXML da caricare. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Il nodo radice del FXML caricato. </dd></dl>
-
-</div>
-</div>
-<a id="a169724b44e30ffabfb9905b0321fb3d7" name="a169724b44e30ffabfb9905b0321fb3d7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a169724b44e30ffabfb9905b0321fb3d7">&#9670;&#160;</a></span>show()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void it.unisa.ui.NavBar.show </td>
-          <td>(</td>
-          <td class="paramtype">Parent</td>          <td class="paramname"><span class="paramname"><em>contenuto</em></span>, </td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>sezione</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -367,11 +272,11 @@ Attributi privati statici</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Mostra il contenuto della pagina e imposta il pulsante attivo. </p>
+<p>Seleziona una sezione e aggiorna l'UI. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
-    <tr><td class="paramname">contenuto</td><td>Il contenuto della pagina. </td></tr>
-    <tr><td class="paramname">attivo</td><td>Il pulsante attivo. </td></tr>
+    <tr><td class="paramname">sezione</td><td>La sezione da selezionare. </td></tr>
+    <tr><td class="paramname">attivo</td><td>Il pulsante da rendere attivo. </td></tr>
   </table>
   </dd>
 </dl>
@@ -379,8 +284,8 @@ Attributi privati statici</h2></td></tr>
 </div>
 </div>
 <a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentazione dei membri dato</h2>
-<a id="a69da9daa1aa24ecd795f41a413856543" name="a69da9daa1aa24ecd795f41a413856543"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a69da9daa1aa24ecd795f41a413856543">&#9670;&#160;</a></span>aspetto</h2>
+<a id="ac62ac99e6d5f42353148c54011ddadf6" name="ac62ac99e6d5f42353148c54011ddadf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac62ac99e6d5f42353148c54011ddadf6">&#9670;&#160;</a></span>btnAule</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -389,31 +294,7 @@ Attributi privati statici</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">ChoiceBox&lt;String&gt; it.unisa.ui.NavBar.aspetto</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">ChoiceBox</a></code> di selezione del tema </p>
-
-</div>
-</div>
-<a id="a9a4a046bae27db443bf894ff78115264" name="a9a4a046bae27db443bf894ff78115264"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a4a046bae27db443bf894ff78115264">&#9670;&#160;</a></span>aule</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Button it.unisa.ui.NavBar.aule</td>
+          <td class="memname">Button it.unisa.ui.NavBar.btnAule</td>
         </tr>
       </table>
   </td>
@@ -427,8 +308,8 @@ Attributi privati statici</h2></td></tr>
 
 </div>
 </div>
-<a id="afeb07a4d06ec41cb1de28f81bedfc045" name="afeb07a4d06ec41cb1de28f81bedfc045"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afeb07a4d06ec41cb1de28f81bedfc045">&#9670;&#160;</a></span>contenuto</h2>
+<a id="accfd589d76491afc215a3a958d1b0a03" name="accfd589d76491afc215a3a958d1b0a03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accfd589d76491afc215a3a958d1b0a03">&#9670;&#160;</a></span>btnDocenti</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -437,55 +318,7 @@ Attributi privati statici</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">StackPane it.unisa.ui.NavBar.contenuto</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">StackPane</a></code> contenente il contenuto delle pagine </p>
-
-</div>
-</div>
-<a id="a5d1976f2ea61fd6007fdf93c39c01b8b" name="a5d1976f2ea61fd6007fdf93c39c01b8b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5d1976f2ea61fd6007fdf93c39c01b8b">&#9670;&#160;</a></span>DATA</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">final DateTimeFormatter it.unisa.ui.NavBar.DATA = DateTimeFormatter.ofPattern(&quot;dd/MM/uuuu HH:mm&quot;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Formato della data da usare nei vari controller. </p>
-
-</div>
-</div>
-<a id="a6a9fec6b36212aed828ba53c0e42eda1" name="a6a9fec6b36212aed828ba53c0e42eda1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a9fec6b36212aed828ba53c0e42eda1">&#9670;&#160;</a></span>docenti</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Button it.unisa.ui.NavBar.docenti</td>
+          <td class="memname">Button it.unisa.ui.NavBar.btnDocenti</td>
         </tr>
       </table>
   </td>
@@ -499,8 +332,8 @@ Attributi privati statici</h2></td></tr>
 
 </div>
 </div>
-<a id="a43d17472876cbfd4bab8bbb7c6428b0d" name="a43d17472876cbfd4bab8bbb7c6428b0d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43d17472876cbfd4bab8bbb7c6428b0d">&#9670;&#160;</a></span>home</h2>
+<a id="a771a5278e84782be185115c5514d9c84" name="a771a5278e84782be185115c5514d9c84"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a771a5278e84782be185115c5514d9c84">&#9670;&#160;</a></span>btnHome</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -509,7 +342,7 @@ Attributi privati statici</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Button it.unisa.ui.NavBar.home</td>
+          <td class="memname">Button it.unisa.ui.NavBar.btnHome</td>
         </tr>
       </table>
   </td>
@@ -523,8 +356,8 @@ Attributi privati statici</h2></td></tr>
 
 </div>
 </div>
-<a id="acfd5aee1b5ae8b7fb0c50a2ea911ab40" name="acfd5aee1b5ae8b7fb0c50a2ea911ab40"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acfd5aee1b5ae8b7fb0c50a2ea911ab40">&#9670;&#160;</a></span>livelli</h2>
+<a id="a32312408ff383988e4409798ee703f31" name="a32312408ff383988e4409798ee703f31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32312408ff383988e4409798ee703f31">&#9670;&#160;</a></span>btnPrenotazioni</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -533,31 +366,7 @@ Attributi privati statici</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">StackPane it.unisa.ui.NavBar.livelli</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>StackPane contenente i livelli di navigazione. </p>
-
-</div>
-</div>
-<a id="a99c25ac1224e68a1dfbce85fd8584d61" name="a99c25ac1224e68a1dfbce85fd8584d61"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a99c25ac1224e68a1dfbce85fd8584d61">&#9670;&#160;</a></span>prenotazioni</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Button it.unisa.ui.NavBar.prenotazioni</td>
+          <td class="memname">Button it.unisa.ui.NavBar.btnPrenotazioni</td>
         </tr>
       </table>
   </td>
@@ -568,6 +377,54 @@ Attributi privati statici</h2></td></tr>
 </div><div class="memdoc">
 
 <p>[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">Button</a></code> di navigazione Prenotazioni </p>
+
+</div>
+</div>
+<a id="af1d8ffc06460b74a9e698aec9d32202a" name="af1d8ffc06460b74a9e698aec9d32202a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af1d8ffc06460b74a9e698aec9d32202a">&#9670;&#160;</a></span>comboTema</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ComboBox&lt;String&gt; it.unisa.ui.NavBar.comboTema</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>[Navigazione] Bind <code><a class="el" href="">FXML</a></code> al <code><a class="el" href="">ComboBox</a></code> di selezione del tema </p>
+
+</div>
+</div>
+<a id="a0ef65295f72d7c48bbc5b11866b18738" name="a0ef65295f72d7c48bbc5b11866b18738"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ef65295f72d7c48bbc5b11866b18738">&#9670;&#160;</a></span>onNavigate</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final Consumer&lt;String&gt; it.unisa.ui.NavBar.onNavigate</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Callback per la navigazione. </p>
 
 </div>
 </div>
@@ -586,12 +443,12 @@ Attributi privati statici</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Tema attualmente selezionato. </p>
+<p>Tema corrente (scuro o chiaro). </p>
 
 </div>
 </div>

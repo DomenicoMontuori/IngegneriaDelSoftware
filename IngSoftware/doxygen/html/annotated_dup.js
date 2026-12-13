@@ -37,7 +37,8 @@ var annotated_dup =
           [ "DocenteSezione", "classit_1_1unisa_1_1ui_1_1DocenteSezione.html", "classit_1_1unisa_1_1ui_1_1DocenteSezione" ],
           [ "HomeSezione", "classit_1_1unisa_1_1ui_1_1HomeSezione.html", "classit_1_1unisa_1_1ui_1_1HomeSezione" ],
           [ "NavBar", "classit_1_1unisa_1_1ui_1_1NavBar.html", "classit_1_1unisa_1_1ui_1_1NavBar" ],
-          [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione" ]
+          [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione" ],
+          [ "UiUtility", "classit_1_1unisa_1_1ui_1_1UiUtility.html", null ]
         ] ],
         [ "utility", "namespaceit_1_1unisa_1_1utility.html", [
           [ "TestUtility", "classit_1_1unisa_1_1utility_1_1TestUtility.html", null ]

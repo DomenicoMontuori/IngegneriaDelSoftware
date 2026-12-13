@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['message_0',['message',['../classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html#a5ee520c3f875e634ccb4ac2030538a61',1,'it.unisa.exception.ConflictsEccezione.message'],['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#a409f8c07743d2891a31a8fdb43935757',1,'it.unisa.exception.ErroreEccezione.message']]]
+  ['nome_0',['nome',['../classit_1_1unisa_1_1models_1_1Aula.html#a912256520ef9c16fbb822e8a51b74479',1,'it.unisa.models.Aula.nome'],['../classit_1_1unisa_1_1models_1_1Docente.html#a919ecdc4526393e9c2faf5897a7b5e06',1,'it.unisa.models.Docente.nome']]]
 ];

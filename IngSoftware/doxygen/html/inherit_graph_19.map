@@ -1,9 +1,15 @@
 <map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,57,58,85"/>
-<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1AulaSezione.html" title=" " alt="" coords="118,5,288,33"/>
-<area shape="poly" id="edge16_Node000000_Node000001" title=" " alt="" coords="71,54,105,43,149,32,145,35,106,48,74,59"/>
-<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1ui_1_1DocenteSezione.html" title=" " alt="" coords="106,57,300,85"/>
-<area shape="poly" id="edge17_Node000000_Node000002" title=" " alt="" coords="73,69,107,70,103,73,74,74"/>
-<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html" title=" " alt="" coords="116,109,290,154"/>
-<area shape="poly" id="edge18_Node000000_Node000003" title=" " alt="" coords="73,83,139,107,135,110,72,88"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,169,61,197"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAula.html" title=" " alt="" coords="109,5,320,33"/>
+<area shape="poly" id="edge12_Node000000_Node000001" title=" " alt="" coords="40,153,63,97,82,67,107,42,129,31,125,36,110,47,87,71,68,99,45,155"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html" title=" " alt="" coords="123,57,306,102"/>
+<area shape="poly" id="edge13_Node000000_Node000002" title=" " alt="" coords="54,156,79,133,107,112,134,100,131,104,110,116,82,137,59,159"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html" title=" " alt="" coords="123,126,306,171"/>
+<area shape="poly" id="edge14_Node000000_Node000003" title=" " alt="" coords="75,173,125,164,121,168,77,177"/>
+<area shape="rect" id="Node000004" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html" title=" " alt="" coords="123,196,306,240"/>
+<area shape="poly" id="edge15_Node000000_Node000004" title=" " alt="" coords="75,189,125,199,121,202,77,194"/>
+<area shape="rect" id="Node000005" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogDocente.html" title=" " alt="" coords="123,265,306,310"/>
+<area shape="poly" id="edge16_Node000000_Node000005" title=" " alt="" coords="56,206,82,230,110,250,135,264,130,265,107,255,79,234,57,211"/>
+<area shape="rect" id="Node000006" href="$classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html" title="Dialog di inserimento di una nuova Prenotazione" alt="" coords="123,334,306,379"/>
+<area shape="poly" id="edge17_Node000000_Node000006" title=" " alt="" coords="43,210,69,267,87,295,110,320,129,333,123,334,107,324,83,298,64,269,42,215"/>
 </map>
