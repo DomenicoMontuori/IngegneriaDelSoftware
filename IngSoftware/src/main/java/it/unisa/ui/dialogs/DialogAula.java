@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.VBox;
 
 public class DialogAula extends VBox {
@@ -42,6 +43,11 @@ public class DialogAula extends VBox {
 
     @FXML
     private void initialize() {
+        campoPiano.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("-?[0-9]*") ? change : null));
+        campoCapienza.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("[0-9]*") ? change : null));
+
         btnAnnulla.setOnAction(e -> annulla());
         btnSalva.setOnAction(e -> salvaAula());
     }

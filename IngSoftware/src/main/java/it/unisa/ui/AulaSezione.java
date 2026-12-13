@@ -17,6 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.BorderPane;
 
 public class AulaSezione extends BorderPane {
@@ -53,14 +54,19 @@ public class AulaSezione extends BorderPane {
         UiUtility.colonna(colEdificioAula, Aula::getEdificio);
         UiUtility.colonna(colPianoAula, a -> String.valueOf(a.getPiano()));
         UiUtility.colonna(colCapienzaAula, a -> String.valueOf(a.getCapienza()));
+        UiUtility.azioni(colAzioniAula, this::modificaAula, this::eliminaAula);
 
         tabellaAule.setItems(listaAule);
         caricaAule();
 
+        txtPiano.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("-?[0-9]*") ? change : null));
+        txtCapienzaMinima.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("[0-9]*") ? change : null));
+
         btnCercaAule.setOnAction(e -> cercaAule());
         btnTutteAule.setOnAction(e -> azzeraRicerca());
         btnNuovaAula.setOnAction(e -> nuovaAula());
-        UiUtility.azioni(colAzioniAula, this::modificaAula, this::eliminaAula);
     }
 
     private void caricaAule() {
