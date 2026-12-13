@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefWidth="720.0" styleClass="dialog-page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane prefWidth="720.0" styleClass="dialog-page"  xmlns:fx="http://javafx.com/fxml/1">
     <top>
         <VBox spacing="5.0">
             <padding>
