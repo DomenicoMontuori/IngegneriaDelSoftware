@@ -111,6 +111,9 @@ public class UiUtility {
             {
                 setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
                 menu.getStyleClass().add("action-menu");
+                menu.getScene().getRoot().getStyleClass().add("action-popup");
+                edit.getStyleClass().add("action-first");
+                delete.getStyleClass().add("action-last");
                 button.getStyleClass().addAll("quiet", "action-button");
                 button.setAccessibleText("Azioni per questa riga");
 

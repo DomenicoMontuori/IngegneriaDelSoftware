@@ -297,11 +297,26 @@
     -fx-text-fill: -app-text;
 }
 
+.root.popup.action-popup {
+    -fx-background-color: transparent;
+}
+
 .action-menu {
     -fx-background-color: -input-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
     -fx-border-color: -control-border;
+    -fx-border-radius: 5;
     -fx-padding: 0;
     -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.35), 20, 0, 0, 0);
+}
+
+.action-menu .menu-item.action-first {
+    -fx-background-radius: 4 4 0 0;
+}
+
+.action-menu .menu-item.action-last {
+    -fx-background-radius: 0 0 4 4;
 }
 
 /* ==========================================================================
