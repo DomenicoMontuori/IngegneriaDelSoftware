@@ -10,6 +10,7 @@ var searchData=
   ['cercadocenti_7',['cercaDocenti',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a606fc6c83867772eb6bc5c82b47bf6ff',1,'it::unisa::ui::DocenteSezione']]],
   ['chiudidialog_8',['chiudiDialog',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#afcb09417f2e8327baa40fe781ecd6995',1,'it::unisa::ui::UiUtility']]],
   ['colonna_9',['colonna',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#a295277fa55b9df54fa231003cae02064',1,'it::unisa::ui::UiUtility']]],
-  ['conflictseccezione_10',['ConflictsEccezione',['../classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html#adcd36e4fb1e86a657f15479d91c9d51e',1,'it::unisa::exception::ConflictsEccezione']]],
-  ['conta_11',['conta',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a2785d5f06506a4ba29fca2d5ab6f412c',1,'it::unisa::ui::HomeSezione']]]
+  ['colonnadata_10',['colonnaData',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#ad663cde6f9675ac159e983d99a501442',1,'it::unisa::ui::UiUtility']]],
+  ['conflictseccezione_11',['ConflictsEccezione',['../classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html#adcd36e4fb1e86a657f15479d91c9d51e',1,'it::unisa::exception::ConflictsEccezione']]],
+  ['conta_12',['conta',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a2785d5f06506a4ba29fca2d5ab6f412c',1,'it::unisa::ui::HomeSezione']]]
 ];

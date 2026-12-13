@@ -188,8 +188,6 @@ Membri pubblici</h2></td></tr>
 <tr class="memitem:acf5d8a3a23c5eec1bce8423eefa09b83" id="r_acf5d8a3a23c5eec1bce8423eefa09b83"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#acf5d8a3a23c5eec1bce8423eefa09b83">getAuleLibere</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
 <tr class="memdesc:acf5d8a3a23c5eec1bce8423eefa09b83"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca aule disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
 </code> <br /></td></tr>
-<tr class="memitem:ac555079d8ea1967fa81deb256b50332f" id="r_ac555079d8ea1967fa81deb256b50332f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ac555079d8ea1967fa81deb256b50332f">getDocentiLiberi</a> (LocalDateTime dataEOraInizio, LocalDateTime dataEOraFine)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
-<tr class="memdesc:ac555079d8ea1967fa81deb256b50332f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca docenti disponibili in un dato intervallo di tempo.  <br /></td></tr>
 <tr class="memitem:adee846a53dd4c52a8ccd76ebac467f4f" id="r_adee846a53dd4c52a8ccd76ebac467f4f"><td class="memItemLeft">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adee846a53dd4c52a8ccd76ebac467f4f">getDocentiLiberi</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a> </td></tr>
 <tr class="memdesc:adee846a53dd4c52a8ccd76ebac467f4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca docenti disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
 </code> <br /></td></tr>
@@ -463,7 +461,7 @@ Attributi privati</h2></td></tr>
 </div>
 </div>
 <a id="adee846a53dd4c52a8ccd76ebac467f4f" name="adee846a53dd4c52a8ccd76ebac467f4f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adee846a53dd4c52a8ccd76ebac467f4f">&#9670;&#160;</a></span>getDocentiLiberi() <span class="overload">[1/2]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adee846a53dd4c52a8ccd76ebac467f4f">&#9670;&#160;</a></span>getDocentiLiberi()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -480,45 +478,6 @@ Attributi privati</h2></td></tr>
 <p>Cerca docenti disponibili per l'istante di tempo <code class="JavaDocCode"> now() @endiliteral.<br/>
 </code></p>
 <dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione dei docenti presenti nella tabella che siano libere pre l'istante di tempo <code class="JavaDocCode">now()</code> </dd></dl>
-<dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti disponibili per quell'intervallo </dd></dl>
-<dl class="exception"><dt>Eccezioni</dt><dd>
-  <table class="exception">
-    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se non è possibile ottenere la lista dei docenti o delle prenotazioni </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ac555079d8ea1967fa81deb256b50332f" name="ac555079d8ea1967fa81deb256b50332f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac555079d8ea1967fa81deb256b50332f">&#9670;&#160;</a></span>getDocentiLiberi() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">Iterable&lt; <a class="el" href="classit_1_1unisa_1_1models_1_1Docente.html">Docente</a> &gt; it.unisa.db.Archivio.getDocentiLiberi </td>
-          <td>(</td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraInizio</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>dataEOraFine</em></span>&#160;) throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Cerca docenti disponibili in un dato intervallo di tempo. </p>
-<dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">dataEOraInizio!=null &amp;&amp; dataEOraFine!=null</code> e {dataEOraInizio&lt;dataEOraFine} </dd></dl>
-<dl class="section post"><dt>Postcondizione</dt><dd>Ottenuta la collezione di docenti presenti nella tabella che siano libere nell'intervallo dato </dd></dl>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">dataEOraInizio</td><td>Data e ora di inizio </td></tr>
-    <tr><td class="paramname">dataEOraFine</td><td>Data e ora di fine </td></tr>
-  </table>
-  </dd>
-</dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Lista dei docenti disponibili per quell'intervallo </dd></dl>
 <dl class="exception"><dt>Eccezioni</dt><dd>
   <table class="exception">

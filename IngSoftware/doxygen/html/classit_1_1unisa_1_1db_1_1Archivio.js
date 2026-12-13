@@ -9,7 +9,6 @@ var classit_1_1unisa_1_1db_1_1Archivio =
     [ "getAuleLibere", "classit_1_1unisa_1_1db_1_1Archivio.html#a6b11a74a8824096ba72623e000fae1ea", null ],
     [ "getDocenti", "classit_1_1unisa_1_1db_1_1Archivio.html#a1c5a84260338fab50ced803b60d280ba", null ],
     [ "getDocentiLiberi", "classit_1_1unisa_1_1db_1_1Archivio.html#adee846a53dd4c52a8ccd76ebac467f4f", null ],
-    [ "getDocentiLiberi", "classit_1_1unisa_1_1db_1_1Archivio.html#ac555079d8ea1967fa81deb256b50332f", null ],
     [ "getPrenotazione", "classit_1_1unisa_1_1db_1_1Archivio.html#a7cdad6df3244b57ce692c7735df6a621", null ],
     [ "getPrenotazioni", "classit_1_1unisa_1_1db_1_1Archivio.html#ab1749c11e18ddfe4b859b5494ecc923f", null ],
     [ "getPrenotazioni", "classit_1_1unisa_1_1db_1_1Archivio.html#a4accd847ee9fc91024af5b7dd31b9529", null ],

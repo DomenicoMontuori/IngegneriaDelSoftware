@@ -1,5 +1,10 @@
 var NAVTREEINDEX2 =
 {
+"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a8985dfc2a892ab3485d1a95a0db1b03c":[3,0,0,0,3,6,16],
+"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a8985dfc2a892ab3485d1a95a0db1b03c":[4,0,0,0,3,6,16],
+"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb":[3,0,0,0,3,6,5],
+"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb":[4,0,0,0,3,6,5],
+"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a97ad483b6bf60d12ca76860c1098c62b":[3,0,0,0,3,6,8],
 "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a97ad483b6bf60d12ca76860c1098c62b":[4,0,0,0,3,6,8],
 "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a9fc79492eac3460f21d8b7e15756a3e8":[3,0,0,0,3,6,13],
 "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a9fc79492eac3460f21d8b7e15756a3e8":[4,0,0,0,3,6,13],
@@ -244,10 +249,5 @@ var NAVTREEINDEX2 =
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a6d23659ec7f24bc584022721ed52d56e":[3,0,0,0,3,1,5,24],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a6d23659ec7f24bc584022721ed52d56e":[4,0,0,0,3,1,5,24],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd":[3,0,0,0,3,1,5,4],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd":[4,0,0,0,3,1,5,4],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7bd4c59d29df68b54280a3bef28efc6c":[3,0,0,0,3,1,5,9],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7bd4c59d29df68b54280a3bef28efc6c":[4,0,0,0,3,1,5,9],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7cab8ec5f9aea3200f411042262dece3":[3,0,0,0,3,1,5,23],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7cab8ec5f9aea3200f411042262dece3":[4,0,0,0,3,1,5,23],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a883a3a23363130bcc3e85fd19468ecbc":[3,0,0,0,3,1,5,15]
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd":[4,0,0,0,3,1,5,4]
 };

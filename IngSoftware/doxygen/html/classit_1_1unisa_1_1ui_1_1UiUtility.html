@@ -119,6 +119,8 @@ Membri pubblici statici</h2></td></tr>
 <tr class="memdesc:aa97f5a0823ac72451bb275a593106680"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica uno degli FXML esistenti collegando il relativo controller.  <br /></td></tr>
 <tr class="memitem:a295277fa55b9df54fa231003cae02064" id="r_a295277fa55b9df54fa231003cae02064"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a295277fa55b9df54fa231003cae02064">colonna</a> (TableColumn&lt; T, String &gt; column, Function&lt; T, String &gt; valore)</td></tr>
 <tr class="memdesc:a295277fa55b9df54fa231003cae02064"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una stringa.  <br /></td></tr>
+<tr class="memitem:ad663cde6f9675ac159e983d99a501442" id="r_ad663cde6f9675ac159e983d99a501442"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#ad663cde6f9675ac159e983d99a501442">colonnaData</a> (TableColumn&lt; T, LocalDateTime &gt; column, Function&lt; T, LocalDateTime &gt; valore)</td></tr>
+<tr class="memdesc:ad663cde6f9675ac159e983d99a501442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una data.  <br /></td></tr>
 <tr class="memitem:a1ecc251d45018661144d073b0aee288e" id="r_a1ecc251d45018661144d073b0aee288e"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a1ecc251d45018661144d073b0aee288e">azioni</a> (TableColumn&lt; T, Void &gt; column, Consumer&lt; T &gt; modifica, Consumer&lt; T &gt; elimina)</td></tr>
 <tr class="memdesc:a1ecc251d45018661144d073b0aee288e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra un menu di azioni.  <br /></td></tr>
 <tr class="memitem:a8f8e9bb507186e77c445f77bdd1c82ce" id="r_a8f8e9bb507186e77c445f77bdd1c82ce"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a8f8e9bb507186e77c445f77bdd1c82ce">scelta</a> (ComboBox&lt; T &gt; combo, Function&lt; T, String &gt; etichetta)</td></tr>
@@ -252,6 +254,45 @@ Attributi pubblici statici</h2></td></tr>
   <table class="params">
     <tr><td class="paramname">column</td><td>La colonna da configurare. </td></tr>
     <tr><td class="paramname">valore</td><td>La funzione che restituisce la stringa da mostrare. </td></tr>
+    <tr><td class="paramname">&lt;T&gt;</td><td>Il tipo di oggetto nella tabella. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad663cde6f9675ac159e983d99a501442" name="ad663cde6f9675ac159e983d99a501442"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad663cde6f9675ac159e983d99a501442">&#9670;&#160;</a></span>colonnaData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static&lt; T &gt; void it.unisa.ui.UiUtility.colonnaData </td>
+          <td>(</td>
+          <td class="paramtype">TableColumn&lt; T, LocalDateTime &gt;</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Function&lt; T, LocalDateTime &gt;</td>          <td class="paramname"><span class="paramname"><em>valore</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una data. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">column</td><td>La colonna da configurare. </td></tr>
+    <tr><td class="paramname">valore</td><td>La funzione che restituisce la data da mostrare. </td></tr>
     <tr><td class="paramname">&lt;T&gt;</td><td>Il tipo di oggetto nella tabella. </td></tr>
   </table>
   </dd>

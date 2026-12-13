@@ -59,8 +59,6 @@ Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ 
 \begin{DoxyCompactList}\small\item\em Cerca aule disponibili in un dato intervallo di tempo. \end{DoxyCompactList}\item 
 Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_acf5d8a3a23c5eec1bce8423eefa09b83}{get\+Aule\+Libere}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Cerca aule disponibili per l\textquotesingle{}istante di tempo {\ttfamily  now() @endiliteral.\newline}\end{DoxyCompactList}\item 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f}{get\+Docenti\+Liberi}} (Local\+Date\+Time data\+EOra\+Inizio, Local\+Date\+Time data\+EOra\+Fine)  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
-\begin{DoxyCompactList}\small\item\em Cerca docenti disponibili in un dato intervallo di tempo. \end{DoxyCompactList}\item 
 Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1db_1_1Archivio_adee846a53dd4c52a8ccd76ebac467f4f}{get\+Docenti\+Liberi}} ()  throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} 
 \begin{DoxyCompactList}\small\item\em Cerca docenti disponibili per l\textquotesingle{}istante di tempo {\ttfamily  now() @endiliteral.\newline}\end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi pubblici statici}
@@ -300,7 +298,7 @@ La lista di tutti i docenti presenti in memoria
 \end{DoxyExceptions}
 \Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_adee846a53dd4c52a8ccd76ebac467f4f}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getDocentiLiberi@{getDocentiLiberi}}
 \index{getDocentiLiberi@{getDocentiLiberi}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getDocentiLiberi()}{getDocentiLiberi()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+\doxysubsubsection{\texorpdfstring{getDocentiLiberi()}{getDocentiLiberi()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_adee846a53dd4c52a8ccd76ebac467f4f} 
 Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docenti\+Liberi (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
 
@@ -311,37 +309,6 @@ Cerca docenti disponibili per l\textquotesingle{}istante di tempo {\ttfamily  no
 \begin{DoxyPostcond}{Postcondizione}
 Ottenuta la collezione dei docenti presenti nella tabella che siano libere pre l\textquotesingle{}istante di tempo {\ttfamily now()} 
 \end{DoxyPostcond}
-\begin{DoxyReturn}{Restituisce}
-Lista dei docenti disponibili per quell\textquotesingle{}intervallo 
-\end{DoxyReturn}
-
-\begin{DoxyExceptions}{Eccezioni}
-{\em \doxylink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}} & Se non è possibile ottenere la lista dei docenti o delle prenotazioni \\
-\hline
-\end{DoxyExceptions}
-\Hypertarget{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f}\index{it.unisa.db.Archivio@{it.unisa.db.Archivio}!getDocentiLiberi@{getDocentiLiberi}}
-\index{getDocentiLiberi@{getDocentiLiberi}!it.unisa.db.Archivio@{it.unisa.db.Archivio}}
-\doxysubsubsection{\texorpdfstring{getDocentiLiberi()}{getDocentiLiberi()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1db_1_1Archivio_ac555079d8ea1967fa81deb256b50332f} 
-Iterable$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ it.\+unisa.\+db.\+Archivio.\+get\+Docenti\+Liberi (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{data\+EOra\+Inizio}{, }\item[{Local\+Date\+Time}]{data\+EOra\+Fine}{}\end{DoxyParamCaption}) throws \doxymbox{\hyperlink{classit_1_1unisa_1_1exception_1_1ErroreEccezione}{Errore\+Eccezione}}}
-
-
-
-Cerca docenti disponibili in un dato intervallo di tempo. 
-
-\begin{DoxyPrecond}{Precondizione}
-{\ttfamily data\+EOra\+Inizio!=null \&\& data\+EOra\+Fine!=null} e \{data\+EOra\+Inizio\texorpdfstring{$<$}{<}data\+EOra\+Fine\} 
-\end{DoxyPrecond}
-\begin{DoxyPostcond}{Postcondizione}
-Ottenuta la collezione di docenti presenti nella tabella che siano libere nell\textquotesingle{}intervallo dato 
-\end{DoxyPostcond}
-
-\begin{DoxyParams}{Parametri}
-{\em data\+EOra\+Inizio} & Data e ora di inizio \\
-\hline
-{\em data\+EOra\+Fine} & Data e ora di fine \\
-\hline
-\end{DoxyParams}
 \begin{DoxyReturn}{Restituisce}
 Lista dei docenti disponibili per quell\textquotesingle{}intervallo 
 \end{DoxyReturn}

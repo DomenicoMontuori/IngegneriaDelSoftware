@@ -28,7 +28,8 @@ var hierarchy =
     [ "Exception", null, [
       [ "it.unisa.exception.ErroreEccezione", "classit_1_1unisa_1_1exception_1_1ErroreEccezione.html", [
         [ "it.unisa.exception.ConflictsEccezione", "classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html", null ]
-      ] ]
+      ] ],
+      [ "it.unisa.exception.NotificaEccezione", "classit_1_1unisa_1_1exception_1_1NotificaEccezione.html", null ]
     ] ],
     [ "it.unisa.models.Prenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html", null ],
     [ "it.unisa.db.PrenotazioneArchivioTest", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivioTest.html", null ],

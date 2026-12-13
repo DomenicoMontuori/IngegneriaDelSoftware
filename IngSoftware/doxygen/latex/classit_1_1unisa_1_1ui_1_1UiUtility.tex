@@ -7,6 +7,8 @@ static Parent \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_aa97f5a08
 \begin{DoxyCompactList}\small\item\em Carica uno degli FXML esistenti collegando il relativo controller. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a295277fa55b9df54fa231003cae02064}{colonna}} (Table\+Column$<$ T, String $>$ column, Function$<$ T, String $>$ valore)
 \begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una stringa. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_ad663cde6f9675ac159e983d99a501442}{colonna\+Data}} (Table\+Column$<$ T, Local\+Date\+Time $>$ column, Function$<$ T, Local\+Date\+Time $>$ valore)
+\begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una data. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a1ecc251d45018661144d073b0aee288e}{azioni}} (Table\+Column$<$ T, Void $>$ column, Consumer$<$ T $>$ modifica, Consumer$<$ T $>$ elimina)
 \begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra un menu di azioni. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a8f8e9bb507186e77c445f77bdd1c82ce}{scelta}} (Combo\+Box$<$ T $>$ combo, Function$<$ T, String $>$ etichetta)
@@ -82,6 +84,25 @@ Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una str
 {\em column} & La colonna da configurare. \\
 \hline
 {\em valore} & La funzione che restituisce la stringa da mostrare. \\
+\hline
+{\em $<$\+T$>$} & Il tipo di oggetto nella tabella. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_ad663cde6f9675ac159e983d99a501442}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!colonnaData@{colonnaData}}
+\index{colonnaData@{colonnaData}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{colonnaData()}{colonnaData()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_ad663cde6f9675ac159e983d99a501442} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+colonna\+Data (\begin{DoxyParamCaption}\item[{Table\+Column$<$ T, Local\+Date\+Time $>$}]{column}{, }\item[{Function$<$ T, Local\+Date\+Time $>$}]{valore}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una data. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em column} & La colonna da configurare. \\
+\hline
+{\em valore} & La funzione che restituisce la data da mostrare. \\
 \hline
 {\em $<$\+T$>$} & Il tipo di oggetto nella tabella. \\
 \hline
