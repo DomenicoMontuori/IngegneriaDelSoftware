@@ -64,6 +64,7 @@ public class NavBar extends BorderPane {
 		btnDocenti.setOnAction(e -> seleziona("docenti", btnDocenti));
 		btnPrenotazioni.setOnAction(e -> seleziona("prenotazioni", btnPrenotazioni));
 
+		UiUtility.arrotondaPopup(comboTema);
 		comboTema.getItems().setAll("Chiaro", "Scuro");
 		comboTema.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
 		comboTema.valueProperty().addListener((o, vecchio, nuovo) -> {
