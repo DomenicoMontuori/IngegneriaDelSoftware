@@ -15,6 +15,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Sezione per la visualizzazione della home
+ */
 public class HomeSezione extends BorderPane {
 	/**
 	 * [Riassunto] Bind {@link FXML} al {@link Label} che mostra la data e l'ora attuale

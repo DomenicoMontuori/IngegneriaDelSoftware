@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="20.0" styleClass="page" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox spacing="20.0" styleClass="page"  xmlns:fx="http://javafx.com/fxml/1">
     <padding>
         <Insets bottom="32.0" left="38.0" right="38.0" top="36.0" />
     </padding>
@@ -29,20 +29,25 @@
     <VBox spacing="14.0" styleClass="surface-card">
         <Label styleClass="section-title" text="Filtra prenotazioni" />
         <HBox alignment="BOTTOM_LEFT" spacing="12.0">
-            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+
+            <VBox minWidth="0.0" prefWidth="180.0" spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Aula" />
-                <ComboBox fx:id="filtroAula" maxWidth="Infinity" promptText="Tutte le aule" />
+                <ComboBox fx:id="filtroAula" maxWidth="Infinity" minWidth="0.0" prefWidth="0.0" promptText="Tutte le aule" />
             </VBox>
-            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+
+            <VBox minWidth="0.0" prefWidth="180.0" spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Docente" />
-                <ComboBox fx:id="filtroDocente" maxWidth="Infinity" promptText="Tutti i docenti" />
+                <ComboBox fx:id="filtroDocente" maxWidth="Infinity" minWidth="0.0" prefWidth="0.0" promptText="Tutti i docenti" />
             </VBox>
-            <VBox spacing="6.0" HBox.hgrow="ALWAYS">
+
+            <VBox minWidth="0.0" prefWidth="180.0" spacing="6.0" HBox.hgrow="ALWAYS">
                 <Label styleClass="field-label" text="Attività" />
                 <TextField fx:id="txtAttivita" maxWidth="Infinity" promptText="Cerca attività" />
             </VBox>
+
             <Button fx:id="btnFiltraPrenotazioni" styleClass="primary" text="Cerca" />
             <Button fx:id="btnAzzeraFiltri" styleClass="quiet" text="Azzera" />
+
         </HBox>
         <Label styleClass="hint" text="Combina i criteri per filtrare l'elenco delle prenotazioni." wrapText="true" />
     </VBox>

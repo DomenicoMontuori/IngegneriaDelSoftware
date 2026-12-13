@@ -27,6 +27,11 @@ public class Main extends Application {
         launch(args);
     }
 
+    /**
+     * Avvia l'applicazione
+     * 
+     * @param stage La finestra principale dell'applicazione
+     */
     @Override
     public void start(Stage stage) {
         BorderPane root = new BorderPane();

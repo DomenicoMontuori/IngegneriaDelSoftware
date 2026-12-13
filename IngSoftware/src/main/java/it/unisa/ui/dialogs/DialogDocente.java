@@ -11,20 +11,51 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
 
+/**
+ * Dialog per l'inserimento di un nuovo Docente
+ */
 public class DialogDocente extends VBox {
-
+    
+    /**
+     * [Titolo Dialog Docente] Bind {@link FXML} al {@link Label} che contiene il titolo del dialog
+     */
     @FXML private Label titoloDialogDocente;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene il nome del docente
+     */
     @FXML private TextField campoNome;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene il cognome del docente
+     */
     @FXML private TextField campoCognome;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene l'email del docente
+     */
     @FXML private TextField campoEmail;
+    /**
+     * [Messaggio di Errore] Bind {@link FXML} al {@link Label} che contiene il messaggio di errore
+     */
     @FXML private Label messaggioDocente;
+    /**
+     * [Annulla Docente] Bind {@link FXML} al {@link Button} che annulla l'operazione
+     */
     @FXML private Button btnAnnulla;
+    /**
+     * [Salva Docente] Bind {@link FXML} al {@link Button} che salva il docente
+     */
     @FXML private Button btnSalva;
 
+    /**
+     * Costruttore di default
+     */
     public DialogDocente() {
         this.getChildren().add(UiUtility.load(this, "dialogDocente.fxml"));
     }
 
+    /**
+     * Costruttore con docente
+     * @param docente Il docente da modificare
+     */
     public DialogDocente(Docente docente) {
         this();
         if (docente != null) {
@@ -36,22 +67,35 @@ public class DialogDocente extends VBox {
         }
     }
 
+    /**
+     * Inizializza il dialog
+     */
     @FXML
     private void initialize() {
         btnAnnulla.setOnAction(e -> annulla());
         btnSalva.setOnAction(e -> salvaDocente());
     }
 
+    /**
+     * Annulla l'operazione
+     */
     private void annulla() {
         UiUtility.chiudiDialog(btnAnnulla, null);
     }
 
+    /**
+     * Mostra un errore
+     * @param testo Il testo dell'errore
+     */
     private void mostraErrore(String testo) {
         messaggioDocente.setText(testo);
         messaggioDocente.setVisible(true);
         messaggioDocente.setManaged(true);
     }
 
+    /**
+     * Salva il docente
+     */
     private void salvaDocente() {
         String nome = campoNome.getText().trim();
         String cognome = campoCognome.getText().trim();

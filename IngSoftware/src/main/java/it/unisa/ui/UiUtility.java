@@ -21,19 +21,24 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.util.StringConverter;
 
+/**
+ * Classe di utility per l'interfaccia utente
+ */
 public class UiUtility {
     /**
      * Formattatore per le date e ore
@@ -57,19 +62,19 @@ public class UiUtility {
         }
     }
 
-    
-	/**
-	 * Crea una colonna per una {@link TableView} che mostra una stringa.
-	 * @param column La colonna da configurare.
-	 * @param valore La funzione che restituisce la stringa da mostrare.
-	 * @param <T> Il tipo di oggetto nella tabella.
-	 */
-	public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
-		column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
-	}
 
     /**
-     * Crea una colonna per una {@link TableView} che mostra una data.
+     * Crea una colonna per una {@link TableView} che mostra una stringa.
+     * @param column La colonna da configurare.
+     * @param valore La funzione che restituisce la stringa da mostrare.
+     * @param <T> Il tipo di oggetto nella tabella.
+     */
+    public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
+        column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
+    }
+
+    /**
+     * Crea una colonna per una {@link TableView} che mostra una data con ordinamento cronologico.
      * @param column La colonna da configurare.
      * @param valore La funzione che restituisce la data da mostrare.
      * @param <T> Il tipo di oggetto nella tabella.
@@ -108,6 +113,13 @@ public class UiUtility {
             {
                 setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
                 menu.getStyleClass().add("action-menu");
+                menu.setOnShowing(e -> {
+                    if (menu.getScene() != null && menu.getScene().getRoot() != null) {
+                        menu.getScene().getRoot().getStyleClass().add("action-popup");
+                    }
+                });
+                edit.getStyleClass().add("action-first");
+                delete.getStyleClass().add("action-last");
                 button.getStyleClass().addAll("quiet", "action-button");
                 button.setAccessibleText("Azioni per questa riga");
 
@@ -165,6 +177,47 @@ public class UiUtility {
                 return null;
             }
         });
+        arrotondaPopup(combo);
+    }
+
+    /**
+     * Mantiene le celle visibili entro gli angoli arrotondati del popup.
+     * @param combo La ComboBox da arrotondare.
+     * @param <T> Il tipo degli elementi nella ComboBox.
+     */
+    public static <T> void arrotondaPopup(ComboBox<T> combo) {
+        combo.setCellFactory(lista -> {
+            arrotondaLista(lista);
+            return new ListCell<T>() {
+                @Override
+                protected void updateItem(T valore, boolean vuota) {
+                    super.updateItem(valore, vuota);
+                    if (vuota || valore == null) {
+                        setText(null);
+                    } else if (combo.getConverter() != null) {
+                        setText(combo.getConverter().toString(valore));
+                    } else {
+                        setText(valore.toString());
+                    }
+                }
+            };
+        });
+    }
+
+    /**
+     * Arrotonda la lista delle celle del popup.
+     * @param lista La lista da arrotondare.
+     */
+    private static void arrotondaLista(ListView<?> lista) {
+        Node contenuto = lista.lookup(".virtual-flow");
+        if (!(contenuto instanceof Region) || contenuto.getClip() != null) return;
+        Region flusso = (Region) contenuto;
+        Rectangle clip = new Rectangle();
+        clip.setArcWidth(12);
+        clip.setArcHeight(12);
+        clip.widthProperty().bind(flusso.widthProperty());
+        clip.heightProperty().bind(flusso.heightProperty());
+        flusso.setClip(clip);
     }
 
     /**

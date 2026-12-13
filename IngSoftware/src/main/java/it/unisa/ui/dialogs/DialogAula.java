@@ -9,24 +9,61 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.layout.VBox;
 
+/**
+ * Dialog per l'inserimento di una nuova Aula
+ */
 public class DialogAula extends VBox {
-
+    /**
+     * [Titolo] Bind {@link FXML} al {@link Label} che mostra il titolo del dialog
+     */
     @FXML private Label titoloDialogAula;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene il codice dell'aula
+     */
     @FXML private TextField campoCodice;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene il nome dell'aula
+     */
     @FXML private TextField campoNome;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene l'edificio dell'aula
+     */
     @FXML private TextField campoEdificio;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene il piano dell'aula
+     */
     @FXML private TextField campoPiano;
+    /**
+     * [Form di Inserimento] Bind {@link FXML} al {@link TextField} che contiene la capienza dell'aula
+     */
     @FXML private TextField campoCapienza;
+    /**
+     * [Messaggio di Errore] Bind {@link FXML} al {@link Label} che mostra il messaggio di errore
+     */
     @FXML private Label messaggioAula;
+    /**
+     * [Annulla Aula] Bind {@link FXML} al {@link Button} che annulla l'operazione
+     */
     @FXML private Button btnAnnulla;
+    /**
+     * [Salva Aula] Bind {@link FXML} al {@link Button} che salva l'aula
+     */
     @FXML private Button btnSalva;
 
+    /**
+     * Costruttore di default
+     */
     public DialogAula() {
         this.getChildren().add(UiUtility.load(this, "dialogAula.fxml"));
     }
 
+    /**
+     * Costruttore con aula
+     * @param aula L'aula da modificare
+     */
     public DialogAula(Aula aula) {
         this();
         if (aula != null) {
@@ -40,22 +77,40 @@ public class DialogAula extends VBox {
         }
     }
 
+    /**
+     * Inizializza il dialog
+     */
     @FXML
     private void initialize() {
+        campoPiano.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("-?[0-9]*") ? change : null));
+        campoCapienza.setTextFormatter(new TextFormatter<String>(change ->
+                change.getControlNewText().matches("[0-9]*") ? change : null));
+
         btnAnnulla.setOnAction(e -> annulla());
         btnSalva.setOnAction(e -> salvaAula());
     }
 
+    /**
+     * Annulla l'operazione
+     */
     private void annulla() {
         UiUtility.chiudiDialog(btnAnnulla, null);
     }
 
+    /**
+     * Mostra un errore
+     * @param testo Il testo dell'errore
+     */
     private void mostraErrore(String testo) {
         messaggioAula.setText(testo);
         messaggioAula.setVisible(true);
         messaggioAula.setManaged(true);
     }
 
+    /**
+     * Salva l'aula
+     */
     private void salvaAula() {
         String codice = campoCodice.getText().trim();
         String nome = campoNome.getText().trim();

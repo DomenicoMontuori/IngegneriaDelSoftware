@@ -11,6 +11,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.layout.BorderPane;
 
+/**
+ * Barra di navigazione per l'applicazione
+ */
 public class NavBar extends BorderPane {
 	/**
 	 * Tema corrente (scuro o chiaro).
@@ -64,6 +67,7 @@ public class NavBar extends BorderPane {
 		btnDocenti.setOnAction(e -> seleziona("docenti", btnDocenti));
 		btnPrenotazioni.setOnAction(e -> seleziona("prenotazioni", btnPrenotazioni));
 
+		UiUtility.arrotondaPopup(comboTema);
 		comboTema.getItems().setAll("Chiaro", "Scuro");
 		comboTema.setValue("Scuro".equalsIgnoreCase(tema) ? "Scuro" : "Chiaro");
 		comboTema.valueProperty().addListener((o, vecchio, nuovo) -> {
