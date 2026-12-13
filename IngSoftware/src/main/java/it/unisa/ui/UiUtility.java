@@ -27,7 +27,6 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.HBox;
@@ -60,19 +59,19 @@ public class UiUtility {
         }
     }
 
-    
-	/**
-	 * Crea una colonna per una {@link TableView} che mostra una stringa.
-	 * @param column La colonna da configurare.
-	 * @param valore La funzione che restituisce la stringa da mostrare.
-	 * @param <T> Il tipo di oggetto nella tabella.
-	 */
-	public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
-		column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
-	}
 
     /**
-     * Crea una colonna per una {@link TableView} che mostra una data.
+     * Crea una colonna per una {@link TableView} che mostra una stringa.
+     * @param column La colonna da configurare.
+     * @param valore La funzione che restituisce la stringa da mostrare.
+     * @param <T> Il tipo di oggetto nella tabella.
+     */
+    public static <T> void colonna(TableColumn<T, String> column, Function<T, String> valore) {
+        column.setCellValueFactory(c -> new ReadOnlyStringWrapper(valore.apply(c.getValue())));
+    }
+
+    /**
+     * Crea una colonna per una {@link TableView} che mostra una data con ordinamento cronologico.
      * @param column La colonna da configurare.
      * @param valore La funzione che restituisce la data da mostrare.
      * @param <T> Il tipo di oggetto nella tabella.
@@ -111,7 +110,11 @@ public class UiUtility {
             {
                 setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
                 menu.getStyleClass().add("action-menu");
-                menu.getScene().getRoot().getStyleClass().add("action-popup");
+                menu.setOnShowing(e -> {
+                    if (menu.getScene() != null && menu.getScene().getRoot() != null) {
+                        menu.getScene().getRoot().getStyleClass().add("action-popup");
+                    }
+                });
                 edit.getStyleClass().add("action-first");
                 delete.getStyleClass().add("action-last");
                 button.getStyleClass().addAll("quiet", "action-button");
@@ -174,7 +177,8 @@ public class UiUtility {
         arrotondaPopup(combo);
     }
 
-    /** Mantiene le celle visibili entro gli angoli arrotondati del popup.
+    /**
+     * Mantiene le celle visibili entro gli angoli arrotondati del popup.
      * @param combo La ComboBox da arrotondare.
      * @param <T> Il tipo degli elementi nella ComboBox.
      */
@@ -197,7 +201,8 @@ public class UiUtility {
         });
     }
 
-    /** Arrotonda la lista delle celle del popup. 
+    /**
+     * Arrotonda la lista delle celle del popup.
      * @param lista La lista da arrotondare.
      */
     private static void arrotondaLista(ListView<?> lista) {
