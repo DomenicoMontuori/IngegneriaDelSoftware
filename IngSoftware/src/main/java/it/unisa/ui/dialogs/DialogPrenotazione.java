@@ -81,6 +81,18 @@ public class DialogPrenotazione extends VBox {
         getChildren().setAll(UiUtility.load(this, "dialogPrenotazione.fxml"));
     }
 
+    /** Precompila l'aula e l'intervallo scelti nella ricerca delle disponibilità. 
+     * @param aula Aula da precompilare
+     * @param inizio Inizio dell'intervallo da precompilare
+     * @param fine Fine dell'intervallo da precompilare
+    */
+    public DialogPrenotazione(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
+        this();
+        if (aula != null) selezionaAula(aula.getCodice());
+        if (inizio != null) pickerInizio.setData(inizio);
+        if (fine != null) pickerFine.setData(fine);
+    }
+
     /**
 	 * Precompila i dati, mantenendo l'identificativo dell'eventuale prenotazione esistente.
 	 */
@@ -183,9 +195,12 @@ public class DialogPrenotazione extends VBox {
             UiUtility.mostraMessaggio(this, "Intervallo non valido", "Inserisci un intervallo di data e ora valido.");
             return;
         }
-        UiUtility.<Aula>mostraDialog(this, new DialogAuleDisponibili(inizio, fine), aula -> {
+        DialogAuleDisponibili dialog = new DialogAuleDisponibili(inizio, fine);
+        UiUtility.<Aula>mostraDialog(this, dialog, aula -> {
             if (aula != null) {
                 selezionaAula(aula.getCodice());
+                pickerInizio.setData(dialog.getInizioRicerca());
+                pickerFine.setData(dialog.getFineRicerca());
             }
         });
     }

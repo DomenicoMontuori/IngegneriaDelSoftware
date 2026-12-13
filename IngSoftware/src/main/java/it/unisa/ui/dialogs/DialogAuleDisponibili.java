@@ -18,6 +18,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TableRow;
+import javafx.scene.input.MouseButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.TextFormatter;
 import javafx.scene.control.Tooltip;
@@ -46,6 +48,8 @@ public class DialogAuleDisponibili extends VBox {
 
     private DateTimePicker pickerInizio;
     private DateTimePicker pickerFine;
+    private LocalDateTime inizioRicerca;
+    private LocalDateTime fineRicerca;
 
     private final ObservableList<Aula> listaAuleDisponibili = FXCollections.observableArrayList();
 
@@ -81,15 +85,28 @@ public class DialogAuleDisponibili extends VBox {
 
         tabellaDisponibili.setItems(listaAuleDisponibili);
         tabellaDisponibili.setTooltip(new Tooltip("Doppio clic su un'aula per selezionarla."));
-        tabellaDisponibili.setOnMouseClicked(e -> {
-            Aula selezionata = tabellaDisponibili.getSelectionModel().getSelectedItem();
-            if (e.getClickCount() == 2 && selezionata != null) {
-                UiUtility.chiudiDialog(this, selezionata);
-            }
+        tabellaDisponibili.setRowFactory(tabella -> {
+            TableRow<Aula> riga = new TableRow<>();
+            riga.setOnMouseClicked(e -> {
+                if (e.getButton() == MouseButton.PRIMARY && e.getClickCount() == 2 && !riga.isEmpty()) {
+                    UiUtility.chiudiDialog(this, riga.getItem());
+                }
+            });
+            return riga;
         });
 
         btnChiudi.setOnAction(e -> UiUtility.chiudiDialog(this, null));
         btnCerca.setOnAction(e -> cercaAuleDisponibili());
+    }
+
+    /** Restituisce l'inizio dell'ultima ricerca completata. */
+    public LocalDateTime getInizioRicerca() {
+        return inizioRicerca;
+    }
+
+    /** Restituisce la fine dell'ultima ricerca completata. */
+    public LocalDateTime getFineRicerca() {
+        return fineRicerca;
     }
 
     private void cercaAuleDisponibili() {
@@ -140,6 +157,8 @@ public class DialogAuleDisponibili extends VBox {
             return;
         }
 
+        inizioRicerca = inizio;
+        fineRicerca = fine;
         trovate.sort(Comparator.comparing(Aula::getCodice, String.CASE_INSENSITIVE_ORDER));
         listaAuleDisponibili.setAll(trovate);
 

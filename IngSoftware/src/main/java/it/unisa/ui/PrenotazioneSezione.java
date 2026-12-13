@@ -108,7 +108,14 @@ public class PrenotazioneSezione extends BorderPane {
         btnFiltraPrenotazioni.setOnAction(e -> aggiorna());
         btnAzzeraFiltri.setOnAction(e -> azzeraFiltri());
         btnNuovaPrenotazione.setOnAction(e -> apri(null));
-        btnDisponibilita.setOnAction(e -> UiUtility.<Aula>mostraDialog(this, new DialogAuleDisponibili(), a -> { }));
+        btnDisponibilita.setOnAction(e -> {
+            DialogAuleDisponibili dialog = new DialogAuleDisponibili();
+            UiUtility.<Aula>mostraDialog(this, dialog, aula -> {
+                if (aula != null) {
+                    apriDialog(new DialogPrenotazione(aula, dialog.getInizioRicerca(), dialog.getFineRicerca()));
+                }
+            });
+        });
     }
 
     /**
@@ -197,7 +204,13 @@ public class PrenotazioneSezione extends BorderPane {
         DialogPrenotazione dialog = (prenotazione == null)
                 ? new DialogPrenotazione()
                 : new DialogPrenotazione(prenotazione);
+        apriDialog(dialog);
+    }
 
+    /** Mostra il dialog e salva solo dopo la conferma dell'operatore. 
+     * @param dialog il dialog da mostrare
+     */
+    private void apriDialog(DialogPrenotazione dialog) {
         UiUtility.<Prenotazione>mostraDialog(this, dialog, risultato -> {
             if (risultato == null) return;
             if (Archivio.gestioneArchivio == null) {
