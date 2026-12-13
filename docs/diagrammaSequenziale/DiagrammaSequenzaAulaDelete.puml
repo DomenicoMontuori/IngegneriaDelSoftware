@@ -1,0 +1,50 @@
+@startuml "DiagrammaSequenzaAulaDelete"
+skinparam style strictuml
+actor ":Operatore" as Op
+participant ":AulaSezione" as S
+participant ":DialogConfermaEliminazione" as D
+participant ":Aula" as M
+participant "gestioneArchivio:Archivio" as A
+participant "aula:AulaArchivio" as R
+Op -> S ++ : "•••" sulla riga, "Elimina"
+S -> A ++ : getPrenotazioni()
+participant "prenotazione:PrenotazioneArchivio" as P
+A -> P ++ : getAll()
+P --> A -- : lista
+A --> S -- : tutte
+S -> S : filtra le prenotazioni per codice
+create D
+S -> D ++ : new DialogConfermaEliminazione(aula, prenotazioniAssociate)
+D --> Op : chiede conferma (UI-22) ed elenca\nle prenotazioni coinvolte
+deactivate D
+alt Operatore annulla
+    Op -> D ++ : click su "Annulla"
+    D --> S -- : false
+else Operatore conferma
+    Op -> D ++ : click su "Conferma eliminazione"
+    D --> S -- : true
+    S -> A ++ : removeAula(aula)
+    A -> R ++ : remove(aula)
+    R -> M : getCodice()
+    M --> R : codice
+    note right of R
+      Identifica l'aula tramite codice e eventualmente attraverso
+      ON DELETE CASCADE elimina le prenotazioni associate (ED-39)
+    end note
+    alt operazione riuscita
+        R --> A -- : aula : Aula
+        A --> S -- : aula : Aula
+        S -> S ++ : caricaAule()
+        S -> A ++ : getAule()
+        A -> R ++ : getAll()
+        R --> A -- : lista
+        A --> S -- : lista
+        deactivate S
+        S --> Op : mostra lista aule aggiornata
+    else ErroreEccezione
+        R -->> A -- : ErroreEccezione
+        A -->> S -- : ErroreEccezione
+        S --> Op : messaggio "Errore eliminazione"
+    end
+end
+@enduml

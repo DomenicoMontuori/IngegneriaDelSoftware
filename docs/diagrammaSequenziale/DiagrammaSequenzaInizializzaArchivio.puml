@@ -1,0 +1,41 @@
+@startuml "DiagrammaSequenzaInizializzaArchivio"
+skinparam style strictuml
+participant "Chiamante" as C
+participant "Archivio" as A
+participant ":DriverManager" as DM
+participant "conn:Connection" as CN
+participant "aula:AulaArchivio" as AU
+participant "docente:DocenteArchivio" as DO
+participant "prenotazione:PrenotazioneArchivio" as PR
+
+C -> A ++ : primo accesso a Archivio.gestioneArchivio
+note right of A : il blocco static esegue\nnew Archivio("archivio.db")
+A -> DM ++ : getConnection(url)
+alt connessione non riuscita
+    DM -->> A : SQLException
+    A -->> C : ExceptionInInitializerError
+else connessione riuscita
+    create CN
+    DM -> CN : <<create>>
+    DM --> A -- : conn
+    A -> CN : PRAGMA foreign_keys = ON
+    create AU
+    A -> AU ++ : new AulaArchivio(conn)
+    AU -> CN : CREATE TABLE IF NOT EXISTS Aula
+    AU --> A --
+    create DO
+    A -> DO ++ : new DocenteArchivio(conn)
+    DO -> CN : CREATE TABLE IF NOT EXISTS Docente
+    DO --> A --
+    create PR
+    A -> PR ++ : new PrenotazioneArchivio(conn)
+    PR -> CN : CREATE TABLE IF NOT EXISTS Prenotazione
+    PR --> A --
+    alt creazione riuscita
+        A --> C : gestioneArchivio
+    else SQLException
+        A -> CN : close()
+        A -->> C : ExceptionInInitializerError
+    end
+end
+@enduml

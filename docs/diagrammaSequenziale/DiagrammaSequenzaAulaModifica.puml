@@ -1,0 +1,51 @@
+@startuml "DiagrammaSequenzaAulaModifica"
+skinparam style strictuml
+actor ":Operatore" as Op
+participant ":AulaSezione" as S
+participant ":DialogAula" as D
+participant ":Aula" as M
+participant "gestioneArchivio:Archivio" as A
+participant "aula:AulaArchivio" as R
+Op -> S ++ : "•••" sulla riga, "Modifica"
+create D
+S -> D ++ : new DialogAula(aula)
+D --> Op : mostra form con i dati correnti\n(codice disabilitato)
+deactivate D
+Op -> D : modifica nome, edificio, piano, capienza
+alt Operatore annulla
+    Op -> D ++ : click su "Annulla"
+    D --> S -- : null
+else Operatore conferma
+    Op -> D ++ : click su "Salva aula"
+    alt dati non validi (campi obbligatori, piano e capienza interi, capienza > 0)
+        D --> Op : mostra messaggio di errore\n(il dialog resta aperto)
+    else dati validi
+        create M
+        D -> M : new Aula(codice, nome, edificio, piano, capienza)
+        D --> S : aula : Aula
+        deactivate D
+        S -> A ++ : editAula(aula)
+        A -> R ++ : edit(aula)
+        R -> M : getCodice()
+        M --> R : codice
+        note right of R : UPDATE eseguit in base al codice dell'aula
+        alt operazione riuscita
+            R --> A -- : aula : Aula
+            A --> S -- : aula : Aula
+            S -> S ++ : caricaAule()
+            S -> A ++ : getAule()
+            A -> R ++ : getAll()
+            R --> A -- : lista
+            A --> S -- : lista
+            deactivate S
+            S --> Op : mostra lista aule aggiornata
+        else ErroreEccezione
+            R -->> A : ErroreEccezione
+            deactivate R
+            A -->> S : ErroreEccezione
+            deactivate A
+            S --> Op : messaggio "Errore modifica"
+        end
+    end
+end
+@enduml
