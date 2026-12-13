@@ -1,9 +1,17 @@
 var searchData=
 [
-  ['navbar_0',['NavBar',['../classit_1_1unisa_1_1ui_1_1NavBar.html',1,'it.unisa.ui.NavBar'],['../classit_1_1unisa_1_1ui_1_1NavBar.html#a9c6bd479e206428141feee91fcc6ef68',1,'it.unisa.ui.NavBar.NavBar()']]],
-  ['navbar_2ejava_1',['NavBar.java',['../NavBar_8java.html',1,'']]],
-  ['nome_2',['nome',['../classit_1_1unisa_1_1models_1_1Aula.html#a912256520ef9c16fbb822e8a51b74479',1,'it.unisa.models.Aula.nome'],['../classit_1_1unisa_1_1models_1_1Docente.html#a919ecdc4526393e9c2faf5897a7b5e06',1,'it.unisa.models.Docente.nome'],['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#ac3b9b55ce16d71f5568847acb1ead45e',1,'it.unisa.ui.AulaSezione.nome'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#ae1d0129e4d5240e3a3fdd3b70ee96b15',1,'it.unisa.ui.dialogs.dialogAula.nome'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#a869c70070892c93e686fa65e8e66353a',1,'it.unisa.ui.dialogs.dialogDocente.nome'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a9ec1f61cd5dc643dd121a04e55478ba0',1,'it.unisa.ui.DocenteSezione.nome']]],
-  ['notificaeccezione_3',['NotificaEccezione',['../classit_1_1unisa_1_1exception_1_1NotificaEccezione.html',1,'it::unisa::exception']]],
-  ['notificaeccezione_2ejava_4',['NotificaEccezione.java',['../NotificaEccezione_8java.html',1,'']]],
-  ['nuova_5',['nuova',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a584caf69f8875b21b842be7212f9e965',1,'it.unisa.ui.AulaSezione.nuova'],['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#aadf3f52f6cbcd7c4ec7fd7de0ec8963e',1,'it.unisa.ui.DocenteSezione.nuova'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a2f298c71686bcc189d98ff689323087f',1,'it.unisa.ui.PrenotazioneSezione.nuova']]]
+  ['lblaulelibere_0',['lblAuleLibere',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a93b0ef5c4f698b43bc455efa72639f88',1,'it::unisa::ui::HomeSezione']]],
+  ['lblauleprenotate_1',['lblAulePrenotate',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a7e973d5a6ccc51b0f945a26c623d14c9',1,'it::unisa::ui::HomeSezione']]],
+  ['lbldataora_2',['lblDataOra',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#ac99e3d11b1b5c2ef8d1af976ca1c5c13',1,'it::unisa::ui::HomeSezione']]],
+  ['lbldocentiliberi_3',['lblDocentiLiberi',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a40724d4395228e2e3dbf29bfb8bef693',1,'it::unisa::ui::HomeSezione']]],
+  ['lbldocentioccupati_4',['lblDocentiOccupati',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#acc91bbe8ef1614df440bba0a9293bc7a',1,'it::unisa::ui::HomeSezione']]],
+  ['leggidata_5',['leggiData',['../classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker.html#a2b580211f8011d95db418513b3cee62a',1,'it::unisa::ui::components::DateTimePicker']]],
+  ['leggiora_6',['leggiOra',['../classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html#ac3569eb68500fd6e1dc26a8cfc58d903',1,'it::unisa::ui::components::TimePicker']]],
+  ['lista_7',['lista',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a47f1461143303fb7ab2f01e377339213',1,'it::unisa::ui::PrenotazioneSezione']]],
+  ['listaaule_8',['listaAule',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a1db0ca2283ed50180716063a4a01b694',1,'it::unisa::ui::AulaSezione']]],
+  ['listaauledisponibili_9',['listaAuleDisponibili',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html#a1ac4098f539625d96bb4b99a3e3cb0ab',1,'it::unisa::ui::dialogs::DialogAuleDisponibili']]],
+  ['listadocenti_10',['listaDocenti',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a83f40408809d70d9b5b71719cabd425c',1,'it::unisa::ui::DocenteSezione']]],
+  ['listaelementi_11',['listaElementi',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaEliminazione.html#a4aeaad9a0e8b5e661d4f6b573b9ff5fe',1,'it::unisa::ui::dialogs::DialogConfermaEliminazione']]],
+  ['listaoccorrenze_12',['listaOccorrenze',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html#a70e87ff4f8101517845bc6136c461402',1,'it::unisa::ui::dialogs::DialogConfermaElPrenotazioni']]],
+  ['load_13',['load',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#aa97f5a0823ac72451bb275a593106680',1,'it::unisa::ui::UiUtility']]]
 ];

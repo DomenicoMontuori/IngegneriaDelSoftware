@@ -22,29 +22,59 @@ Diagramma di collaborazione per it.\+unisa.\+ui.\+Prenotazione\+Sezione:\nopageb
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_af3b67f6dd44b72ddfc924c723aecdc82}{Prenotazione\+Sezione}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Costruttore della sezione di prenotazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Membri privati}
 \begin{DoxyCompactItemize}
 \item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ae09ab0c934a21d0e20bdf401355bb491}{initialize}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Inizializza la sezione di prenotazione. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a5f2c6a24fb8fe6645a1d9e2e2efdf44a}{carica\+Filtri}} ()
+\begin{DoxyCompactList}\small\item\em Carica i filtri dalla gestione archivio. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ac7205d649e342574d397ba6c2a51dce2}{azzera\+Filtri}} ()
+\begin{DoxyCompactList}\small\item\em Azzera i filtri e aggiorna la tabella. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aaddb51f690ae6de4f2108bc2140331c0}{aggiorna}} ()
+\begin{DoxyCompactList}\small\item\em Aggiorna la tabella delle prenotazioni. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a060c25149c1afe45c84292e8229b8777}{apri}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione)
+\begin{DoxyCompactList}\small\item\em Apre il dialog per creare o modificare una prenotazione. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a91f564508cbe7224fbb1e22c01704edb}{elimina}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} p)
+\begin{DoxyCompactList}\small\item\em Elimina una prenotazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
-Combo\+Box$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_affad2b3e72ffdee1ced83f2a80d9c865}{aula}}
+Combo\+Box$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a223c9a8f7d5d10278e5c3f54dbd5b7a3}{filtro\+Aula}}
+\begin{DoxyCompactList}\small\item\em \+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Combo\+Box}} per filtrare le prenotazioni per aula \end{DoxyCompactList}\item 
+Combo\+Box$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2df6c5da3ebe579f0c047912b3dcd894}{filtro\+Docente}}
+\begin{DoxyCompactList}\small\item\em \+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Combo\+Box}} per filtrare le prenotazioni per docente \end{DoxyCompactList}\item 
+Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_af666f75125578e416dc046ff450c08b6}{txt\+Attivita}}
+\begin{DoxyCompactList}\small\item\em \+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} per filtrare le prenotazioni per attivita \end{DoxyCompactList}\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a97ad483b6bf60d12ca76860c1098c62b}{btn\+Disponibilita}}
+\begin{DoxyCompactList}\small\item\em \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per visualizzare le aule disponibili \end{DoxyCompactList}\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a53df46de161106e2d461383e9aef03da}{btn\+Nuova\+Prenotazione}}
+\begin{DoxyCompactList}\small\item\em \+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per creare una nuova prenotazione \end{DoxyCompactList}\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6d2d494fdf20d033ee1fb783ef3eabca}{btn\+Filtra\+Prenotazioni}}
+\begin{DoxyCompactList}\small\item\em \+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per filtrare le prenotazioni \end{DoxyCompactList}\item 
+Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ab045786169f27b07f34b46426543603d}{btn\+Azzera\+Filtri}}
+\begin{DoxyCompactList}\small\item\em \+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per azzerare i filtri \end{DoxyCompactList}\item 
+Table\+View$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a833a05c2742fdc2cbbb20df3c820606c}{tabella\+Prenotazioni}}
+\begin{DoxyCompactList}\small\item\em \+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Table\+View}} per visualizzare le prenotazioni \end{DoxyCompactList}\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a1ec0b2568a2a3fe86b22b081778ae213}{col\+Inizio}}
+\begin{DoxyCompactList}\small\item\em \+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle {\ttfamily \doxylink{}{Table\+Column}} per visualizzare le prenotazioni \end{DoxyCompactList}\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a08a8d4e6b78ed30251a0ba465ae0a742}{col\+Fine}}
 \item 
-Combo\+Box$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a68b93c25108ade9b0fc260d7560fb8e9}{docenti}}
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ad03e21a80e4fc03574465884f6725b2b}{col\+Aula\+Prenotazione}}
 \item 
-Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2e8b3bd57bd174e257c2f6e11a2e0f28}{attivita}}
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a23c3973ddc610116bb37ebd24ebc34d5}{col\+Docente\+Prenotazione}}
+\begin{DoxyCompactList}\small\item\em \+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle {\ttfamily \doxylink{}{Table\+Column}} per visualizzare le prenotazioni \end{DoxyCompactList}\item 
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aa7d9036a6c217a9a246138a5f740125c}{col\+Tipo\+Attivita}}
 \item 
-Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6312af541ca667c9143ae208cc2d1dcb}{cerca}}
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a9fc79492eac3460f21d8b7e15756a3e8}{col\+Denominazione}}
 \item 
-Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a3802cf4938061cfeadda62c1385f3e2b}{azzera}}
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a3364ea040b522d202c19248e4752f373}{col\+Ricorrenza}}
 \item 
-Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2f298c71686bcc189d98ff689323087f}{nuova}}
-\item 
-Table\+View$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a62ec633b0742a6d30a4305989b109714}{tabella}}
-\end{DoxyCompactItemize}
+Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, Void $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6b36d02278f84e666559d196edc32ae1}{col\+Azioni\+Prenotazione}}
+\begin{DoxyCompactList}\small\item\em \+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle {\ttfamily \doxylink{}{Table\+Column}} per visualizzare le prenotazioni \end{DoxyCompactList}\item 
+final Observable\+List$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a47f1461143303fb7ab2f01e377339213}{lista}} = FXCollections.\+observable\+Array\+List()
+\begin{DoxyCompactList}\small\item\em Lista delle prenotazioni. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-constructors}
@@ -58,9 +88,73 @@ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+Prenotazione\+Sezione (\begin{DoxyPara
 
 
 
+Costruttore della sezione di prenotazione. 
+
+
+
 \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aaddb51f690ae6de4f2108bc2140331c0}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!aggiorna@{aggiorna}}
+\index{aggiorna@{aggiorna}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{aggiorna()}{aggiorna()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aaddb51f690ae6de4f2108bc2140331c0} 
+void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+aggiorna (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Aggiorna la tabella delle prenotazioni. 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a060c25149c1afe45c84292e8229b8777}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!apri@{apri}}
+\index{apri@{apri}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{apri()}{apri()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a060c25149c1afe45c84292e8229b8777} 
+void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+apri (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{prenotazione}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Apre il dialog per creare o modificare una prenotazione. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em prenotazione} & la prenotazione da modificare, o null per crearne una nuova \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ac7205d649e342574d397ba6c2a51dce2}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!azzeraFiltri@{azzeraFiltri}}
+\index{azzeraFiltri@{azzeraFiltri}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{azzeraFiltri()}{azzeraFiltri()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ac7205d649e342574d397ba6c2a51dce2} 
+void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+azzera\+Filtri (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Azzera i filtri e aggiorna la tabella. 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a5f2c6a24fb8fe6645a1d9e2e2efdf44a}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!caricaFiltri@{caricaFiltri}}
+\index{caricaFiltri@{caricaFiltri}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{caricaFiltri()}{caricaFiltri()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a5f2c6a24fb8fe6645a1d9e2e2efdf44a} 
+void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+carica\+Filtri (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Carica i filtri dalla gestione archivio. 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a91f564508cbe7224fbb1e22c01704edb}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!elimina@{elimina}}
+\index{elimina@{elimina}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{elimina()}{elimina()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a91f564508cbe7224fbb1e22c01704edb} 
+void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+elimina (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}}]{p}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Elimina una prenotazione. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em p} & la prenotazione da eliminare \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ae09ab0c934a21d0e20bdf401355bb491}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!initialize@{initialize}}
 \index{initialize@{initialize}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
 \doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
@@ -69,50 +163,162 @@ void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+initialize (\begin{DoxyParamCapti
 
 
 
+Inizializza la sezione di prenotazione. 
+
+
+
 \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-variable-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-variable-members}
 \doxysubsection{Documentazione dei membri dato}
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2e8b3bd57bd174e257c2f6e11a2e0f28}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!attivita@{attivita}}
-\index{attivita@{attivita}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{attivita}{attivita}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2e8b3bd57bd174e257c2f6e11a2e0f28} 
-Text\+Field it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+attivita\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ab045786169f27b07f34b46426543603d}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!btnAzzeraFiltri@{btnAzzeraFiltri}}
+\index{btnAzzeraFiltri@{btnAzzeraFiltri}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{btnAzzeraFiltri}{btnAzzeraFiltri}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ab045786169f27b07f34b46426543603d} 
+Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+btn\+Azzera\+Filtri\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_affad2b3e72ffdee1ced83f2a80d9c865}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!aula@{aula}}
-\index{aula@{aula}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{aula}{aula}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_affad2b3e72ffdee1ced83f2a80d9c865} 
-Combo\+Box$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+aula\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a3802cf4938061cfeadda62c1385f3e2b}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!azzera@{azzera}}
-\index{azzera@{azzera}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{azzera}{azzera}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a3802cf4938061cfeadda62c1385f3e2b} 
-Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+azzera\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6312af541ca667c9143ae208cc2d1dcb}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!cerca@{cerca}}
-\index{cerca@{cerca}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{cerca}{cerca}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6312af541ca667c9143ae208cc2d1dcb} 
-Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+cerca\hspace{0.3cm}{\ttfamily [private]}}
+\+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per azzerare i filtri 
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a68b93c25108ade9b0fc260d7560fb8e9}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!docenti@{docenti}}
-\index{docenti@{docenti}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{docenti}{docenti}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a68b93c25108ade9b0fc260d7560fb8e9} 
-Combo\+Box$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+docenti\hspace{0.3cm}{\ttfamily [private]}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a97ad483b6bf60d12ca76860c1098c62b}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!btnDisponibilita@{btnDisponibilita}}
+\index{btnDisponibilita@{btnDisponibilita}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{btnDisponibilita}{btnDisponibilita}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a97ad483b6bf60d12ca76860c1098c62b} 
+Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+btn\+Disponibilita\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2f298c71686bcc189d98ff689323087f}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!nuova@{nuova}}
-\index{nuova@{nuova}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{nuova}{nuova}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2f298c71686bcc189d98ff689323087f} 
-Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+nuova\hspace{0.3cm}{\ttfamily [private]}}
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a62ec633b0742a6d30a4305989b109714}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!tabella@{tabella}}
-\index{tabella@{tabella}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
-\doxysubsubsection{\texorpdfstring{tabella}{tabella}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a62ec633b0742a6d30a4305989b109714} 
-Table\+View$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+tabella\hspace{0.3cm}{\ttfamily [private]}}
+
+\+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per visualizzare le aule disponibili 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6d2d494fdf20d033ee1fb783ef3eabca}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!btnFiltraPrenotazioni@{btnFiltraPrenotazioni}}
+\index{btnFiltraPrenotazioni@{btnFiltraPrenotazioni}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{btnFiltraPrenotazioni}{btnFiltraPrenotazioni}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6d2d494fdf20d033ee1fb783ef3eabca} 
+Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+btn\+Filtra\+Prenotazioni\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per filtrare le prenotazioni 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a53df46de161106e2d461383e9aef03da}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!btnNuovaPrenotazione@{btnNuovaPrenotazione}}
+\index{btnNuovaPrenotazione@{btnNuovaPrenotazione}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{btnNuovaPrenotazione}{btnNuovaPrenotazione}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a53df46de161106e2d461383e9aef03da} 
+Button it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+btn\+Nuova\+Prenotazione\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Navigazione] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} per creare una nuova prenotazione 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ad03e21a80e4fc03574465884f6725b2b}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colAulaPrenotazione@{colAulaPrenotazione}}
+\index{colAulaPrenotazione@{colAulaPrenotazione}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colAulaPrenotazione}{colAulaPrenotazione}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ad03e21a80e4fc03574465884f6725b2b} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Aula\+Prenotazione\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6b36d02278f84e666559d196edc32ae1}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colAzioniPrenotazione@{colAzioniPrenotazione}}
+\index{colAzioniPrenotazione@{colAzioniPrenotazione}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colAzioniPrenotazione}{colAzioniPrenotazione}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a6b36d02278f84e666559d196edc32ae1} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, Void$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Azioni\+Prenotazione\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle {\ttfamily \doxylink{}{Table\+Column}} per visualizzare le prenotazioni 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a9fc79492eac3460f21d8b7e15756a3e8}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colDenominazione@{colDenominazione}}
+\index{colDenominazione@{colDenominazione}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colDenominazione}{colDenominazione}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a9fc79492eac3460f21d8b7e15756a3e8} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Denominazione\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a23c3973ddc610116bb37ebd24ebc34d5}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colDocentePrenotazione@{colDocentePrenotazione}}
+\index{colDocentePrenotazione@{colDocentePrenotazione}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colDocentePrenotazione}{colDocentePrenotazione}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a23c3973ddc610116bb37ebd24ebc34d5} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Docente\+Prenotazione\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle {\ttfamily \doxylink{}{Table\+Column}} per visualizzare le prenotazioni 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a08a8d4e6b78ed30251a0ba465ae0a742}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colFine@{colFine}}
+\index{colFine@{colFine}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colFine}{colFine}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a08a8d4e6b78ed30251a0ba465ae0a742} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Fine\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a1ec0b2568a2a3fe86b22b081778ae213}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colInizio@{colInizio}}
+\index{colInizio@{colInizio}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colInizio}{colInizio}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a1ec0b2568a2a3fe86b22b081778ae213} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Inizio\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Colonne Tabella] Bind {\ttfamily \doxylink{}{FXML}} alle {\ttfamily \doxylink{}{Table\+Column}} per visualizzare le prenotazioni 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a3364ea040b522d202c19248e4752f373}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colRicorrenza@{colRicorrenza}}
+\index{colRicorrenza@{colRicorrenza}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colRicorrenza}{colRicorrenza}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a3364ea040b522d202c19248e4752f373} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Ricorrenza\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aa7d9036a6c217a9a246138a5f740125c}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!colTipoAttivita@{colTipoAttivita}}
+\index{colTipoAttivita@{colTipoAttivita}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{colTipoAttivita}{colTipoAttivita}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aa7d9036a6c217a9a246138a5f740125c} 
+Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}, String$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+col\+Tipo\+Attivita\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a223c9a8f7d5d10278e5c3f54dbd5b7a3}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!filtroAula@{filtroAula}}
+\index{filtroAula@{filtroAula}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{filtroAula}{filtroAula}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a223c9a8f7d5d10278e5c3f54dbd5b7a3} 
+Combo\+Box$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+filtro\+Aula\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Combo\+Box}} per filtrare le prenotazioni per aula 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2df6c5da3ebe579f0c047912b3dcd894}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!filtroDocente@{filtroDocente}}
+\index{filtroDocente@{filtroDocente}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{filtroDocente}{filtroDocente}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a2df6c5da3ebe579f0c047912b3dcd894} 
+Combo\+Box$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Docente}{Docente}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+filtro\+Docente\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Combo\+Box}} per filtrare le prenotazioni per docente 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a47f1461143303fb7ab2f01e377339213}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!lista@{lista}}
+\index{lista@{lista}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{lista}{lista}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a47f1461143303fb7ab2f01e377339213} 
+final Observable\+List$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+lista = FXCollections.\+observable\+Array\+List()\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Lista delle prenotazioni. 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a833a05c2742fdc2cbbb20df3c820606c}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!tabellaPrenotazioni@{tabellaPrenotazioni}}
+\index{tabellaPrenotazioni@{tabellaPrenotazioni}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{tabellaPrenotazioni}{tabellaPrenotazioni}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a833a05c2742fdc2cbbb20df3c820606c} 
+Table\+View$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}}$>$ it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+tabella\+Prenotazioni\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Table\+View}} per visualizzare le prenotazioni 
+
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_af666f75125578e416dc046ff450c08b6}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!txtAttivita@{txtAttivita}}
+\index{txtAttivita@{txtAttivita}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{txtAttivita}{txtAttivita}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_af666f75125578e416dc046ff450c08b6} 
+Text\+Field it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+txt\+Attivita\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Filtraggio] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} per filtrare le prenotazioni per attivita 
 
 
 

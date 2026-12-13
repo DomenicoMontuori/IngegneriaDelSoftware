@@ -118,13 +118,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfaceit_1_
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:afaf4ae76de537aacc095d54cb85ff582" id="r_afaf4ae76de537aacc095d54cb85ff582"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#afaf4ae76de537aacc095d54cb85ff582">insert</a> (T obj)</td></tr>
+<tr class="memitem:afaf4ae76de537aacc095d54cb85ff582" id="r_afaf4ae76de537aacc095d54cb85ff582"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#afaf4ae76de537aacc095d54cb85ff582">insert</a> (T obj)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:afaf4ae76de537aacc095d54cb85ff582"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce il parametro preso nella tabella associata.  <br /></td></tr>
-<tr class="memitem:a6c9df6907c6dd75f50ec7698c43a3229" id="r_a6c9df6907c6dd75f50ec7698c43a3229"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a6c9df6907c6dd75f50ec7698c43a3229">edit</a> (T obj)</td></tr>
+<tr class="memitem:a6c9df6907c6dd75f50ec7698c43a3229" id="r_a6c9df6907c6dd75f50ec7698c43a3229"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a6c9df6907c6dd75f50ec7698c43a3229">edit</a> (T obj)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:a6c9df6907c6dd75f50ec7698c43a3229"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica il parametro cercandolo nella tabella associata.  <br /></td></tr>
-<tr class="memitem:a02abbd769dee331c5af27792a872483d" id="r_a02abbd769dee331c5af27792a872483d"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a02abbd769dee331c5af27792a872483d">remove</a> (T obj)</td></tr>
+<tr class="memitem:a02abbd769dee331c5af27792a872483d" id="r_a02abbd769dee331c5af27792a872483d"><td class="memItemLeft">T&#160;</td><td class="memItemRight"><a class="el" href="#a02abbd769dee331c5af27792a872483d">remove</a> (T obj)  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:a02abbd769dee331c5af27792a872483d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina il parametro dalla tabella associata.  <br /></td></tr>
-<tr class="memitem:a0f83a492a20f79c154864de1754cd1e9" id="r_a0f83a492a20f79c154864de1754cd1e9"><td class="memItemLeft">Iterable&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0f83a492a20f79c154864de1754cd1e9">getAll</a> ()</td></tr>
+<tr class="memitem:a0f83a492a20f79c154864de1754cd1e9" id="r_a0f83a492a20f79c154864de1754cd1e9"><td class="memItemLeft">Iterable&lt; T &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0f83a492a20f79c154864de1754cd1e9">getAll</a> ()  throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td></tr>
 <tr class="memdesc:a0f83a492a20f79c154864de1754cd1e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ritorna la collezione degli elementi salvata nella tabella.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
@@ -146,7 +146,7 @@ Membri pubblici</h2></td></tr>
           <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.edit </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -162,6 +162,12 @@ Membri pubblici</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro modificato, <code class="JavaDocCode">null</code> se la modifica fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -175,13 +181,19 @@ Membri pubblici</h2></td></tr>
           <td class="memname">Iterable&lt; T &gt; <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.getAll </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Ritorna la collezione degli elementi salvata nella tabella. </p>
 <dl class="section return"><dt>Restituisce</dt><dd>la collezione degli elementi salvata nella tabella </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -195,7 +207,7 @@ Membri pubblici</h2></td></tr>
           <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.insert </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -211,6 +223,12 @@ Membri pubblici</h2></td></tr>
 <dl class="section pre"><dt>Precondizione</dt><dd><code class="JavaDocCode">obj != null</code> </dd></dl>
 <dl class="section post"><dt>Postcondizione</dt><dd>Se il risultato non è <code class="JavaDocCode">null</code> il valore è stato correttamente inserito nella tabella, altrimenti è invariata. </dd></dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro inserito, <code class="JavaDocCode">null</code> se l'inserimento fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa, se si verifica un conflitto <code><a class="el" href="classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html">ConflictsEccezione</a></code> o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
@@ -224,7 +242,7 @@ Membri pubblici</h2></td></tr>
           <td class="memname">T <a class="el" href="interfaceit_1_1unisa_1_1db_1_1ArchivioSingolo.html">it.unisa.db.ArchivioSingolo</a>&lt; T &gt;.remove </td>
           <td>(</td>
           <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>obj</em></span></td><td>)</td>
-          <td></td>
+          <td> throws <a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html">ErroreEccezione</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -239,6 +257,12 @@ Membri pubblici</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Restituisce</dt><dd>Il parametro rimosso, <code class="JavaDocCode">obj</code> se era stato già rimosso, <code class="JavaDocCode">null</code> se la rimozione fallisce </dd></dl>
+<dl class="exception"><dt>Eccezioni</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX.">ErroreEccezione</a></td><td>Se la connessione è chiusa o se una query è sbagliata </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>

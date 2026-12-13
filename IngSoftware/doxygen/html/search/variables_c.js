@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['salva_0',['salva',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogAula.html#afa84d5f1fce7a23329d4898c40fe63b6',1,'it.unisa.ui.dialogs.dialogAula.salva'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogDocente.html#ace23c3c98cd603edbb9674fc1e79cb10',1,'it.unisa.ui.dialogs.dialogDocente.salva'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogPrenotazione.html#a1639baa3b324016491f9c7afacdda6fb',1,'it.unisa.ui.dialogs.dialogPrenotazione.salva']]],
-  ['singolaoricorrenza_1',['singolaORicorrenza',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1dialogConfermaElPrenotazioni.html#a450968fff0a1e11fc0b94753757dbd22',1,'it::unisa::ui::dialogs::dialogConfermaElPrenotazioni']]],
-  ['sql_5finit_2',['sql_init',['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#aa0b96fef1c4bdb0aed1e833c61d6f0b0',1,'it.unisa.db.AulaArchivio.sql_init'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#ae326aae3e86f9b1ed38776fd14dec6c5',1,'it.unisa.db.DocenteArchivio.sql_init'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#ac8b69462799d9a2706c9d20b4628cdd8',1,'it.unisa.db.PrenotazioneArchivio.sql_init']]]
+  ['piano_0',['piano',['../classit_1_1unisa_1_1models_1_1Aula.html#a0dbdea8f82165e96fd10d20696cf6222',1,'it::unisa::models::Aula']]],
+  ['pickerfine_1',['pickerFine',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html#a7d4017ecf8bc8f101f125569e1cdca80',1,'it.unisa.ui.dialogs.DialogAuleDisponibili.pickerFine'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a0531d6d5b70b0138b42222b611360f97',1,'it.unisa.ui.dialogs.DialogPrenotazione.pickerFine']]],
+  ['pickerinizio_2',['pickerInizio',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogAuleDisponibili.html#a98b5671bf9c3c777fa753635eebbcac5',1,'it.unisa.ui.dialogs.DialogAuleDisponibili.pickerInizio'],['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a5bf9083f52244cf2d037a473c35da7ad',1,'it.unisa.ui.dialogs.DialogPrenotazione.pickerInizio']]],
+  ['prenotazione_3',['prenotazione',['../classit_1_1unisa_1_1db_1_1Archivio.html#acbee34351a99bd71e9a89517f1b0bf9d',1,'it::unisa::db::Archivio']]],
+  ['prenotazionefittizia_4',['prenotazioneFittizia',['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivioTest.html#a1c821d7dcb11053634fb4b0bc06c91eb',1,'it::unisa::db::PrenotazioneArchivioTest']]]
 ];

@@ -17,30 +17,78 @@ Diagramma di collaborazione per it.\+unisa.\+ui.\+components.\+Date\+Time\+Picke
 \doxysubsubsection*{Membri pubblici}
 \begin{DoxyCompactItemize}
 \item 
-Object\+Property$<$ Local\+Date\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4e6a56573f39670bc020d82c2ed785d4}{get\+Data}} ()
-\begin{DoxyCompactList}\small\item\em Restituisce il valore del picker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a1194d049187a6cdd269cff2c79820e3d}{Date\+Time\+Picker}} (Date\+Picker date\+Picker, Text\+Field tf\+Ore, Text\+Field tf\+Minuti)
+\begin{DoxyCompactList}\small\item\em Costruisce un \doxylink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker}{Date\+Time\+Picker}. \end{DoxyCompactList}\item 
+Local\+Date\+Time \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4964469f065f08a891922abb6ad47914}{get\+Data}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce il valore del picker. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_acda8c7a42bf90140ca42af60c6459a8e}{set\+Data}} (Local\+Date\+Time valore)
+\begin{DoxyCompactList}\small\item\em Imposta il valore del picker. \end{DoxyCompactList}\item 
+Object\+Binding$<$ Local\+Date\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a895d433511d2d36a0b5695b8d5110b23}{data\+Property}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce la binding che contiene il valore del picker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri privati}
+\begin{DoxyCompactItemize}
+\item 
+Local\+Date\+Time \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a2b580211f8011d95db418513b3cee62a}{leggi\+Data}} ()
+\begin{DoxyCompactList}\small\item\em Legge il valore del picker. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
-Object\+Property$<$ Local\+Date\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a8364970046643aeece5a01b8989a6461}{data}}
+final Object\+Binding$<$ Local\+Date\+Time $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_afd43f10894fb7edf43b402422494a1d9}{data}}
 \begin{DoxyCompactList}\small\item\em Il valore attuale del picker. \end{DoxyCompactList}\item 
-Date\+Picker \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a3051ab3420c3a1f34ce672c46cbc2add}{date\+Picker}}
+final Date\+Picker \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a072a28a8bab83a62a21bd537ee82af0f}{date\+Picker}}
 \begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Date\+Picker}} del campo di inserimento della data; \end{DoxyCompactList}\item 
-\doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}} \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4139ce2661704e9d7e26e8528220293b}{time\+Picker}}
+final \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}} \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a7fa4b8e66bc14f3b4610ba988bdb5546}{time\+Picker}}
 \begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Date\+Picker}} del campo di inserimento dell\textquotesingle{}ora; \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Descrizione dettagliata}
 Raggruppa un Date\+Picker e un \doxylink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}, il suo valore è gestito tramite la classe {\ttfamily \doxylink{}{Local\+Date\+Time}}. 
 
+\label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_doc-constructors}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_doc-constructors}
+\doxysubsection{Documentazione dei costruttori e dei distruttori}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a1194d049187a6cdd269cff2c79820e3d}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!DateTimePicker@{DateTimePicker}}
+\index{DateTimePicker@{DateTimePicker}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
+\doxysubsubsection{\texorpdfstring{DateTimePicker()}{DateTimePicker()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a1194d049187a6cdd269cff2c79820e3d} 
+it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+Date\+Time\+Picker (\begin{DoxyParamCaption}\item[{Date\+Picker}]{date\+Picker}{, }\item[{Text\+Field}]{tf\+Ore}{, }\item[{Text\+Field}]{tf\+Minuti}{}\end{DoxyParamCaption})}
+
+
+
+Costruisce un \doxylink{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker}{Date\+Time\+Picker}. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em date\+Picker} & il Date\+Picker \\
+\hline
+{\em tf\+Ore} & il Text\+Field per le ore \\
+\hline
+{\em tf\+Minuti} & il Text\+Field per i minuti \\
+\hline
+\end{DoxyParams}
+
+
 \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4e6a56573f39670bc020d82c2ed785d4}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!getData@{getData}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a895d433511d2d36a0b5695b8d5110b23}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!dataProperty@{dataProperty}}
+\index{dataProperty@{dataProperty}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
+\doxysubsubsection{\texorpdfstring{dataProperty()}{dataProperty()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a895d433511d2d36a0b5695b8d5110b23} 
+Object\+Binding$<$ Local\+Date\+Time $>$ it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+data\+Property (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce la binding che contiene il valore del picker. 
+
+\begin{DoxyReturn}{Restituisce}
+la binding che contiene il valore del picker 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4964469f065f08a891922abb6ad47914}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!getData@{getData}}
 \index{getData@{getData}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
 \doxysubsubsection{\texorpdfstring{getData()}{getData()}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4e6a56573f39670bc020d82c2ed785d4} 
-Object\+Property$<$ Local\+Date\+Time $>$ it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+get\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4964469f065f08a891922abb6ad47914} 
+Local\+Date\+Time it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+get\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
 
 
@@ -49,36 +97,64 @@ Restituisce il valore del picker.
 \begin{DoxyReturn}{Restituisce}
 il valore del picker 
 \end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a2b580211f8011d95db418513b3cee62a}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!leggiData@{leggiData}}
+\index{leggiData@{leggiData}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
+\doxysubsubsection{\texorpdfstring{leggiData()}{leggiData()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a2b580211f8011d95db418513b3cee62a} 
+Local\+Date\+Time it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+leggi\+Data (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Legge il valore del picker. 
+
+\begin{DoxyReturn}{Restituisce}
+il valore del picker 
+\end{DoxyReturn}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_acda8c7a42bf90140ca42af60c6459a8e}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!setData@{setData}}
+\index{setData@{setData}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
+\doxysubsubsection{\texorpdfstring{setData()}{setData()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_acda8c7a42bf90140ca42af60c6459a8e} 
+void it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+set\+Data (\begin{DoxyParamCaption}\item[{Local\+Date\+Time}]{valore}{}\end{DoxyParamCaption})}
+
+
+
+Imposta il valore del picker. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em valore} & il valore del picker \\
+\hline
+\end{DoxyParams}
 
 
 \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_doc-variable-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_doc-variable-members}
 \doxysubsection{Documentazione dei membri dato}
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a8364970046643aeece5a01b8989a6461}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!data@{data}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_afd43f10894fb7edf43b402422494a1d9}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!data@{data}}
 \index{data@{data}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
 \doxysubsubsection{\texorpdfstring{data}{data}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a8364970046643aeece5a01b8989a6461} 
-Object\+Property$<$Local\+Date\+Time$>$ it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+data\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_afd43f10894fb7edf43b402422494a1d9} 
+final Object\+Binding$<$Local\+Date\+Time$>$ it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+data\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
 Il valore attuale del picker. 
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a3051ab3420c3a1f34ce672c46cbc2add}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!datePicker@{datePicker}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a072a28a8bab83a62a21bd537ee82af0f}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!datePicker@{datePicker}}
 \index{datePicker@{datePicker}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
 \doxysubsubsection{\texorpdfstring{datePicker}{datePicker}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a3051ab3420c3a1f34ce672c46cbc2add} 
-Date\+Picker it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+date\+Picker\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a072a28a8bab83a62a21bd537ee82af0f} 
+final Date\+Picker it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+date\+Picker\hspace{0.3cm}{\ttfamily [private]}}
 
 
 
 \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Date\+Picker}} del campo di inserimento della data; 
 
-\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4139ce2661704e9d7e26e8528220293b}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!timePicker@{timePicker}}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a7fa4b8e66bc14f3b4610ba988bdb5546}\index{it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}!timePicker@{timePicker}}
 \index{timePicker@{timePicker}!it.unisa.ui.components.DateTimePicker@{it.unisa.ui.components.DateTimePicker}}
 \doxysubsubsection{\texorpdfstring{timePicker}{timePicker}}
-{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a4139ce2661704e9d7e26e8528220293b} 
-\doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}} it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+time\+Picker\hspace{0.3cm}{\ttfamily [private]}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1components_1_1DateTimePicker_a7fa4b8e66bc14f3b4610ba988bdb5546} 
+final \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1components_1_1TimePicker}{Time\+Picker}} it.\+unisa.\+ui.\+components.\+Date\+Time\+Picker.\+time\+Picker\hspace{0.3cm}{\ttfamily [private]}}
 
 
 

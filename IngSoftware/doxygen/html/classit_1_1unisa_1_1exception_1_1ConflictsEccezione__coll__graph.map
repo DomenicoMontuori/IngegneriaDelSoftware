@@ -1,0 +1,7 @@
+<map id="it.unisa.exception.ConflictsEccezione" name="it.unisa.exception.ConflictsEccezione">
+<area shape="rect" id="Node000001" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX." alt="" coords="5,174,203,218"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1exception_1_1ErroreEccezione.html" title="Rappresenta un errore che può essere lanciato verso l&#39;applicazione di JavaFX." alt="" coords="14,81,194,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,139,106,174,102,173,102,143"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="61,5,147,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="105,46,107,81,101,80,103,51"/>
+</map>

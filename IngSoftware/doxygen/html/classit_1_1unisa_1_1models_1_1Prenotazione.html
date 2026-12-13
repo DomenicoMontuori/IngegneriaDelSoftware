@@ -118,10 +118,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:ae2681914ea765d631c2de9c20d963b6f" id="r_ae2681914ea765d631c2de9c20d963b6f"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ae2681914ea765d631c2de9c20d963b6f">getIdPrenotazione</a> ()</td></tr>
-<tr class="memdesc:ae2681914ea765d631c2de9c20d963b6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della prenotazione.  <br /></td></tr>
-<tr class="memitem:aa4958c7241d8675f60811a93f77f32f7" id="r_aa4958c7241d8675f60811a93f77f32f7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aa4958c7241d8675f60811a93f77f32f7">getIdPrenotazione</a> (int id)</td></tr>
-<tr class="memdesc:aa4958c7241d8675f60811a93f77f32f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta l'identificativo della prenotazione.  <br /></td></tr>
+<tr class="memitem:a68a60e66c381d47dd253500d56f5999f" id="r_a68a60e66c381d47dd253500d56f5999f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a68a60e66c381d47dd253500d56f5999f">Prenotazione</a> (Integer idPrenotazione, String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine, Integer idRiccorenza, LocalDate fineRicorrenza)</td></tr>
+<tr class="memitem:a600bfac904cdad81d26be754274f82b2" id="r_a600bfac904cdad81d26be754274f82b2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a600bfac904cdad81d26be754274f82b2">Prenotazione</a> (String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine)</td></tr>
+<tr class="memitem:ad1399c84a86fb52cee71e1f317dd4257" id="r_ad1399c84a86fb52cee71e1f317dd4257"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad1399c84a86fb52cee71e1f317dd4257">Prenotazione</a> (String aulaCodice, String docenteEmail, String denominazione, String tipo, LocalDateTime inizio, LocalDateTime fine, LocalDate fineRicorrenza)</td></tr>
+<tr class="memitem:aba55d3dce3caafd2cbcae4b56a63a819" id="r_aba55d3dce3caafd2cbcae4b56a63a819"><td class="memItemLeft">Integer&#160;</td><td class="memItemRight"><a class="el" href="#aba55d3dce3caafd2cbcae4b56a63a819">getIdPrenotazione</a> ()</td></tr>
+<tr class="memdesc:aba55d3dce3caafd2cbcae4b56a63a819"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della prenotazione.  <br /></td></tr>
+<tr class="memitem:ae4d0ef002eeeb1c6def3ea1d2cb50d8d" id="r_ae4d0ef002eeeb1c6def3ea1d2cb50d8d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae4d0ef002eeeb1c6def3ea1d2cb50d8d">setIdPrenotazione</a> (Integer id)</td></tr>
+<tr class="memdesc:ae4d0ef002eeeb1c6def3ea1d2cb50d8d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta l'identificativo della prenotazione.  <br /></td></tr>
 <tr class="memitem:adefc72f15c0ab67e0e0c0fb1e892ae8a" id="r_adefc72f15c0ab67e0e0c0fb1e892ae8a"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#adefc72f15c0ab67e0e0c0fb1e892ae8a">getAulaCodice</a> ()</td></tr>
 <tr class="memdesc:adefc72f15c0ab67e0e0c0fb1e892ae8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il codice dell'aula prenotata.  <br /></td></tr>
 <tr class="memitem:a92721206ed6d368bb5382481c0769b2c" id="r_a92721206ed6d368bb5382481c0769b2c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a92721206ed6d368bb5382481c0769b2c">setAulaCodice</a> (String aulaCodice)</td></tr>
@@ -150,15 +153,16 @@ Membri pubblici</h2></td></tr>
 <tr class="memdesc:a8b607037185df669c422e664df94a219"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la data di fine della ricorrenza.  <br /></td></tr>
 <tr class="memitem:a0c2bb95fd6977cc5eaea6f8105ad06bd" id="r_a0c2bb95fd6977cc5eaea6f8105ad06bd"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0c2bb95fd6977cc5eaea6f8105ad06bd">setFineRicorrenza</a> (LocalDate fineRicorrenza)</td></tr>
 <tr class="memdesc:a0c2bb95fd6977cc5eaea6f8105ad06bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta la data di fine della ricorrenza.  <br /></td></tr>
-<tr class="memitem:ac108ff701ee8aea2286359e53e5ef4a3" id="r_ac108ff701ee8aea2286359e53e5ef4a3"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#ac108ff701ee8aea2286359e53e5ef4a3">getIdRicorrenza</a> ()</td></tr>
-<tr class="memdesc:ac108ff701ee8aea2286359e53e5ef4a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della ricorrenza.  <br /></td></tr>
-<tr class="memitem:a1104d94fbd5d547afc2497658be6afa6" id="r_a1104d94fbd5d547afc2497658be6afa6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1104d94fbd5d547afc2497658be6afa6">setIdRicorrenza</a> (int id)</td></tr>
-<tr class="memdesc:a1104d94fbd5d547afc2497658be6afa6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta l'identificativo della ricorrenza.  <br /></td></tr>
+<tr class="memitem:a06a5996a1135859aeb683547b73a7031" id="r_a06a5996a1135859aeb683547b73a7031"><td class="memItemLeft">Integer&#160;</td><td class="memItemRight"><a class="el" href="#a06a5996a1135859aeb683547b73a7031">getIdRicorrenza</a> ()</td></tr>
+<tr class="memdesc:a06a5996a1135859aeb683547b73a7031"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'identificativo della ricorrenza.  <br /></td></tr>
+<tr class="memitem:afa51a1b9839062a24b44e4022bdcaab5" id="r_afa51a1b9839062a24b44e4022bdcaab5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#afa51a1b9839062a24b44e4022bdcaab5">setIdRicorrenza</a> (Integer id)</td></tr>
+<tr class="memdesc:afa51a1b9839062a24b44e4022bdcaab5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Imposta l'identificativo della ricorrenza.  <br /></td></tr>
+<tr class="memitem:a3c3fe3fae322864735dac1302ebbcdcd" id="r_a3c3fe3fae322864735dac1302ebbcdcd"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a3c3fe3fae322864735dac1302ebbcdcd">toString</a> ()</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Attributi privati</h2></td></tr>
-<tr class="memitem:a8311ae02569d5c55ae6cfda3ed6c2b36" id="r_a8311ae02569d5c55ae6cfda3ed6c2b36"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a8311ae02569d5c55ae6cfda3ed6c2b36">idPrenotazione</a></td></tr>
-<tr class="memdesc:a8311ae02569d5c55ae6cfda3ed6c2b36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Id della prenotazione, chiave univoca assegnata nell'assegnazione nel database <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito <code class="JavaDocCode">&gt;=0</code> id assegnato.  <br /></td></tr>
+<tr class="memitem:a50ac8ad97813f466a37c99e356920d31" id="r_a50ac8ad97813f466a37c99e356920d31"><td class="memItemLeft">Integer&#160;</td><td class="memItemRight"><a class="el" href="#a50ac8ad97813f466a37c99e356920d31">idPrenotazione</a></td></tr>
+<tr class="memdesc:a50ac8ad97813f466a37c99e356920d31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Id della prenotazione, chiave univoca assegnata nell'assegnazione nel database <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito <code class="JavaDocCode">&gt;=0</code> id assegnato.  <br /></td></tr>
 <tr class="memitem:a28e98ce29dcb13f496f3f9073aa2d4e6" id="r_a28e98ce29dcb13f496f3f9073aa2d4e6"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a28e98ce29dcb13f496f3f9073aa2d4e6">aulaCodice</a></td></tr>
 <tr class="memdesc:a28e98ce29dcb13f496f3f9073aa2d4e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Codice dell'aula prenotata (riferimento all'aula tramite il suo codice univoco).  <br /></td></tr>
 <tr class="memitem:a5d202f2ebac10a3a8617c52fbc347c3a" id="r_a5d202f2ebac10a3a8617c52fbc347c3a"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a5d202f2ebac10a3a8617c52fbc347c3a">docenteEmail</a></td></tr>
@@ -173,13 +177,157 @@ Attributi privati</h2></td></tr>
 <tr class="memdesc:a24bf52a5652810a144e85f6072842e29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data e ora di fine della prenotazione.  <br /></td></tr>
 <tr class="memitem:ae28ea5e3c391d9a0614db98f22a464c4" id="r_ae28ea5e3c391d9a0614db98f22a464c4"><td class="memItemLeft">LocalDate&#160;</td><td class="memItemRight"><a class="el" href="#ae28ea5e3c391d9a0614db98f22a464c4">fineRicorrenza</a></td></tr>
 <tr class="memdesc:ae28ea5e3c391d9a0614db98f22a464c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Data di fine della ricorrenza (inclusa), per le prenotazioni ricorrenti.  <br /></td></tr>
-<tr class="memitem:a0ce8e54a53aa5f039b6905d5ee80ffa2" id="r_a0ce8e54a53aa5f039b6905d5ee80ffa2"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a0ce8e54a53aa5f039b6905d5ee80ffa2">idRicorrenza</a></td></tr>
-<tr class="memdesc:a0ce8e54a53aa5f039b6905d5ee80ffa2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificativo della ricorrenza a cui appartiene la prenotazione.  <br /></td></tr>
+<tr class="memitem:a0d05d82d37b7e755faad71b0070d28f7" id="r_a0d05d82d37b7e755faad71b0070d28f7"><td class="memItemLeft">Integer&#160;</td><td class="memItemRight"><a class="el" href="#a0d05d82d37b7e755faad71b0070d28f7">idRicorrenza</a></td></tr>
+<tr class="memdesc:a0d05d82d37b7e755faad71b0070d28f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Identificativo della ricorrenza a cui appartiene la prenotazione.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Rappresenta la prenotazione di un'aula per un docente. </p>
 <p>Una prenotazione è legata a un'<code class="JavaDocCode">Aula</code> tramite il suo codice e a un <code class="JavaDocCode">Docente</code> tramite la sua email istituzionale. Può essere singola oppure ricorrente: in tal caso si ripete fino a <code><a class="el" href="#a8b607037185df669c422e664df94a219">getFineRicorrenza()</a></code> e tutte le occorrenze condividono lo stesso identificativo di ricorrenza. </p>
-</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentazione dei costruttori e dei distruttori</h2>
+<a id="a68a60e66c381d47dd253500d56f5999f" name="a68a60e66c381d47dd253500d56f5999f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a68a60e66c381d47dd253500d56f5999f">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">it.unisa.models.Prenotazione.Prenotazione </td>
+          <td>(</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>idPrenotazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>aulaCodice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>docenteEmail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>idRiccorenza</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>fineRicorrenza</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a600bfac904cdad81d26be754274f82b2" name="a600bfac904cdad81d26be754274f82b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a600bfac904cdad81d26be754274f82b2">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">it.unisa.models.Prenotazione.Prenotazione </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>aulaCodice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>docenteEmail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad1399c84a86fb52cee71e1f317dd4257" name="ad1399c84a86fb52cee71e1f317dd4257"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1399c84a86fb52cee71e1f317dd4257">&#9670;&#160;</a></span>Prenotazione() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">it.unisa.models.Prenotazione.Prenotazione </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>aulaCodice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>docenteEmail</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>denominazione</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>tipo</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>inizio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDateTime</td>          <td class="paramname"><span class="paramname"><em>fine</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LocalDate</td>          <td class="paramname"><span class="paramname"><em>fineRicorrenza</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
 <a id="adefc72f15c0ab67e0e0c0fb1e892ae8a" name="adefc72f15c0ab67e0e0c0fb1e892ae8a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adefc72f15c0ab67e0e0c0fb1e892ae8a">&#9670;&#160;</a></span>getAulaCodice()</h2>
 
@@ -280,14 +428,14 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="ae2681914ea765d631c2de9c20d963b6f" name="ae2681914ea765d631c2de9c20d963b6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae2681914ea765d631c2de9c20d963b6f">&#9670;&#160;</a></span>getIdPrenotazione() <span class="overload">[1/2]</span></h2>
+<a id="aba55d3dce3caafd2cbcae4b56a63a819" name="aba55d3dce3caafd2cbcae4b56a63a819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba55d3dce3caafd2cbcae4b56a63a819">&#9670;&#160;</a></span>getIdPrenotazione()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int it.unisa.models.Prenotazione.getIdPrenotazione </td>
+          <td class="memname">Integer it.unisa.models.Prenotazione.getIdPrenotazione </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -300,39 +448,14 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="aa4958c7241d8675f60811a93f77f32f7" name="aa4958c7241d8675f60811a93f77f32f7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4958c7241d8675f60811a93f77f32f7">&#9670;&#160;</a></span>getIdPrenotazione() <span class="overload">[2/2]</span></h2>
+<a id="a06a5996a1135859aeb683547b73a7031" name="a06a5996a1135859aeb683547b73a7031"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06a5996a1135859aeb683547b73a7031">&#9670;&#160;</a></span>getIdRicorrenza()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void it.unisa.models.Prenotazione.getIdPrenotazione </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Imposta l'identificativo della prenotazione. </p>
-<dl class="params"><dt>Parametri</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">id</td><td>Iidentificativo della prenotazione <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito. <code class="JavaDocCode">&gt;=0</code> id assegnato </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="ac108ff701ee8aea2286359e53e5ef4a3" name="ac108ff701ee8aea2286359e53e5ef4a3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac108ff701ee8aea2286359e53e5ef4a3">&#9670;&#160;</a></span>getIdRicorrenza()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int it.unisa.models.Prenotazione.getIdRicorrenza </td>
+          <td class="memname">Integer it.unisa.models.Prenotazione.getIdRicorrenza </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -510,8 +633,33 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="a1104d94fbd5d547afc2497658be6afa6" name="a1104d94fbd5d547afc2497658be6afa6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1104d94fbd5d547afc2497658be6afa6">&#9670;&#160;</a></span>setIdRicorrenza()</h2>
+<a id="ae4d0ef002eeeb1c6def3ea1d2cb50d8d" name="ae4d0ef002eeeb1c6def3ea1d2cb50d8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae4d0ef002eeeb1c6def3ea1d2cb50d8d">&#9670;&#160;</a></span>setIdPrenotazione()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.models.Prenotazione.setIdPrenotazione </td>
+          <td>(</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Imposta l'identificativo della prenotazione. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>Iidentificativo della prenotazione <code class="JavaDocCode">-1</code> o <code class="JavaDocCode">null</code> se non ancora definito. <code class="JavaDocCode">&gt;=0</code> id assegnato </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afa51a1b9839062a24b44e4022bdcaab5" name="afa51a1b9839062a24b44e4022bdcaab5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa51a1b9839062a24b44e4022bdcaab5">&#9670;&#160;</a></span>setIdRicorrenza()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -519,7 +667,7 @@ Attributi privati</h2></td></tr>
         <tr>
           <td class="memname">void it.unisa.models.Prenotazione.setIdRicorrenza </td>
           <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -582,6 +730,23 @@ Attributi privati</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="a3c3fe3fae322864735dac1302ebbcdcd" name="a3c3fe3fae322864735dac1302ebbcdcd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c3fe3fae322864735dac1302ebbcdcd">&#9670;&#160;</a></span>toString()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String it.unisa.models.Prenotazione.toString </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -706,8 +871,8 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="a8311ae02569d5c55ae6cfda3ed6c2b36" name="a8311ae02569d5c55ae6cfda3ed6c2b36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8311ae02569d5c55ae6cfda3ed6c2b36">&#9670;&#160;</a></span>idPrenotazione</h2>
+<a id="a50ac8ad97813f466a37c99e356920d31" name="a50ac8ad97813f466a37c99e356920d31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50ac8ad97813f466a37c99e356920d31">&#9670;&#160;</a></span>idPrenotazione</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -716,7 +881,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int it.unisa.models.Prenotazione.idPrenotazione</td>
+          <td class="memname">Integer it.unisa.models.Prenotazione.idPrenotazione</td>
         </tr>
       </table>
   </td>
@@ -730,8 +895,8 @@ Attributi privati</h2></td></tr>
 
 </div>
 </div>
-<a id="a0ce8e54a53aa5f039b6905d5ee80ffa2" name="a0ce8e54a53aa5f039b6905d5ee80ffa2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0ce8e54a53aa5f039b6905d5ee80ffa2">&#9670;&#160;</a></span>idRicorrenza</h2>
+<a id="a0d05d82d37b7e755faad71b0070d28f7" name="a0d05d82d37b7e755faad71b0070d28f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d05d82d37b7e755faad71b0070d28f7">&#9670;&#160;</a></span>idRicorrenza</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -740,7 +905,7 @@ Attributi privati</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int it.unisa.models.Prenotazione.idRicorrenza</td>
+          <td class="memname">Integer it.unisa.models.Prenotazione.idRicorrenza</td>
         </tr>
       </table>
   </td>
