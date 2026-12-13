@@ -367,7 +367,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             }//chiusura for
 
             inviaAggiornamenti = true;
-        }catch(SQLException e){//catch del commit sql
+        }catch(SQLException e){
             inviaAggiornamenti = false;
             prenotazioni = null;
         } catch (ErroreEccezione e) {
@@ -493,7 +493,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             // l'id della prenotazione corrente diventa una nuova serie. trovo sia il modo più intuitivo per gestire insieme il cambiamento di un prenotazione in mezzo a una serie che effettua
             // modifiche anche sulla prenotazione stess, tipo sul docente o su aula, se dovesse ritoccare solo una cosa, avremmo due prenotazioni staccate, certo forse scomodo ma non credo sia totalmente scorretto
             // non so se vada contro un requisito, devo controllare. 
-            Integer nuovoIdSerie = (prenotazione_modificata.getFineRicorrenza() == null) ? null : Integer.valueOf(prenotazione_modificata.getIdPrenotazione());
+            Integer nuovoIdSerie = (prenotazione_modificata.getFineRicorrenza() == null) ? null :  prenotazione_modificata.getIdPrenotazione();
             // if (occorrenze.size()>0){
             try (PreparedStatement st_update = this.conn.prepareStatement("UPDATE Prenotazione SET codiceAulaPrenotata = ?, emailDocenteResponsabile = ?, denominazioneAttivita = ?, tipoAttivita = ?, dataEOraInizio = ?, dataEOraFine = ?, idRicorrenza = ?, dataFineSerie = ? WHERE idPrenotazione = ?");
                  PreparedStatement st_insert = this.conn.prepareStatement("INSERT INTO Prenotazione (codiceAulaPrenotata, emailDocenteResponsabile, denominazioneAttivita, tipoAttivita, dataEOraInizio, dataEOraFine, idRicorrenza, dataFineSerie) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")) {
