@@ -26,7 +26,6 @@ var NAVTREEINDEX0 =
 "PrenotazioneArchivio_8java.html":[5,0,0,0,0,0,0,0,4],
 "PrenotazioneSezione_8java.html":[5,0,0,0,0,0,0,3,6],
 "Prenotazione_8java.html":[5,0,0,0,0,0,0,2,2],
-"SQLiteErrorCode_8java.html":[5,0,0,0,0,0,0,0,5],
 "TestUtility_8java.html":[5,0,0,1,0,0,0,1,0],
 "TimePicker_8java.html":[5,0,0,0,0,0,0,3,0,1],
 "UiUtility_8java.html":[5,0,0,0,0,0,0,3,7],
@@ -249,5 +248,6 @@ var NAVTREEINDEX0 =
 "classit_1_1unisa_1_1models_1_1Docente.html#a0bf44e96d329e3f418e65e0cadc1598e":[3,0,0,0,2,1,1],
 "classit_1_1unisa_1_1models_1_1Docente.html#a0bf44e96d329e3f418e65e0cadc1598e":[4,0,0,0,2,1,1],
 "classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3":[3,0,0,0,2,1,5],
-"classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3":[4,0,0,0,2,1,5]
+"classit_1_1unisa_1_1models_1_1Docente.html#a3ced352429a2730313fc26eed12194a3":[4,0,0,0,2,1,5],
+"classit_1_1unisa_1_1models_1_1Docente.html#a919ecdc4526393e9c2faf5897a7b5e06":[3,0,0,0,2,1,9]
 };

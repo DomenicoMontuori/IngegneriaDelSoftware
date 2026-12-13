@@ -1,6 +1,5 @@
 var NAVTREEINDEX2 =
 {
-"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a8985dfc2a892ab3485d1a95a0db1b03c":[3,0,0,0,3,6,16],
 "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a8985dfc2a892ab3485d1a95a0db1b03c":[4,0,0,0,3,6,16],
 "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb":[3,0,0,0,3,6,5],
 "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb":[4,0,0,0,3,6,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX2 =
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a6d23659ec7f24bc584022721ed52d56e":[3,0,0,0,3,1,5,24],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a6d23659ec7f24bc584022721ed52d56e":[4,0,0,0,3,1,5,24],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd":[3,0,0,0,3,1,5,4],
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd":[4,0,0,0,3,1,5,4]
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a76e0a5c18709fe719fa3bb33b01030dd":[4,0,0,0,3,1,5,4],
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7bd4c59d29df68b54280a3bef28efc6c":[3,0,0,0,3,1,5,9]
 };

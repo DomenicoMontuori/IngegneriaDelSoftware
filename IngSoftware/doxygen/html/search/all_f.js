@@ -30,7 +30,6 @@ var searchData=
   ['sovrapposizione_20di_20docenti_27',['Sovrapposizione di docenti',['../sovrapposizionedocente.html',1,'']]],
   ['sovrapposizione_20di_20prenotazioni_28',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
   ['sql_5finit_29',['sql_init',['../classit_1_1unisa_1_1db_1_1AulaArchivio.html#aa0b96fef1c4bdb0aed1e833c61d6f0b0',1,'it.unisa.db.AulaArchivio.sql_init'],['../classit_1_1unisa_1_1db_1_1DocenteArchivio.html#ae326aae3e86f9b1ed38776fd14dec6c5',1,'it.unisa.db.DocenteArchivio.sql_init'],['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivio.html#ac8b69462799d9a2706c9d20b4628cdd8',1,'it.unisa.db.PrenotazioneArchivio.sql_init']]],
-  ['sqliteerrorcode_2ejava_30',['SQLiteErrorCode.java',['../SQLiteErrorCode_8java.html',1,'']]],
-  ['start_31',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]],
-  ['successive_32',['successive',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html#a9d2d90236d954920d8cd5d2c9f8c35ce',1,'it::unisa::ui::dialogs::DialogConfermaElPrenotazioni']]]
+  ['start_30',['start',['../classit_1_1unisa_1_1Main.html#a6b23a1737ea69bc1940aa49d2977cfbe',1,'it::unisa::Main']]],
+  ['successive_31',['successive',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogConfermaElPrenotazioni.html#a9d2d90236d954920d8cd5d2c9f8c35ce',1,'it::unisa::ui::dialogs::DialogConfermaElPrenotazioni']]]
 ];

@@ -1,6 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7bd4c59d29df68b54280a3bef28efc6c":[3,0,0,0,3,1,5,9],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7bd4c59d29df68b54280a3bef28efc6c":[4,0,0,0,3,1,5,9],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7cab8ec5f9aea3200f411042262dece3":[3,0,0,0,3,1,5,23],
 "classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a7cab8ec5f9aea3200f411042262dece3":[4,0,0,0,3,1,5,23],
