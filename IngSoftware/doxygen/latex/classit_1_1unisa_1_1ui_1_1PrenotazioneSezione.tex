@@ -2,7 +2,13 @@
 \hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione}{}\label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
 
 
-Diagramma delle classi per it.\+unisa.\+ui.\+Prenotazione\+Sezione\nopagebreak
+Sezione per la gestione delle prenotazioni.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+ui.\+Prenotazione\+Sezione
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -11,7 +17,8 @@ Diagramma delle classi per it.\+unisa.\+ui.\+Prenotazione\+Sezione\nopagebreak
 \end{figure}
 
 
-Diagramma di collaborazione per it.\+unisa.\+ui.\+Prenotazione\+Sezione:\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+ui.\+Prenotazione\+Sezione:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -36,6 +43,8 @@ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_aaddb51f
 \begin{DoxyCompactList}\small\item\em Aggiorna la tabella delle prenotazioni. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a060c25149c1afe45c84292e8229b8777}{apri}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} prenotazione)
 \begin{DoxyCompactList}\small\item\em Apre il dialog per creare o modificare una prenotazione. \end{DoxyCompactList}\item 
+void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a71a941bde6d1c1dbca2e2a8663c72e13}{apri\+Dialog}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione}{Dialog\+Prenotazione}} dialog)
+\begin{DoxyCompactList}\small\item\em Mostra il dialog e salva solo dopo la conferma dell\textquotesingle{}operatore. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a91f564508cbe7224fbb1e22c01704edb}{elimina}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} p)
 \begin{DoxyCompactList}\small\item\em Elimina una prenotazione. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
@@ -76,6 +85,9 @@ Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione
 final Observable\+List$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Prenotazione}{Prenotazione}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a47f1461143303fb7ab2f01e377339213}{lista}} = FXCollections.\+observable\+Array\+List()
 \begin{DoxyCompactList}\small\item\em Lista delle prenotazioni. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Descrizione dettagliata}
+Sezione per la gestione delle prenotazioni. 
 
 \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-constructors}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_doc-constructors}
@@ -118,6 +130,21 @@ Apre il dialog per creare o modificare una prenotazione.
 
 \begin{DoxyParams}{Parametri}
 {\em prenotazione} & la prenotazione da modificare, o null per crearne una nuova \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a71a941bde6d1c1dbca2e2a8663c72e13}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!apriDialog@{apriDialog}}
+\index{apriDialog@{apriDialog}!it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}}
+\doxysubsubsection{\texorpdfstring{apriDialog()}{apriDialog()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_a71a941bde6d1c1dbca2e2a8663c72e13} 
+void it.\+unisa.\+ui.\+Prenotazione\+Sezione.\+apri\+Dialog (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione}{Dialog\+Prenotazione}}}]{dialog}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Mostra il dialog e salva solo dopo la conferma dell\textquotesingle{}operatore. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em dialog} & il dialog da mostrare \\
 \hline
 \end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1PrenotazioneSezione_ac7205d649e342574d397ba6c2a51dce2}\index{it.unisa.ui.PrenotazioneSezione@{it.unisa.ui.PrenotazioneSezione}!azzeraFiltri@{azzeraFiltri}}

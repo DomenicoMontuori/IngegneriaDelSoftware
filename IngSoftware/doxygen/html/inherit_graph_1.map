@@ -1,13 +1,13 @@
 <map id="Grafico della gerarchia delle classi" name="Grafico della gerarchia delle classi">
 <area shape="rect" id="Node000000" title=" " alt="" coords="5,109,101,137"/>
-<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1AulaSezione.html" title=" " alt="" coords="161,5,330,33"/>
+<area shape="rect" id="Node000001" href="$classit_1_1unisa_1_1ui_1_1AulaSezione.html" title="Sezione per la gestione delle aule." alt="" coords="161,5,330,33"/>
 <area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="76,97,109,69,147,43,181,32,177,35,150,48,112,73,80,100"/>
-<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1ui_1_1DocenteSezione.html" title=" " alt="" coords="149,57,343,85"/>
+<area shape="rect" id="Node000002" href="$classit_1_1unisa_1_1ui_1_1DocenteSezione.html" title="Sezione per la gestione dei docenti." alt="" coords="149,57,343,85"/>
 <area shape="poly" id="edge3_Node000000_Node000002" title=" " alt="" coords="114,104,194,84,190,87,117,109"/>
-<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1HomeSezione.html" title=" " alt="" coords="156,109,336,137"/>
+<area shape="rect" id="Node000003" href="$classit_1_1unisa_1_1ui_1_1HomeSezione.html" title="Sezione per la visualizzazione della home." alt="" coords="156,109,336,137"/>
 <area shape="poly" id="edge4_Node000000_Node000003" title=" " alt="" coords="115,121,158,122,153,125,117,126"/>
-<area shape="rect" id="Node000004" href="$classit_1_1unisa_1_1ui_1_1NavBar.html" title=" " alt="" coords="177,161,314,189"/>
+<area shape="rect" id="Node000004" href="$classit_1_1unisa_1_1ui_1_1NavBar.html" title="Barra di navigazione per l&#39;applicazione." alt="" coords="177,161,314,189"/>
 <area shape="poly" id="edge5_Node000000_Node000004" title=" " alt="" coords="116,137,194,159,189,162,116,143"/>
-<area shape="rect" id="Node000005" href="$classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html" title=" " alt="" coords="159,213,333,258"/>
+<area shape="rect" id="Node000005" href="$classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html" title="Sezione per la gestione delle prenotazioni." alt="" coords="159,213,333,258"/>
 <area shape="poly" id="edge6_Node000000_Node000005" title=" " alt="" coords="80,145,113,173,150,198,175,212,170,212,147,203,109,177,79,150"/>
 </map>

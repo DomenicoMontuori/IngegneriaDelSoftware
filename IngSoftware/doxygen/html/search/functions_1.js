@@ -11,6 +11,7 @@ var searchData=
   ['chiudidialog_8',['chiudiDialog',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#afcb09417f2e8327baa40fe781ecd6995',1,'it::unisa::ui::UiUtility']]],
   ['colonna_9',['colonna',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#a295277fa55b9df54fa231003cae02064',1,'it::unisa::ui::UiUtility']]],
   ['colonnadata_10',['colonnaData',['../classit_1_1unisa_1_1ui_1_1UiUtility.html#ad663cde6f9675ac159e983d99a501442',1,'it::unisa::ui::UiUtility']]],
-  ['conflictseccezione_11',['ConflictsEccezione',['../classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html#adcd36e4fb1e86a657f15479d91c9d51e',1,'it::unisa::exception::ConflictsEccezione']]],
-  ['conta_12',['conta',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a2785d5f06506a4ba29fca2d5ab6f412c',1,'it::unisa::ui::HomeSezione']]]
+  ['confermarimozionericorrenza_11',['confermaRimozioneRicorrenza',['../classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a4f12c7265a15d8f49dda326360a173db',1,'it::unisa::ui::dialogs::DialogPrenotazione']]],
+  ['conflictseccezione_12',['ConflictsEccezione',['../classit_1_1unisa_1_1exception_1_1ConflictsEccezione.html#adcd36e4fb1e86a657f15479d91c9d51e',1,'it::unisa::exception::ConflictsEccezione']]],
+  ['conta_13',['conta',['../classit_1_1unisa_1_1ui_1_1HomeSezione.html#a2785d5f06506a4ba29fca2d5ab6f412c',1,'it::unisa::ui::HomeSezione']]]
 ];

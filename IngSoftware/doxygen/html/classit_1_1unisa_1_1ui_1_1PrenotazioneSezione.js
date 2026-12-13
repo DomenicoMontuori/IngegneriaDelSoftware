@@ -3,6 +3,7 @@ var classit_1_1unisa_1_1ui_1_1PrenotazioneSezione =
     [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#af3b67f6dd44b72ddfc924c723aecdc82", null ],
     [ "aggiorna", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#aaddb51f690ae6de4f2108bc2140331c0", null ],
     [ "apri", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a060c25149c1afe45c84292e8229b8777", null ],
+    [ "apriDialog", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a71a941bde6d1c1dbca2e2a8663c72e13", null ],
     [ "azzeraFiltri", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#ac7205d649e342574d397ba6c2a51dce2", null ],
     [ "caricaFiltri", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a5f2c6a24fb8fe6645a1d9e2e2efdf44a", null ],
     [ "elimina", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb", null ],

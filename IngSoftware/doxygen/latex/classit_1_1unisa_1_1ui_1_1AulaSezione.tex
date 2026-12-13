@@ -2,7 +2,13 @@
 \hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione}{}\label{classit_1_1unisa_1_1ui_1_1AulaSezione}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 
 
-Diagramma delle classi per it.\+unisa.\+ui.\+Aula\+Sezione\nopagebreak
+Sezione per la gestione delle aule.  
+
+
+
+
+Diagramma delle classi per it.\+unisa.\+ui.\+Aula\+Sezione
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -11,7 +17,8 @@ Diagramma delle classi per it.\+unisa.\+ui.\+Aula\+Sezione\nopagebreak
 \end{figure}
 
 
-Diagramma di collaborazione per it.\+unisa.\+ui.\+Aula\+Sezione:\nopagebreak
+Diagramma di collaborazione per it.\+unisa.\+ui.\+Aula\+Sezione:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -22,60 +29,63 @@ Diagramma di collaborazione per it.\+unisa.\+ui.\+Aula\+Sezione:\nopagebreak
 \begin{DoxyCompactItemize}
 \item 
 \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a922002f4a2b38d20b23ad184fb2fa994}{Aula\+Sezione}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Inizializza la sezione delle aule. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Membri privati}
 \begin{DoxyCompactItemize}
 \item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a4dc7b8ed60fcd9f15011c4f52ceb0219}{initialize}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Inizializza la sezione delle aule. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a1f1466b3a9460fe07b835ebe58365b84}{carica\+Aule}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Carica le aule dall\textquotesingle{}archivio. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_aae2e315ac7c7a3f625f551b570a35dd3}{cerca\+Aule}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Cerca le aule in base ai criteri di ricerca. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_adb93e2f0708f16c6d109aa1628dd3269}{azzera\+Ricerca}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Azzera i criteri di ricerca e ricarica tutte le aule. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a19876faee8953e2e0da2602a8f44a9b0}{nuova\+Aula}} ()
-\item 
+\begin{DoxyCompactList}\small\item\em Crea una nuova aula. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a8b2b84d321e52bd777f22206b9a196ac}{modifica\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula)
-\item 
+\begin{DoxyCompactList}\small\item\em Modifica un\textquotesingle{}aula esistente. \end{DoxyCompactList}\item 
 void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a58c1377f35963594582bde82aae94652}{elimina\+Aula}} (\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} aula)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Elimina un\textquotesingle{}aula e le prenotazioni associate. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Attributi privati}
 \begin{DoxyCompactItemize}
 \item 
 Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_abc74a72f6390da012cc5cc83cfecf759}{txt\+Codice\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del codice dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a5e68dcf78e007f98db7fdd019dd18038}{txt\+Nome\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del nome dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a0590e77b78d161cb3f8b86d9d9ec9f8e}{txt\+Capienza\+Minima}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} della capienza minima dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a9a713f13690e90c3c634df898b4e4ca3}{txt\+Edificio}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} dell\textquotesingle{}edificio dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Text\+Field \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a1515a2a3fb24728f969edf23e4d98444}{txt\+Piano}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del piano dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_aeb1fbae87f67bd7729072e33940f5326}{btn\+Cerca\+Aule}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Cerca Aule] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} che cerca le aule \end{DoxyCompactList}\item 
 Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a867bb35c3af4bad13bc817dbf31e1ba2}{btn\+Tutte\+Aule}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tutte le Aule] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} che mostra tutte le aule \end{DoxyCompactList}\item 
 Button \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a69b0c6315df9454e8b31c0531f4fe28d}{btn\+Nuova\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Nuova \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula}] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} che apre il dialog per inserire una nuova aula \end{DoxyCompactList}\item 
 Table\+View$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_ad5d257020e1d087bcb698dbfebee2a34}{tabella\+Aule}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+View}} che mostra le aule \end{DoxyCompactList}\item 
 Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_aa191739107acc5ff3ed3a38a3eecc77f}{col\+Codice\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra il codice dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a5ead631ef4c6b24eb1735b292c79dbbf}{col\+Nome\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra il nome dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a0f6cf4775393c81c739c68a894f59f63}{col\+Edificio\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra l\textquotesingle{}edificio dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_ae286322c39f35bc3b4f3d6876b1588b9}{col\+Piano\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra il piano dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a30d7e14530008cd1ea47ee9778b01b4e}{col\+Capienza\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra la capienza dell\textquotesingle{}aula \end{DoxyCompactList}\item 
 Table\+Column$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, Void $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a066f935c34225d4fa7dd7e4b0e9d77a0}{col\+Azioni\+Aula}}
-\item 
+\begin{DoxyCompactList}\small\item\em \+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra le azioni sull\textquotesingle{}aula \end{DoxyCompactList}\item 
 final Observable\+List$<$ \doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}} $>$ \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1AulaSezione_a1db0ca2283ed50180716063a4a01b694}{lista\+Aule}} = FXCollections.\+observable\+Array\+List()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em \+[Lista] Observable list delle aule \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Descrizione dettagliata}
+Sezione per la gestione delle aule. 
 
 \label{classit_1_1unisa_1_1ui_1_1AulaSezione_doc-constructors}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_doc-constructors}
@@ -88,6 +98,10 @@ it.\+unisa.\+ui.\+Aula\+Sezione.\+Aula\+Sezione (\begin{DoxyParamCaption}{}{}\en
 
 
 
+Inizializza la sezione delle aule. 
+
+
+
 \label{classit_1_1unisa_1_1ui_1_1AulaSezione_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
@@ -97,11 +111,19 @@ it.\+unisa.\+ui.\+Aula\+Sezione.\+Aula\+Sezione (\begin{DoxyParamCaption}{}{}\en
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_adb93e2f0708f16c6d109aa1628dd3269} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+azzera\+Ricerca (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Azzera i criteri di ricerca e ricarica tutte le aule. 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a1f1466b3a9460fe07b835ebe58365b84}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!caricaAule@{caricaAule}}
 \index{caricaAule@{caricaAule}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{caricaAule()}{caricaAule()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a1f1466b3a9460fe07b835ebe58365b84} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+carica\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Carica le aule dall\textquotesingle{}archivio. 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_aae2e315ac7c7a3f625f551b570a35dd3}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!cercaAule@{cercaAule}}
 \index{cercaAule@{cercaAule}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -109,17 +131,34 @@ void it.\+unisa.\+ui.\+Aula\+Sezione.\+carica\+Aule (\begin{DoxyParamCaption}{}{
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_aae2e315ac7c7a3f625f551b570a35dd3} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+cerca\+Aule (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Cerca le aule in base ai criteri di ricerca. 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a58c1377f35963594582bde82aae94652}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!eliminaAula@{eliminaAula}}
 \index{eliminaAula@{eliminaAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{eliminaAula()}{eliminaAula()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a58c1377f35963594582bde82aae94652} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+elimina\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Elimina un\textquotesingle{}aula e le prenotazioni associate. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em aula} & L\textquotesingle{}aula da eliminare \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a4dc7b8ed60fcd9f15011c4f52ceb0219}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!initialize@{initialize}}
 \index{initialize@{initialize}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{initialize()}{initialize()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a4dc7b8ed60fcd9f15011c4f52ceb0219} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+initialize (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Inizializza la sezione delle aule. 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a8b2b84d321e52bd777f22206b9a196ac}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!modificaAula@{modificaAula}}
 \index{modificaAula@{modificaAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -127,11 +166,24 @@ void it.\+unisa.\+ui.\+Aula\+Sezione.\+initialize (\begin{DoxyParamCaption}{}{}\
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a8b2b84d321e52bd777f22206b9a196ac} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+modifica\+Aula (\begin{DoxyParamCaption}\item[{\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}}]{aula}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+Modifica un\textquotesingle{}aula esistente. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em aula} & L\textquotesingle{}aula da modificare \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a19876faee8953e2e0da2602a8f44a9b0}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!nuovaAula@{nuovaAula}}
 \index{nuovaAula@{nuovaAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{nuovaAula()}{nuovaAula()}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a19876faee8953e2e0da2602a8f44a9b0} 
 void it.\+unisa.\+ui.\+Aula\+Sezione.\+nuova\+Aula (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Crea una nuova aula. 
 
 
 
@@ -144,11 +196,19 @@ void it.\+unisa.\+ui.\+Aula\+Sezione.\+nuova\+Aula (\begin{DoxyParamCaption}{}{}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_aeb1fbae87f67bd7729072e33940f5326} 
 Button it.\+unisa.\+ui.\+Aula\+Sezione.\+btn\+Cerca\+Aule\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Cerca Aule] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} che cerca le aule 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a69b0c6315df9454e8b31c0531f4fe28d}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!btnNuovaAula@{btnNuovaAula}}
 \index{btnNuovaAula@{btnNuovaAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{btnNuovaAula}{btnNuovaAula}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a69b0c6315df9454e8b31c0531f4fe28d} 
 Button it.\+unisa.\+ui.\+Aula\+Sezione.\+btn\+Nuova\+Aula\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Nuova \doxylink{classit_1_1unisa_1_1models_1_1Aula}{Aula}] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} che apre il dialog per inserire una nuova aula 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a867bb35c3af4bad13bc817dbf31e1ba2}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!btnTutteAule@{btnTutteAule}}
 \index{btnTutteAule@{btnTutteAule}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -156,11 +216,19 @@ Button it.\+unisa.\+ui.\+Aula\+Sezione.\+btn\+Nuova\+Aula\hspace{0.3cm}{\ttfamil
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a867bb35c3af4bad13bc817dbf31e1ba2} 
 Button it.\+unisa.\+ui.\+Aula\+Sezione.\+btn\+Tutte\+Aule\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Tutte le Aule] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Button}} che mostra tutte le aule 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a066f935c34225d4fa7dd7e4b0e9d77a0}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!colAzioniAula@{colAzioniAula}}
 \index{colAzioniAula@{colAzioniAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{colAzioniAula}{colAzioniAula}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a066f935c34225d4fa7dd7e4b0e9d77a0} 
 Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, Void$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+col\+Azioni\+Aula\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra le azioni sull\textquotesingle{}aula 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a30d7e14530008cd1ea47ee9778b01b4e}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!colCapienzaAula@{colCapienzaAula}}
 \index{colCapienzaAula@{colCapienzaAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -168,11 +236,19 @@ Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}},
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a30d7e14530008cd1ea47ee9778b01b4e} 
 Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+col\+Capienza\+Aula\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra la capienza dell\textquotesingle{}aula 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_aa191739107acc5ff3ed3a38a3eecc77f}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!colCodiceAula@{colCodiceAula}}
 \index{colCodiceAula@{colCodiceAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{colCodiceAula}{colCodiceAula}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_aa191739107acc5ff3ed3a38a3eecc77f} 
 Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+col\+Codice\+Aula\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra il codice dell\textquotesingle{}aula 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a0f6cf4775393c81c739c68a894f59f63}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!colEdificioAula@{colEdificioAula}}
 \index{colEdificioAula@{colEdificioAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -180,11 +256,19 @@ Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}},
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a0f6cf4775393c81c739c68a894f59f63} 
 Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+col\+Edificio\+Aula\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra l\textquotesingle{}edificio dell\textquotesingle{}aula 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a5ead631ef4c6b24eb1735b292c79dbbf}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!colNomeAula@{colNomeAula}}
 \index{colNomeAula@{colNomeAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{colNomeAula}{colNomeAula}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a5ead631ef4c6b24eb1735b292c79dbbf} 
 Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+col\+Nome\+Aula\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra il nome dell\textquotesingle{}aula 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_ae286322c39f35bc3b4f3d6876b1588b9}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!colPianoAula@{colPianoAula}}
 \index{colPianoAula@{colPianoAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -192,11 +276,19 @@ Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}},
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_ae286322c39f35bc3b4f3d6876b1588b9} 
 Table\+Column$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}, String$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+col\+Piano\+Aula\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Tabella Colonna] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+Column}} che mostra il piano dell\textquotesingle{}aula 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a1db0ca2283ed50180716063a4a01b694}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!listaAule@{listaAule}}
 \index{listaAule@{listaAule}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{listaAule}{listaAule}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a1db0ca2283ed50180716063a4a01b694} 
 final Observable\+List$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+lista\+Aule = FXCollections.\+observable\+Array\+List()\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Lista] Observable list delle aule 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_ad5d257020e1d087bcb698dbfebee2a34}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!tabellaAule@{tabellaAule}}
 \index{tabellaAule@{tabellaAule}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -204,11 +296,19 @@ final Observable\+List$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_ad5d257020e1d087bcb698dbfebee2a34} 
 Table\+View$<$\doxymbox{\hyperlink{classit_1_1unisa_1_1models_1_1Aula}{Aula}}$>$ it.\+unisa.\+ui.\+Aula\+Sezione.\+tabella\+Aule\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Tabella] Bind {\ttfamily \doxylink{}{FXML}} alla {\ttfamily \doxylink{}{Table\+View}} che mostra le aule 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a0590e77b78d161cb3f8b86d9d9ec9f8e}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!txtCapienzaMinima@{txtCapienzaMinima}}
 \index{txtCapienzaMinima@{txtCapienzaMinima}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{txtCapienzaMinima}{txtCapienzaMinima}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a0590e77b78d161cb3f8b86d9d9ec9f8e} 
 Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Capienza\+Minima\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} della capienza minima dell\textquotesingle{}aula 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_abc74a72f6390da012cc5cc83cfecf759}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!txtCodiceAula@{txtCodiceAula}}
 \index{txtCodiceAula@{txtCodiceAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -216,11 +316,19 @@ Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Capienza\+Minima\hspace{0.3cm
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_abc74a72f6390da012cc5cc83cfecf759} 
 Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Codice\+Aula\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del codice dell\textquotesingle{}aula 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a9a713f13690e90c3c634df898b4e4ca3}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!txtEdificio@{txtEdificio}}
 \index{txtEdificio@{txtEdificio}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{txtEdificio}{txtEdificio}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a9a713f13690e90c3c634df898b4e4ca3} 
 Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Edificio\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} dell\textquotesingle{}edificio dell\textquotesingle{}aula 
 
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a5e68dcf78e007f98db7fdd019dd18038}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!txtNomeAula@{txtNomeAula}}
 \index{txtNomeAula@{txtNomeAula}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
@@ -228,11 +336,19 @@ Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Edificio\hspace{0.3cm}{\ttfam
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a5e68dcf78e007f98db7fdd019dd18038} 
 Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Nome\+Aula\hspace{0.3cm}{\ttfamily [private]}}
 
+
+
+\+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del nome dell\textquotesingle{}aula 
+
 \Hypertarget{classit_1_1unisa_1_1ui_1_1AulaSezione_a1515a2a3fb24728f969edf23e4d98444}\index{it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}!txtPiano@{txtPiano}}
 \index{txtPiano@{txtPiano}!it.unisa.ui.AulaSezione@{it.unisa.ui.AulaSezione}}
 \doxysubsubsection{\texorpdfstring{txtPiano}{txtPiano}}
 {\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1AulaSezione_a1515a2a3fb24728f969edf23e4d98444} 
 Text\+Field it.\+unisa.\+ui.\+Aula\+Sezione.\+txt\+Piano\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\+[Form di Inserimento] Bind {\ttfamily \doxylink{}{FXML}} al {\ttfamily \doxylink{}{Text\+Field}} del piano dell\textquotesingle{}aula 
 
 
 

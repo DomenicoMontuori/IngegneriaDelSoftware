@@ -1,5 +1,10 @@
 \doxysection{Riferimenti per la classe it.\+unisa.\+ui.\+Ui\+Utility}
 \hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility}{}\label{classit_1_1unisa_1_1ui_1_1UiUtility}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+
+
+Classe di utility per l\textquotesingle{}interfaccia utente.  
+
+
 \doxysubsubsection*{Membri pubblici statici}
 \begin{DoxyCompactItemize}
 \item 
@@ -8,11 +13,13 @@ static Parent \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_aa97f5a08
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a295277fa55b9df54fa231003cae02064}{colonna}} (Table\+Column$<$ T, String $>$ column, Function$<$ T, String $>$ valore)
 \begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una stringa. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_ad663cde6f9675ac159e983d99a501442}{colonna\+Data}} (Table\+Column$<$ T, Local\+Date\+Time $>$ column, Function$<$ T, Local\+Date\+Time $>$ valore)
-\begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una data. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una data con ordinamento cronologico. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a1ecc251d45018661144d073b0aee288e}{azioni}} (Table\+Column$<$ T, Void $>$ column, Consumer$<$ T $>$ modifica, Consumer$<$ T $>$ elimina)
 \begin{DoxyCompactList}\small\item\em Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra un menu di azioni. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a8f8e9bb507186e77c445f77bdd1c82ce}{scelta}} (Combo\+Box$<$ T $>$ combo, Function$<$ T, String $>$ etichetta)
 \begin{DoxyCompactList}\small\item\em Configura come una {\ttfamily \doxylink{}{Combo\+Box}} visualizza i propri elementi. \end{DoxyCompactList}\item 
+static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a36aa11f402e01852a68db0f6670443e7}{arrotonda\+Popup}} (Combo\+Box$<$ T $>$ combo)
+\begin{DoxyCompactList}\small\item\em Mantiene le celle visibili entro gli angoli arrotondati del popup. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a76fd82ff6f210ab5c4e1e750628f8fb3}{mostra\+Dialog}} (Node chiamante, Parent contenuto, Consumer$<$ T $>$ on\+Close)
 \begin{DoxyCompactList}\small\item\em Mostra un pannello modale sovrapposto alla finestra principale. \end{DoxyCompactList}\item 
 static$<$ T $>$ void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_afcb09417f2e8327baa40fe781ecd6995}{chiudi\+Dialog}} (Node pulsante, T risultato)
@@ -24,11 +31,51 @@ static void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a8236ecdebe
 \item 
 static final Date\+Time\+Formatter \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_a13162cf94ee9813088aa8723b1882543}{DATA}} = Date\+Time\+Formatter.\+of\+Pattern("{}dd/MM/uuuu HH:\+mm"{})
 \begin{DoxyCompactList}\small\item\em Formattatore per le date e ore. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Membri privati statici}
+\begin{DoxyCompactItemize}
+\item 
+static void \doxymbox{\hyperlink{classit_1_1unisa_1_1ui_1_1UiUtility_aad67bcd13dad49b676d2ac0fb4e7e77b}{arrotonda\+Lista}} (List\+View$<$?$>$ lista)
+\begin{DoxyCompactList}\small\item\em Arrotonda la lista delle celle del popup. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
+
+\doxysubsection{Descrizione dettagliata}
+Classe di utility per l\textquotesingle{}interfaccia utente. 
 
 \label{classit_1_1unisa_1_1ui_1_1UiUtility_doc-func-members}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_doc-func-members}
 \doxysubsection{Documentazione delle funzioni membro}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_aad67bcd13dad49b676d2ac0fb4e7e77b}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!arrotondaLista@{arrotondaLista}}
+\index{arrotondaLista@{arrotondaLista}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{arrotondaLista()}{arrotondaLista()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_aad67bcd13dad49b676d2ac0fb4e7e77b} 
+void it.\+unisa.\+ui.\+Ui\+Utility.\+arrotonda\+Lista (\begin{DoxyParamCaption}\item[{List\+View$<$?$>$}]{lista}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+Arrotonda la lista delle celle del popup. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em lista} & La lista da arrotondare. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a36aa11f402e01852a68db0f6670443e7}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!arrotondaPopup@{arrotondaPopup}}
+\index{arrotondaPopup@{arrotondaPopup}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
+\doxysubsubsection{\texorpdfstring{arrotondaPopup()}{arrotondaPopup()}}
+{\footnotesize\ttfamily \label{classit_1_1unisa_1_1ui_1_1UiUtility_a36aa11f402e01852a68db0f6670443e7} 
+static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+arrotonda\+Popup (\begin{DoxyParamCaption}\item[{Combo\+Box$<$ T $>$}]{combo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Mantiene le celle visibili entro gli angoli arrotondati del popup. 
+
+
+\begin{DoxyParams}{Parametri}
+{\em combo} & La Combo\+Box da arrotondare. \\
+\hline
+{\em $<$\+T$>$} & Il tipo degli elementi nella Combo\+Box. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{classit_1_1unisa_1_1ui_1_1UiUtility_a1ecc251d45018661144d073b0aee288e}\index{it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}!azioni@{azioni}}
 \index{azioni@{azioni}!it.unisa.ui.UiUtility@{it.unisa.ui.UiUtility}}
 \doxysubsubsection{\texorpdfstring{azioni()}{azioni()}}
@@ -96,7 +143,7 @@ static$<$ T $>$ void it.\+unisa.\+ui.\+Ui\+Utility.\+colonna\+Data (\begin{DoxyP
 
 
 
-Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una data. 
+Crea una colonna per una {\ttfamily \doxylink{}{Table\+View}} che mostra una data con ordinamento cronologico. 
 
 
 \begin{DoxyParams}{Parametri}

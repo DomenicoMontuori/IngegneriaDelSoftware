@@ -112,6 +112,9 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classit_1_1uni
   <div class="headertitle"><div class="title">Riferimenti per la classe it.unisa.ui.UiUtility</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Classe di utility per l'interfaccia utente.  
+ <a href="#details">Continua...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
 Membri pubblici statici</h2></td></tr>
@@ -120,11 +123,13 @@ Membri pubblici statici</h2></td></tr>
 <tr class="memitem:a295277fa55b9df54fa231003cae02064" id="r_a295277fa55b9df54fa231003cae02064"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a295277fa55b9df54fa231003cae02064">colonna</a> (TableColumn&lt; T, String &gt; column, Function&lt; T, String &gt; valore)</td></tr>
 <tr class="memdesc:a295277fa55b9df54fa231003cae02064"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una stringa.  <br /></td></tr>
 <tr class="memitem:ad663cde6f9675ac159e983d99a501442" id="r_ad663cde6f9675ac159e983d99a501442"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#ad663cde6f9675ac159e983d99a501442">colonnaData</a> (TableColumn&lt; T, LocalDateTime &gt; column, Function&lt; T, LocalDateTime &gt; valore)</td></tr>
-<tr class="memdesc:ad663cde6f9675ac159e983d99a501442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una data.  <br /></td></tr>
+<tr class="memdesc:ad663cde6f9675ac159e983d99a501442"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una data con ordinamento cronologico.  <br /></td></tr>
 <tr class="memitem:a1ecc251d45018661144d073b0aee288e" id="r_a1ecc251d45018661144d073b0aee288e"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a1ecc251d45018661144d073b0aee288e">azioni</a> (TableColumn&lt; T, Void &gt; column, Consumer&lt; T &gt; modifica, Consumer&lt; T &gt; elimina)</td></tr>
 <tr class="memdesc:a1ecc251d45018661144d073b0aee288e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra un menu di azioni.  <br /></td></tr>
 <tr class="memitem:a8f8e9bb507186e77c445f77bdd1c82ce" id="r_a8f8e9bb507186e77c445f77bdd1c82ce"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a8f8e9bb507186e77c445f77bdd1c82ce">scelta</a> (ComboBox&lt; T &gt; combo, Function&lt; T, String &gt; etichetta)</td></tr>
 <tr class="memdesc:a8f8e9bb507186e77c445f77bdd1c82ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura come una <code><a class="el" href="">ComboBox</a></code> visualizza i propri elementi.  <br /></td></tr>
+<tr class="memitem:a36aa11f402e01852a68db0f6670443e7" id="r_a36aa11f402e01852a68db0f6670443e7"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a36aa11f402e01852a68db0f6670443e7">arrotondaPopup</a> (ComboBox&lt; T &gt; combo)</td></tr>
+<tr class="memdesc:a36aa11f402e01852a68db0f6670443e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mantiene le celle visibili entro gli angoli arrotondati del popup.  <br /></td></tr>
 <tr class="memitem:a76fd82ff6f210ab5c4e1e750628f8fb3" id="r_a76fd82ff6f210ab5c4e1e750628f8fb3"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#a76fd82ff6f210ab5c4e1e750628f8fb3">mostraDialog</a> (Node chiamante, Parent contenuto, Consumer&lt; T &gt; onClose)</td></tr>
 <tr class="memdesc:a76fd82ff6f210ab5c4e1e750628f8fb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mostra un pannello modale sovrapposto alla finestra principale.  <br /></td></tr>
 <tr class="memitem:afcb09417f2e8327baa40fe781ecd6995" id="r_afcb09417f2e8327baa40fe781ecd6995"><td class="memItemLeft">static&lt; T &gt; void&#160;</td><td class="memItemRight"><a class="el" href="#afcb09417f2e8327baa40fe781ecd6995">chiudiDialog</a> (Node pulsante, T risultato)</td></tr>
@@ -136,8 +141,82 @@ Membri pubblici statici</h2></td></tr>
 Attributi pubblici statici</h2></td></tr>
 <tr class="memitem:a13162cf94ee9813088aa8723b1882543" id="r_a13162cf94ee9813088aa8723b1882543"><td class="memItemLeft">static final DateTimeFormatter&#160;</td><td class="memItemRight"><a class="el" href="#a13162cf94ee9813088aa8723b1882543">DATA</a> = DateTimeFormatter.ofPattern(&quot;dd/MM/uuuu HH:mm&quot;)</td></tr>
 <tr class="memdesc:a13162cf94ee9813088aa8723b1882543"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formattatore per le date e ore.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Membri privati statici</h2></td></tr>
+<tr class="memitem:aad67bcd13dad49b676d2ac0fb4e7e77b" id="r_aad67bcd13dad49b676d2ac0fb4e7e77b"><td class="memItemLeft">static void&#160;</td><td class="memItemRight"><a class="el" href="#aad67bcd13dad49b676d2ac0fb4e7e77b">arrotondaLista</a> (ListView&lt;?&gt; lista)</td></tr>
+<tr class="memdesc:aad67bcd13dad49b676d2ac0fb4e7e77b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arrotonda la lista delle celle del popup.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
+<div class="textblock"><p>Classe di utility per l'interfaccia utente. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a id="aad67bcd13dad49b676d2ac0fb4e7e77b" name="aad67bcd13dad49b676d2ac0fb4e7e77b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad67bcd13dad49b676d2ac0fb4e7e77b">&#9670;&#160;</a></span>arrotondaLista()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void it.unisa.ui.UiUtility.arrotondaLista </td>
+          <td>(</td>
+          <td class="paramtype">ListView&lt;?&gt;</td>          <td class="paramname"><span class="paramname"><em>lista</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Arrotonda la lista delle celle del popup. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lista</td><td>La lista da arrotondare. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a36aa11f402e01852a68db0f6670443e7" name="a36aa11f402e01852a68db0f6670443e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36aa11f402e01852a68db0f6670443e7">&#9670;&#160;</a></span>arrotondaPopup()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static&lt; T &gt; void it.unisa.ui.UiUtility.arrotondaPopup </td>
+          <td>(</td>
+          <td class="paramtype">ComboBox&lt; T &gt;</td>          <td class="paramname"><span class="paramname"><em>combo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Mantiene le celle visibili entro gli angoli arrotondati del popup. </p>
+<dl class="params"><dt>Parametri</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">combo</td><td>La ComboBox da arrotondare. </td></tr>
+    <tr><td class="paramname">&lt;T&gt;</td><td>Il tipo degli elementi nella ComboBox. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a1ecc251d45018661144d073b0aee288e" name="a1ecc251d45018661144d073b0aee288e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1ecc251d45018661144d073b0aee288e">&#9670;&#160;</a></span>azioni()</h2>
 
@@ -288,7 +367,7 @@ Attributi pubblici statici</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una data. </p>
+<p>Crea una colonna per una <code><a class="el" href="">TableView</a></code> che mostra una data con ordinamento cronologico. </p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramname">column</td><td>La colonna da configurare. </td></tr>
