@@ -32,6 +32,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.Node;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -55,6 +56,7 @@ class InterfacciaTest {
     void avviaApp(Stage stage) throws Exception {
         this.stage = stage;
         pulisciArchivioTest();
+        popolaArchivioTest();
         Archivio.gestioneArchivio = archivioTest;
         new Main().start(stage);
     }
@@ -72,7 +74,9 @@ class InterfacciaTest {
         selezionaSezione(robot, "#btnHome", "Home");
 
         robot.clickOn("#comboTema");
-        robot.clickOn("Scuro");
+        WaitForAsyncUtils.waitForFxEvents();
+        robot.press(KeyCode.DOWN).release(KeyCode.DOWN);
+        robot.press(KeyCode.ENTER).release(KeyCode.ENTER);
         WaitForAsyncUtils.waitForFxEvents();
         assertTrue(stage.getScene().getStylesheets().stream()
                 .anyMatch(stylesheet -> stylesheet.endsWith("/scuro.css")));
@@ -91,8 +95,11 @@ class InterfacciaTest {
         robot.clickOn("#btnSalva");
 
         TableView<?> tabella = robot.lookup("#tabellaAule").queryAs(TableView.class);
-        assertEquals(1, tabella.getItems().size());
-        Aula salvata = (Aula) tabella.getItems().get(0);
+        assertEquals(4, tabella.getItems().size());
+        Aula salvata = (Aula) tabella.getItems().stream()
+                .map(item -> (Aula) item)
+                .filter(a -> "GUI-A1".equals(a.getCodice()))
+                .findFirst().orElseThrow(() -> new AssertionError("Aula non trovata"));
         assertEquals("GUI-A1", salvata.getCodice());
         assertEquals(-1, salvata.getPiano());
         assertEquals(24, salvata.getCapienza());
@@ -114,7 +121,9 @@ class InterfacciaTest {
         assertTrue(messaggio.isVisible());
         assertTrue(messaggio.getText().contains("maggiore di 0"));
         robot.clickOn("#btnAnnulla");
-        assertFalse(archivioTest.getAule().iterator().hasNext());
+        for (Aula aula : archivioTest.getAule()) {
+            assertFalse("GUI-ZERO".equals(aula.getCodice()));
+        }
     }
 
     @Test
@@ -128,9 +137,10 @@ class InterfacciaTest {
         robot.clickOn("#btnSalva");
 
         TableView<?> tabella = robot.lookup("#tabellaDocenti").queryAs(TableView.class);
-        assertEquals(1, tabella.getItems().size());
-        assertEquals("ada.rossi@example.edu",
-                ((Docente) tabella.getItems().get(0)).getEmail());
+        assertEquals(4, tabella.getItems().size());
+        assertTrue(tabella.getItems().stream()
+                .map(item -> (Docente) item)
+                .anyMatch(d -> "ada.rossi@example.edu".equals(d.getEmail())));
 
         scrivi(robot, "#txtCognomeDocente", "Rossi");
         robot.clickOn("#btnCercaDocenti");
@@ -140,15 +150,17 @@ class InterfacciaTest {
 
     @Test
     void salvaPrenotazione(FxRobot robot) throws Exception {
-        preparaDatiPrenotazione();
         robot.clickOn("#btnPrenotazioni");
         robot.clickOn("#btnNuovaPrenotazione");
         compilaPrenotazione(robot, "Lezione", "Test GUI", 9, 10, 10);
         robot.clickOn("#btnSalva");
 
         TableView<?> tabella = robot.lookup("#tabellaPrenotazioni").queryAs(TableView.class);
-        assertEquals(1, tabella.getItems().size());
-        Prenotazione salvata = (Prenotazione) tabella.getItems().get(0);
+        assertEquals(3, tabella.getItems().size());
+        Prenotazione salvata = (Prenotazione) tabella.getItems().stream()
+                .map(item -> (Prenotazione) item)
+                .filter(p -> "Test GUI".equals(p.getDenominazione()))
+                .findFirst().orElseThrow(() -> new AssertionError("Prenotazione non trovata"));
         assertEquals("GUI-AULA", salvata.getAulaCodice());
         assertEquals("Lezione", salvata.getTipo());
         assertEquals("Test GUI", salvata.getDenominazione());
@@ -157,7 +169,6 @@ class InterfacciaTest {
 
     @Test
     void conflittoPrenotazione(FxRobot robot) throws Exception {
-        preparaDatiPrenotazione();
         archivioTest.insertPrenotazione(new Prenotazione(
                 "GUI-AULA",
                 "docente.gui@example.edu",
@@ -172,7 +183,7 @@ class InterfacciaTest {
         robot.clickOn("#btnSalva");
 
         assertEquals("Conflitto di orario", titoloDialog());
-        assertEquals(1, numeroPrenotazioni());
+        assertEquals(3, numeroPrenotazioni());
         robot.clickOn("OK");
         assertFalse(robot.lookup(".modal-overlay").tryQuery().isPresent());
     }
@@ -186,10 +197,23 @@ class InterfacciaTest {
         robot.clickOn(selettore).write(valore);
     }
 
-    private void preparaDatiPrenotazione() throws ErroreEccezione {
+    private static void popolaArchivioTest() throws ErroreEccezione {
         archivioTest.insertAula(new Aula("GUI-AULA", "Aula GUI", "E1", 1, 30));
-        archivioTest.insertDocente(new Docente(
-                "docente.gui@example.edu", "Docente", "Prova"));
+        archivioTest.insertAula(new Aula("GUI-B02", "Laboratorio informatico", "E2", 0, 40));
+        archivioTest.insertAula(new Aula("GUI-C03", "Aula magna", "E3", 2, 120));
+
+        archivioTest.insertDocente(new Docente("docente.gui@example.edu", "Docente", "Prova"));
+        archivioTest.insertDocente(new Docente("maria.bianchi@example.edu", "Maria", "Bianchi"));
+        archivioTest.insertDocente(new Docente("luca.verdi@example.edu", "Luca", "Verdi"));
+
+        archivioTest.insertPrenotazione(new Prenotazione(
+                "GUI-B02", "maria.bianchi@example.edu", "Programmazione",
+                "Lezione", LocalDateTime.of(2035, 4, 3, 9, 0),
+                LocalDateTime.of(2035, 4, 3, 11, 0)));
+        archivioTest.insertPrenotazione(new Prenotazione(
+                "GUI-C03", "luca.verdi@example.edu", "Basi di dati",
+                "Esame", LocalDateTime.of(2035, 4, 4, 14, 0),
+                LocalDateTime.of(2035, 4, 4, 16, 0)));
     }
 
     private static void pulisciArchivioTest() throws ErroreEccezione {
@@ -225,8 +249,8 @@ class InterfacciaTest {
         TextField inizioMinuti = robot.lookup("#minutiInizio").queryAs(TextField.class);
         TextField fineOra = robot.lookup("#oreFine").queryAs(TextField.class);
         TextField fineMinuti = robot.lookup("#minutiFine").queryAs(TextField.class);
-        ComboBox<?> aula = robot.lookup("#sceltaAula").queryAs(ComboBox.class);
-        ComboBox<?> docente = robot.lookup("#sceltaDocente").queryAs(ComboBox.class);
+        ComboBox<Aula> aula = robot.lookup("#sceltaAula").queryAs(ComboBox.class);
+        ComboBox<Docente> docente = robot.lookup("#sceltaDocente").queryAs(ComboBox.class);
 
         robot.interact(() -> {
             dataInizio.setValue(LocalDate.of(2035, 4, 2));
@@ -235,8 +259,12 @@ class InterfacciaTest {
             inizioMinuti.setText(String.format("%02d", minutiInizio));
             fineOra.setText(String.format("%02d", oraFine));
             fineMinuti.setText("00");
-            aula.getSelectionModel().select(0);
-            docente.getSelectionModel().select(0);
+            aula.setValue(aula.getItems().stream()
+                    .filter(a -> "GUI-AULA".equals(a.getCodice()))
+                    .findFirst().orElseThrow(() -> new AssertionError("Aula di test non trovata")));
+            docente.setValue(docente.getItems().stream()
+                    .filter(d -> "docente.gui@example.edu".equals(d.getEmail()))
+                    .findFirst().orElseThrow(() -> new AssertionError("Docente di test non trovato")));
         });
         scrivi(robot, "#tipoAttivita", tipo);
         scrivi(robot, "#denominazione", denominazione);
