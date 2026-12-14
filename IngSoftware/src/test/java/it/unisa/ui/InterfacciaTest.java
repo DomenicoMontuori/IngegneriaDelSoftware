@@ -39,6 +39,10 @@ import javafx.stage.Stage;
 @EnabledIfSystemProperty(named = "test.gui", matches = "true")
 @org.junit.jupiter.api.extension.ExtendWith(ApplicationExtension.class)
 class InterfacciaTest {
+    // Aumenta o diminuisci questi valori per regolare la velocità.
+    private static final long PAUSA_AZIONE_MS = 500;
+    private static final int PAUSA_CARATTERE_MS = 65;
+
     private static Archivio archivioPrecedente;
     private static Archivio archivioTest;
 
@@ -73,10 +77,10 @@ class InterfacciaTest {
         selezionaSezione(robot, "#btnPrenotazioni", "Prenotazioni");
         selezionaSezione(robot, "#btnHome", "Home");
 
-        robot.clickOn("#comboTema");
+        robot.clickOn("#comboTema").sleep(PAUSA_AZIONE_MS);
         WaitForAsyncUtils.waitForFxEvents();
-        robot.press(KeyCode.DOWN).release(KeyCode.DOWN);
-        robot.press(KeyCode.ENTER).release(KeyCode.ENTER);
+        robot.press(KeyCode.DOWN).release(KeyCode.DOWN).sleep(PAUSA_AZIONE_MS);
+        robot.press(KeyCode.ENTER).release(KeyCode.ENTER).sleep(PAUSA_AZIONE_MS);
         WaitForAsyncUtils.waitForFxEvents();
         assertTrue(stage.getScene().getStylesheets().stream()
                 .anyMatch(stylesheet -> stylesheet.endsWith("/scuro.css")));
@@ -84,15 +88,15 @@ class InterfacciaTest {
 
     @Test
     void creaAula(FxRobot robot) throws Exception {
-        robot.clickOn("#btnAule");
-        robot.clickOn("#btnNuovaAula");
+        robot.clickOn("#btnAule").sleep(PAUSA_AZIONE_MS);
+        robot.clickOn("#btnNuovaAula").sleep(PAUSA_AZIONE_MS);
 
         scrivi(robot, "#campoCodice", "GUI-A1");
         scrivi(robot, "#campoNome", "Aula di prova");
         scrivi(robot, "#campoEdificio", "Edificio E1");
         scrivi(robot, "#campoPiano", "-1");
         scrivi(robot, "#campoCapienza", "24");
-        robot.clickOn("#btnSalva");
+        robot.clickOn("#btnSalva").sleep(PAUSA_AZIONE_MS);
 
         TableView<?> tabella = robot.lookup("#tabellaAule").queryAs(TableView.class);
         assertEquals(4, tabella.getItems().size());
@@ -107,20 +111,20 @@ class InterfacciaTest {
 
     @Test
     void erroreCapienzaAula(FxRobot robot) throws Exception {
-        robot.clickOn("#btnAule");
-        robot.clickOn("#btnNuovaAula");
+        robot.clickOn("#btnAule").sleep(PAUSA_AZIONE_MS);
+        robot.clickOn("#btnNuovaAula").sleep(PAUSA_AZIONE_MS);
 
         scrivi(robot, "#campoCodice", "GUI-ZERO");
         scrivi(robot, "#campoNome", "Aula non valida");
         scrivi(robot, "#campoEdificio", "Edificio E1");
         scrivi(robot, "#campoPiano", "0");
         scrivi(robot, "#campoCapienza", "0");
-        robot.clickOn("#btnSalva");
+        robot.clickOn("#btnSalva").sleep(PAUSA_AZIONE_MS);
 
         Label messaggio = robot.lookup("#messaggioAula").queryAs(Label.class);
         assertTrue(messaggio.isVisible());
         assertTrue(messaggio.getText().contains("maggiore di 0"));
-        robot.clickOn("#btnAnnulla");
+        robot.clickOn("#btnAnnulla").sleep(PAUSA_AZIONE_MS);
         for (Aula aula : archivioTest.getAule()) {
             assertFalse("GUI-ZERO".equals(aula.getCodice()));
         }
@@ -128,13 +132,13 @@ class InterfacciaTest {
 
     @Test
     void creaDocenteFiltraTabella(FxRobot robot) {
-        robot.clickOn("#btnDocenti");
-        robot.clickOn("#btnNuovoDocente");
+        robot.clickOn("#btnDocenti").sleep(PAUSA_AZIONE_MS);
+        robot.clickOn("#btnNuovoDocente").sleep(PAUSA_AZIONE_MS);
 
         scrivi(robot, "#campoCognome", "Rossi");
         scrivi(robot, "#campoNome", "Ada");
         scrivi(robot, "#campoEmail", "ada.rossi@example.edu");
-        robot.clickOn("#btnSalva");
+        robot.clickOn("#btnSalva").sleep(PAUSA_AZIONE_MS);
 
         TableView<?> tabella = robot.lookup("#tabellaDocenti").queryAs(TableView.class);
         assertEquals(4, tabella.getItems().size());
@@ -143,17 +147,17 @@ class InterfacciaTest {
                 .anyMatch(d -> "ada.rossi@example.edu".equals(d.getEmail())));
 
         scrivi(robot, "#txtCognomeDocente", "Rossi");
-        robot.clickOn("#btnCercaDocenti");
+        robot.clickOn("#btnCercaDocenti").sleep(PAUSA_AZIONE_MS);
         assertEquals(1, tabella.getItems().size());
         assertEquals("Rossi", ((Docente) tabella.getItems().get(0)).getCognome());
     }
 
     @Test
     void salvaPrenotazione(FxRobot robot) throws Exception {
-        robot.clickOn("#btnPrenotazioni");
-        robot.clickOn("#btnNuovaPrenotazione");
+        robot.clickOn("#btnPrenotazioni").sleep(PAUSA_AZIONE_MS);
+        robot.clickOn("#btnNuovaPrenotazione").sleep(PAUSA_AZIONE_MS);
         compilaPrenotazione(robot, "Lezione", "Test GUI", 9, 10, 10);
-        robot.clickOn("#btnSalva");
+        robot.clickOn("#btnSalva").sleep(PAUSA_AZIONE_MS);
 
         TableView<?> tabella = robot.lookup("#tabellaPrenotazioni").queryAs(TableView.class);
         assertEquals(3, tabella.getItems().size());
@@ -177,24 +181,25 @@ class InterfacciaTest {
                 LocalDateTime.of(2035, 4, 2, 9, 0),
                 LocalDateTime.of(2035, 4, 2, 10, 0)));
 
-        robot.clickOn("#btnPrenotazioni");
-        robot.clickOn("#btnNuovaPrenotazione");
+        robot.clickOn("#btnPrenotazioni").sleep(PAUSA_AZIONE_MS);
+        robot.clickOn("#btnNuovaPrenotazione").sleep(PAUSA_AZIONE_MS);
         compilaPrenotazione(robot, "Esame", "Conflitto GUI", 9, 30, 10);
-        robot.clickOn("#btnSalva");
+        robot.clickOn("#btnSalva").sleep(PAUSA_AZIONE_MS);
 
         assertEquals("Conflitto di orario", titoloDialog());
         assertEquals(3, numeroPrenotazioni());
-        robot.clickOn("OK");
+        robot.clickOn("OK").sleep(PAUSA_AZIONE_MS);
         assertFalse(robot.lookup(".modal-overlay").tryQuery().isPresent());
     }
 
     private void selezionaSezione(FxRobot robot, String pulsante, String titolo) {
-        robot.clickOn(pulsante);
+        robot.clickOn(pulsante).sleep(PAUSA_AZIONE_MS);
         assertEquals(titolo, robot.lookup(".page-title").queryAs(Label.class).getText());
     }
 
     private void scrivi(FxRobot robot, String selettore, String valore) {
-        robot.clickOn(selettore).write(valore);
+        robot.clickOn(selettore).sleep(PAUSA_AZIONE_MS);
+        robot.write(valore, PAUSA_CARATTERE_MS).sleep(PAUSA_AZIONE_MS);
     }
 
     private static void popolaArchivioTest() throws ErroreEccezione {
@@ -242,6 +247,7 @@ class InterfacciaTest {
         }
     }
 
+    @SuppressWarnings("unchecked")
     private void compilaPrenotazione(FxRobot robot, String tipo, String denominazione, int oraInizio, int minutiInizio, int oraFine) {
         DatePicker dataInizio = robot.lookup("#dataInizio").queryAs(DatePicker.class);
         DatePicker dataFine = robot.lookup("#dataFine").queryAs(DatePicker.class);
@@ -266,6 +272,7 @@ class InterfacciaTest {
                     .filter(d -> "docente.gui@example.edu".equals(d.getEmail()))
                     .findFirst().orElseThrow(() -> new AssertionError("Docente di test non trovato")));
         });
+        robot.sleep(PAUSA_AZIONE_MS);
         scrivi(robot, "#tipoAttivita", tipo);
         scrivi(robot, "#denominazione", denominazione);
     }
