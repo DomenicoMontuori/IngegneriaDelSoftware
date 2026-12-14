@@ -4,8 +4,7 @@ L'applicazione si compone in un'archittettura a due livelli: ui+controller e dat
 
 ## Diagrammi delle classi
 
-![DiagrammaClassiUML](diagrammaClassi/DiagrammaDelleClassi_Full.png)
-![DiagrammaClassiUML](diagrammaClassi/DiagrammaDelleClassi_Min.png)
+![DiagrammaClassiUML](diagrammaClassi/DiagrammaDelleClassi_Full.svg)
 
 Il diagramma delle classi è stato realizza in UML usando in un primo momento l'applicazione StarUML, poi convertendolo in puml. Essa fornisce una vista generale sull'intera applicazione, raggruppando le classi per i loro rispettivi package.
 

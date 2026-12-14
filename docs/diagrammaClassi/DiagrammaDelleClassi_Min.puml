@@ -115,7 +115,6 @@ package "exception" {
     class "ErroreEccezione" as ErroreEccezione {
         -message : String
         +ErroreEccezione(String message)
-        +ErroreEccezione(String message, Throwable e)
         +getMessage() : String
     }
 }
