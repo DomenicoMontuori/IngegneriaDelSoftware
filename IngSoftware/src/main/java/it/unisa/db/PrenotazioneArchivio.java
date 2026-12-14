@@ -301,7 +301,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     }
                 }
             } catch(SQLException e){
-                e.printStackTrace();
                 throw e;
             }
             
@@ -522,7 +521,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
             inviaAggiornamenti = true;
             return result;
         } catch (SQLException e) {
-            throw new ErroreEccezione("Errore del database", e);
+            throw new ErroreEccezione("Errore del database");
         } finally {
             // eseguito a priori che vi sia stato un catch error o meno. controlla se in auto commit o meno, dovrebbe per flusso non essere ma la wiki dice che non va usato rolback senza
             // disattivare autocommit quindi meglio il controllo. commit se tutto bene, rollback se c'è stato un errore. dunque ripristina lo stato di autocommit di default. qui serve un trycatch
@@ -537,7 +536,7 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                 }
                 this.conn.setAutoCommit(defaultautocommit);
             } catch (SQLException e) {
-                throw new ErroreEccezione("Errore nel salvataggio",e);
+                throw new ErroreEccezione("Errore nel salvataggio");
             }
         }
     }
@@ -668,7 +667,6 @@ public class PrenotazioneArchivio implements ArchivioSingolo<Prenotazione> {
                     }
                 }
             } catch (SQLException e) {
-                e.printStackTrace();
                 throw e;
             }
             return true;

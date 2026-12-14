@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
-import it.unisa.utility.TestUtility;
 
 public class ArchivioTest {
     private Archivio a;
@@ -30,7 +29,6 @@ public class ArchivioTest {
     @BeforeEach
     void init() {
         // clear all
-        TestUtility.printSection("Clear all");
         String db = "test.db";
         StringBuilder url = new StringBuilder("jdbc:sqlite:");
         try {
@@ -54,11 +52,9 @@ public class ArchivioTest {
                 conn.close();
             }
         } catch (SQLException e) {
-            TestUtility.printWarning("Database reset fail");
         }
 
         // OPEN
-        TestUtility.printSection("Init database");
         try {
             a = new Archivio(db);
         } catch (SQLException e) {
@@ -142,7 +138,7 @@ public class ArchivioTest {
                 assertDoesNotThrow(()->{
                     try {
                         this.a.editDocente(d);
-                    } catch (Exception e) {e.printStackTrace();throw e;}
+                    } catch (Exception e) {throw e;}
                 });
             }
         }
@@ -173,7 +169,6 @@ public class ArchivioTest {
         // BODY
         ArrayList<Aula> read_aule = (ArrayList<Aula>) assertDoesNotThrow(()->this.a.getAule());
         for (int b = 0; b < read_aule.size(); b++) {
-            System.out.println(read_aule.get(b).toString());
             String startmsg = "{"+aule.get(b).getCodice()+"} - {"+read_aule.get(b).getCodice()+"}";
             assertEquals(aule.get(b).getCodice(),read_aule.get(b).getCodice(), startmsg + "codice non combiacia");
             assertEquals(aule.get(b).getNome(),read_aule.get(b).getNome(), startmsg + "nome non combiacia");

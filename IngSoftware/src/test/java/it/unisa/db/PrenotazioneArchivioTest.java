@@ -26,7 +26,6 @@ import org.junit.jupiter.api.Test;
 
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Prenotazione;
-import it.unisa.utility.TestUtility;
 
 public class PrenotazioneArchivioTest{
     private Archivio a;
@@ -36,7 +35,6 @@ public class PrenotazioneArchivioTest{
     @BeforeEach
     void init() {
         // clear all
-        TestUtility.printSection("Clear all");
         String db = "test.db";
         StringBuilder url = new StringBuilder("jdbc:sqlite:");
         try {
@@ -66,11 +64,9 @@ public class PrenotazioneArchivioTest{
                 conn.close();
             }
         } catch (SQLException e) {
-            TestUtility.printWarning("Database reset fail");
         }
 
         // OPEN
-        TestUtility.printSection("Init database");
         try {
             a = new Archivio(db);
         } catch (SQLException e) {
