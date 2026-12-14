@@ -92,7 +92,7 @@ public class PrenotazioneSezione extends BorderPane {
      */
     @FXML
     private void initialize() {
-        UiUtility.scelta(filtroAula, a -> a.getCodice() + " — " + a.getNome());
+        UiUtility.scelta(filtroAula, a -> a.getCodice() + " - " + a.getNome());
         UiUtility.scelta(filtroDocente, d -> d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")");
 
         UiUtility.colonnaData(colInizio, Prenotazione::getInizio);
@@ -101,7 +101,7 @@ public class PrenotazioneSezione extends BorderPane {
         UiUtility.colonna(colDocentePrenotazione, Prenotazione::getDocenteEmail);
         UiUtility.colonna(colTipoAttivita, Prenotazione::getTipo);
         UiUtility.colonna(colDenominazione, Prenotazione::getDenominazione);
-        UiUtility.colonna(colRicorrenza, p -> p.getFineRicorrenza() == null ? "—" : "Settimanale");
+        UiUtility.colonna(colRicorrenza, p -> p.getFineRicorrenza() == null ? "-" : "Settimanale");
         UiUtility.azioni(colAzioniPrenotazione, this::apri, this::elimina);
 
         tabellaPrenotazioni.setItems(lista);

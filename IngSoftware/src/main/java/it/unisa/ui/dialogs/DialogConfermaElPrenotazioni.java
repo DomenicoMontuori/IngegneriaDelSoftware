@@ -74,7 +74,7 @@ public class DialogConfermaElPrenotazioni extends VBox {
             @Override
             protected void updateItem(Prenotazione p, boolean vuota) {
                 super.updateItem(p, vuota);
-                setText(vuota || p == null ? null : p.getDenominazione() + " — " + UiUtility.DATA.format(p.getInizio()));
+                setText(vuota || p == null ? null : p.getDenominazione() + " - " + UiUtility.DATA.format(p.getInizio()));
             }
         });
 

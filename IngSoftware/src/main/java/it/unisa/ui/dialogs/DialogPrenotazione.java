@@ -133,7 +133,7 @@ public class DialogPrenotazione extends VBox {
         pickerFine.setData(oraCorrente.plusHours(1).withMinute(0));
 
         termineRicorrenza.disableProperty().bind(checkRicorrente.selectedProperty().not());
-        UiUtility.scelta(sceltaAula, a -> a.getCodice() + " — " + a.getNome());
+        UiUtility.scelta(sceltaAula, a -> a.getCodice() + " - " + a.getNome());
         UiUtility.scelta(sceltaDocente, d -> d.getCognome() + " " + d.getNome() + " (" + d.getEmail() + ")");
 
         carica();

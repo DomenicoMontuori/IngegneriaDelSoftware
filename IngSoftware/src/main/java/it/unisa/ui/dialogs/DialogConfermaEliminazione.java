@@ -120,7 +120,7 @@ public class DialogConfermaEliminazione extends VBox {
                 protected void updateItem(Prenotazione p, boolean empty) {
                     super.updateItem(p, empty);
                     setText((empty || p == null) ? null :
-                        p.getDenominazione() + " (" + p.getTipo() + ") — Aula: " + p.getAulaCodice()
+                        p.getDenominazione() + " (" + p.getTipo() + ") - Aula: " + p.getAulaCodice()
                         + " | Docente: " + p.getDocenteEmail()
                         + " [" + UiUtility.DATA.format(p.getInizio()) + " - " + UiUtility.DATA.format(p.getFine()) + "]");
                 }

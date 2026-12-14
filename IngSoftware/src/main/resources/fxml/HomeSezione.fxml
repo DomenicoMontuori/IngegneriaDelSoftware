@@ -30,11 +30,11 @@
             <Label styleClass="stat-label" text="AULE" />
             <HBox spacing="32.0">
                 <VBox alignment="CENTER" spacing="4.0">
-                    <Label fx:id="lblAuleLibere" styleClass="stat-value" text="—" />
+                    <Label fx:id="lblAuleLibere" styleClass="stat-value" text="-" />
                     <Label styleClass="muted" text="libere" />
                 </VBox>
                 <VBox alignment="CENTER" spacing="4.0">
-                    <Label fx:id="lblAulePrenotate" styleClass="stat-value" text="—" />
+                    <Label fx:id="lblAulePrenotate" styleClass="stat-value" text="-" />
                     <Label styleClass="muted" text="prenotate" />
                 </VBox>
             </HBox>
@@ -44,11 +44,11 @@
             <Label styleClass="stat-label" text="DOCENTI" />
             <HBox spacing="32.0">
                 <VBox alignment="CENTER" spacing="4.0">
-                    <Label fx:id="lblDocentiLiberi" styleClass="stat-value" text="—" />
+                    <Label fx:id="lblDocentiLiberi" styleClass="stat-value" text="-" />
                     <Label styleClass="muted" text="liberi" />
                 </VBox>
                 <VBox alignment="CENTER" spacing="4.0">
-                    <Label fx:id="lblDocentiOccupati" styleClass="stat-value" text="—" />
+                    <Label fx:id="lblDocentiOccupati" styleClass="stat-value" text="-" />
                     <Label styleClass="muted" text="impegnati" />
                 </VBox>
             </HBox>
