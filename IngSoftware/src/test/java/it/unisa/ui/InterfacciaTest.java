@@ -17,6 +17,7 @@ import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 import org.testfx.api.FxRobot;
+import org.testfx.util.WaitForAsyncUtils;
 
 import it.unisa.Main;
 import it.unisa.db.Archivio;
@@ -70,8 +71,9 @@ class InterfacciaTest {
         selezionaSezione(robot, "#btnPrenotazioni", "Prenotazioni");
         selezionaSezione(robot, "#btnHome", "Home");
 
-        ComboBox<String> tema = robot.lookup("#comboTema").queryAs(ComboBox.class);
-        robot.interact(() -> tema.setValue("Scuro"));
+        robot.clickOn("#comboTema");
+        robot.clickOn("Scuro");
+        WaitForAsyncUtils.waitForFxEvents();
         assertTrue(stage.getScene().getStylesheets().stream()
                 .anyMatch(stylesheet -> stylesheet.endsWith("/scuro.css")));
     }
