@@ -33,7 +33,6 @@ var hierarchy =
     ] ],
     [ "it.unisa.models.Prenotazione", "classit_1_1unisa_1_1models_1_1Prenotazione.html", null ],
     [ "it.unisa.db.PrenotazioneArchivioTest", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivioTest.html", null ],
-    [ "it.unisa.utility.TestUtility", "classit_1_1unisa_1_1utility_1_1TestUtility.html", null ],
     [ "it.unisa.ui.components.TimePicker", "classit_1_1unisa_1_1ui_1_1components_1_1TimePicker.html", null ],
     [ "it.unisa.db.PrenotazioneArchivio.TuplaIdInizio", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIdInizio.html", null ],
     [ "it.unisa.db.PrenotazioneArchivio.TuplaIntervallo", "classit_1_1unisa_1_1db_1_1PrenotazioneArchivio_1_1TuplaIntervallo.html", null ],

@@ -50,9 +50,9 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "ArchivioSingolo_8java.html",
-"classit_1_1unisa_1_1models_1_1Docente.html#a919ecdc4526393e9c2faf5897a7b5e06",
-"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a833a05c2742fdc2cbbb20df3c820606c",
-"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a3372b2b62815b3caffb6adaf414fb61b"
+"classit_1_1unisa_1_1models_1_1Docente.html#abf899e2e95cb0256b3d479a5b60817cc",
+"classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#a91f564508cbe7224fbb1e22c01704edb",
+"classit_1_1unisa_1_1ui_1_1dialogs_1_1DialogPrenotazione.html#a4e91ef859093c4ab2d6988daf6767ae8"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';

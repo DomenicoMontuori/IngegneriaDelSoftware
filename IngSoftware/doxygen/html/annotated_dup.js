@@ -41,9 +41,6 @@ var annotated_dup =
           [ "PrenotazioneSezione", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html", "classit_1_1unisa_1_1ui_1_1PrenotazioneSezione" ],
           [ "UiUtility", "classit_1_1unisa_1_1ui_1_1UiUtility.html", null ]
         ] ],
-        [ "utility", "namespaceit_1_1unisa_1_1utility.html", [
-          [ "TestUtility", "classit_1_1unisa_1_1utility_1_1TestUtility.html", null ]
-        ] ],
         [ "Main", "classit_1_1unisa_1_1Main.html", "classit_1_1unisa_1_1Main" ]
       ] ]
     ] ]

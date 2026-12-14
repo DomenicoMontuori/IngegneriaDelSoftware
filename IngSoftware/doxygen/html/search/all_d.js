@@ -13,8 +13,5 @@ var searchData=
   ['prenotazionefittizia_10',['prenotazioneFittizia',['../classit_1_1unisa_1_1db_1_1PrenotazioneArchivioTest.html#a1c821d7dcb11053634fb4b0bc06c91eb',1,'it::unisa::db::PrenotazioneArchivioTest']]],
   ['prenotazionesezione_11',['PrenotazioneSezione',['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html',1,'it.unisa.ui.PrenotazioneSezione'],['../classit_1_1unisa_1_1ui_1_1PrenotazioneSezione.html#af3b67f6dd44b72ddfc924c723aecdc82',1,'it.unisa.ui.PrenotazioneSezione.PrenotazioneSezione()']]],
   ['prenotazionesezione_2ejava_12',['PrenotazioneSezione.java',['../PrenotazioneSezione_8java.html',1,'']]],
-  ['prenotazioni_13',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]],
-  ['printinfo_14',['printInfo',['../classit_1_1unisa_1_1utility_1_1TestUtility.html#a6cf9bfee47d2009dc3234ef9d1b7e964',1,'it::unisa::utility::TestUtility']]],
-  ['printsection_15',['printSection',['../classit_1_1unisa_1_1utility_1_1TestUtility.html#a9969c4015cdc1b6867fd6a3a2845b812',1,'it::unisa::utility::TestUtility']]],
-  ['printwarning_16',['printWarning',['../classit_1_1unisa_1_1utility_1_1TestUtility.html#a631d055f77a34c288ba0b482837df132',1,'it::unisa::utility::TestUtility']]]
+  ['prenotazioni_13',['Sovrapposizione di prenotazioni',['../sovrapposizioneprenotazione.html',1,'']]]
 ];

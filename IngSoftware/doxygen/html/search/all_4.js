@@ -9,6 +9,6 @@ var searchData=
   ['eliminaaula_6',['eliminaAula',['../classit_1_1unisa_1_1ui_1_1AulaSezione.html#a58c1377f35963594582bde82aae94652',1,'it::unisa::ui::AulaSezione']]],
   ['eliminadocente_7',['eliminaDocente',['../classit_1_1unisa_1_1ui_1_1DocenteSezione.html#a33e45cd20bd9fa994c366fca248aaa4e',1,'it::unisa::ui::DocenteSezione']]],
   ['email_8',['email',['../classit_1_1unisa_1_1models_1_1Docente.html#a0016200dfeaa2e7b713a2d6afe2e6c04',1,'it::unisa::models::Docente']]],
-  ['erroreeccezione_9',['ErroreEccezione',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html',1,'it.unisa.exception.ErroreEccezione'],['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#aa267b10a2a25ba2b5ebb10c25b1e826a',1,'it.unisa.exception.ErroreEccezione.ErroreEccezione(String message)'],['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#ae72b694f697c6cfe054f5998fbf44394',1,'it.unisa.exception.ErroreEccezione.ErroreEccezione(String message, Throwable e)']]],
+  ['erroreeccezione_9',['ErroreEccezione',['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html',1,'it.unisa.exception.ErroreEccezione'],['../classit_1_1unisa_1_1exception_1_1ErroreEccezione.html#aa267b10a2a25ba2b5ebb10c25b1e826a',1,'it.unisa.exception.ErroreEccezione.ErroreEccezione()']]],
   ['erroreeccezione_2ejava_10',['ErroreEccezione.java',['../ErroreEccezione_8java.html',1,'']]]
 ];
