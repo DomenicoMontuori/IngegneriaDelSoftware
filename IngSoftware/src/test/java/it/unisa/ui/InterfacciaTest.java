@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
@@ -21,7 +21,6 @@ import org.testfx.util.WaitForAsyncUtils;
 
 import it.unisa.Main;
 import it.unisa.db.Archivio;
-import it.unisa.exception.ConflictsEccezione;
 import it.unisa.exception.ErroreEccezione;
 import it.unisa.models.Aula;
 import it.unisa.models.Docente;
@@ -65,8 +64,8 @@ class InterfacciaTest {
         new Main().start(stage);
     }
 
-    @AfterEach
-    void ripristinaArchivio() {
+    @AfterAll
+    static void ripristinaArchivio() {
         Archivio.gestioneArchivio = archivioPrecedente;
     }
 
